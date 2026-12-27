@@ -18,7 +18,7 @@ fn main() {
 
 - **English and French**, and a way to add your own language. English is the default.
 - **A type and its table are the inverse of each other**: `OrderLine` gives `order_lines`, which gives `OrderLine` back. Tested on 4,699 nouns, alone and in longer names; the 24 that don't come back are [listed](#limits).
-- **Every alphabet**: `Éric`, `straße`, `İstanbul`, `ΟΔΟΣ` in the cases; 2,793 spellings to ASCII, Chinese, Japanese and Korean among them.
+- **More than A to Z**: `Éric`, `straße`, `İstanbul`, `ΟΔΟΣ` in the cases; 2,793 spellings to ASCII, Chinese, Japanese and Korean among them.
 - **Straight-line time**: hostile text can't make a function slow. It asks for no permission.
 
 ## Installing
@@ -332,7 +332,7 @@ inflect.wrap("A latte and a croissant", 10).replace("\n", " / ")    // A latte /
 | Ordinals, both ways | ✓ | – | Inflector | `Number::ordinal`, one way |
 | Slugs: language, maximum, replacements | ✓ | gosimple/slug | slug (no settings) | language, replacements |
 | Unique slugs | ✓ | – | – | – |
-| Any alphabet to ASCII | ✓ | unidecode | deunicode | `ascii`, `transliterate` |
+| Other alphabets to ASCII ([not all](#limits)) | ✓ | unidecode | deunicode | `ascii`, `transliterate` |
 
 ### How many words are right
 
