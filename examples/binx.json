@@ -1,0 +1,6 @@
+{
+  "name": "inflect_examples",
+  "dependencies": {
+    "inflect": ".."
+  }
+}

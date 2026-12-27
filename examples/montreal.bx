@@ -1,0 +1,41 @@
+/*
+  montreal.bx: the words of a small shop in Montreal.
+
+    cd examples
+    binx run montreal.bx
+*/
+
+import inflect
+
+// What a framework makes of a type's name.
+fn describe(name: String) {
+  let table = inflect.table(name)
+  let key = inflect.foreign_key(name)
+  print("{name}: table {table}, address /{inflect.address(name)}, key {key}, back to {inflect.type_name(table)}")
+}
+
+fn main() -> ! {
+  print("A type's names")
+  for name in ["Customer", "OrderLine", "DeliveryAddress", "PointOfSale", "Person"] {
+    describe(name)
+  }
+
+  print("\nA basket, in English and in French")
+  let fr = inflect.french()
+  let basket = {"bagel": 12, "café": 1, "tourtière": 0}
+  for item in basket.keys() {
+    let n = basket[item] ?? 0
+    print("{inflect.count(item, n)}, {fr.count(item, n)}")
+  }
+  print("{inflect.ordinal(3)} order, {fr.ordinal(1)} client, {fr.feminine().ordinal(1)} commande")
+
+  print("\nPages")
+  let slugs = inflect.slugs().language("fr").max(40).reserved(["nouveau"])
+  var used: List[String] = []
+  for title in ["Café Olimpico", "Café Olimpico", "Nouveau", "L'été à Montréal & Québec: où manger dehors?"] {
+    let taken = used
+    let slug = slugs.unique(title, fn(s) => taken.contains(s))
+    used.push(slug)
+    print("{title}: /{slug}")
+  }
+}
