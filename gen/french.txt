@@ -1,0 +1,677 @@
+# French words that don't follow the rules in inflect.bx (-eau -eu -au take an
+# x, -al becomes -aux, words in -s -x -z stay). The format is the one of
+# english.txt: singular, plural, then other plurals singular() understands.
+
+# ---------------------------------------------------------------- people
+
+œil yeux
+oeil yeux
+ciel cieux ciels
+aïeul aïeux aïeuls
+monsieur messieurs
+madame mesdames
+mademoiselle mesdemoiselles
+monseigneur messeigneurs
+bonhomme bonshommes
+gentilhomme gentilshommes
+jeune-homme jeunes-gens
+fils
+petit-fils petits-fils
+gars
+
+# ---------------------------------------------------------------- -ail that becomes -aux
+
+travail travaux
+bail baux
+corail coraux
+émail émaux
+soupirail soupiraux
+vitrail vitraux
+vantail vantaux
+ventail ventaux
+fermail fermaux
+
+# ---------------------------------------------------------------- -al that takes an s
+
+bal bals
+carnaval carnavals
+festival festivals
+récital récitals
+régal régals
+chacal chacals
+cérémonial cérémonials
+narval narvals
+serval servals
+choral chorals
+corral corrals
+rorqual rorquals
+aval avals
+cal cals
+pal pals
+val vals
+gal gals
+mal maux
+étal étals
+santal santals
+gavial gavials
+naval navals
+natal natals
+fatal fatals
+banal banals
+bancal bancals
+glacial glacials
+tonal tonals
+mistral mistrals
+deal deals
+goal goals
+rial rials
+marshal marshals
+rital ritals
+final finals
+chaparral chaparrals
+emmental emmentals
+copal copals
+nopal nopals
+futal futals
+
+# ---------------------------------------------------------------- -au and -eu that take an s
+
+landau landaus
+sarrau sarraus
+bleu bleus
+restau restaus
+pneu pneus
+émeu émeus
+enfeu enfeus
+
+# Words in -eu (the others in -eux, like creux and amoureux, stay).
+lieu lieux
+-lieu -lieux
+jeu jeux
+enjeu enjeux
+feu feux
+cheveu cheveux
+neveu neveux
+vœu vœux
+aveu aveux
+désaveu désaveux
+dieu dieux
+adieu adieux
+pieu pieux
+épieu épieux
+essieu essieux
+moyeu moyeux
+hébreu hébreux
+camaïeu camaïeux
+caïeu caïeux
+alleu alleux
+
+# Words in -au (not -eau), which would come back as -al.
+tuyau tuyaux
+noyau noyaux
+joyau joyaux
+boyau boyaux
+hoyau hoyaux
+aloyau aloyaux
+étau étaux
+préau préaux
+fléau fléaux
+gruau gruaux
+gluau gluaux
+esquimau esquimaux
+fabliau fabliaux
+matériau matériaux
+sau saux
+unau unaux
+
+# Words in -aux that are singular too.
+chaux
+taux
+faux
+
+# ---------------------------------------------------------------- -ou that takes an x
+
+bijou bijoux
+caillou cailloux
+chou choux
+genou genoux
+hibou hiboux
+joujou joujoux
+pou poux
+ripou ripoux
+
+# ---------------------------------------------------------------- words in -s that are singular
+
+-cours -cours
+cours
+concours
+bras
+avant-bras
+cas
+pas
+bas
+tas
+as
+las
+repas
+matelas
+lilas
+atlas
+canevas
+cadenas
+fracas
+verglas
+trépas
+ananas
+embarras
+coutelas
+galetas
+plâtras
+compas
+appas
+judas
+choucas
+gaz
+jadis
+-llis -llis
+-asis -asis
+-osis -osis
+-opsis -opsis
+avis
+préavis
+devis
+colis
+tapis
+souris
+chauve-souris chauves-souris
+permis
+compromis
+commis
+paradis
+radis
+rubis
+vernis
+vis
+tournevis
+iris
+oasis
+tennis
+pubis
+pelvis
+pénis
+marquis
+parvis
+logis
+treillis
+taillis
+fouillis
+torticolis
+cambouis
+croquis
+coloris
+débris
+éboulis
+hachis
+huis
+lavis
+lis
+mépris
+métis
+brebis
+maquis
+maïs
+panaris
+pilotis
+puits
+ris
+roulis
+salsifis
+semis
+sis
+sursis
+clitoris
+cassis
+chassis
+châssis
+ibis
+bis
+abattis
+acquis
+buis
+clafoutis
+cliquetis
+frottis
+gâchis
+glacis
+lambris
+marquis
+surplis
+dos
+os
+clos
+enclos
+repos
+propos
+avant-propos
+héros
+chaos
+cosmos
+pathos
+tétanos
+albinos
+rhinocéros
+albatros
+gros
+thermos
+campus
+virus
+-virus -virus
+-bus -bus
+-ctus -ctus
+-ulus -ulus
+-gus -gus
+-ius -ius
+-xus -xus
+-omus -omus
+bonus
+malus
+processus
+corpus
+abus
+refus
+jus
+cactus
+focus
+lotus
+prospectus
+terminus
+radius
+consensus
+surplus
+talus
+opus
+papyrus
+stimulus
+blocus
+crocus
+humus
+utérus
+fœtus
+sinus
+cosinus
+eucalyptus
+hiatus
+infarctus
+lapsus
+obus
+pus
+rébus
+rictus
+typhus
+us
+détritus
+inclus
+intrus
+citrus
+motus
+plus
+minus
+modus
+omnibus
+bus
+autobus
+trolleybus
+airbus
+minibus
+abribus
+anus
+angélus
+argus
+cirrus
+cumulus
+nimbus
+stratus
+collapsus
+cubitus
+hibiscus
+mucus
+nexus
+quitus
+tumulus
+convolvulus
+diplodocus
+laïus
+plexus
+quintus
+rhésus
+sanctus
+thésaurus
+versus
+statut statuts
+univers
+divers
+envers
+travers
+revers
+avers
+vers
+pervers
+convers
+tiers
+volontiers
+velours
+ours
+nounours
+parcours
+discours
+secours
+recours
+rebours
+mors
+remords
+corps
+anticorps
+temps
+printemps
+contretemps
+mi-temps
+passe-temps
+fonds
+poids
+contrepoids
+bouts-rimés
+sens
+non-sens
+contresens
+gens
+encens
+cens
+mœurs
+relâche relâches
+alors
+hors
+dehors
+biceps
+triceps
+forceps
+laps
+pays
+lys
+mars
+moins
+ès
+alias
+pancréas
+hélas
+amas
+ramas
+cabas
+fatras
+encas
+gras
+glas
+sas
+damas
+tracas
+débarras
+taffetas
+galimatias
+calvados
+tournedos
+éros
+logos
+couscous
+dessous
+dessus
+pardessus
+remous
+burnous
+pouls
+suspens
+surpoids
+tréfonds
+rollmops
+anis
+bris
+coulis
+précis
+ramassis
+taudis
+tamis
+torchis
+tournis
+rachis
+pastis
+pis
+clapotis
+myosotis
+mâchicoulis
+paillis
+synopsis
+syphilis
+insoumis
+propolis
+axis
+cursus
+chorus
+lupus
+thymus
+tonus
+hypothalamus
+thalamus
+ficus
+fongus
+fœtus
+foetus
+prunus
+habitus
+ictus
+humérus
+verjus
+bordeaux
+blues
+species
+quadriceps
+schnaps
+aurochs
+jacques
+thomas
+vénus
+bestiau bestiaux
+nobliau nobliaux
+patatras
+tétras
+vasistas
+madras
+stras
+strass
+christmas
+cross
+boss
+fitness
+process
+business
+stress
+loess
+gneiss
+mess
+gauss
+schuss
+palmarès
+kermès
+mets
+entremets
+legs
+rets
+lacs
+entrelacs
+guet-apens
+dépens
+ambages
+arrhes
+frais
+honoraires
+fiançailles
+funérailles
+obsèques
+vacances
+annales
+ténèbres
+ciseaux
+environs
+alentours
+décombres
+alias
+os
+mille
+km
+kg
+
+# Words in -ais and -ois that are plurals (the others, like français and
+# québécois, stay as they are).
+balai balais
+délai délais
+essai essais
+quai quais
+geai geais
+remblai remblais
+déblai déblais
+minerai minerais
+étai étais
+chai chais
+mai mais
+rai rais
+vrai vrais
+gai gais
+bai bais
+papegai papegais
+virelai virelais
+loi lois
+roi rois
+vice-roi vice-rois
+foi fois
+emploi emplois
+tournoi tournois
+envoi envois
+renvoi renvois
+convoi convois
+désarroi désarrois
+effroi effrois
+octroi octrois
+paroi parois
+beffroi beffrois
+pourvoi pourvois
+aloi alois
+émoi émois
+fois
+charroi charrois
+corroi corrois
+palefroi palefrois
+orfroi orfrois
+
+# ---------------------------------------------------------------- words from other languages
+
+maximum maximums maxima
+minimum minimums minima
+optimum optimums optima
+média médias
+data
+scénario scénarios scénarii
+gentleman gentlemen gentlemans
+policeman policemen policemans
+cameraman cameramen cameramans
+tennisman tennismen tennismans
+rugbyman rugbymen rugbymans
+hobby hobbys hobbies
+quantum quanta
+erratum errata erratums
+curriculum curriculums curricula
+barman barmans barmen
+sandwich sandwichs sandwiches
+match matchs matches
+
+# ---------------------------------------------------------------- joined words
+
+rendez-vous
+après-midi
+porte-monnaie
+porte-avions
+porte-bagages
+porte-parole
+porte-bonheur
+sans-abri
+sans-papiers
+sans-emploi
+hors-d'œuvre
+hors-la-loi
+hors-jeu
+tête-à-tête
+face-à-face
+vis-à-vis
+va-et-vient
+pied-à-terre
+pot-au-feu
+cessez-le-feu
+laissez-passer
+couvre-feu couvre-feux
+trompe-l'œil
+savoir-faire
+savoir-vivre
+qu'en-dira-t-on
+touche-à-tout
+brise-glace brise-glaces
+casse-tête casse-têtes
+aide-mémoire aide-mémoires aide-mémoire
+abat-jour abat-jours abat-jour
+allume-feu allume-feux
+appuie-tête appuie-têtes appuie-tête
+haut-parleur haut-parleurs
+nouveau-né nouveau-nés
+nouveau-née nouveau-nées
+timbre-poste timbres-poste
+week-end week-ends
+e-mail e-mails
+chef-lieu chefs-lieux
+grand-mère grands-mères grand-mères
+grand-tante grands-tantes grand-tantes
+soutien-gorge soutiens-gorge
+essuie-mains
+cure-dents cure-dents
+sèche-cheveux
+compte-gouttes
+chasse-neige
+trois-quarts
+quatre-saisons
+arrière-cour arrière-cours
+basse-cour basses-cours
+gratte-ciel gratte-ciels
+code-barres codes-barres
+plateau-repas plateaux-repas
+bain-marie bains-marie
+pause-café pauses-café
+haut-fond hauts-fonds
+bas-fond bas-fonds
+garde-feu garde-feux
+hôtel-dieu hôtels-dieu
+garde-robe garde-robes
+alter-ego
+statu-quo
+big-bang big-bangs
+black-out
+sans-gêne
+pique-nique pique-niques
+tic-tac tics-tacs
+va-nu-pieds
+chef-d'œuvre chefs-d'œuvre
+arc-en-ciel arcs-en-ciel
+compte-rendu comptes-rendus
+faire-part
+déjà-vu
+à-peu-près
+prêt-à-porter prêts-à-porter
+start-up start-ups
+fast-food fast-foods
+mal-aimé mal-aimés
+pense-bête pense-bêtes
+globe-trotter globe-trotters
+disc-jockey disc-jockeys
