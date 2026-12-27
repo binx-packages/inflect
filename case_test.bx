@@ -1,0 +1,137 @@
+/*
+  case_test.bx: names written another way, where the libraries disagree, and
+  the settings that decide. testdata/heck.txt has 1,500 random names as the
+  Rust crate heck 0.5 writes them, in eight cases.
+*/
+
+import fs
+import inflect
+
+fn test_every_case() {
+  for name in ["OrderLine", "orderLine", "order_line", "order-line", "Order Line", "ORDER_LINE", " order.line! "] {
+    assert_eq(inflect.words(name).len(), 2)
+    assert_eq(inflect.snake(name), "order_line")
+    assert_eq(inflect.kebab(name), "order-line")
+    assert_eq(inflect.camel(name), "orderLine")
+    assert_eq(inflect.pascal(name), "OrderLine")
+    assert_eq(inflect.constant(name), "ORDER_LINE")
+    assert_eq(inflect.train(name), "Order-Line")
+    assert_eq(inflect.cobol(name), "ORDER-LINE")
+    assert_eq(inflect.dot(name), "order.line")
+    assert_eq(inflect.path(name), "order/line")
+    assert_eq(inflect.flat(name), "orderline")
+    assert_eq(inflect.headline(name), "Order Line")
+    assert_eq(inflect.sentence(name), "Order line")
+  }
+}
+
+fn test_the_names_of_heck() -> ! {
+  var n = 0
+  for line in fs.read("testdata/heck.txt")?.split("\n") {
+    let p = line.split("\t")
+    if p.len() != 9 {
+      continue
+    }
+    let s = p[0]
+    let ours = [
+      s,
+      inflect.snake(s),
+      inflect.kebab(s),
+      inflect.camel(s),
+      inflect.pascal(s),
+      inflect.constant(s),
+      inflect.train(s),
+      inflect.headline(s),
+      inflect.cobol(s),
+    ]
+    assert_eq(ours, p)
+    n += 1
+  }
+  assert_eq(n, 1500)
+}
+
+fn test_where_a_word_starts() {
+  assert_eq(inflect.words("XMLHttpRequest"), ["XML", "Http", "Request"])
+  assert_eq(inflect.words("order2line"), ["order2line"])
+  assert_eq(inflect.words("Order2Line"), ["Order2", "Line"])
+  assert_eq(inflect.words("HTML5Parser"), ["HTML5", "Parser"])
+  assert_eq(inflect.words("userIDs"), ["user", "IDs"])
+  assert_eq(inflect.words("URLsOfOrders"), ["URLs", "Of", "Orders"])
+  assert_eq(inflect.words("URLsé"), ["UR", "Lsé"])
+  assert_eq(inflect.words("IPv4Address"), ["IPv4", "Address"])
+  assert_eq(inflect.words("don't stop"), ["don't", "stop"])
+  assert_eq(inflect.words("I'm they're I've we'll he'd"), ["I'm", "they're", "I've", "we'll", "he'd"])
+  assert_eq(inflect.words("rock 'n' roll"), ["rock", "n", "roll"])
+  assert_eq(inflect.words("l'été"), ["l", "été"])
+  assert_eq(inflect.words("__"), [])
+  assert_eq(inflect.words("北京Office"), ["北京Office"])
+}
+
+fn test_accents_and_other_alphabets() {
+  assert_eq(inflect.snake("ÉricTremblay"), "éric_tremblay")
+  assert_eq(inflect.pascal("élan_vital"), "ÉlanVital")
+  assert_eq(inflect.constant("straße"), "STRASSE")
+  assert_eq(inflect.pascal("straße"), "Straße")
+  assert_eq(inflect.snake("İstanbul"), "istanbul")
+  assert_eq(inflect.snake("ΟΔΟΣ"), "οδος")
+  assert_eq(inflect.constant("Дом Книги"), "ДОМ_КНИГИ")
+  assert_eq(inflect.snake("𐐀𐐨"), "𐐨𐐨")
+  assert_eq(inflect.snake("𠀀 a"), "𠀀_a")
+
+  // An accent on its own (a decomposed é) stays with its letter.
+  assert_eq(inflect.words("Éric Tremblay").len(), 2)
+}
+
+fn test_acronyms() {
+  let i = inflect.english().acronyms(["ID", "API", "OAuth", "URL", ""])
+  assert_eq(i.pascal("api_key_id"), "APIKeyID")
+  assert_eq(i.pascal("order_ids"), "OrderIDs")
+  assert_eq(i.camel("api_key_id"), "apiKeyID")
+  assert_eq(i.snake("OAuthToken"), "oauth_token")
+  assert_eq(i.snake("OAuthsToken"), "oauths_token")
+  assert_eq(i.snake("IDs"), "ids")
+  assert_eq(i.snake("OAuthentic"), "o_authentic")
+  assert_eq(i.pascal("oauth_token"), "OAuthToken")
+  assert_eq(i.snake("APIKey"), "api_key")
+  assert_eq(i.headline("user_url"), "User URL")
+  assert_eq(i.title("the api of the café"), "The API Of The Café")
+  assert_eq(i.plural("OAuth"), "OAuths")
+  assert_eq(i.pascal("status"), "Status")
+  assert_eq(inflect.snake("OAuthToken"), "o_auth_token")
+}
+
+fn test_digits() {
+  let i = inflect.english().digits_apart()
+  assert_eq(i.snake("order2line"), "order_2_line")
+  assert_eq(i.snake("Order2Line"), "order_2_line")
+  assert_eq(i.snake("v12"), "v_12")
+  assert_eq(inflect.snake("Address1"), "address1")
+}
+
+fn test_other_separators() {
+  assert_eq(inflect.english().separators("_").words("2026-06-24_report"), ["2026-06-24", "report"])
+  assert_eq(inflect.english().keep(".").kebab("release v1.2"), "release-v1.2")
+  assert_eq(inflect.english().keep("é.").snake("a.b é c-d"), "a.b_é_c_d")
+  assert_eq(inflect.english().ignore_capitals().snake("OrderLine_ID"), "orderline_id")
+}
+
+fn test_a_case_of_your_own() {
+  let i = inflect.english()
+  assert_eq(i.convert("order line", inflect.Case("_", inflect.Capital, inflect.Capital)), "Order_Line")
+  assert_eq(i.convert("orderLine", inflect.Case()), "order_line")
+  assert_eq(i.convert("orderLine", inflect.Case(" ", inflect.Upper, inflect.Lower)), "ORDER line")
+  assert_eq(i.convert("XMLHttp", inflect.Case(" ", inflect.AsIs, inflect.AsIs)), "XML Http")
+  assert_eq(i.convert("order line", inflect.Case("::", inflect.Capital, inflect.Capital)), "Order::Line")
+  assert_eq(i.convert("order line", inflect.Case("é")), "orderéline")
+}
+
+fn test_titles() {
+  assert_eq(inflect.title("the best bagels, it's here"), "The Best Bagels, It's Here")
+  assert_eq(inflect.title("l'été à montréal"), "L'Été À Montréal")
+  assert_eq(inflect.apa("a walk in the old port"), "A Walk in the Old Port")
+  assert_eq(inflect.apa("montreal: a city to walk in"), "Montreal: A City to Walk In")
+  assert_eq(inflect.apa("the end"), "The End")
+  assert_eq(inflect.french().apa("une nuit à montréal"), "Une Nuit à Montréal")
+  assert_eq(inflect.english().minor_words(["old"]).apa("the big old port"), "The Big old Port")
+  assert_eq(inflect.title(""), "")
+}

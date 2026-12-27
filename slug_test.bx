@@ -1,0 +1,290 @@
+/*
+  slug_test.bx: slugs and their settings, unique slugs, and plain ASCII.
+  testdata/slugs.txt has 351 texts with the slug that the Go package
+  gosimple/slug 1.15 makes of them.
+*/
+
+import fs
+import inflect
+import inflect_unicode
+
+// ================================================================ slugs
+
+fn test_slugs() {
+  assert_eq(inflect.slug("Café de Montréal"), "cafe-de-montreal")
+  assert_eq(inflect.slug("  L'été à Québec: où manger? "), "l-ete-a-quebec-ou-manger")
+  assert_eq(inflect.slug("Opening hours & directions"), "opening-hours-and-directions")
+  assert_eq(inflect.slug("Don't stop"), "dont-stop")
+  assert_eq(inflect.slug("info@example.com"), "info-at-example-com")
+  assert_eq(inflect.slug("İstanbul"), "istanbul")
+  assert_eq(inflect.slug("Montréal Nord"), "montreal-nord")
+  assert_eq(inflect.slug("3 × 4"), "3-x-4")
+  assert_eq(inflect.slug("..."), "")
+  assert_eq(inflect.slug(""), "")
+  assert_eq(inflect.slug("x'"), "x")
+  for letter in ["s", "t", "d", "m", "l"] {
+    assert_eq(inflect.slug("x'{letter}é"), "x-{letter}e")
+  }
+  for letter in ["r", "v"] {
+    assert_eq(inflect.slug("x'{letter}é"), "x{letter}e")
+  }
+  assert_eq(inflect.slug("latte☕montréal"), "latte-montreal")
+  assert_eq(inflect.slug("lat​te"), "latte")
+  assert(inflect.is_slug("cafe-de-montreal"))
+  for bad in ["", "Cafe", "cafe--montreal", "-cafe", "cafe_1", "café"] {
+    assert(not inflect.is_slug(bad), bad)
+  }
+}
+
+// The same slug as gosimple/slug, but for these: it drops apostrophes ("lete"),
+// joins "R&D" and "user@home", keeps "_", writes € as eu and № as nothing.
+fn test_the_slugs_of_gosimple() -> ! {
+  let others = ["'", "&", "@", "_", "€", "№", "हिन्दी", "شارع"]
+  var n = 0
+  for line in fs.read("testdata/slugs.txt")?.split("\n") {
+    let p = line.split("\t")
+    var skip = p.len() != 2
+    for o in others {
+      skip = skip or line.contains(o)
+    }
+    if not skip {
+      assert_eq(inflect.slug(p[0]), p[1])
+      n += 1
+    }
+  }
+  assert(n > 150)
+}
+
+fn test_a_language_for_slugs() {
+  let expected = {
+    "de": "ueber-uns-und-muenchen",
+    "de-AT": "ueber-uns-und-muenchen",
+    "fr": "uber-uns-et-munchen",
+    "es": "uber-uns-y-munchen",
+    "en": "uber-uns-and-munchen",
+  }
+  for tag in expected.keys() {
+    assert_eq(inflect.slugs().language(tag).make("Über uns & München"), expected[tag] ?? "")
+  }
+  assert_eq(inflect.slugs().language("fr").make("info@exemple"), "info-arobase-exemple")
+}
+
+// Every language has its own "and", under each of its codes.
+fn test_the_words_of_every_language() {
+  let ands = {
+    "bul": "i",
+    "cat": "i",
+    "ces": "a",
+    "dan": "og",
+    "deu": "und",
+    "ell": "kai",
+    "gr": "kai",
+    "eng": "and",
+    "spa": "y",
+    "est": "ja",
+    "fin": "ja",
+    "fra": "et",
+    "hrv": "i",
+    "hun": "es",
+    "ind": "dan",
+    "ita": "e",
+    "kaz": "jane",
+    "kz": "jane",
+    "lit": "ir",
+    "lav": "un",
+    "mkd": "i",
+    "nld": "en",
+    "nob": "og",
+    "nno": "og",
+    "nn": "og",
+    "no": "og",
+    "pol": "i",
+    "por": "e",
+    "br": "e",
+    "ron": "si",
+    "rus": "i",
+    "slk": "a",
+    "slv": "in",
+    "srp": "i",
+    "swe": "och",
+    "tur": "ve",
+    "ukr": "ta",
+    "vie": "va",
+    "xx": "and",
+  }
+  for tag in ands.keys() {
+    assert_eq("{tag} {inflect.slugs().language(tag).make("&")}", "{tag} {ands[tag] ?? ""}")
+  }
+  let ats = {
+    "ca": "arrova",
+    "cs": "zavinac",
+    "es": "arroba",
+    "fr": "arobase",
+    "it": "chiocciola",
+    "pt": "arroba",
+    "sk": "zavinac",
+    "en": "at",
+  }
+  for tag in ats.keys() {
+    assert_eq(inflect.slugs().language(tag).make("@"), ats[tag] ?? "")
+  }
+}
+
+fn test_a_maximum_length() {
+  let s = inflect.slugs()
+  assert_eq(s.max(12).make("Café de Montréal"), "cafe-de")
+  assert_eq(s.max(7).make("Café de Montréal"), "cafe-de")
+  assert_eq(s.max(8).make("Café de Montréal"), "cafe-de")
+  assert_eq(s.max(100).make("Café de Montréal"), "cafe-de-montreal")
+  assert_eq(s.max(12).cut_words().make("Café de Montréal"), "cafe-de-mont")
+  assert_eq(s.max(8).cut_words().make("Café de Montréal"), "cafe-de")
+  assert_eq(s.max(4).make("Montréal"), "mont")
+  assert_eq(s.max(4).separator("").make("Montréal est"), "mont")
+  assert_eq(s.max(3).unicode().make("été à"), "été")
+}
+
+fn test_the_other_settings() {
+  let s = inflect.slugs()
+  assert_eq(s.separator("_").make("Café de Montréal"), "cafe_de_montreal")
+  assert_eq(s.separator("").make("Café de Montréal"), "cafedemontreal")
+  assert_eq(s.keep_case().make("Café de Montréal"), "Cafe-de-Montreal")
+  assert_eq(s.unicode().make("Café de 北京"), "café-de-北京")
+  assert_eq(s.keep("._").make("Release v1.2_beta"), "release-v1.2_beta")
+  assert_eq(s.keep_repeats().make("a - b"), "a---b")
+  assert_eq(s.keep_ends().make(" café! "), "-cafe-")
+  assert_eq(s.keep_ends().keep_repeats().make("  café!!"), "--cafe--")
+  assert_eq(s.keep_ends().max(5).make("café montréal"), "cafe")
+  assert_eq(s.keep_repeats().max(5).cut_words().make("café - montréal"), "cafe")
+  assert_eq(s.fallback("item").make("☕"), "item")
+  assert(s.separator("_").is_slug("cafe_olimpico"))
+  assert(not s.separator("_").is_slug("cafe-olimpico"))
+}
+
+fn test_your_own_replacements() {
+  let s = inflect.slugs().replace("C++", "cpp").replace("C", "see").replace("☕", " coffee ").replace("", "never")
+  assert_eq(s.make("C++ & C"), "cpp-and-see")
+  assert_eq(s.make("A ☕ in Montréal"), "a-coffee-in-montreal")
+
+  // What one replacement writes isn't read by another.
+  assert_eq(inflect.slugs().replace("a", "b").replace("b", "a").make("ab"), "ba")
+}
+
+// ================================================================ unique slugs
+
+fn test_unique_slugs() -> ! {
+  let used = ["cafe-olimpico", "cafe-olimpico-2"]
+  assert_eq(inflect.unique_slug("Café Olimpico", fn(s) => used.contains(s)), "cafe-olimpico-3")
+  assert_eq(inflect.unique_slug("Café Myriade", fn(s) => used.contains(s)), "cafe-myriade")
+}
+
+fn number_of(slug: String) -> Int {
+  let parts = slug.split("-")
+  parts.len() == 1 ? 1 : (parts[parts.len() - 1].to_int() ?? 0)
+}
+
+fn test_a_very_common_slug_takes_few_questions() -> ! {
+  for used in [1, 2, 8, 9, 10, 11, 57, 1000, 1_000_000] {
+    let got = inflect.unique_slug("Bagel", fn(s) => number_of(s) <= used)
+    assert_eq(got, "bagel-{used + 1}")
+    assert_eq(inflect.slugs().tries(50).unique("Bagel", fn(s) => number_of(s) <= used), got)
+  }
+}
+
+fn test_unique_gives_up() {
+  let lost = match inflect.slugs().tries(5).unique("Bagel", fn(_s) => true) {
+    ok(s) -> s
+    err(e) -> match e.kind {
+      Conflict -> e.message
+      _ -> "another failure"
+    }
+  }
+  assert_eq(lost, "no free slug for 'bagel' after 5 tries")
+  let empty = match inflect.unique_slug("...", fn(_s) => false) {
+    ok(s) -> s
+    err(e) -> match e.kind {
+      Invalid -> "invalid"
+      _ -> "another failure"
+    }
+  }
+  assert_eq(empty, "invalid")
+}
+
+fn broken(_slug: String) -> Bool! {
+  Unavailable("the database is away")
+}
+
+fn test_a_failure_of_taken_goes_up() -> ! {
+  let got = inflect.unique_slug("Bagel", broken) catch Unavailable {
+    "away"
+  }
+  assert_eq(got, "away")
+}
+
+fn test_reserved_and_long_unique_slugs() -> ! {
+  let s = inflect.slugs().reserved(["new", "new-2"]).max(12)
+  assert_eq(s.unique("New", fn(_s) => false), "new-3")
+  assert_eq(s.unique("Café de Montréal", fn(x) => x == "cafe-de"), "cafe-de-2")
+  assert_eq(inflect.slugs().max(10).unique("Montréalaise", fn(x) => x == "montrealai"), "montreal-2")
+  assert_eq(inflect.slugs().max(2).unique("Montréal", fn(x) => x == "mo"), "m-2")
+}
+
+fn test_unique_among_a_list() {
+  let s = inflect.slugs().reserved(["cafe-3"])
+  assert_eq(s.unique_among("Café", ["cafe", "cafe-2", "cafe-5"]), "cafe-4")
+  assert_eq(s.unique_among("Café", []), "cafe")
+  assert_eq(s.unique_among("...", [""]), "")
+}
+
+// ================================================================ ASCII
+
+fn test_ascii() {
+  assert_eq(inflect_unicode.VERSION, "18.0.0")
+  let expected = {
+    "Montréal": "Montreal",
+    "Œuvre, Æsop, ﬁne": "Oeuvre, Aesop, fine",
+    "“Allô” – l’été…": "\"Allo\" - l'ete...",
+    "Łódź": "Lodz",
+    "ǅep": "Dzep",
+    "Москва": "Moskva",
+    "Ελλάδα": "Ellada",
+    "北京 cafe": "bei jing cafe",
+    "北京cafe": "bei jing cafe",
+    "cafe北京": "cafe bei jing",
+    "서울 한국어 닭이": "seoul hangugeo dalgi",
+    "きゃべつ": "kyabetsu",
+    "がっこう": "gakkou",
+    "マッチ": "matchi",
+    "ファイル": "fairu",
+    "フェフォトゥ": "fefotu",
+    "ウィ": "wi",
+    "しゃ ちょ じゅ": "sha cho ju",
+    "ャ": "ya",
+    "भारत दिल्ली": "bharata dilli",
+    "שלום": "shlvm",
+    "½ € № ①": "1/2 EUR No 1",
+    "☕ latte": " latte",
+    "plain": "plain",
+  }
+  for text in expected.keys() {
+    assert_eq(inflect.ascii(text), expected[text] ?? "")
+  }
+}
+
+fn test_ascii_in_a_language() {
+  assert_eq(inflect.ascii_with("Müller Größe", "de", ""), "Mueller Groesse")
+  assert_eq(inflect.ascii_with("ÜBER Ärzte Öl", "deu", ""), "UeBER Aerzte Oel")
+  assert_eq(inflect.ascii_with("über Über ÜBER ö ä ë", "de", ""), "ueber Ueber UEBER oe ae e")
+  assert_eq(inflect.ascii_with("Ærø Åse", "da", ""), "Aeroe Aase")
+  assert_eq(inflect.ascii_with("Ærø Åse é", "nn-NO", ""), "Aeroe Aase e")
+  assert_eq(inflect.ascii_with("Đakovo š", "hr", ""), "Djakovo s")
+  assert_eq(inflect.ascii_with("Βήτη α", "el", ""), "Viti a")
+  assert_eq(inflect.ascii_with("Хърватия щъ а", "bg", ""), "Harvatiya shta a")
+  assert_eq(inflect.ascii_with("Живот Хљеб ц ч ш а", "sr", ""), "Zivot Hljeb c c s a")
+  assert_eq(inflect.ascii_with("ш", "mk", ""), "s")
+  assert_eq(inflect.ascii_with("Київ Гриць", "uk", ""), "Kyiv Hryts")
+  assert_eq(inflect.ascii_with("Яна Юлія Єва Їжак Йосип моя мою моє твій", "uk", ""), "Yana Yuliia Yeva Yizhak Yosyp moia moiu moie tvii")
+  assert_eq(inflect.ascii_with("Montréal", "fr", ""), "Montreal")
+  assert_eq(inflect.ascii_with("plain", "de", "?"), "plain")
+  assert_eq(inflect.ascii_with("☕ é", "fr", "?"), "? e")
+  assert_eq(inflect.ascii_with("Москва", "fr", ""), "Moskva")
+}

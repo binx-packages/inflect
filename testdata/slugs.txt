@@ -1,0 +1,351 @@
+Café de Montréal	cafe-de-montreal
+l'été à Québec	lete-a-quebec
+Opening hours & directions	opening-hours-and-directions
+don't stop	dont-stop
+Müller	muller
+straße	strasse
+Østergaard	ostergaard
+Łódź	lodz
+Київ	kiyiv
+Москва	moskva
+Ελλάδα	ellada
+北京	bei-jing
+東京	dong-jing
+서울	seoul
+São Paulo	sao-paulo
+naïve œuvre	naive-oeuvre
+50% off	50-off
+C++ / Rust	c-rust
+v1.2.3	v1-2-3
+user@home	userathome
+a_b	a_b
+“quoted” text	quoted-text
+İstanbul	istanbul
+Đà Nẵng	da-nang
+한국어	hangugeo
+ひらがな カタカナ	hiragana-katakana
+ﬁne	fine
+½ cup	1-2-cup
+€5	eu5
+emoji ☕ time	emoji-time
+x² + y³	x2-y3
+شارع	shr
+שלום	shlvm
+हिन्दी	hindii
+...	
+—	
+é	e
+Ça va?	ca-va
+Les 10 meilleurs bagels (2026)	les-10-meilleurs-bagels-2026
+100 $	100
+it's	its
+ÉCOLE	ecole
+Æsop	aesop
+þing	thing
+Ñandú	nandu
+Žižek	zizek
+Ő	o
+č š ř	c-s-r
+№ 5	5
+R&D	randd
+A – B	a-b
+...-Київ-Đà Nẵng-Les 10 meilleurs bagels (2026)	kiyiv-da-nang-les-10-meilleurs-bagels-2026
+Ça va?, Müller, Les 10 meilleurs bagels (2026), Café de Montréal	ca-va-muller-les-10-meilleurs-bagels-2026-cafe-de-montreal
+—, São Paulo, 東京	sao-paulo-dong-jing
+—, x² + y³, ひらがな カタカナ, it's	x2-y3-hiragana-katakana-its
+it's-Москва	its-moskva
+č š ř_Café de Montréal_Æsop	c-s-r_cafe-de-montreal_aesop
+№ 5 Ça va?	5-ca-va
+R&D l'été à Québec C++ / Rust	randd-lete-a-quebec-c-rust
+Ő, 한국어, Žižek, A – B	o-hangugeo-zizek-a-b
+Ő, é, €5	o-e-eu5
+Østergaard-Opening hours & directions-Київ	ostergaard-opening-hours-and-directions-kiyiv
+50% off, þing	50-off-thing
+user@home, ﬁne, שלום, 한국어	userathome-fine-shlvm-hangugeo
+..._Ça va?_ﬁne	ca-va-_fine
+“quoted” text_þing	quoted-text_thing
+Les 10 meilleurs bagels (2026) Æsop Ñandú	les-10-meilleurs-bagels-2026-aesop-nandu
+a_b-...-é-Østergaard	a_b-e-ostergaard
+é-C++ / Rust-v1.2.3-Łódź	e-c-rust-v1-2-3-lodz
+it's x² + y³ straße	its-x2-y3-strasse
+ﬁne - Москва	fine-moskva
+½ cup R&D ﬁne	1-2-cup-randd-fine
+Les 10 meilleurs bagels (2026) 100 $	les-10-meilleurs-bagels-2026-100
+Žižek Ça va? “quoted” text	zizek-ca-va-quoted-text
+שלום_naïve œuvre_Opening hours & directions	shlvm_naive-oeuvre_opening-hours-and-directions
+Müller - Østergaard	muller-ostergaard
+Opening hours & directions_東京_ﬁne_v1.2.3	opening-hours-and-directions_dong-jing-_fine_v1-2-3
+Москва_Ñandú_Opening hours & directions	moskva_nandu_opening-hours-and-directions
+Đà Nẵng - Київ - 한국어	da-nang-kiyiv-hangugeo
+हिन्दी, 한국어, ÉCOLE	hindii-hangugeo-ecole
+—_Østergaard_100 $_שלום	ostergaard_100-_shlvm
+it's - Ő - Žižek	its-o-zizek
+½ cup-50% off-हिन्दी	1-2-cup-50-off-hindii
+“quoted” text - Café de Montréal - A – B - ﬁne	quoted-text-cafe-de-montreal-a-b-fine
+l'été à Québec_한국어_100 $	lete-a-quebec_hangugeo_100
+Київ_don't stop_it's_“quoted” text	kiyiv_dont-stop_its_-quoted-text
+þing, İstanbul, Les 10 meilleurs bagels (2026)	thing-istanbul-les-10-meilleurs-bagels-2026
+شارع - l'été à Québec - Ça va? - don't stop	shr-lete-a-quebec-ca-va-dont-stop
+50% off it's emoji ☕ time	50-off-its-emoji-time
+Les 10 meilleurs bagels (2026) - a_b - 北京 - Đà Nẵng	les-10-meilleurs-bagels-2026-a_b-bei-jing-da-nang
+№ 5-Đà Nẵng-Les 10 meilleurs bagels (2026)	5-da-nang-les-10-meilleurs-bagels-2026
+A – B - 한국어 - Østergaard	a-b-hangugeo-ostergaard
+þing č š ř Київ user@home	thing-c-s-r-kiyiv-userathome
+ÉCOLE_C++ / Rust	ecole_c-rust
+北京-þing-½ cup	bei-jing-thing-1-2-cup
+Les 10 meilleurs bagels (2026) a_b	les-10-meilleurs-bagels-2026-a_b
+São Paulo - €5 - Ελλάδα - straße	sao-paulo-eu5-ellada-strasse
+ÉCOLE - 서울 - é - €5	ecole-seoul-e-eu5
+A – B - Łódź	a-b-lodz
+東京 a_b é 北京	dong-jing-a_b-e-bei-jing
+ÉCOLE - straße - 100 $	ecole-strasse-100
+Київ - ﬁne - v1.2.3 - हिन्दी	kiyiv-fine-v1-2-3-hindii
+İstanbul - it's - ﬁne	istanbul-its-fine
+é - ﬁne - Opening hours & directions	e-fine-opening-hours-and-directions
+東京, Café de Montréal	dong-jing-cafe-de-montreal
+שלום, ½ cup, —, Žižek	shlvm-1-2-cup-zizek
+č š ř-emoji ☕ time	c-s-r-emoji-time
+..._“quoted” text_São Paulo	quoted-text_sao-paulo
+v1.2.3 Łódź naïve œuvre Opening hours & directions	v1-2-3-lodz-naive-oeuvre-opening-hours-and-directions
+שלום 東京 ½ cup é	shlvm-dong-jing-1-2-cup-e
+x² + y³ č š ř	x2-y3-c-s-r
+שלום user@home	shlvm-userathome
+l'été à Québec-हिन्दी-...-ﬁne	lete-a-quebec-hindii-fine
+Łódź “quoted” text Київ 50% off	lodz-quoted-text-kiyiv-50-off
+A – B_don't stop_İstanbul	a-b_dont-stop_istanbul
+Łódź-...	lodz
+naïve œuvre A – B	naive-oeuvre-a-b
+Café de Montréal - شارع	cafe-de-montreal-shr
+don't stop_№ 5_C++ / Rust	dont-stop_-5_c-rust
+100 $-हिन्दी-½ cup	100-hindii-1-2-cup
+a_b R&D Café de Montréal	a_b-randd-cafe-de-montreal
+Opening hours & directions Łódź	opening-hours-and-directions-lodz
+x² + y³ Opening hours & directions	x2-y3-opening-hours-and-directions
+שלום شارع a_b Ελλάδα	shlvm-shr-a_b-ellada
+İstanbul - 한국어	istanbul-hangugeo
+user@home, Đà Nẵng, 50% off, 東京	userathome-da-nang-50-off-dong-jing
+Łódź - Київ - —	lodz-kiyiv
+Ő 한국어 A – B straße	o-hangugeo-a-b-strasse
+Opening hours & directions_Đà Nẵng	opening-hours-and-directions_da-nang
+ÉCOLE, A – B, ..., 한국어	ecole-a-b-hangugeo
+½ cup don't stop Đà Nẵng it's	1-2-cup-dont-stop-da-nang-its
+a_b, ﬁne, Ñandú, emoji ☕ time	a_b-fine-nandu-emoji-time
+서울 ...	seoul
+Ça va? - Müller - ½ cup - São Paulo	ca-va-muller-1-2-cup-sao-paulo
+l'été à Québec, a_b	lete-a-quebec-a_b
+A – B - 50% off - Łódź - emoji ☕ time	a-b-50-off-lodz-emoji-time
+Æsop हिन्दी A – B 한국어	aesop-hindii-a-b-hangugeo
+a_b é ... Østergaard	a_b-e-ostergaard
+Café de Montréal_x² + y³_Москва_naïve œuvre	cafe-de-montreal_x2-y3_moskva_naive-oeuvre
+हिन्दी, straße	hindii-strasse
+Æsop_한국어	aesop_hangugeo
+“quoted” text-Łódź	quoted-text-lodz
+þing x² + y³	thing-x2-y3
+user@home - straße - Opening hours & directions - R&D	userathome-strasse-opening-hours-and-directions-randd
+हिन्दी_Žižek_naïve œuvre_Østergaard	hindii_zizek_naive-oeuvre_ostergaard
+Østergaard_—_don't stop_a_b	ostergaard_-_dont-stop_a_b
+Müller_naïve œuvre	muller_naive-oeuvre
+naïve œuvre-emoji ☕ time-100 $-Ñandú	naive-oeuvre-emoji-time-100-nandu
+Đà Nẵng, Les 10 meilleurs bagels (2026), ひらがな カタカナ	da-nang-les-10-meilleurs-bagels-2026-hiragana-katakana
+ﬁne - straße - 한국어 - שלום	fine-strasse-hangugeo-shlvm
+č š ř-Ελλάδα-ﬁne	c-s-r-ellada-fine
+þing_हिन्दी_x² + y³_Москва	thing_hindii_x2-y3_moskva
+Ελλάδα, Østergaard	ellada-ostergaard
+x² + y³, Ñandú, हिन्दी, €5	x2-y3-nandu-hindii-eu5
+北京_Київ_C++ / Rust_№ 5	bei-jing-_kiyiv_c-rust_-5
+Ça va?-שלום	ca-va-shlvm
+Ñandú - ...	nandu
+Žižek - ﬁne - Les 10 meilleurs bagels (2026) - Ça va?	zizek-fine-les-10-meilleurs-bagels-2026-ca-va
+서울_user@home_l'été à Québec	seoul_userathome_lete-a-quebec
+한국어 - 東京 - 北京	hangugeo-dong-jing-bei-jing
+naïve œuvre_a_b_x² + y³	naive-oeuvre_a_b_x2-y3
+Ñandú-x² + y³-Les 10 meilleurs bagels (2026)	nandu-x2-y3-les-10-meilleurs-bagels-2026
+Ça va?-ÉCOLE-—	ca-va-ecole
+Ő Müller ひらがな カタカナ	o-muller-hiragana-katakana
+São Paulo naïve œuvre ÉCOLE	sao-paulo-naive-oeuvre-ecole
+50% off naïve œuvre	50-off-naive-oeuvre
+Київ-北京-100 $	kiyiv-bei-jing-100
+Ελλάδα Opening hours & directions a_b	ellada-opening-hours-and-directions-a_b
+straße-Ő-Łódź	strasse-o-lodz
+v1.2.3 Opening hours & directions İstanbul	v1-2-3-opening-hours-and-directions-istanbul
+Ő, þing, “quoted” text, Café de Montréal	o-thing-quoted-text-cafe-de-montreal
+“quoted” text ½ cup 한국어	quoted-text-1-2-cup-hangugeo
+서울, ÉCOLE	seoul-ecole
+شارع_ひらがな カタカナ_Київ_...	shr-_hiragana-katakana_kiyiv
+C++ / Rust - Müller	c-rust-muller
+€5, हिन्दी	eu5-hindii
+हिन्दी - Ñandú	hindii-nandu
+R&D - Đà Nẵng - № 5 - €5	randd-da-nang-5-eu5
+þing - Æsop - ÉCOLE - 50% off	thing-aesop-ecole-50-off
+þing é ...	thing-e
+Æsop_شارع	aesop_shr
+don't stop_Žižek_v1.2.3	dont-stop_zizek_v1-2-3
+北京_ÉCOLE_Ő_it's	bei-jing-_ecole_o_its
+Đà Nẵng-ÉCOLE	da-nang-ecole
+Østergaard, —	ostergaard
+ÉCOLE-Ő-Les 10 meilleurs bagels (2026)	ecole-o-les-10-meilleurs-bagels-2026
+user@home, ÉCOLE, 北京, emoji ☕ time	userathome-ecole-bei-jing-emoji-time
+A – B, 北京, Žižek	a-b-bei-jing-zizek
+Žižek 北京	zizek-bei-jing
+é_č š ř_ひらがな カタカナ_İstanbul	e_c-s-r_hiragana-katakana_istanbul
+C++ / Rust 한국어 don't stop	c-rust-hangugeo-dont-stop
+x² + y³-שלום	x2-y3-shlvm
+Ñandú - R&D	nandu-randd
+“quoted” text_ひらがな カタカナ_€5	quoted-text_hiragana-katakana_eu5
+İstanbul_شارع	istanbul_shr
+C++ / Rust Ça va?	c-rust-ca-va
+Łódź é R&D Ő	lodz-e-randd-o
+Ñandú 東京	nandu-dong-jing
+Æsop_č š ř_ひらがな カタカナ	aesop_c-s-r_hiragana-katakana
+Les 10 meilleurs bagels (2026)-Москва-ひらがな カタカナ-東京	les-10-meilleurs-bagels-2026-moskva-hiragana-katakana-dong-jing
+Ελλάδα_é_北京_東京	ellada_e_bei-jing-_dong-jing
+A – B - v1.2.3 - l'été à Québec	a-b-v1-2-3-lete-a-quebec
+한국어, a_b, —	hangugeo-a_b
+it's_شارع_हिन्दी	its_shr-_hindii
+x² + y³ - l'été à Québec - Les 10 meilleurs bagels (2026) - 東京	x2-y3-lete-a-quebec-les-10-meilleurs-bagels-2026-dong-jing
+R&D № 5	randd-5
+北京-हिन्दी-it's	bei-jing-hindii-its
+東京, A – B	dong-jing-a-b
+Opening hours & directions_שלום	opening-hours-and-directions_shlvm
+é, v1.2.3	e-v1-2-3
+emoji ☕ time-A – B	emoji-time-a-b
+don't stop l'été à Québec Đà Nẵng 100 $	dont-stop-lete-a-quebec-da-nang-100
+Müller-شارع-...-l'été à Québec	muller-shr-lete-a-quebec
+“quoted” text - İstanbul - Ñandú	quoted-text-istanbul-nandu
+Les 10 meilleurs bagels (2026)-R&D	les-10-meilleurs-bagels-2026-randd
+straße č š ř “quoted” text 서울	strasse-c-s-r-quoted-text-seoul
+½ cup Ñandú	1-2-cup-nandu
+a_b-Østergaard-A – B	a_b-ostergaard-a-b
+Müller 東京 Žižek	muller-dong-jing-zizek
+شارع-x² + y³-Ñandú	shr-x2-y3-nandu
+½ cup 서울 ÉCOLE شارع	1-2-cup-seoul-ecole-shr
+emoji ☕ time - № 5	emoji-time-5
+北京, emoji ☕ time, Opening hours & directions	bei-jing-emoji-time-opening-hours-and-directions
+Đà Nẵng - €5 - हिन्दी	da-nang-eu5-hindii
+ひらがな カタカナ - São Paulo - Café de Montréal - 서울	hiragana-katakana-sao-paulo-cafe-de-montreal-seoul
+Москва - emoji ☕ time - ...	moskva-emoji-time
+서울-l'été à Québec	seoul-lete-a-quebec
+ひらがな カタカナ-שלום-Ελλάδα-it's	hiragana-katakana-shlvm-ellada-its
+Łódź Les 10 meilleurs bagels (2026)	lodz-les-10-meilleurs-bagels-2026
+شارع-北京-don't stop	shr-bei-jing-dont-stop
+€5 a_b ﬁne	eu5-a_b-fine
+Žižek don't stop naïve œuvre ひらがな カタカナ	zizek-dont-stop-naive-oeuvre-hiragana-katakana
+شارع l'été à Québec São Paulo	shr-lete-a-quebec-sao-paulo
+한국어-x² + y³	hangugeo-x2-y3
+“quoted” text-100 $	quoted-text-100
+Łódź Les 10 meilleurs bagels (2026) don't stop	lodz-les-10-meilleurs-bagels-2026-dont-stop
+A – B - emoji ☕ time - user@home	a-b-emoji-time-userathome
+—, C++ / Rust	c-rust
+it's İstanbul a_b	its-istanbul-a_b
+þing ½ cup	thing-1-2-cup
+100 $ Café de Montréal Østergaard l'été à Québec	100-cafe-de-montreal-ostergaard-lete-a-quebec
+Ελλάδα שלום	ellada-shlvm
+don't stop 東京 ÉCOLE	dont-stop-dong-jing-ecole
+東京_№ 5_x² + y³	dong-jing-_-5_x2-y3
+İstanbul - Æsop - Opening hours & directions	istanbul-aesop-opening-hours-and-directions
+№ 5, Les 10 meilleurs bagels (2026), it's	5-les-10-meilleurs-bagels-2026-its
+v1.2.3, 北京	v1-2-3-bei-jing
+שלום, 한국어	shlvm-hangugeo
+..._þing_R&D	thing_randd
+č š ř, Ő	c-s-r-o
+İstanbul, 北京, Đà Nẵng, ﬁne	istanbul-bei-jing-da-nang-fine
+€5, R&D	eu5-randd
+C++ / Rust, Ελλάδα, שלום	c-rust-ellada-shlvm
+Ñandú_한국어_شارع_Opening hours & directions	nandu_hangugeo_shr-_opening-hours-and-directions
+Žižek-№ 5	zizek-5
+straße № 5 Ñandú	strasse-5-nandu
+naïve œuvre Les 10 meilleurs bagels (2026) ÉCOLE	naive-oeuvre-les-10-meilleurs-bagels-2026-ecole
+don't stop €5 emoji ☕ time Ő	dont-stop-eu5-emoji-time-o
+Café de Montréal - Müller - 東京	cafe-de-montreal-muller-dong-jing
+“quoted” text, é	quoted-text-e
+€5 - straße	eu5-strasse
+Ñandú-don't stop	nandu-dont-stop
+Москва-Ça va?-Café de Montréal-Łódź	moskva-ca-va-cafe-de-montreal-lodz
+서울-São Paulo-—	seoul-sao-paulo
+שלום_R&D_Les 10 meilleurs bagels (2026)	shlvm_randd_les-10-meilleurs-bagels-2026
+A – B - 東京 - emoji ☕ time - 北京	a-b-dong-jing-emoji-time-bei-jing
+Opening hours & directions_Łódź	opening-hours-and-directions_lodz
+Østergaard_東京	ostergaard_dong-jing
+Østergaard - emoji ☕ time	ostergaard-emoji-time
+þing, 100 $	thing-100
+شارع № 5 Æsop Ñandú	shr-5-aesop-nandu
+Les 10 meilleurs bagels (2026) - Æsop - €5	les-10-meilleurs-bagels-2026-aesop-eu5
+Les 10 meilleurs bagels (2026) €5 한국어	les-10-meilleurs-bagels-2026-eu5-hangugeo
+...-Café de Montréal	cafe-de-montreal
+Ő, ÉCOLE, Müller	o-ecole-muller
+東京 - شارع - № 5	dong-jing-shr-5
+þing č š ř Đà Nẵng ½ cup	thing-c-s-r-da-nang-1-2-cup
+हिन्दी 서울 naïve œuvre İstanbul	hindii-seoul-naive-oeuvre-istanbul
+naïve œuvre ½ cup €5	naive-oeuvre-1-2-cup-eu5
+서울 a_b Ελλάδα	seoul-a_b-ellada
+서울-č š ř-100 $-emoji ☕ time	seoul-c-s-r-100-emoji-time
+Đà Nẵng_東京_100 $	da-nang_dong-jing-_100
+R&D, ﬁne, x² + y³	randd-fine-x2-y3
+v1.2.3_l'été à Québec	v1-2-3_lete-a-quebec
+l'été à Québec-Ő	lete-a-quebec-o
+שלום-हिन्दी-don't stop	shlvm-hindii-dont-stop
+東京, č š ř	dong-jing-c-s-r
+شارع-½ cup-Opening hours & directions	shr-1-2-cup-opening-hours-and-directions
+č š ř - 東京 - A – B	c-s-r-dong-jing-a-b
+Østergaard - €5	ostergaard-eu5
+€5 - Müller - 서울	eu5-muller-seoul
+№ 5-Ñandú-v1.2.3	5-nandu-v1-2-3
+Đà Nẵng, Ελλάδα, ½ cup, user@home	da-nang-ellada-1-2-cup-userathome
+हिन्दी, ..., São Paulo	hindii-sao-paulo
+v1.2.3 - l'été à Québec - emoji ☕ time	v1-2-3-lete-a-quebec-emoji-time
+user@home - č š ř - naïve œuvre	userathome-c-s-r-naive-oeuvre
+Café de Montréal_Київ	cafe-de-montreal_kiyiv
+..._l'été à Québec	lete-a-quebec
+Café de Montréal-서울	cafe-de-montreal-seoul
+A – B, Đà Nẵng, —	a-b-da-nang
+北京 naïve œuvre Café de Montréal	bei-jing-naive-oeuvre-cafe-de-montreal
+“quoted” text - don't stop - Les 10 meilleurs bagels (2026)	quoted-text-dont-stop-les-10-meilleurs-bagels-2026
+€5_user@home	eu5_userathome
+þing - شارع	thing-shr
+50% off, “quoted” text, Opening hours & directions, l'été à Québec	50-off-quoted-text-opening-hours-and-directions-lete-a-quebec
+it's, þing	its-thing
+naïve œuvre-Київ-č š ř-№ 5	naive-oeuvre-kiyiv-c-s-r-5
+№ 5, “quoted” text, —, Київ	5-quoted-text-kiyiv
+Ελλάδα - Opening hours & directions	ellada-opening-hours-and-directions
+ÉCOLE don't stop emoji ☕ time	ecole-dont-stop-emoji-time
+Æsop, № 5, Les 10 meilleurs bagels (2026), שלום	aesop-5-les-10-meilleurs-bagels-2026-shlvm
+हिन्दी, it's, Ελλάδα	hindii-its-ellada
+Müller - þing	muller-thing
+Østergaard-ﬁne-R&D-İstanbul	ostergaard-fine-randd-istanbul
+C++ / Rust, 50% off, €5	c-rust-50-off-eu5
+Москва - é - a_b - Київ	moskva-e-a_b-kiyiv
+ﬁne_شارع	fine_shr
+Ça va?-100 $-C++ / Rust	ca-va-100-c-rust
+é Les 10 meilleurs bagels (2026) —	e-les-10-meilleurs-bagels-2026
+Київ C++ / Rust A – B	kiyiv-c-rust-a-b
+½ cup - Æsop	1-2-cup-aesop
+Opening hours & directions שלום شارع	opening-hours-and-directions-shlvm-shr
+user@home, İstanbul	userathome-istanbul
+한국어-ひらがな カタカナ-a_b-don't stop	hangugeo-hiragana-katakana-a_b-dont-stop
+Opening hours & directions - a_b	opening-hours-and-directions-a_b
+ひらがな カタカナ - — - v1.2.3 - Opening hours & directions	hiragana-katakana-v1-2-3-opening-hours-and-directions
+50% off-ﬁne-straße	50-off-fine-strasse
+東京, č š ř	dong-jing-c-s-r
+हिन्दी Łódź č š ř it's	hindii-lodz-c-s-r-its
+Café de Montréal v1.2.3 Ñandú Müller	cafe-de-montreal-v1-2-3-nandu-muller
+x² + y³, emoji ☕ time, C++ / Rust	x2-y3-emoji-time-c-rust
+— - don't stop - 北京 - naïve œuvre	dont-stop-bei-jing-naive-oeuvre
+Москва, Žižek	moskva-zizek
+emoji ☕ time-þing-ひらがな カタカナ-ÉCOLE	emoji-time-thing-hiragana-katakana-ecole
+ひらがな カタカナ don't stop	hiragana-katakana-dont-stop
+北京-user@home-東京-ÉCOLE	bei-jing-userathome-dong-jing-ecole
+don't stop-हिन्दी	dont-stop-hindii
+서울-한국어-R&D-Østergaard	seoul-hangugeo-randd-ostergaard
+北京, l'été à Québec, C++ / Rust	bei-jing-lete-a-quebec-c-rust
+Łódź Москва	lodz-moskva
+한국어 - İstanbul	hangugeo-istanbul
+東京_Café de Montréal	dong-jing-_cafe-de-montreal
+x² + y³ - naïve œuvre	x2-y3-naive-oeuvre
+... شارع Østergaard	shr-ostergaard
+l'été à Québec - č š ř - İstanbul	lete-a-quebec-c-s-r-istanbul
+A – B_€5_é_ﬁne	a-b_eu5_e_fine
+..., user@home, €5, Москва	userathome-eu5-moskva
+한국어_東京_№ 5	hangugeo_dong-jing-_-5
+č š ř_北京_user@home	c-s-r_bei-jing-_userathome
+C++ / Rust-東京-Київ	c-rust-dong-jing-kiyiv
+don't stop ﬁne 100 $ 北京	dont-stop-fine-100-bei-jing

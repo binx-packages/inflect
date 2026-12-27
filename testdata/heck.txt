@@ -1,0 +1,1500 @@
+- -zéB	zé_b	zé-b	zéB	ZéB	ZÉ_B	Zé-B	Zé B	ZÉ-B
+- Ba	ba	ba	ba	Ba	BA	Ba	Ba	BA
+- aBaa	a_baa	a-baa	aBaa	ABaa	A_BAA	A-Baa	A Baa	A-BAA
+--								
+---_é AAb	é_a_ab	é-a-ab	éAAb	ÉAAb	É_A_AB	É-A-Ab	É A Ab	É-A-AB
+--1ÉÉ	1éé	1éé	1éé	1éé	1ÉÉ	1éé	1éé	1ÉÉ
+--A _É	a_é	a-é	aÉ	AÉ	A_É	A-É	A É	A-É
+--__b-aÉ	b_a_é	b-a-é	bAÉ	BAÉ	B_A_É	B-A-É	B A É	B-A-É
+--_é-	é	é	é	É	É	É	É	É
+--bBéé	b_béé	b-béé	bBéé	BBéé	B_BÉÉ	B-Béé	B Béé	B-BÉÉ
+--b_É1	b_é1	b-é1	bÉ1	BÉ1	B_É1	B-É1	B É1	B-É1
+--zÉ z	z_é_z	z-é-z	zÉZ	ZÉZ	Z_É_Z	Z-É-Z	Z É Z	Z-É-Z
+--ÉÉ-	éé	éé	éé	Éé	ÉÉ	Éé	Éé	ÉÉ
+-11zB	11z_b	11z-b	11zB	11zB	11Z_B	11z-B	11z B	11Z-B
+-1a	1a	1a	1a	1a	1A	1a	1a	1A
+-1a1 a	1a1_a	1a1-a	1a1A	1a1A	1A1_A	1a1-A	1a1 A	1A1-A
+-1b-	1b	1b	1b	1b	1B	1b	1b	1B
+-1bb	1bb	1bb	1bb	1bb	1BB	1bb	1bb	1BB
+-1ÉA-1a	1éa_1a	1éa-1a	1éa1a	1éa1a	1ÉA_1A	1éa-1a	1éa 1a	1ÉA-1A
+-1Éa_	1éa	1éa	1éa	1éa	1ÉA	1éa	1éa	1ÉA
+-1Éaz b	1éaz_b	1éaz-b	1éazB	1éazB	1ÉAZ_B	1éaz-B	1éaz B	1ÉAZ-B
+-1ÉbAbb	1éb_abb	1éb-abb	1ébAbb	1ébAbb	1ÉB_ABB	1éb-Abb	1éb Abb	1ÉB-ABB
+-1éBzzbAA	1é_bzzb_aa	1é-bzzb-aa	1éBzzbAa	1éBzzbAa	1É_BZZB_AA	1é-Bzzb-Aa	1é Bzzb Aa	1É-BZZB-AA
+-A	a	a	a	A	A	A	A	A
+-AaÉ	aa_é	aa-é	aaÉ	AaÉ	AA_É	Aa-É	Aa É	AA-É
+-B	b	b	b	B	B	B	B	B
+-BB1_ B	bb1_b	bb1-b	bb1B	Bb1B	BB1_B	Bb1-B	Bb1 B	BB1-B
+-BaÉéz	ba_ééz	ba-ééz	baÉéz	BaÉéz	BA_ÉÉZ	Ba-Ééz	Ba Ééz	BA-ÉÉZ
+-Baé11	baé11	baé11	baé11	Baé11	BAÉ11	Baé11	Baé11	BAÉ11
+-_1 ÉAÉ	1_éaé	1-éaé	1Éaé	1Éaé	1_ÉAÉ	1-Éaé	1 Éaé	1-ÉAÉ
+-_1bébÉBÉ	1béb_ébé	1béb-ébé	1bébÉbé	1bébÉbé	1BÉB_ÉBÉ	1béb-Ébé	1béb Ébé	1BÉB-ÉBÉ
+-_a	a	a	a	A	A	A	A	A
+-_bÉ	b_é	b-é	bÉ	BÉ	B_É	B-É	B É	B-É
+-_ÉBb	é_bb	é-bb	éBb	ÉBb	É_BB	É-Bb	É Bb	É-BB
+-a 1éa	a_1éa	a-1éa	a1éa	A1éa	A_1ÉA	A-1éa	A 1éa	A-1ÉA
+-a1	a1	a1	a1	A1	A1	A1	A1	A1
+-a_A	a_a	a-a	aA	AA	A_A	A-A	A A	A-A
+-aazA	aaz_a	aaz-a	aazA	AazA	AAZ_A	Aaz-A	Aaz A	AAZ-A
+-ab	ab	ab	ab	Ab	AB	Ab	Ab	AB
+-azé1	azé1	azé1	azé1	Azé1	AZÉ1	Azé1	Azé1	AZÉ1
+-aé	aé	aé	aé	Aé	AÉ	Aé	Aé	AÉ
+-aé-aB	aé_a_b	aé-a-b	aéAB	AéAB	AÉ_A_B	Aé-A-B	Aé A B	AÉ-A-B
+-b	b	b	b	B	B	B	B	B
+-bBÉaz_	b_b_éaz	b-b-éaz	bBÉaz	BBÉaz	B_B_ÉAZ	B-B-Éaz	B B Éaz	B-B-ÉAZ
+-bz	bz	bz	bz	Bz	BZ	Bz	Bz	BZ
+-bzBéa1A	bz_béa1_a	bz-béa1-a	bzBéa1A	BzBéa1A	BZ_BÉA1_A	Bz-Béa1-A	Bz Béa1 A	BZ-BÉA1-A
+-bÉa_bBzB	b_éa_b_bz_b	b-éa-b-bz-b	bÉaBBzB	BÉaBBzB	B_ÉA_B_BZ_B	B-Éa-B-Bz-B	B Éa B Bz B	B-ÉA-B-BZ-B
+-bé-B Az	bé_b_az	bé-b-az	béBAz	BéBAz	BÉ_B_AZ	Bé-B-Az	Bé B Az	BÉ-B-AZ
+-z	z	z	z	Z	Z	Z	Z	Z
+-zAz_A z	z_az_a_z	z-az-a-z	zAzAZ	ZAzAZ	Z_AZ_A_Z	Z-Az-A-Z	Z Az A Z	Z-AZ-A-Z
+-zaz	zaz	zaz	zaz	Zaz	ZAZ	Zaz	Zaz	ZAZ
+-É-B	é_b	é-b	éB	ÉB	É_B	É-B	É B	É-B
+-É-aÉabB	é_a_éab_b	é-a-éab-b	éAÉabB	ÉAÉabB	É_A_ÉAB_B	É-A-Éab-B	É A Éab B	É-A-ÉAB-B
+-Éa1béBé	éa1bé_bé	éa1bé-bé	éa1béBé	Éa1béBé	ÉA1BÉ_BÉ	Éa1bé-Bé	Éa1bé Bé	ÉA1BÉ-BÉ
+-ÉÉBébÉ	éé_béb_é	éé-béb-é	ééBébÉ	ÉéBébÉ	ÉÉ_BÉB_É	Éé-Béb-É	Éé Béb É	ÉÉ-BÉB-É
+-é	é	é	é	É	É	É	É	É
+-é-_ ÉéA	é_éé_a	é-éé-a	éÉéA	ÉÉéA	É_ÉÉ_A	É-Éé-A	É Éé A	É-ÉÉ-A
+-éA1z-aAA	é_a1z_a_aa	é-a1z-a-aa	éA1zAAa	ÉA1zAAa	É_A1Z_A_AA	É-A1z-A-Aa	É A1z A Aa	É-A1Z-A-AA
+-éB	é_b	é-b	éB	ÉB	É_B	É-B	É B	É-B
+-éB1-_Bé	é_b1_bé	é-b1-bé	éB1Bé	ÉB1Bé	É_B1_BÉ	É-B1-Bé	É B1 Bé	É-B1-BÉ
+-é_éa_É1b	é_éa_é1b	é-éa-é1b	éÉaÉ1b	ÉÉaÉ1b	É_ÉA_É1B	É-Éa-É1b	É Éa É1b	É-ÉA-É1B
+-ébB	éb_b	éb-b	ébB	ÉbB	ÉB_B	Éb-B	Éb B	ÉB-B
+-ébb11zaÉ	ébb11za_é	ébb11za-é	ébb11zaÉ	Ébb11zaÉ	ÉBB11ZA_É	Ébb11za-É	Ébb11za É	ÉBB11ZA-É
+-éÉBÉ1a	é_ébé1a	é-ébé1a	éÉbé1a	ÉÉbé1a	É_ÉBÉ1A	É-Ébé1a	É Ébé1a	É-ÉBÉ1A
+-éÉé	é_éé	é-éé	éÉé	ÉÉé	É_ÉÉ	É-Éé	É Éé	É-ÉÉ
+-ééAA_	éé_aa	éé-aa	ééAa	ÉéAa	ÉÉ_AA	Éé-Aa	Éé Aa	ÉÉ-AA
+1 1bz	1_1bz	1-1bz	11bz	11bz	1_1BZ	1-1bz	1 1bz	1-1BZ
+1 1zA	1_1z_a	1-1z-a	11zA	11zA	1_1Z_A	1-1z-A	1 1z A	1-1Z-A
+1 A-	1_a	1-a	1A	1A	1_A	1-A	1 A	1-A
+1 BéA1	1_bé_a1	1-bé-a1	1BéA1	1BéA1	1_BÉ_A1	1-Bé-A1	1 Bé A1	1-BÉ-A1
+1 aAA	1_a_aa	1-a-aa	1AAa	1AAa	1_A_AA	1-A-Aa	1 A Aa	1-A-AA
+1 z-B1b	1_z_b1b	1-z-b1b	1ZB1b	1ZB1b	1_Z_B1B	1-Z-B1b	1 Z B1b	1-Z-B1B
+1--1__bA	1_1_b_a	1-1-b-a	11BA	11BA	1_1_B_A	1-1-B-A	1 1 B A	1-1-B-A
+1-A1z	1_a1z	1-a1z	1A1z	1A1z	1_A1Z	1-A1z	1 A1z	1-A1Z
+1-a	1_a	1-a	1A	1A	1_A	1-A	1 A	1-A
+11	11	11	11	11	11	11	11	11
+11 aA _	11_a_a	11-a-a	11AA	11AA	11_A_A	11-A-A	11 A A	11-A-A
+11-	11	11	11	11	11	11	11	11
+111_B1	111_b1	111-b1	111B1	111B1	111_B1	111-B1	111 B1	111-B1
+111_Éb	111_éb	111-éb	111Éb	111Éb	111_ÉB	111-Éb	111 Éb	111-ÉB
+11B--b_	11b_b	11b-b	11bB	11bB	11B_B	11b-B	11b B	11B-B
+1A B	1a_b	1a-b	1aB	1aB	1A_B	1a-B	1a B	1A-B
+1A-	1a	1a	1a	1a	1A	1a	1a	1A
+1A_-BA	1a_ba	1a-ba	1aBa	1aBa	1A_BA	1a-Ba	1a Ba	1A-BA
+1A_z-za1-	1a_z_za1	1a-z-za1	1aZZa1	1aZZa1	1A_Z_ZA1	1a-Z-Za1	1a Z Za1	1A-Z-ZA1
+1Aa	1aa	1aa	1aa	1aa	1AA	1aa	1aa	1AA
+1AaB_Bé 1	1aa_b_bé_1	1aa-b-bé-1	1aaBBé1	1aaBBé1	1AA_B_BÉ_1	1aa-B-Bé-1	1aa B Bé 1	1AA-B-BÉ-1
+1Aé	1aé	1aé	1aé	1aé	1AÉ	1aé	1aé	1AÉ
+1B-	1b	1b	1b	1b	1B	1b	1b	1B
+1BA-É--	1ba_é	1ba-é	1baÉ	1baÉ	1BA_É	1ba-É	1ba É	1BA-É
+1BAAa	1ba_aa	1ba-aa	1baAa	1baAa	1BA_AA	1ba-Aa	1ba Aa	1BA-AA
+1Bb	1bb	1bb	1bb	1bb	1BB	1bb	1bb	1BB
+1Bz1É	1bz1_é	1bz1-é	1bz1É	1bz1É	1BZ1_É	1bz1-É	1bz1 É	1BZ1-É
+1BÉ	1bé	1bé	1bé	1bé	1BÉ	1bé	1bé	1BÉ
+1_ -É1ÉA	1_é1éa	1-é1éa	1É1éa	1É1éa	1_É1ÉA	1-É1éa	1 É1éa	1-É1ÉA
+1_1Éé1é	1_1éé1é	1-1éé1é	11éé1é	11éé1é	1_1ÉÉ1É	1-1éé1é	1 1éé1é	1-1ÉÉ1É
+1_B	1_b	1-b	1B	1B	1_B	1-B	1 B	1-B
+1_BÉz	1_b_éz	1-b-éz	1BÉz	1BÉz	1_B_ÉZ	1-B-Éz	1 B Éz	1-B-ÉZ
+1_É a1a-	1_é_a1a	1-é-a1a	1ÉA1a	1ÉA1a	1_É_A1A	1-É-A1a	1 É A1a	1-É-A1A
+1a é	1a_é	1a-é	1aÉ	1aÉ	1A_É	1a-É	1a É	1A-É
+1b1 aé--B	1b1_aé_b	1b1-aé-b	1b1AéB	1b1AéB	1B1_AÉ_B	1b1-Aé-B	1b1 Aé B	1B1-AÉ-B
+1bBB	1b_bb	1b-bb	1bBb	1bBb	1B_BB	1b-Bb	1b Bb	1B-BB
+1bazabéÉ1	1bazabé_é1	1bazabé-é1	1bazabéÉ1	1bazabéÉ1	1BAZABÉ_É1	1bazabé-É1	1bazabé É1	1BAZABÉ-É1
+1bÉ-1B	1b_é_1b	1b-é-1b	1bÉ1b	1bÉ1b	1B_É_1B	1b-É-1b	1b É 1b	1B-É-1B
+1z-ébÉ	1z_éb_é	1z-éb-é	1zÉbÉ	1zÉbÉ	1Z_ÉB_É	1z-Éb-É	1z Éb É	1Z-ÉB-É
+1z1 -	1z1	1z1	1z1	1z1	1Z1	1z1	1z1	1Z1
+1z1-b A	1z1_b_a	1z1-b-a	1z1BA	1z1BA	1Z1_B_A	1z1-B-A	1z1 B A	1Z1-B-A
+1zb_ÉAA	1zb_éaa	1zb-éaa	1zbÉaa	1zbÉaa	1ZB_ÉAA	1zb-Éaa	1zb Éaa	1ZB-ÉAA
+1É	1é	1é	1é	1é	1É	1é	1é	1É
+1ÉAÉzéé	1éa_ézéé	1éa-ézéé	1éaÉzéé	1éaÉzéé	1ÉA_ÉZÉÉ	1éa-Ézéé	1éa Ézéé	1ÉA-ÉZÉÉ
+1ÉB	1éb	1éb	1éb	1éb	1ÉB	1éb	1éb	1ÉB
+1É_B1Éb	1é_b1_éb	1é-b1-éb	1éB1Éb	1éB1Éb	1É_B1_ÉB	1é-B1-Éb	1é B1 Éb	1É-B1-ÉB
+1Éz	1éz	1éz	1éz	1éz	1ÉZ	1éz	1éz	1ÉZ
+1ÉzaÉ	1éza_é	1éza-é	1ézaÉ	1ézaÉ	1ÉZA_É	1éza-É	1éza É	1ÉZA-É
+1é	1é	1é	1é	1é	1É	1é	1é	1É
+1é1 Bz -	1é1_bz	1é1-bz	1é1Bz	1é1Bz	1É1_BZ	1é1-Bz	1é1 Bz	1É1-BZ
+1ééz_	1ééz	1ééz	1ééz	1ééz	1ÉÉZ	1ééz	1ééz	1ÉÉZ
+42	42	42	42	42	42	42	42	42
+42 b address montréal invoice	42_b_address_montréal_invoice	42-b-address-montréal-invoice	42BAddressMontréalInvoice	42BAddressMontréalInvoice	42_B_ADDRESS_MONTRÉAL_INVOICE	42-B-Address-Montréal-Invoice	42 B Address Montréal Invoice	42-B-ADDRESS-MONTRÉAL-INVOICE
+42 order y id shipping	42_order_y_id_shipping	42-order-y-id-shipping	42OrderYIdShipping	42OrderYIdShipping	42_ORDER_Y_ID_SHIPPING	42-Order-Y-Id-Shipping	42 Order Y Id Shipping	42-ORDER-Y-ID-SHIPPING
+42 quebec Montréal JSON	42_quebec_montréal_json	42-quebec-montréal-json	42QuebecMontréalJson	42QuebecMontréalJson	42_QUEBEC_MONTRÉAL_JSON	42-Quebec-Montréal-Json	42 Quebec Montréal Json	42-QUEBEC-MONTRÉAL-JSON
+42 request url rate y	42_request_url_rate_y	42-request-url-rate-y	42RequestUrlRateY	42RequestUrlRateY	42_REQUEST_URL_RATE_Y	42-Request-Url-Rate-Y	42 Request Url Rate Y	42-REQUEST-URL-RATE-Y
+42 v2 v2	42_v2_v2	42-v2-v2	42V2V2	42V2V2	42_V2_V2	42-V2-V2	42 V2 V2	42-V2-V2
+42-invoice	42_invoice	42-invoice	42Invoice	42Invoice	42_INVOICE	42-Invoice	42 Invoice	42-INVOICE
+42-rate-b	42_rate_b	42-rate-b	42RateB	42RateB	42_RATE_B	42-Rate-B	42 Rate B	42-RATE-B
+42-request-xml	42_request_xml	42-request-xml	42RequestXml	42RequestXml	42_REQUEST_XML	42-Request-Xml	42 Request Xml	42-REQUEST-XML
+42-status-url-y-api	42_status_url_y_api	42-status-url-y-api	42StatusUrlYApi	42StatusUrlYApi	42_STATUS_URL_Y_API	42-Status-Url-Y-Api	42 Status Url Y Api	42-STATUS-URL-Y-API
+42-v2	42_v2	42-v2	42V2	42V2	42_V2	42-V2	42 V2	42-V2
+42.quebec	42_quebec	42-quebec	42Quebec	42Quebec	42_QUEBEC	42-Quebec	42 Quebec	42-QUEBEC
+42ADDRESSBHttp	42addressb_http	42addressb-http	42addressbHttp	42addressbHttp	42ADDRESSB_HTTP	42addressb-Http	42addressb Http	42ADDRESSB-HTTP
+42AddressRateUrlQuebec	42address_rate_url_quebec	42address-rate-url-quebec	42addressRateUrlQuebec	42addressRateUrlQuebec	42ADDRESS_RATE_URL_QUEBEC	42address-Rate-Url-Quebec	42address Rate Url Quebec	42ADDRESS-RATE-URL-QUEBEC
+42Api	42api	42api	42api	42api	42API	42api	42api	42API
+42ApiHtml5	42api_html5	42api-html5	42apiHtml5	42apiHtml5	42API_HTML5	42api-Html5	42api Html5	42API-HTML5
+42ApiHtml5SHIPPING	42api_html5_shipping	42api-html5-shipping	42apiHtml5Shipping	42apiHtml5Shipping	42API_HTML5_SHIPPING	42api-Html5-Shipping	42api Html5 Shipping	42API-HTML5-SHIPPING
+42Customer	42customer	42customer	42customer	42customer	42CUSTOMER	42customer	42customer	42CUSTOMER
+42Html5	42html5	42html5	42html5	42html5	42HTML5	42html5	42html5	42HTML5
+42QuebecAddress	42quebec_address	42quebec-address	42quebecAddress	42quebecAddress	42QUEBEC_ADDRESS	42quebec-Address	42quebec Address	42QUEBEC-ADDRESS
+42QuebecAddressRateUrl	42quebec_address_rate_url	42quebec-address-rate-url	42quebecAddressRateUrl	42quebecAddressRateUrl	42QUEBEC_ADDRESS_RATE_URL	42quebec-Address-Rate-Url	42quebec Address Rate Url	42QUEBEC-ADDRESS-RATE-URL
+42Rate7BMontréal	42rate7_b_montréal	42rate7-b-montréal	42rate7BMontréal	42rate7BMontréal	42RATE7_B_MONTRÉAL	42rate7-B-Montréal	42rate7 B Montréal	42RATE7-B-MONTRÉAL
+42RateHtml5Html5	42rate_html5_html5	42rate-html5-html5	42rateHtml5Html5	42rateHtml5Html5	42RATE_HTML5_HTML5	42rate-Html5-Html5	42rate Html5 Html5	42RATE-HTML5-HTML5
+42User	42user	42user	42user	42user	42USER	42user	42user	42USER
+42V2A	42v2a	42v2a	42v2a	42v2a	42V2A	42v2a	42v2a	42V2A
+42V2X	42v2x	42v2x	42v2x	42v2x	42V2X	42v2x	42v2x	42V2X
+42_A	42_a	42-a	42A	42A	42_A	42-A	42 A	42-A
+42_NAME_USER	42_name_user	42-name-user	42NameUser	42NameUser	42_NAME_USER	42-Name-User	42 Name User	42-NAME-USER
+42_ORDER_Shipping_XML_Api	42_order_shipping_xml_api	42-order-shipping-xml-api	42OrderShippingXmlApi	42OrderShippingXmlApi	42_ORDER_SHIPPING_XML_API	42-Order-Shipping-Xml-Api	42 Order Shipping Xml Api	42-ORDER-SHIPPING-XML-API
+42_QUEBEC_RATE_A	42_quebec_rate_a	42-quebec-rate-a	42QuebecRateA	42QuebecRateA	42_QUEBEC_RATE_A	42-Quebec-Rate-A	42 Quebec Rate A	42-QUEBEC-RATE-A
+42__API__Http__42	42_api_http_42	42-api-http-42	42ApiHttp42	42ApiHttp42	42_API_HTTP_42	42-Api-Http-42	42 Api Http 42	42-API-HTTP-42
+42__LINE__API__RATE	42_line_api_rate	42-line-api-rate	42LineApiRate	42LineApiRate	42_LINE_API_RATE	42-Line-Api-Rate	42 Line Api Rate	42-LINE-API-RATE
+42_shipping	42_shipping	42-shipping	42Shipping	42Shipping	42_SHIPPING	42-Shipping	42 Shipping	42-SHIPPING
+42_status_html5_xml	42_status_html5_xml	42-status-html5-xml	42StatusHtml5Xml	42StatusHtml5Xml	42_STATUS_HTML5_XML	42-Status-Html5-Xml	42 Status Html5 Xml	42-STATUS-HTML5-XML
+42_été	42_été	42-été	42Été	42Été	42_ÉTÉ	42-Été	42 Été	42-ÉTÉ
+7 - HTTP	7_http	7-http	7Http	7Http	7_HTTP	7-Http	7 Http	7-HTTP
+7 Shipping b	7_shipping_b	7-shipping-b	7ShippingB	7ShippingB	7_SHIPPING_B	7-Shipping-B	7 Shipping B	7-SHIPPING-B
+7 api status été 7	7_api_status_été_7	7-api-status-été-7	7ApiStatusÉté7	7ApiStatusÉté7	7_API_STATUS_ÉTÉ_7	7-Api-Status-Été-7	7 Api Status Été 7	7-API-STATUS-ÉTÉ-7
+7 rate	7_rate	7-rate	7Rate	7Rate	7_RATE	7-Rate	7 Rate	7-RATE
+7 rate name	7_rate_name	7-rate-name	7RateName	7RateName	7_RATE_NAME	7-Rate-Name	7 Rate Name	7-RATE-NAME
+7 user v2 café api	7_user_v2_café_api	7-user-v2-café-api	7UserV2CaféApi	7UserV2CaféApi	7_USER_V2_CAFÉ_API	7-User-V2-Café-Api	7 User V2 Café Api	7-USER-V2-CAFÉ-API
+7-42-url-shipping	7_42_url_shipping	7-42-url-shipping	742UrlShipping	742UrlShipping	7_42_URL_SHIPPING	7-42-Url-Shipping	7 42 Url Shipping	7-42-URL-SHIPPING
+7-address	7_address	7-address	7Address	7Address	7_ADDRESS	7-Address	7 Address	7-ADDRESS
+7-b-request-order-request	7_b_request_order_request	7-b-request-order-request	7BRequestOrderRequest	7BRequestOrderRequest	7_B_REQUEST_ORDER_REQUEST	7-B-Request-Order-Request	7 B Request Order Request	7-B-REQUEST-ORDER-REQUEST
+7-café-http-7-shipping	7_café_http_7_shipping	7-café-http-7-shipping	7CaféHttp7Shipping	7CaféHttp7Shipping	7_CAFÉ_HTTP_7_SHIPPING	7-Café-Http-7-Shipping	7 Café Http 7 Shipping	7-CAFÉ-HTTP-7-SHIPPING
+7-html5-42-customer	7_html5_42_customer	7-html5-42-customer	7Html542Customer	7Html542Customer	7_HTML5_42_CUSTOMER	7-Html5-42-Customer	7 Html5 42 Customer	7-HTML5-42-CUSTOMER
+7-http-café	7_http_café	7-http-café	7HttpCafé	7HttpCafé	7_HTTP_CAFÉ	7-Http-Café	7 Http Café	7-HTTP-CAFÉ
+7-invoice-name	7_invoice_name	7-invoice-name	7InvoiceName	7InvoiceName	7_INVOICE_NAME	7-Invoice-Name	7 Invoice Name	7-INVOICE-NAME
+7-status-42-quebec	7_status_42_quebec	7-status-42-quebec	7Status42Quebec	7Status42Quebec	7_STATUS_42_QUEBEC	7-Status-42-Quebec	7 Status 42 Quebec	7-STATUS-42-QUEBEC
+7-x-v2-address	7_x_v2_address	7-x-v2-address	7XV2Address	7XV2Address	7_X_V2_ADDRESS	7-X-V2-Address	7 X V2 Address	7-X-V2-ADDRESS
+7-xml-api-customer-y	7_xml_api_customer_y	7-xml-api-customer-y	7XmlApiCustomerY	7XmlApiCustomerY	7_XML_API_CUSTOMER_Y	7-Xml-Api-Customer-Y	7 Xml Api Customer Y	7-XML-API-CUSTOMER-Y
+7ADDRESSMontréalÉté	7address_montréal_été	7address-montréal-été	7addressMontréalÉté	7addressMontréalÉté	7ADDRESS_MONTRÉAL_ÉTÉ	7address-Montréal-Été	7address Montréal Été	7ADDRESS-MONTRÉAL-ÉTÉ
+7B	7b	7b	7b	7b	7B	7b	7b	7B
+7Customer	7customer	7customer	7customer	7customer	7CUSTOMER	7customer	7customer	7CUSTOMER
+7IdY	7id_y	7id-y	7idY	7idY	7ID_Y	7id-Y	7id Y	7ID-Y
+7MontréalCustomerÉtéA	7montréal_customer_été_a	7montréal-customer-été-a	7montréalCustomerÉtéA	7montréalCustomerÉtéA	7MONTRÉAL_CUSTOMER_ÉTÉ_A	7montréal-Customer-Été-A	7montréal Customer Été A	7MONTRÉAL-CUSTOMER-ÉTÉ-A
+7OrderUrlQuebec	7order_url_quebec	7order-url-quebec	7orderUrlQuebec	7orderUrlQuebec	7ORDER_URL_QUEBEC	7order-Url-Quebec	7order Url Quebec	7ORDER-URL-QUEBEC
+7QUEBEC	7quebec	7quebec	7quebec	7quebec	7QUEBEC	7quebec	7quebec	7QUEBEC
+7QuebecQuebecOrderHttp	7quebec_quebec_order_http	7quebec-quebec-order-http	7quebecQuebecOrderHttp	7quebecQuebecOrderHttp	7QUEBEC_QUEBEC_ORDER_HTTP	7quebec-Quebec-Order-Http	7quebec Quebec Order Http	7QUEBEC-QUEBEC-ORDER-HTTP
+7Rate	7rate	7rate	7rate	7rate	7RATE	7rate	7rate	7RATE
+7V2BA	7v2ba	7v2ba	7v2ba	7v2ba	7V2BA	7v2ba	7v2ba	7V2BA
+7XHttpXml	7x_http_xml	7x-http-xml	7xHttpXml	7xHttpXml	7X_HTTP_XML	7x-Http-Xml	7x Http Xml	7X-HTTP-XML
+7_A_HTTP_42	7_a_http_42	7-a-http-42	7AHttp42	7AHttp42	7_A_HTTP_42	7-A-Http-42	7 A Http 42	7-A-HTTP-42
+7_INVOICE_A	7_invoice_a	7-invoice-a	7InvoiceA	7InvoiceA	7_INVOICE_A	7-Invoice-A	7 Invoice A	7-INVOICE-A
+7_ORDER_Status	7_order_status	7-order-status	7OrderStatus	7OrderStatus	7_ORDER_STATUS	7-Order-Status	7 Order Status	7-ORDER-STATUS
+7_USER_USER_Y_A	7_user_user_y_a	7-user-user-y-a	7UserUserYA	7UserUserYA	7_USER_USER_Y_A	7-User-User-Y-A	7 User User Y A	7-USER-USER-Y-A
+7_XML_MONTRÉAL_B_RATE	7_xml_montréal_b_rate	7-xml-montréal-b-rate	7XmlMontréalBRate	7XmlMontréalBRate	7_XML_MONTRÉAL_B_RATE	7-Xml-Montréal-B-Rate	7 Xml Montréal B Rate	7-XML-MONTRÉAL-B-RATE
+7_json	7_json	7-json	7Json	7Json	7_JSON	7-Json	7 Json	7-JSON
+7_montréal	7_montréal	7-montréal	7Montréal	7Montréal	7_MONTRÉAL	7-Montréal	7 Montréal	7-MONTRÉAL
+7_url	7_url	7-url	7Url	7Url	7_URL	7-Url	7 Url	7-URL
+7_url_été_user	7_url_été_user	7-url-été-user	7UrlÉtéUser	7UrlÉtéUser	7_URL_ÉTÉ_USER	7-Url-Été-User	7 Url Été User	7-URL-ÉTÉ-USER
+A - JSON - 7	a_json_7	a-json-7	aJson7	AJson7	A_JSON_7	A-Json-7	A Json 7	A-JSON-7
+A 1	a_1	a-1	a1	A1	A_1	A-1	A 1	A-1
+A A_za	a_a_za	a-a-za	aAZa	AAZa	A_A_ZA	A-A-Za	A A Za	A-A-ZA
+A rate shipping ID URL	a_rate_shipping_id_url	a-rate-shipping-id-url	aRateShippingIdUrl	ARateShippingIdUrl	A_RATE_SHIPPING_ID_URL	A-Rate-Shipping-Id-Url	A Rate Shipping Id Url	A-RATE-SHIPPING-ID-URL
+A-JSON-line-A	a_json_line_a	a-json-line-a	aJsonLineA	AJsonLineA	A_JSON_LINE_A	A-Json-Line-A	A Json Line A	A-JSON-LINE-A
+A-NAME	a_name	a-name	aName	AName	A_NAME	A-Name	A Name	A-NAME
+A-bÉé_  -	a_b_éé	a-b-éé	aBÉé	ABÉé	A_B_ÉÉ	A-B-Éé	A B Éé	A-B-ÉÉ
+A-éÉ	a_é_é	a-é-é	aÉÉ	AÉÉ	A_É_É	A-É-É	A É É	A-É-É
+A.shipping.Xml.invoice.URL	a_shipping_xml_invoice_url	a-shipping-xml-invoice-url	aShippingXmlInvoiceUrl	AShippingXmlInvoiceUrl	A_SHIPPING_XML_INVOICE_URL	A-Shipping-Xml-Invoice-Url	A Shipping Xml Invoice Url	A-SHIPPING-XML-INVOICE-URL
+A1	a1	a1	a1	A1	A1	A1	A1	A1
+A1-_éz	a1_éz	a1-éz	a1Éz	A1Éz	A1_ÉZ	A1-Éz	A1 Éz	A1-ÉZ
+A11 -_b1	a11_b1	a11-b1	a11B1	A11B1	A11_B1	A11-B1	A11 B1	A11-B1
+A111	a111	a111	a111	A111	A111	A111	A111	A111
+A1aBz1	a1a_bz1	a1a-bz1	a1aBz1	A1aBz1	A1A_BZ1	A1a-Bz1	A1a Bz1	A1A-BZ1
+A1baÉ-	a1ba_é	a1ba-é	a1baÉ	A1baÉ	A1BA_É	A1ba-É	A1ba É	A1BA-É
+A1É	a1é	a1é	a1é	A1é	A1É	A1é	A1é	A1É
+A1ÉB_A-ÉÉ	a1éb_a_éé	a1éb-a-éé	a1ébAÉé	A1ébAÉé	A1ÉB_A_ÉÉ	A1éb-A-Éé	A1éb A Éé	A1ÉB-A-ÉÉ
+A7	a7	a7	a7	A7	A7	A7	A7	A7
+AA-	aa	aa	aa	Aa	AA	Aa	Aa	AA
+AA1	aa1	aa1	aa1	Aa1	AA1	Aa1	Aa1	AA1
+AA1Éa	aa1_éa	aa1-éa	aa1Éa	Aa1Éa	AA1_ÉA	Aa1-Éa	Aa1 Éa	AA1-ÉA
+AAAA_é	aaaa_é	aaaa-é	aaaaÉ	AaaaÉ	AAAA_É	Aaaa-É	Aaaa É	AAAA-É
+AAA_a	aaa_a	aaa-a	aaaA	AaaA	AAA_A	Aaa-A	Aaa A	AAA-A
+AAAzB_	aa_az_b	aa-az-b	aaAzB	AaAzB	AA_AZ_B	Aa-Az-B	Aa Az B	AA-AZ-B
+AABAé	aab_aé	aab-aé	aabAé	AabAé	AAB_AÉ	Aab-Aé	Aab Aé	AAB-AÉ
+AAzz b	a_azz_b	a-azz-b	aAzzB	AAzzB	A_AZZ_B	A-Azz-B	A Azz B	A-AZZ-B
+AB ba11	ab_ba11	ab-ba11	abBa11	AbBa11	AB_BA11	Ab-Ba11	Ab Ba11	AB-BA11
+AB_1	ab_1	ab-1	ab1	Ab1	AB_1	Ab-1	Ab 1	AB-1
+ABz éBb É	a_bz_é_bb_é	a-bz-é-bb-é	aBzÉBbÉ	ABzÉBbÉ	A_BZ_É_BB_É	A-Bz-É-Bb-É	A Bz É Bb É	A-BZ-É-BB-É
+ABzaB_-b	a_bza_b_b	a-bza-b-b	aBzaBB	ABzaBB	A_BZA_B_B	A-Bza-B-B	A Bza B B	A-BZA-B-B
+ACustomerRate	a_customer_rate	a-customer-rate	aCustomerRate	ACustomerRate	A_CUSTOMER_RATE	A-Customer-Rate	A Customer Rate	A-CUSTOMER-RATE
+ADDRESS.7.B	address_7_b	address-7-b	address7B	Address7B	ADDRESS_7_B	Address-7-B	Address 7 B	ADDRESS-7-B
+ADDRESS_CUSTOMER_LINE_HTTP	address_customer_line_http	address-customer-line-http	addressCustomerLineHttp	AddressCustomerLineHttp	ADDRESS_CUSTOMER_LINE_HTTP	Address-Customer-Line-Http	Address Customer Line Http	ADDRESS-CUSTOMER-LINE-HTTP
+ADDRESS_NAME_SHIPPING_ÉTÉ	address_name_shipping_été	address-name-shipping-été	addressNameShippingÉté	AddressNameShippingÉté	ADDRESS_NAME_SHIPPING_ÉTÉ	Address-Name-Shipping-Été	Address Name Shipping Été	ADDRESS-NAME-SHIPPING-ÉTÉ
+ADDRESS_ORDER_RATE_7	address_order_rate_7	address-order-rate-7	addressOrderRate7	AddressOrderRate7	ADDRESS_ORDER_RATE_7	Address-Order-Rate-7	Address Order Rate 7	ADDRESS-ORDER-RATE-7
+ADDRESS_USER_42_X	address_user_42_x	address-user-42-x	addressUser42X	AddressUser42X	ADDRESS_USER_42_X	Address-User-42-X	Address User 42 X	ADDRESS-USER-42-X
+ADDRESS_XML	address_xml	address-xml	addressXml	AddressXml	ADDRESS_XML	Address-Xml	Address Xml	ADDRESS-XML
+ADDRESS_invoice_order	address_invoice_order	address-invoice-order	addressInvoiceOrder	AddressInvoiceOrder	ADDRESS_INVOICE_ORDER	Address-Invoice-Order	Address Invoice Order	ADDRESS-INVOICE-ORDER
+AINVOICE	ainvoice	ainvoice	ainvoice	Ainvoice	AINVOICE	Ainvoice	Ainvoice	AINVOICE
+API	api	api	api	Api	API	Api	Api	API
+API Rate invoice	api_rate_invoice	api-rate-invoice	apiRateInvoice	ApiRateInvoice	API_RATE_INVOICE	Api-Rate-Invoice	Api Rate Invoice	API-RATE-INVOICE
+API html5 SHIPPING	api_html5_shipping	api-html5-shipping	apiHtml5Shipping	ApiHtml5Shipping	API_HTML5_SHIPPING	Api-Html5-Shipping	Api Html5 Shipping	API-HTML5-SHIPPING
+APISTATUS7XMLUrl	apistatus7xml_url	apistatus7xml-url	apistatus7xmlUrl	Apistatus7xmlUrl	APISTATUS7XML_URL	Apistatus7xml-Url	Apistatus7xml Url	APISTATUS7XML-URL
+APISTATUSÉtéA7	apistatus_été_a7	apistatus-été-a7	apistatusÉtéA7	ApistatusÉtéA7	APISTATUS_ÉTÉ_A7	Apistatus-Été-A7	Apistatus Été A7	APISTATUS-ÉTÉ-A7
+APIStatusOrder	api_status_order	api-status-order	apiStatusOrder	ApiStatusOrder	API_STATUS_ORDER	Api-Status-Order	Api Status Order	API-STATUS-ORDER
+APIXmlÉtéA	api_xml_été_a	api-xml-été-a	apiXmlÉtéA	ApiXmlÉtéA	API_XML_ÉTÉ_A	Api-Xml-Été-A	Api Xml Été A	API-XML-ÉTÉ-A
+API_42_HTTP	api_42_http	api-42-http	api42Http	Api42Http	API_42_HTTP	Api-42-Http	Api 42 Http	API-42-HTTP
+API_CAFÉ_ID	api_café_id	api-café-id	apiCaféId	ApiCaféId	API_CAFÉ_ID	Api-Café-Id	Api Café Id	API-CAFÉ-ID
+API_URL_HTML5_ÉTÉ_X	api_url_html5_été_x	api-url-html5-été-x	apiUrlHtml5ÉtéX	ApiUrlHtml5ÉtéX	API_URL_HTML5_ÉTÉ_X	Api-Url-Html5-Été-X	Api Url Html5 Été X	API-URL-HTML5-ÉTÉ-X
+API_Xml_Quebec	api_xml_quebec	api-xml-quebec	apiXmlQuebec	ApiXmlQuebec	API_XML_QUEBEC	Api-Xml-Quebec	Api Xml Quebec	API-XML-QUEBEC
+ARequestA	a_request_a	a-request-a	aRequestA	ARequestA	A_REQUEST_A	A-Request-A	A Request A	A-REQUEST-A
+AUser	a_user	a-user	aUser	AUser	A_USER	A-User	A User	A-USER
+AV2OrderShipping	av2_order_shipping	av2-order-shipping	av2OrderShipping	Av2OrderShipping	AV2_ORDER_SHIPPING	Av2-Order-Shipping	Av2 Order Shipping	AV2-ORDER-SHIPPING
+AX	ax	ax	ax	Ax	AX	Ax	Ax	AX
+A_ azBé	a_az_bé	a-az-bé	aAzBé	AAzBé	A_AZ_BÉ	A-Az-Bé	A Az Bé	A-AZ-BÉ
+A_API_API_42	a_api_api_42	a-api-api-42	aApiApi42	AApiApi42	A_API_API_42	A-Api-Api-42	A Api Api 42	A-API-API-42
+A_B1	a_b1	a-b1	aB1	AB1	A_B1	A-B1	A B1	A-B1
+A_CAFÉ_NAME_SHIPPING	a_café_name_shipping	a-café-name-shipping	aCaféNameShipping	ACaféNameShipping	A_CAFÉ_NAME_SHIPPING	A-Café-Name-Shipping	A Café Name Shipping	A-CAFÉ-NAME-SHIPPING
+A_CUSTOMER_B_USER_ADDRESS	a_customer_b_user_address	a-customer-b-user-address	aCustomerBUserAddress	ACustomerBUserAddress	A_CUSTOMER_B_USER_ADDRESS	A-Customer-B-User-Address	A Customer B User Address	A-CUSTOMER-B-USER-ADDRESS
+A_HTML5_XML_ORDER_ÉTÉ	a_html5_xml_order_été	a-html5-xml-order-été	aHtml5XmlOrderÉté	AHtml5XmlOrderÉté	A_HTML5_XML_ORDER_ÉTÉ	A-Html5-Xml-Order-Été	A Html5 Xml Order Été	A-HTML5-XML-ORDER-ÉTÉ
+A_RATE_XML	a_rate_xml	a-rate-xml	aRateXml	ARateXml	A_RATE_XML	A-Rate-Xml	A Rate Xml	A-RATE-XML
+A_REQUEST	a_request	a-request	aRequest	ARequest	A_REQUEST	A-Request	A Request	A-REQUEST
+A_Y_MONTRÉAL_B_QUEBEC	a_y_montréal_b_quebec	a-y-montréal-b-quebec	aYMontréalBQuebec	AYMontréalBQuebec	A_Y_MONTRÉAL_B_QUEBEC	A-Y-Montréal-B-Quebec	A Y Montréal B Quebec	A-Y-MONTRÉAL-B-QUEBEC
+A_Y_URL	a_y_url	a-y-url	aYUrl	AYUrl	A_Y_URL	A-Y-Url	A Y Url	A-Y-URL
+Aa a_zéÉ	aa_a_zé_é	aa-a-zé-é	aaAZéÉ	AaAZéÉ	AA_A_ZÉ_É	Aa-A-Zé-É	Aa A Zé É	AA-A-ZÉ-É
+AaéAééAé_	aaé_aéé_aé	aaé-aéé-aé	aaéAééAé	AaéAééAé	AAÉ_AÉÉ_AÉ	Aaé-Aéé-Aé	Aaé Aéé Aé	AAÉ-AÉÉ-AÉ
+Ab   AA	ab_aa	ab-aa	abAa	AbAa	AB_AA	Ab-Aa	Ab Aa	AB-AA
+AbBézb	ab_bézb	ab-bézb	abBézb	AbBézb	AB_BÉZB	Ab-Bézb	Ab Bézb	AB-BÉZB
+AbÉ-bBA	ab_é_b_ba	ab-é-b-ba	abÉBBa	AbÉBBa	AB_É_B_BA	Ab-É-B-Ba	Ab É B Ba	AB-É-B-BA
+Address - Été - http	address_été_http	address-été-http	addressÉtéHttp	AddressÉtéHttp	ADDRESS_ÉTÉ_HTTP	Address-Été-Http	Address Été Http	ADDRESS-ÉTÉ-HTTP
+Address42Json	address42_json	address42-json	address42Json	Address42Json	ADDRESS42_JSON	Address42-Json	Address42 Json	ADDRESS42-JSON
+Address7XmlMontréalMontréal	address7_xml_montréal_montréal	address7-xml-montréal-montréal	address7XmlMontréalMontréal	Address7XmlMontréalMontréal	ADDRESS7_XML_MONTRÉAL_MONTRÉAL	Address7-Xml-Montréal-Montréal	Address7 Xml Montréal Montréal	ADDRESS7-XML-MONTRÉAL-MONTRÉAL
+AddressAPI	address_api	address-api	addressApi	AddressApi	ADDRESS_API	Address-Api	Address Api	ADDRESS-API
+AddressAXMontréalApi	address_ax_montréal_api	address-ax-montréal-api	addressAxMontréalApi	AddressAxMontréalApi	ADDRESS_AX_MONTRÉAL_API	Address-Ax-Montréal-Api	Address Ax Montréal Api	ADDRESS-AX-MONTRÉAL-API
+AddressHTML5	address_html5	address-html5	addressHtml5	AddressHtml5	ADDRESS_HTML5	Address-Html5	Address Html5	ADDRESS-HTML5
+AddressNameAddressLine	address_name_address_line	address-name-address-line	addressNameAddressLine	AddressNameAddressLine	ADDRESS_NAME_ADDRESS_LINE	Address-Name-Address-Line	Address Name Address Line	ADDRESS-NAME-ADDRESS-LINE
+AddressShippingRequestApi	address_shipping_request_api	address-shipping-request-api	addressShippingRequestApi	AddressShippingRequestApi	ADDRESS_SHIPPING_REQUEST_API	Address-Shipping-Request-Api	Address Shipping Request Api	ADDRESS-SHIPPING-REQUEST-API
+ApiALINE	api_aline	api-aline	apiAline	ApiAline	API_ALINE	Api-Aline	Api Aline	API-ALINE
+ApiOrderMontréalHttp	api_order_montréal_http	api-order-montréal-http	apiOrderMontréalHttp	ApiOrderMontréalHttp	API_ORDER_MONTRÉAL_HTTP	Api-Order-Montréal-Http	Api Order Montréal Http	API-ORDER-MONTRÉAL-HTTP
+ApiRate	api_rate	api-rate	apiRate	ApiRate	API_RATE	Api-Rate	Api Rate	API-RATE
+ApiShippingYUSERCafé	api_shipping_yuser_café	api-shipping-yuser-café	apiShippingYuserCafé	ApiShippingYuserCafé	API_SHIPPING_YUSER_CAFÉ	Api-Shipping-Yuser-Café	Api Shipping Yuser Café	API-SHIPPING-YUSER-CAFÉ
+ApiV2NameRequestCustomer	api_v2_name_request_customer	api-v2-name-request-customer	apiV2NameRequestCustomer	ApiV2NameRequestCustomer	API_V2_NAME_REQUEST_CUSTOMER	Api-V2-Name-Request-Customer	Api V2 Name Request Customer	API-V2-NAME-REQUEST-CUSTOMER
+Az	az	az	az	Az	AZ	Az	Az	AZ
+AzB-É-AAé	az_b_é_a_aé	az-b-é-a-aé	azBÉAAé	AzBÉAAé	AZ_B_É_A_AÉ	Az-B-É-A-Aé	Az B É A Aé	AZ-B-É-A-AÉ
+AzaABé	aza_a_bé	aza-a-bé	azaABé	AzaABé	AZA_A_BÉ	Aza-A-Bé	Aza A Bé	AZA-A-BÉ
+Azbz	azbz	azbz	azbz	Azbz	AZBZ	Azbz	Azbz	AZBZ
+Azé1_- ÉÉ	azé1_éé	azé1-éé	azé1Éé	Azé1Éé	AZÉ1_ÉÉ	Azé1-Éé	Azé1 Éé	AZÉ1-ÉÉ
+AÉAé	aé_aé	aé-aé	aéAé	AéAé	AÉ_AÉ	Aé-Aé	Aé Aé	AÉ-AÉ
+AÉAé-1	aé_aé_1	aé-aé-1	aéAé1	AéAé1	AÉ_AÉ_1	Aé-Aé-1	Aé Aé 1	AÉ-AÉ-1
+Aé1z1	aé1z1	aé1z1	aé1z1	Aé1z1	AÉ1Z1	Aé1z1	Aé1z1	AÉ1Z1
+Aé1zB1Ba	aé1z_b1_ba	aé1z-b1-ba	aé1zB1Ba	Aé1zB1Ba	AÉ1Z_B1_BA	Aé1z-B1-Ba	Aé1z B1 Ba	AÉ1Z-B1-BA
+Aé_ _-1Bb	aé_1bb	aé-1bb	aé1bb	Aé1bb	AÉ_1BB	Aé-1bb	Aé 1bb	AÉ-1BB
+Aébzz	aébzz	aébzz	aébzz	Aébzz	AÉBZZ	Aébzz	Aébzz	AÉBZZ
+AéÉaÉ1	aé_éa_é1	aé-éa-é1	aéÉaÉ1	AéÉaÉ1	AÉ_ÉA_É1	Aé-Éa-É1	Aé Éa É1	AÉ-ÉA-É1
+B  bz	b_bz	b-bz	bBz	BBz	B_BZ	B-Bz	B Bz	B-BZ
+B - a	b_a	b-a	bA	BA	B_A	B-A	B A	B-A
+B AÉé_É	b_a_éé_é	b-a-éé-é	bAÉéÉ	BAÉéÉ	B_A_ÉÉ_É	B-A-Éé-É	B A Éé É	B-A-ÉÉ-É
+B B	b_b	b-b	bB	BB	B_B	B-B	B B	B-B
+B é	b_é	b-é	bÉ	BÉ	B_É	B-É	B É	B-É
+B-_é_A1	b_é_a1	b-é-a1	bÉA1	BÉA1	B_É_A1	B-É-A1	B É A1	B-É-A1
+B-bB_BA	b_b_b_ba	b-b-b-ba	bBBBa	BBBBa	B_B_B_BA	B-B-B-Ba	B B B Ba	B-B-B-BA
+B-zé	b_zé	b-zé	bZé	BZé	B_ZÉ	B-Zé	B Zé	B-ZÉ
+B.ADDRESS.REQUEST	b_address_request	b-address-request	bAddressRequest	BAddressRequest	B_ADDRESS_REQUEST	B-Address-Request	B Address Request	B-ADDRESS-REQUEST
+B.REQUEST.Line	b_request_line	b-request-line	bRequestLine	BRequestLine	B_REQUEST_LINE	B-Request-Line	B Request Line	B-REQUEST-LINE
+B1 éAÉBb	b1_é_aé_bb	b1-é-aé-bb	b1ÉAéBb	B1ÉAéBb	B1_É_AÉ_BB	B1-É-Aé-Bb	B1 É Aé Bb	B1-É-AÉ-BB
+B1ÉBéB	b1é_bé_b	b1é-bé-b	b1éBéB	B1éBéB	B1É_BÉ_B	B1é-Bé-B	B1é Bé B	B1É-BÉ-B
+B7	b7	b7	b7	B7	B7	B7	B7	B7
+BA-AÉb_1-	ba_a_éb_1	ba-a-éb-1	baAÉb1	BaAÉb1	BA_A_ÉB_1	Ba-A-Éb-1	Ba A Éb 1	BA-A-ÉB-1
+BAa	b_aa	b-aa	bAa	BAa	B_AA	B-Aa	B Aa	B-AA
+BAbB	b_ab_b	b-ab-b	bAbB	BAbB	B_AB_B	B-Ab-B	B Ab B	B-AB-B
+BAddressCustomerOrderHttp	b_address_customer_order_http	b-address-customer-order-http	bAddressCustomerOrderHttp	BAddressCustomerOrderHttp	B_ADDRESS_CUSTOMER_ORDER_HTTP	B-Address-Customer-Order-Http	B Address Customer Order Http	B-ADDRESS-CUSTOMER-ORDER-HTTP
+BAé-1bA	b_aé_1b_a	b-aé-1b-a	bAé1bA	BAé1bA	B_AÉ_1B_A	B-Aé-1b-A	B Aé 1b A	B-AÉ-1B-A
+BB a	bb_a	bb-a	bbA	BbA	BB_A	Bb-A	Bb A	BB-A
+BB11zzBb	bb11zz_bb	bb11zz-bb	bb11zzBb	Bb11zzBb	BB11ZZ_BB	Bb11zz-Bb	Bb11zz Bb	BB11ZZ-BB
+BB1É-é	bb1é_é	bb1é-é	bb1éÉ	Bb1éÉ	BB1É_É	Bb1é-É	Bb1é É	BB1É-É
+BBaBÉ	b_ba_bé	b-ba-bé	bBaBé	BBaBé	B_BA_BÉ	B-Ba-Bé	B Ba Bé	B-BA-BÉ
+BHTTPÉté	bhttp_été	bhttp-été	bhttpÉté	BhttpÉté	BHTTP_ÉTÉ	Bhttp-Été	Bhttp Été	BHTTP-ÉTÉ
+BHtml5CaféUrl	b_html5_café_url	b-html5-café-url	bHtml5CaféUrl	BHtml5CaféUrl	B_HTML5_CAFÉ_URL	B-Html5-Café-Url	B Html5 Café Url	B-HTML5-CAFÉ-URL
+BIdRateLine	b_id_rate_line	b-id-rate-line	bIdRateLine	BIdRateLine	B_ID_RATE_LINE	B-Id-Rate-Line	B Id Rate Line	B-ID-RATE-LINE
+BJSON	bjson	bjson	bjson	Bjson	BJSON	Bjson	Bjson	BJSON
+BRequest	b_request	b-request	bRequest	BRequest	B_REQUEST	B-Request	B Request	B-REQUEST
+BYAddressQuebec	by_address_quebec	by-address-quebec	byAddressQuebec	ByAddressQuebec	BY_ADDRESS_QUEBEC	By-Address-Quebec	By Address Quebec	BY-ADDRESS-QUEBEC
+B_ aB-	b_a_b	b-a-b	bAB	BAB	B_A_B	B-A-B	B A B	B-A-B
+B_ADDRESS_XML	b_address_xml	b-address-xml	bAddressXml	BAddressXml	B_ADDRESS_XML	B-Address-Xml	B Address Xml	B-ADDRESS-XML
+B_A_API_LINE	b_a_api_line	b-a-api-line	bAApiLine	BAApiLine	B_A_API_LINE	B-A-Api-Line	B A Api Line	B-A-API-LINE
+B_ORDER_QUEBEC_X	b_order_quebec_x	b-order-quebec-x	bOrderQuebecX	BOrderQuebecX	B_ORDER_QUEBEC_X	B-Order-Quebec-X	B Order Quebec X	B-ORDER-QUEBEC-X
+B_Y	b_y	b-y	bY	BY	B_Y	B-Y	B Y	B-Y
+B_xml_URL	b_xml_url	b-xml-url	bXmlUrl	BXmlUrl	B_XML_URL	B-Xml-Url	B Xml Url	B-XML-URL
+B_Éa	b_éa	b-éa	bÉa	BÉa	B_ÉA	B-Éa	B Éa	B-ÉA
+B_é _	b_é	b-é	bÉ	BÉ	B_É	B-É	B É	B-É
+B_é_é éÉ	b_é_é_é_é	b-é-é-é-é	bÉÉÉÉ	BÉÉÉÉ	B_É_É_É_É	B-É-É-É-É	B É É É É	B-É-É-É-É
+Ba -ÉBÉ	ba_ébé	ba-ébé	baÉbé	BaÉbé	BA_ÉBÉ	Ba-Ébé	Ba Ébé	BA-ÉBÉ
+Ba BB -Az	ba_bb_az	ba-bb-az	baBbAz	BaBbAz	BA_BB_AZ	Ba-Bb-Az	Ba Bb Az	BA-BB-AZ
+Ba1	ba1	ba1	ba1	Ba1	BA1	Ba1	Ba1	BA1
+BaB	ba_b	ba-b	baB	BaB	BA_B	Ba-B	Ba B	BA-B
+Ba_z	ba_z	ba-z	baZ	BaZ	BA_Z	Ba-Z	Ba Z	BA-Z
+Bb-Éz1b	bb_éz1b	bb-éz1b	bbÉz1b	BbÉz1b	BB_ÉZ1B	Bb-Éz1b	Bb Éz1b	BB-ÉZ1B
+Bz	bz	bz	bz	Bz	BZ	Bz	Bz	BZ
+Bz1 a1	bz1_a1	bz1-a1	bz1A1	Bz1A1	BZ1_A1	Bz1-A1	Bz1 A1	BZ1-A1
+BzB	bz_b	bz-b	bzB	BzB	BZ_B	Bz-B	Bz B	BZ-B
+BzÉé1b	bz_éé1b	bz-éé1b	bzÉé1b	BzÉé1b	BZ_ÉÉ1B	Bz-Éé1b	Bz Éé1b	BZ-ÉÉ1B
+BÉABb_	béa_bb	béa-bb	béaBb	BéaBb	BÉA_BB	Béa-Bb	Béa Bb	BÉA-BB
+BÉAé	bé_aé	bé-aé	béAé	BéAé	BÉ_AÉ	Bé-Aé	Bé Aé	BÉ-AÉ
+BÉBBéé --	béb_béé	béb-béé	bébBéé	BébBéé	BÉB_BÉÉ	Béb-Béé	Béb Béé	BÉB-BÉÉ
+BÉ_1	bé_1	bé-1	bé1	Bé1	BÉ_1	Bé-1	Bé 1	BÉ-1
+BÉ_B -z	bé_b_z	bé-b-z	béBZ	BéBZ	BÉ_B_Z	Bé-B-Z	Bé B Z	BÉ-B-Z
+BÉ_zBAa	bé_z_b_aa	bé-z-b-aa	béZBAa	BéZBAa	BÉ_Z_B_AA	Bé-Z-B-Aa	Bé Z B Aa	BÉ-Z-B-AA
+BÉaaAézBB	b_éaa_aéz_bb	b-éaa-aéz-bb	bÉaaAézBb	BÉaaAézBb	B_ÉAA_AÉZ_BB	B-Éaa-Aéz-Bb	B Éaa Aéz Bb	B-ÉAA-AÉZ-BB
+BÉb_	b_éb	b-éb	bÉb	BÉb	B_ÉB	B-Éb	B Éb	B-ÉB
+BÉbéBbbz	b_ébé_bbbz	b-ébé-bbbz	bÉbéBbbz	BÉbéBbbz	B_ÉBÉ_BBBZ	B-Ébé-Bbbz	B Ébé Bbbz	B-ÉBÉ-BBBZ
+BÉéb-	b_ééb	b-ééb	bÉéb	BÉéb	B_ÉÉB	B-Ééb	B Ééb	B-ÉÉB
+Béazaéabb	béazaéabb	béazaéabb	béazaéabb	Béazaéabb	BÉAZAÉABB	Béazaéabb	Béazaéabb	BÉAZAÉABB
+CAFÉ-HTTP-B	café_http_b	café-http-b	caféHttpB	CaféHttpB	CAFÉ_HTTP_B	Café-Http-B	Café Http B	CAFÉ-HTTP-B
+CAFÉ.STATUS.Invoice.XML.id	café_status_invoice_xml_id	café-status-invoice-xml-id	caféStatusInvoiceXmlId	CaféStatusInvoiceXmlId	CAFÉ_STATUS_INVOICE_XML_ID	Café-Status-Invoice-Xml-Id	Café Status Invoice Xml Id	CAFÉ-STATUS-INVOICE-XML-ID
+CAFÉHTTPId	caféhttp_id	caféhttp-id	caféhttpId	CaféhttpId	CAFÉHTTP_ID	Caféhttp-Id	Caféhttp Id	CAFÉHTTP-ID
+CAFÉURL	caféurl	caféurl	caféurl	Caféurl	CAFÉURL	Caféurl	Caféurl	CAFÉURL
+CAFÉ_HTML5_V2_STATUS	café_html5_v2_status	café-html5-v2-status	caféHtml5V2Status	CaféHtml5V2Status	CAFÉ_HTML5_V2_STATUS	Café-Html5-V2-Status	Café Html5 V2 Status	CAFÉ-HTML5-V2-STATUS
+CAFÉ_HTTP_42	café_http_42	café-http-42	caféHttp42	CaféHttp42	CAFÉ_HTTP_42	Café-Http-42	Café Http 42	CAFÉ-HTTP-42
+CAFÉ_STATUS_XML_QUEBEC_Y	café_status_xml_quebec_y	café-status-xml-quebec-y	caféStatusXmlQuebecY	CaféStatusXmlQuebecY	CAFÉ_STATUS_XML_QUEBEC_Y	Café-Status-Xml-Quebec-Y	Café Status Xml Quebec Y	CAFÉ-STATUS-XML-QUEBEC-Y
+CAFÉ_V2_USER_XML	café_v2_user_xml	café-v2-user-xml	caféV2UserXml	CaféV2UserXml	CAFÉ_V2_USER_XML	Café-V2-User-Xml	Café V2 User Xml	CAFÉ-V2-USER-XML
+CUSTOMER	customer	customer	customer	Customer	CUSTOMER	Customer	Customer	CUSTOMER
+CUSTOMER - 7 - invoice - X	customer_7_invoice_x	customer-7-invoice-x	customer7InvoiceX	Customer7InvoiceX	CUSTOMER_7_INVOICE_X	Customer-7-Invoice-X	Customer 7 Invoice X	CUSTOMER-7-INVOICE-X
+CUSTOMERHtml5AddressMontréal7	customer_html5_address_montréal7	customer-html5-address-montréal7	customerHtml5AddressMontréal7	CustomerHtml5AddressMontréal7	CUSTOMER_HTML5_ADDRESS_MONTRÉAL7	Customer-Html5-Address-Montréal7	Customer Html5 Address Montréal7	CUSTOMER-HTML5-ADDRESS-MONTRÉAL7
+CUSTOMERINVOICEV2	customerinvoicev2	customerinvoicev2	customerinvoicev2	Customerinvoicev2	CUSTOMERINVOICEV2	Customerinvoicev2	Customerinvoicev2	CUSTOMERINVOICEV2
+CUSTOMERREQUESTREQUEST	customerrequestrequest	customerrequestrequest	customerrequestrequest	Customerrequestrequest	CUSTOMERREQUESTREQUEST	Customerrequestrequest	Customerrequestrequest	CUSTOMERREQUESTREQUEST
+CUSTOMER__Quebec	customer_quebec	customer-quebec	customerQuebec	CustomerQuebec	CUSTOMER_QUEBEC	Customer-Quebec	Customer Quebec	CUSTOMER-QUEBEC
+CUSTOMER_ÉTÉ_B	customer_été_b	customer-été-b	customerÉtéB	CustomerÉtéB	CUSTOMER_ÉTÉ_B	Customer-Été-B	Customer Été B	CUSTOMER-ÉTÉ-B
+Café.shipping.json	café_shipping_json	café-shipping-json	caféShippingJson	CaféShippingJson	CAFÉ_SHIPPING_JSON	Café-Shipping-Json	Café Shipping Json	CAFÉ-SHIPPING-JSON
+CaféAddress42V2Api	café_address42_v2_api	café-address42-v2-api	caféAddress42V2Api	CaféAddress42V2Api	CAFÉ_ADDRESS42_V2_API	Café-Address42-V2-Api	Café Address42 V2 Api	CAFÉ-ADDRESS42-V2-API
+CaféBApiXId	café_b_api_x_id	café-b-api-x-id	caféBApiXId	CaféBApiXId	CAFÉ_B_API_X_ID	Café-B-Api-X-Id	Café B Api X Id	CAFÉ-B-API-X-ID
+CaféHttpUser	café_http_user	café-http-user	caféHttpUser	CaféHttpUser	CAFÉ_HTTP_USER	Café-Http-User	Café Http User	CAFÉ-HTTP-USER
+CaféQUEBECJsonOrderCafé	café_quebec_json_order_café	café-quebec-json-order-café	caféQuebecJsonOrderCafé	CaféQuebecJsonOrderCafé	CAFÉ_QUEBEC_JSON_ORDER_CAFÉ	Café-Quebec-Json-Order-Café	Café Quebec Json Order Café	CAFÉ-QUEBEC-JSON-ORDER-CAFÉ
+CaféRATEACustomer	café_ratea_customer	café-ratea-customer	caféRateaCustomer	CaféRateaCustomer	CAFÉ_RATEA_CUSTOMER	Café-Ratea-Customer	Café Ratea Customer	CAFÉ-RATEA-CUSTOMER
+CaféRequestB	café_request_b	café-request-b	caféRequestB	CaféRequestB	CAFÉ_REQUEST_B	Café-Request-B	Café Request B	CAFÉ-REQUEST-B
+CaféRequestCustomerB	café_request_customer_b	café-request-customer-b	caféRequestCustomerB	CaféRequestCustomerB	CAFÉ_REQUEST_CUSTOMER_B	Café-Request-Customer-B	Café Request Customer B	CAFÉ-REQUEST-CUSTOMER-B
+Café_Request_MONTRÉAL	café_request_montréal	café-request-montréal	caféRequestMontréal	CaféRequestMontréal	CAFÉ_REQUEST_MONTRÉAL	Café-Request-Montréal	Café Request Montréal	CAFÉ-REQUEST-MONTRÉAL
+Customer.API	customer_api	customer-api	customerApi	CustomerApi	CUSTOMER_API	Customer-Api	Customer Api	CUSTOMER-API
+CustomerAddress	customer_address	customer-address	customerAddress	CustomerAddress	CUSTOMER_ADDRESS	Customer-Address	Customer Address	CUSTOMER-ADDRESS
+CustomerCustomerQuebec	customer_customer_quebec	customer-customer-quebec	customerCustomerQuebec	CustomerCustomerQuebec	CUSTOMER_CUSTOMER_QUEBEC	Customer-Customer-Quebec	Customer Customer Quebec	CUSTOMER-CUSTOMER-QUEBEC
+CustomerInvoiceÉté7	customer_invoice_été7	customer-invoice-été7	customerInvoiceÉté7	CustomerInvoiceÉté7	CUSTOMER_INVOICE_ÉTÉ7	Customer-Invoice-Été7	Customer Invoice Été7	CUSTOMER-INVOICE-ÉTÉ7
+CustomerLine42	customer_line42	customer-line42	customerLine42	CustomerLine42	CUSTOMER_LINE42	Customer-Line42	Customer Line42	CUSTOMER-LINE42
+CustomerMontréalApiHtml5	customer_montréal_api_html5	customer-montréal-api-html5	customerMontréalApiHtml5	CustomerMontréalApiHtml5	CUSTOMER_MONTRÉAL_API_HTML5	Customer-Montréal-Api-Html5	Customer Montréal Api Html5	CUSTOMER-MONTRÉAL-API-HTML5
+CustomerQuebecIdA	customer_quebec_id_a	customer-quebec-id-a	customerQuebecIdA	CustomerQuebecIdA	CUSTOMER_QUEBEC_ID_A	Customer-Quebec-Id-A	Customer Quebec Id A	CUSTOMER-QUEBEC-ID-A
+CustomerQuebecXmlV2Line	customer_quebec_xml_v2_line	customer-quebec-xml-v2-line	customerQuebecXmlV2Line	CustomerQuebecXmlV2Line	CUSTOMER_QUEBEC_XML_V2_LINE	Customer-Quebec-Xml-V2-Line	Customer Quebec Xml V2 Line	CUSTOMER-QUEBEC-XML-V2-LINE
+CustomerRate	customer_rate	customer-rate	customerRate	CustomerRate	CUSTOMER_RATE	Customer-Rate	Customer Rate	CUSTOMER-RATE
+CustomerRequest	customer_request	customer-request	customerRequest	CustomerRequest	CUSTOMER_REQUEST	Customer-Request	Customer Request	CUSTOMER-REQUEST
+CustomerUSER42Name	customer_user42_name	customer-user42-name	customerUser42Name	CustomerUser42Name	CUSTOMER_USER42_NAME	Customer-User42-Name	Customer User42 Name	CUSTOMER-USER42-NAME
+CustomerUser	customer_user	customer-user	customerUser	CustomerUser	CUSTOMER_USER	Customer-User	Customer User	CUSTOMER-USER
+CustomerV2	customer_v2	customer-v2	customerV2	CustomerV2	CUSTOMER_V2	Customer-V2	Customer V2	CUSTOMER-V2
+Customer_address_Invoice_café_HTTP	customer_address_invoice_café_http	customer-address-invoice-café-http	customerAddressInvoiceCaféHttp	CustomerAddressInvoiceCaféHttp	CUSTOMER_ADDRESS_INVOICE_CAFÉ_HTTP	Customer-Address-Invoice-Café-Http	Customer Address Invoice Café Http	CUSTOMER-ADDRESS-INVOICE-CAFÉ-HTTP
+HTML5	html5	html5	html5	Html5	HTML5	Html5	Html5	HTML5
+HTML5.address.été.b.url	html5_address_été_b_url	html5-address-été-b-url	html5AddressÉtéBUrl	Html5AddressÉtéBUrl	HTML5_ADDRESS_ÉTÉ_B_URL	Html5-Address-Été-B-Url	Html5 Address Été B Url	HTML5-ADDRESS-ÉTÉ-B-URL
+HTML5_ADDRESS	html5_address	html5-address	html5Address	Html5Address	HTML5_ADDRESS	Html5-Address	Html5 Address	HTML5-ADDRESS
+HTML5_INVOICE_42	html5_invoice_42	html5-invoice-42	html5Invoice42	Html5Invoice42	HTML5_INVOICE_42	Html5-Invoice-42	Html5 Invoice 42	HTML5-INVOICE-42
+HTML5_MONTRÉAL_JSON_ÉTÉ	html5_montréal_json_été	html5-montréal-json-été	html5MontréalJsonÉté	Html5MontréalJsonÉté	HTML5_MONTRÉAL_JSON_ÉTÉ	Html5-Montréal-Json-Été	Html5 Montréal Json Été	HTML5-MONTRÉAL-JSON-ÉTÉ
+HTML5_SHIPPING_CUSTOMER	html5_shipping_customer	html5-shipping-customer	html5ShippingCustomer	Html5ShippingCustomer	HTML5_SHIPPING_CUSTOMER	Html5-Shipping-Customer	Html5 Shipping Customer	HTML5-SHIPPING-CUSTOMER
+HTML5_V2_42_A	html5_v2_42_a	html5-v2-42-a	html5V242A	Html5V242A	HTML5_V2_42_A	Html5-V2-42-A	Html5 V2 42 A	HTML5-V2-42-A
+HTTP-Url-status-user	http_url_status_user	http-url-status-user	httpUrlStatusUser	HttpUrlStatusUser	HTTP_URL_STATUS_USER	Http-Url-Status-User	Http Url Status User	HTTP-URL-STATUS-USER
+HTTPACAFÉX	httpacaféx	httpacaféx	httpacaféx	Httpacaféx	HTTPACAFÉX	Httpacaféx	Httpacaféx	HTTPACAFÉX
+HTTP_42_INVOICE_QUEBEC_X	http_42_invoice_quebec_x	http-42-invoice-quebec-x	http42InvoiceQuebecX	Http42InvoiceQuebecX	HTTP_42_INVOICE_QUEBEC_X	Http-42-Invoice-Quebec-X	Http 42 Invoice Quebec X	HTTP-42-INVOICE-QUEBEC-X
+HTTP_42_V2	http_42_v2	http-42-v2	http42V2	Http42V2	HTTP_42_V2	Http-42-V2	Http 42 V2	HTTP-42-V2
+HTTP_7_CAFÉ	http_7_café	http-7-café	http7Café	Http7Café	HTTP_7_CAFÉ	Http-7-Café	Http 7 Café	HTTP-7-CAFÉ
+HTTP_ADDRESS_REQUEST_B	http_address_request_b	http-address-request-b	httpAddressRequestB	HttpAddressRequestB	HTTP_ADDRESS_REQUEST_B	Http-Address-Request-B	Http Address Request B	HTTP-ADDRESS-REQUEST-B
+HTTP_ID_JSON	http_id_json	http-id-json	httpIdJson	HttpIdJson	HTTP_ID_JSON	Http-Id-Json	Http Id Json	HTTP-ID-JSON
+HTTP_SHIPPING	http_shipping	http-shipping	httpShipping	HttpShipping	HTTP_SHIPPING	Http-Shipping	Http Shipping	HTTP-SHIPPING
+HTTP_USER	http_user	http-user	httpUser	HttpUser	HTTP_USER	Http-User	Http User	HTTP-USER
+HTTP__x	http_x	http-x	httpX	HttpX	HTTP_X	Http-X	Http X	HTTP-X
+HTTPÉTÉAPIV2SHIPPING	httpétéapiv2shipping	httpétéapiv2shipping	httpétéapiv2shipping	Httpétéapiv2shipping	HTTPÉTÉAPIV2SHIPPING	Httpétéapiv2shipping	Httpétéapiv2shipping	HTTPÉTÉAPIV2SHIPPING
+Html5	html5	html5	html5	Html5	HTML5	Html5	Html5	HTML5
+Html5CaféXml7Café	html5_café_xml7_café	html5-café-xml7-café	html5CaféXml7Café	Html5CaféXml7Café	HTML5_CAFÉ_XML7_CAFÉ	Html5-Café-Xml7-Café	Html5 Café Xml7 Café	HTML5-CAFÉ-XML7-CAFÉ
+Html5Html57ShippingId	html5_html57_shipping_id	html5-html57-shipping-id	html5Html57ShippingId	Html5Html57ShippingId	HTML5_HTML57_SHIPPING_ID	Html5-Html57-Shipping-Id	Html5 Html57 Shipping Id	HTML5-HTML57-SHIPPING-ID
+Html5Html5B	html5_html5_b	html5-html5-b	html5Html5B	Html5Html5B	HTML5_HTML5_B	Html5-Html5-B	Html5 Html5 B	HTML5-HTML5-B
+Html5OrderRate	html5_order_rate	html5-order-rate	html5OrderRate	Html5OrderRate	HTML5_ORDER_RATE	Html5-Order-Rate	Html5 Order Rate	HTML5-ORDER-RATE
+Html5ÉTÉJsonURL	html5_été_json_url	html5-été-json-url	html5ÉtéJsonUrl	Html5ÉtéJsonUrl	HTML5_ÉTÉ_JSON_URL	Html5-Été-Json-Url	Html5 Été Json Url	HTML5-ÉTÉ-JSON-URL
+Http-ORDER-address-7	http_order_address_7	http-order-address-7	httpOrderAddress7	HttpOrderAddress7	HTTP_ORDER_ADDRESS_7	Http-Order-Address-7	Http Order Address 7	HTTP-ORDER-ADDRESS-7
+HttpApiQuebecName	http_api_quebec_name	http-api-quebec-name	httpApiQuebecName	HttpApiQuebecName	HTTP_API_QUEBEC_NAME	Http-Api-Quebec-Name	Http Api Quebec Name	HTTP-API-QUEBEC-NAME
+HttpHtml5ShippingÉté	http_html5_shipping_été	http-html5-shipping-été	httpHtml5ShippingÉté	HttpHtml5ShippingÉté	HTTP_HTML5_SHIPPING_ÉTÉ	Http-Html5-Shipping-Été	Http Html5 Shipping Été	HTTP-HTML5-SHIPPING-ÉTÉ
+HttpInvoiceCustomerShipping	http_invoice_customer_shipping	http-invoice-customer-shipping	httpInvoiceCustomerShipping	HttpInvoiceCustomerShipping	HTTP_INVOICE_CUSTOMER_SHIPPING	Http-Invoice-Customer-Shipping	Http Invoice Customer Shipping	HTTP-INVOICE-CUSTOMER-SHIPPING
+HttpLine	http_line	http-line	httpLine	HttpLine	HTTP_LINE	Http-Line	Http Line	HTTP-LINE
+HttpOrder	http_order	http-order	httpOrder	HttpOrder	HTTP_ORDER	Http-Order	Http Order	HTTP-ORDER
+HttpOrderCaféNameApi	http_order_café_name_api	http-order-café-name-api	httpOrderCaféNameApi	HttpOrderCaféNameApi	HTTP_ORDER_CAFÉ_NAME_API	Http-Order-Café-Name-Api	Http Order Café Name Api	HTTP-ORDER-CAFÉ-NAME-API
+HttpQuebecRateCustomer	http_quebec_rate_customer	http-quebec-rate-customer	httpQuebecRateCustomer	HttpQuebecRateCustomer	HTTP_QUEBEC_RATE_CUSTOMER	Http-Quebec-Rate-Customer	Http Quebec Rate Customer	HTTP-QUEBEC-RATE-CUSTOMER
+HttpSTATUSRequestURL	http_status_request_url	http-status-request-url	httpStatusRequestUrl	HttpStatusRequestUrl	HTTP_STATUS_REQUEST_URL	Http-Status-Request-Url	Http Status Request Url	HTTP-STATUS-REQUEST-URL
+HttpYName	http_y_name	http-y-name	httpYName	HttpYName	HTTP_Y_NAME	Http-Y-Name	Http Y Name	HTTP-Y-NAME
+ID	id	id	id	Id	ID	Id	Id	ID
+IDUser	id_user	id-user	idUser	IdUser	ID_USER	Id-User	Id User	ID-USER
+ID_API	id_api	id-api	idApi	IdApi	ID_API	Id-Api	Id Api	ID-API
+ID_LINE_MONTRÉAL_USER_B	id_line_montréal_user_b	id-line-montréal-user-b	idLineMontréalUserB	IdLineMontréalUserB	ID_LINE_MONTRÉAL_USER_B	Id-Line-Montréal-User-B	Id Line Montréal User B	ID-LINE-MONTRÉAL-USER-B
+ID_USER_HTML5_CAFÉ	id_user_html5_café	id-user-html5-café	idUserHtml5Café	IdUserHtml5Café	ID_USER_HTML5_CAFÉ	Id-User-Html5-Café	Id User Html5 Café	ID-USER-HTML5-CAFÉ
+ID__json__B__html5	id_json_b_html5	id-json-b-html5	idJsonBHtml5	IdJsonBHtml5	ID_JSON_B_HTML5	Id-Json-B-Html5	Id Json B Html5	ID-JSON-B-HTML5
+INVOICE	invoice	invoice	invoice	Invoice	INVOICE	Invoice	Invoice	INVOICE
+INVOICERATE7Rate	invoicerate7_rate	invoicerate7-rate	invoicerate7Rate	Invoicerate7Rate	INVOICERATE7_RATE	Invoicerate7-Rate	Invoicerate7 Rate	INVOICERATE7-RATE
+INVOICEUSER	invoiceuser	invoiceuser	invoiceuser	Invoiceuser	INVOICEUSER	Invoiceuser	Invoiceuser	INVOICEUSER
+INVOICEXHTML5	invoicexhtml5	invoicexhtml5	invoicexhtml5	Invoicexhtml5	INVOICEXHTML5	Invoicexhtml5	Invoicexhtml5	INVOICEXHTML5
+INVOICE_7_LINE_A	invoice_7_line_a	invoice-7-line-a	invoice7LineA	Invoice7LineA	INVOICE_7_LINE_A	Invoice-7-Line-A	Invoice 7 Line A	INVOICE-7-LINE-A
+INVOICE_HTML5_API	invoice_html5_api	invoice-html5-api	invoiceHtml5Api	InvoiceHtml5Api	INVOICE_HTML5_API	Invoice-Html5-Api	Invoice Html5 Api	INVOICE-HTML5-API
+INVOICE_RATE_JSON_JSON	invoice_rate_json_json	invoice-rate-json-json	invoiceRateJsonJson	InvoiceRateJsonJson	INVOICE_RATE_JSON_JSON	Invoice-Rate-Json-Json	Invoice Rate Json Json	INVOICE-RATE-JSON-JSON
+INVOICE_RATE_URL_URL_INVOICE	invoice_rate_url_url_invoice	invoice-rate-url-url-invoice	invoiceRateUrlUrlInvoice	InvoiceRateUrlUrlInvoice	INVOICE_RATE_URL_URL_INVOICE	Invoice-Rate-Url-Url-Invoice	Invoice Rate Url Url Invoice	INVOICE-RATE-URL-URL-INVOICE
+INVOICE_X_HTTP_STATUS_QUEBEC	invoice_x_http_status_quebec	invoice-x-http-status-quebec	invoiceXHttpStatusQuebec	InvoiceXHttpStatusQuebec	INVOICE_X_HTTP_STATUS_QUEBEC	Invoice-X-Http-Status-Quebec	Invoice X Http Status Quebec	INVOICE-X-HTTP-STATUS-QUEBEC
+INVOICE_Y_B	invoice_y_b	invoice-y-b	invoiceYB	InvoiceYB	INVOICE_Y_B	Invoice-Y-B	Invoice Y B	INVOICE-Y-B
+INVOICE__v2__X__Quebec__id	invoice_v2_x_quebec_id	invoice-v2-x-quebec-id	invoiceV2XQuebecId	InvoiceV2XQuebecId	INVOICE_V2_X_QUEBEC_ID	Invoice-V2-X-Quebec-Id	Invoice V2 X Quebec Id	INVOICE-V2-X-QUEBEC-ID
+Id	id	id	id	Id	ID	Id	Id	ID
+Id42	id42	id42	id42	Id42	ID42	Id42	Id42	ID42
+IdAddress	id_address	id-address	idAddress	IdAddress	ID_ADDRESS	Id-Address	Id Address	ID-ADDRESS
+IdAddressLineCustomerLine	id_address_line_customer_line	id-address-line-customer-line	idAddressLineCustomerLine	IdAddressLineCustomerLine	ID_ADDRESS_LINE_CUSTOMER_LINE	Id-Address-Line-Customer-Line	Id Address Line Customer Line	ID-ADDRESS-LINE-CUSTOMER-LINE
+IdHTML5USERAddress	id_html5user_address	id-html5user-address	idHtml5userAddress	IdHtml5userAddress	ID_HTML5USER_ADDRESS	Id-Html5user-Address	Id Html5user Address	ID-HTML5USER-ADDRESS
+IdInvoiceCustomer	id_invoice_customer	id-invoice-customer	idInvoiceCustomer	IdInvoiceCustomer	ID_INVOICE_CUSTOMER	Id-Invoice-Customer	Id Invoice Customer	ID-INVOICE-CUSTOMER
+IdNAME	id_name	id-name	idName	IdName	ID_NAME	Id-Name	Id Name	ID-NAME
+IdQuebecMontréal	id_quebec_montréal	id-quebec-montréal	idQuebecMontréal	IdQuebecMontréal	ID_QUEBEC_MONTRÉAL	Id-Quebec-Montréal	Id Quebec Montréal	ID-QUEBEC-MONTRÉAL
+IdX	id_x	id-x	idX	IdX	ID_X	Id-X	Id X	ID-X
+InvoiceHtml5MontréalStatusStatus	invoice_html5_montréal_status_status	invoice-html5-montréal-status-status	invoiceHtml5MontréalStatusStatus	InvoiceHtml5MontréalStatusStatus	INVOICE_HTML5_MONTRÉAL_STATUS_STATUS	Invoice-Html5-Montréal-Status-Status	Invoice Html5 Montréal Status Status	INVOICE-HTML5-MONTRÉAL-STATUS-STATUS
+InvoiceHttpCafé	invoice_http_café	invoice-http-café	invoiceHttpCafé	InvoiceHttpCafé	INVOICE_HTTP_CAFÉ	Invoice-Http-Café	Invoice Http Café	INVOICE-HTTP-CAFÉ
+InvoiceInvoice	invoice_invoice	invoice-invoice	invoiceInvoice	InvoiceInvoice	INVOICE_INVOICE	Invoice-Invoice	Invoice Invoice	INVOICE-INVOICE
+InvoiceLINEÉté	invoice_line_été	invoice-line-été	invoiceLineÉté	InvoiceLineÉté	INVOICE_LINE_ÉTÉ	Invoice-Line-Été	Invoice Line Été	INVOICE-LINE-ÉTÉ
+InvoiceMONTRÉALA	invoice_montréala	invoice-montréala	invoiceMontréala	InvoiceMontréala	INVOICE_MONTRÉALA	Invoice-Montréala	Invoice Montréala	INVOICE-MONTRÉALA
+InvoiceORDER	invoice_order	invoice-order	invoiceOrder	InvoiceOrder	INVOICE_ORDER	Invoice-Order	Invoice Order	INVOICE-ORDER
+InvoiceQuebecUrlV2	invoice_quebec_url_v2	invoice-quebec-url-v2	invoiceQuebecUrlV2	InvoiceQuebecUrlV2	INVOICE_QUEBEC_URL_V2	Invoice-Quebec-Url-V2	Invoice Quebec Url V2	INVOICE-QUEBEC-URL-V2
+InvoiceRequestRateXV2	invoice_request_rate_xv2	invoice-request-rate-xv2	invoiceRequestRateXv2	InvoiceRequestRateXv2	INVOICE_REQUEST_RATE_XV2	Invoice-Request-Rate-Xv2	Invoice Request Rate Xv2	INVOICE-REQUEST-RATE-XV2
+InvoiceRequestRequestHtml5	invoice_request_request_html5	invoice-request-request-html5	invoiceRequestRequestHtml5	InvoiceRequestRequestHtml5	INVOICE_REQUEST_REQUEST_HTML5	Invoice-Request-Request-Html5	Invoice Request Request Html5	INVOICE-REQUEST-REQUEST-HTML5
+InvoiceShippingLineQuebec	invoice_shipping_line_quebec	invoice-shipping-line-quebec	invoiceShippingLineQuebec	InvoiceShippingLineQuebec	INVOICE_SHIPPING_LINE_QUEBEC	Invoice-Shipping-Line-Quebec	Invoice Shipping Line Quebec	INVOICE-SHIPPING-LINE-QUEBEC
+JSON	json	json	json	Json	JSON	Json	Json	JSON
+JSON Café	json_café	json-café	jsonCafé	JsonCafé	JSON_CAFÉ	Json-Café	Json Café	JSON-CAFÉ
+JSON-invoice-API	json_invoice_api	json-invoice-api	jsonInvoiceApi	JsonInvoiceApi	JSON_INVOICE_API	Json-Invoice-Api	Json Invoice Api	JSON-INVOICE-API
+JSON_V2_USER_7	json_v2_user_7	json-v2-user-7	jsonV2User7	JsonV2User7	JSON_V2_USER_7	Json-V2-User-7	Json V2 User 7	JSON-V2-USER-7
+JSON_ÉTÉ_LINE_B	json_été_line_b	json-été-line-b	jsonÉtéLineB	JsonÉtéLineB	JSON_ÉTÉ_LINE_B	Json-Été-Line-B	Json Été Line B	JSON-ÉTÉ-LINE-B
+Json	json	json	json	Json	JSON	Json	Json	JSON
+Json7InvoiceCustomerRate	json7_invoice_customer_rate	json7-invoice-customer-rate	json7InvoiceCustomerRate	Json7InvoiceCustomerRate	JSON7_INVOICE_CUSTOMER_RATE	Json7-Invoice-Customer-Rate	Json7 Invoice Customer Rate	JSON7-INVOICE-CUSTOMER-RATE
+JsonAShipping	json_a_shipping	json-a-shipping	jsonAShipping	JsonAShipping	JSON_A_SHIPPING	Json-A-Shipping	Json A Shipping	JSON-A-SHIPPING
+JsonAXApi	json_ax_api	json-ax-api	jsonAxApi	JsonAxApi	JSON_AX_API	Json-Ax-Api	Json Ax Api	JSON-AX-API
+JsonAddressQUEBECHttp	json_address_quebec_http	json-address-quebec-http	jsonAddressQuebecHttp	JsonAddressQuebecHttp	JSON_ADDRESS_QUEBEC_HTTP	Json-Address-Quebec-Http	Json Address Quebec Http	JSON-ADDRESS-QUEBEC-HTTP
+JsonAddressY	json_address_y	json-address-y	jsonAddressY	JsonAddressY	JSON_ADDRESS_Y	Json-Address-Y	Json Address Y	JSON-ADDRESS-Y
+JsonAÉtéUrl7	json_a_été_url7	json-a-été-url7	jsonAÉtéUrl7	JsonAÉtéUrl7	JSON_A_ÉTÉ_URL7	Json-A-Été-Url7	Json A Été Url7	JSON-A-ÉTÉ-URL7
+JsonCAFÉ7	json_café7	json-café7	jsonCafé7	JsonCafé7	JSON_CAFÉ7	Json-Café7	Json Café7	JSON-CAFÉ7
+JsonLine	json_line	json-line	jsonLine	JsonLine	JSON_LINE	Json-Line	Json Line	JSON-LINE
+JsonMontréalStatusRequest	json_montréal_status_request	json-montréal-status-request	jsonMontréalStatusRequest	JsonMontréalStatusRequest	JSON_MONTRÉAL_STATUS_REQUEST	Json-Montréal-Status-Request	Json Montréal Status Request	JSON-MONTRÉAL-STATUS-REQUEST
+JsonRequestHttpUSER	json_request_http_user	json-request-http-user	jsonRequestHttpUser	JsonRequestHttpUser	JSON_REQUEST_HTTP_USER	Json-Request-Http-User	Json Request Http User	JSON-REQUEST-HTTP-USER
+JsonSTATUSB	json_statusb	json-statusb	jsonStatusb	JsonStatusb	JSON_STATUSB	Json-Statusb	Json Statusb	JSON-STATUSB
+JsonUSERInvoiceID	json_user_invoice_id	json-user-invoice-id	jsonUserInvoiceId	JsonUserInvoiceId	JSON_USER_INVOICE_ID	Json-User-Invoice-Id	Json User Invoice Id	JSON-USER-INVOICE-ID
+JsonXInvoice	json_x_invoice	json-x-invoice	jsonXInvoice	JsonXInvoice	JSON_X_INVOICE	Json-X-Invoice	Json X Invoice	JSON-X-INVOICE
+JsonXmlSTATUS	json_xml_status	json-xml-status	jsonXmlStatus	JsonXmlStatus	JSON_XML_STATUS	Json-Xml-Status	Json Xml Status	JSON-XML-STATUS
+JsonY	json_y	json-y	jsonY	JsonY	JSON_Y	Json-Y	Json Y	JSON-Y
+Json_QUEBEC_INVOICE_CAFÉ_Json	json_quebec_invoice_café_json	json-quebec-invoice-café-json	jsonQuebecInvoiceCaféJson	JsonQuebecInvoiceCaféJson	JSON_QUEBEC_INVOICE_CAFÉ_JSON	Json-Quebec-Invoice-Café-Json	Json Quebec Invoice Café Json	JSON-QUEBEC-INVOICE-CAFÉ-JSON
+Json__json__id	json_json_id	json-json-id	jsonJsonId	JsonJsonId	JSON_JSON_ID	Json-Json-Id	Json Json Id	JSON-JSON-ID
+LINE	line	line	line	Line	LINE	Line	Line	LINE
+LINE.NAME.QUEBEC.Status.x	line_name_quebec_status_x	line-name-quebec-status-x	lineNameQuebecStatusX	LineNameQuebecStatusX	LINE_NAME_QUEBEC_STATUS_X	Line-Name-Quebec-Status-X	Line Name Quebec Status X	LINE-NAME-QUEBEC-STATUS-X
+LINE.Y.NAME.Name.ÉTÉ	line_y_name_name_été	line-y-name-name-été	lineYNameNameÉté	LineYNameNameÉté	LINE_Y_NAME_NAME_ÉTÉ	Line-Y-Name-Name-Été	Line Y Name Name Été	LINE-Y-NAME-NAME-ÉTÉ
+LINESHIPPINGX	lineshippingx	lineshippingx	lineshippingx	Lineshippingx	LINESHIPPINGX	Lineshippingx	Lineshippingx	LINESHIPPINGX
+LINE_ADDRESS_XML	line_address_xml	line-address-xml	lineAddressXml	LineAddressXml	LINE_ADDRESS_XML	Line-Address-Xml	Line Address Xml	LINE-ADDRESS-XML
+LINE_ÉTÉ	line_été	line-été	lineÉté	LineÉté	LINE_ÉTÉ	Line-Été	Line Été	LINE-ÉTÉ
+Line a Café	line_a_café	line-a-café	lineACafé	LineACafé	LINE_A_CAFÉ	Line-A-Café	Line A Café	LINE-A-CAFÉ
+Line7Order	line7_order	line7-order	line7Order	Line7Order	LINE7_ORDER	Line7-Order	Line7 Order	LINE7-ORDER
+LineHtml5X	line_html5_x	line-html5-x	lineHtml5X	LineHtml5X	LINE_HTML5_X	Line-Html5-X	Line Html5 X	LINE-HTML5-X
+LineInvoice7	line_invoice7	line-invoice7	lineInvoice7	LineInvoice7	LINE_INVOICE7	Line-Invoice7	Line Invoice7	LINE-INVOICE7
+LineRATE	line_rate	line-rate	lineRate	LineRate	LINE_RATE	Line-Rate	Line Rate	LINE-RATE
+LineV2Xml	line_v2_xml	line-v2-xml	lineV2Xml	LineV2Xml	LINE_V2_XML	Line-V2-Xml	Line V2 Xml	LINE-V2-XML
+Line__Id__USER	line_id_user	line-id-user	lineIdUser	LineIdUser	LINE_ID_USER	Line-Id-User	Line Id User	LINE-ID-USER
+LineÉtéHtml5XmlStatus	line_été_html5_xml_status	line-été-html5-xml-status	lineÉtéHtml5XmlStatus	LineÉtéHtml5XmlStatus	LINE_ÉTÉ_HTML5_XML_STATUS	Line-Été-Html5-Xml-Status	Line Été Html5 Xml Status	LINE-ÉTÉ-HTML5-XML-STATUS
+LineÉtéRateUserAddress	line_été_rate_user_address	line-été-rate-user-address	lineÉtéRateUserAddress	LineÉtéRateUserAddress	LINE_ÉTÉ_RATE_USER_ADDRESS	Line-Été-Rate-User-Address	Line Été Rate User Address	LINE-ÉTÉ-RATE-USER-ADDRESS
+MONTRÉAL	montréal	montréal	montréal	Montréal	MONTRÉAL	Montréal	Montréal	MONTRÉAL
+MONTRÉAL427YJSON	montréal427yjson	montréal427yjson	montréal427yjson	Montréal427yjson	MONTRÉAL427YJSON	Montréal427yjson	Montréal427yjson	MONTRÉAL427YJSON
+MONTRÉALApi	montréal_api	montréal-api	montréalApi	MontréalApi	MONTRÉAL_API	Montréal-Api	Montréal Api	MONTRÉAL-API
+MONTRÉALBB	montréalbb	montréalbb	montréalbb	Montréalbb	MONTRÉALBB	Montréalbb	Montréalbb	MONTRÉALBB
+MONTRÉALHtml5StatusB	montréal_html5_status_b	montréal-html5-status-b	montréalHtml5StatusB	MontréalHtml5StatusB	MONTRÉAL_HTML5_STATUS_B	Montréal-Html5-Status-B	Montréal Html5 Status B	MONTRÉAL-HTML5-STATUS-B
+MONTRÉAL_ADDRESS_RATE	montréal_address_rate	montréal-address-rate	montréalAddressRate	MontréalAddressRate	MONTRÉAL_ADDRESS_RATE	Montréal-Address-Rate	Montréal Address Rate	MONTRÉAL-ADDRESS-RATE
+MONTRÉAL_HTML5_RATE_JSON_ID	montréal_html5_rate_json_id	montréal-html5-rate-json-id	montréalHtml5RateJsonId	MontréalHtml5RateJsonId	MONTRÉAL_HTML5_RATE_JSON_ID	Montréal-Html5-Rate-Json-Id	Montréal Html5 Rate Json Id	MONTRÉAL-HTML5-RATE-JSON-ID
+MONTRÉAL_HTTP_RATE	montréal_http_rate	montréal-http-rate	montréalHttpRate	MontréalHttpRate	MONTRÉAL_HTTP_RATE	Montréal-Http-Rate	Montréal Http Rate	MONTRÉAL-HTTP-RATE
+MONTRÉAL_MONTRÉAL_RATE_HTTP_A	montréal_montréal_rate_http_a	montréal-montréal-rate-http-a	montréalMontréalRateHttpA	MontréalMontréalRateHttpA	MONTRÉAL_MONTRÉAL_RATE_HTTP_A	Montréal-Montréal-Rate-Http-A	Montréal Montréal Rate Http A	MONTRÉAL-MONTRÉAL-RATE-HTTP-A
+MONTRÉAL_QUEBEC_ID_NAME	montréal_quebec_id_name	montréal-quebec-id-name	montréalQuebecIdName	MontréalQuebecIdName	MONTRÉAL_QUEBEC_ID_NAME	Montréal-Quebec-Id-Name	Montréal Quebec Id Name	MONTRÉAL-QUEBEC-ID-NAME
+MontréalBRate7	montréal_b_rate7	montréal-b-rate7	montréalBRate7	MontréalBRate7	MONTRÉAL_B_RATE7	Montréal-B-Rate7	Montréal B Rate7	MONTRÉAL-B-RATE7
+MontréalJson	montréal_json	montréal-json	montréalJson	MontréalJson	MONTRÉAL_JSON	Montréal-Json	Montréal Json	MONTRÉAL-JSON
+MontréalOrderId	montréal_order_id	montréal-order-id	montréalOrderId	MontréalOrderId	MONTRÉAL_ORDER_ID	Montréal-Order-Id	Montréal Order Id	MONTRÉAL-ORDER-ID
+MontréalV2	montréal_v2	montréal-v2	montréalV2	MontréalV2	MONTRÉAL_V2	Montréal-V2	Montréal V2	MONTRÉAL-V2
+MontréalXRequest	montréal_x_request	montréal-x-request	montréalXRequest	MontréalXRequest	MONTRÉAL_X_REQUEST	Montréal-X-Request	Montréal X Request	MONTRÉAL-X-REQUEST
+MontréalXml	montréal_xml	montréal-xml	montréalXml	MontréalXml	MONTRÉAL_XML	Montréal-Xml	Montréal Xml	MONTRÉAL-XML
+MontréalYV2NAMECustomer	montréal_yv2name_customer	montréal-yv2name-customer	montréalYv2nameCustomer	MontréalYv2nameCustomer	MONTRÉAL_YV2NAME_CUSTOMER	Montréal-Yv2name-Customer	Montréal Yv2name Customer	MONTRÉAL-YV2NAME-CUSTOMER
+NAMEQuebecA	name_quebec_a	name-quebec-a	nameQuebecA	NameQuebecA	NAME_QUEBEC_A	Name-Quebec-A	Name Quebec A	NAME-QUEBEC-A
+NAME_A	name_a	name-a	nameA	NameA	NAME_A	Name-A	Name A	NAME-A
+NAME_CAFÉ	name_café	name-café	nameCafé	NameCafé	NAME_CAFÉ	Name-Café	Name Café	NAME-CAFÉ
+NAME_HTTP_ÉTÉ_HTTP	name_http_été_http	name-http-été-http	nameHttpÉtéHttp	NameHttpÉtéHttp	NAME_HTTP_ÉTÉ_HTTP	Name-Http-Été-Http	Name Http Été Http	NAME-HTTP-ÉTÉ-HTTP
+NAME_STATUS	name_status	name-status	nameStatus	NameStatus	NAME_STATUS	Name-Status	Name Status	NAME-STATUS
+NAME_Y_LINE	name_y_line	name-y-line	nameYLine	NameYLine	NAME_Y_LINE	Name-Y-Line	Name Y Line	NAME-Y-LINE
+NAME__V2__customer__Request	name_v2_customer_request	name-v2-customer-request	nameV2CustomerRequest	NameV2CustomerRequest	NAME_V2_CUSTOMER_REQUEST	Name-V2-Customer-Request	Name V2 Customer Request	NAME-V2-CUSTOMER-REQUEST
+NAMEÉtéCAFÉID	name_été_caféid	name-été-caféid	nameÉtéCaféid	NameÉtéCaféid	NAME_ÉTÉ_CAFÉID	Name-Été-Caféid	Name Été Caféid	NAME-ÉTÉ-CAFÉID
+Name USER request 7 Quebec	name_user_request_7_quebec	name-user-request-7-quebec	nameUserRequest7Quebec	NameUserRequest7Quebec	NAME_USER_REQUEST_7_QUEBEC	Name-User-Request-7-Quebec	Name User Request 7 Quebec	NAME-USER-REQUEST-7-QUEBEC
+NameAddressAddress	name_address_address	name-address-address	nameAddressAddress	NameAddressAddress	NAME_ADDRESS_ADDRESS	Name-Address-Address	Name Address Address	NAME-ADDRESS-ADDRESS
+NameAddressIdCafé	name_address_id_café	name-address-id-café	nameAddressIdCafé	NameAddressIdCafé	NAME_ADDRESS_ID_CAFÉ	Name-Address-Id-Café	Name Address Id Café	NAME-ADDRESS-ID-CAFÉ
+NameCaféB	name_café_b	name-café-b	nameCaféB	NameCaféB	NAME_CAFÉ_B	Name-Café-B	Name Café B	NAME-CAFÉ-B
+NameCustomer	name_customer	name-customer	nameCustomer	NameCustomer	NAME_CUSTOMER	Name-Customer	Name Customer	NAME-CUSTOMER
+NameHtml5UrlADDRESS	name_html5_url_address	name-html5-url-address	nameHtml5UrlAddress	NameHtml5UrlAddress	NAME_HTML5_URL_ADDRESS	Name-Html5-Url-Address	Name Html5 Url Address	NAME-HTML5-URL-ADDRESS
+NameIDX	name_idx	name-idx	nameIdx	NameIdx	NAME_IDX	Name-Idx	Name Idx	NAME-IDX
+NameInvoiceMONTRÉAL	name_invoice_montréal	name-invoice-montréal	nameInvoiceMontréal	NameInvoiceMontréal	NAME_INVOICE_MONTRÉAL	Name-Invoice-Montréal	Name Invoice Montréal	NAME-INVOICE-MONTRÉAL
+NameName42Shipping	name_name42_shipping	name-name42-shipping	nameName42Shipping	NameName42Shipping	NAME_NAME42_SHIPPING	Name-Name42-Shipping	Name Name42 Shipping	NAME-NAME42-SHIPPING
+Name_Line_http	name_line_http	name-line-http	nameLineHttp	NameLineHttp	NAME_LINE_HTTP	Name-Line-Http	Name Line Http	NAME-LINE-HTTP
+ORDER42	order42	order42	order42	Order42	ORDER42	Order42	Order42	ORDER42
+ORDERIDUserShipping	orderid_user_shipping	orderid-user-shipping	orderidUserShipping	OrderidUserShipping	ORDERID_USER_SHIPPING	Orderid-User-Shipping	Orderid User Shipping	ORDERID-USER-SHIPPING
+ORDER_7_42	order_7_42	order-7-42	order742	Order742	ORDER_7_42	Order-7-42	Order 7 42	ORDER-7-42
+ORDER_ADDRESS_ÉTÉ	order_address_été	order-address-été	orderAddressÉté	OrderAddressÉté	ORDER_ADDRESS_ÉTÉ	Order-Address-Été	Order Address Été	ORDER-ADDRESS-ÉTÉ
+ORDER_ID_XML	order_id_xml	order-id-xml	orderIdXml	OrderIdXml	ORDER_ID_XML	Order-Id-Xml	Order Id Xml	ORDER-ID-XML
+ORDER_USER	order_user	order-user	orderUser	OrderUser	ORDER_USER	Order-User	Order User	ORDER-USER
+ORDER_V2_X	order_v2_x	order-v2-x	orderV2X	OrderV2X	ORDER_V2_X	Order-V2-X	Order V2 X	ORDER-V2-X
+ORDER_XML_Y_X	order_xml_y_x	order-xml-y-x	orderXmlYX	OrderXmlYX	ORDER_XML_Y_X	Order-Xml-Y-X	Order Xml Y X	ORDER-XML-Y-X
+ORDER__CAFÉ	order_café	order-café	orderCafé	OrderCafé	ORDER_CAFÉ	Order-Café	Order Café	ORDER-CAFÉ
+ORDER_status_Id_LINE	order_status_id_line	order-status-id-line	orderStatusIdLine	OrderStatusIdLine	ORDER_STATUS_ID_LINE	Order-Status-Id-Line	Order Status Id Line	ORDER-STATUS-ID-LINE
+Order-B	order_b	order-b	orderB	OrderB	ORDER_B	Order-B	Order B	ORDER-B
+OrderCustomerBAddressCustomer	order_customer_b_address_customer	order-customer-b-address-customer	orderCustomerBAddressCustomer	OrderCustomerBAddressCustomer	ORDER_CUSTOMER_B_ADDRESS_CUSTOMER	Order-Customer-B-Address-Customer	Order Customer B Address Customer	ORDER-CUSTOMER-B-ADDRESS-CUSTOMER
+OrderJson	order_json	order-json	orderJson	OrderJson	ORDER_JSON	Order-Json	Order Json	ORDER-JSON
+OrderJsonHTTP	order_json_http	order-json-http	orderJsonHttp	OrderJsonHttp	ORDER_JSON_HTTP	Order-Json-Http	Order Json Http	ORDER-JSON-HTTP
+OrderLine	order_line	order-line	orderLine	OrderLine	ORDER_LINE	Order-Line	Order Line	ORDER-LINE
+OrderMontréal	order_montréal	order-montréal	orderMontréal	OrderMontréal	ORDER_MONTRÉAL	Order-Montréal	Order Montréal	ORDER-MONTRÉAL
+OrderRateXUrl	order_rate_x_url	order-rate-x-url	orderRateXUrl	OrderRateXUrl	ORDER_RATE_X_URL	Order-Rate-X-Url	Order Rate X Url	ORDER-RATE-X-URL
+QUEBEC Quebec INVOICE	quebec_quebec_invoice	quebec-quebec-invoice	quebecQuebecInvoice	QuebecQuebecInvoice	QUEBEC_QUEBEC_INVOICE	Quebec-Quebec-Invoice	Quebec Quebec Invoice	QUEBEC-QUEBEC-INVOICE
+QUEBEC.REQUEST	quebec_request	quebec-request	quebecRequest	QuebecRequest	QUEBEC_REQUEST	Quebec-Request	Quebec Request	QUEBEC-REQUEST
+QUEBECQUEBECBMONTRÉAL	quebecquebecbmontréal	quebecquebecbmontréal	quebecquebecbmontréal	Quebecquebecbmontréal	QUEBECQUEBECBMONTRÉAL	Quebecquebecbmontréal	Quebecquebecbmontréal	QUEBECQUEBECBMONTRÉAL
+QUEBEC_42_JSON_B	quebec_42_json_b	quebec-42-json-b	quebec42JsonB	Quebec42JsonB	QUEBEC_42_JSON_B	Quebec-42-Json-B	Quebec 42 Json B	QUEBEC-42-JSON-B
+QUEBEC_B	quebec_b	quebec-b	quebecB	QuebecB	QUEBEC_B	Quebec-B	Quebec B	QUEBEC-B
+QUEBEC_B_Y_X	quebec_b_y_x	quebec-b-y-x	quebecBYX	QuebecBYX	QUEBEC_B_Y_X	Quebec-B-Y-X	Quebec B Y X	QUEBEC-B-Y-X
+QUEBEC_CUSTOMER_ID_ADDRESS	quebec_customer_id_address	quebec-customer-id-address	quebecCustomerIdAddress	QuebecCustomerIdAddress	QUEBEC_CUSTOMER_ID_ADDRESS	Quebec-Customer-Id-Address	Quebec Customer Id Address	QUEBEC-CUSTOMER-ID-ADDRESS
+QUEBEC_ID_7_Y_A	quebec_id_7_y_a	quebec-id-7-y-a	quebecId7YA	QuebecId7YA	QUEBEC_ID_7_Y_A	Quebec-Id-7-Y-A	Quebec Id 7 Y A	QUEBEC-ID-7-Y-A
+QUEBEC_JSON_LINE_CAFÉ_RATE	quebec_json_line_café_rate	quebec-json-line-café-rate	quebecJsonLineCaféRate	QuebecJsonLineCaféRate	QUEBEC_JSON_LINE_CAFÉ_RATE	Quebec-Json-Line-Café-Rate	Quebec Json Line Café Rate	QUEBEC-JSON-LINE-CAFÉ-RATE
+QUEBEC_USER_INVOICE_LINE	quebec_user_invoice_line	quebec-user-invoice-line	quebecUserInvoiceLine	QuebecUserInvoiceLine	QUEBEC_USER_INVOICE_LINE	Quebec-User-Invoice-Line	Quebec User Invoice Line	QUEBEC-USER-INVOICE-LINE
+Quebec	quebec	quebec	quebec	Quebec	QUEBEC	Quebec	Quebec	QUEBEC
+Quebec.id.Y	quebec_id_y	quebec-id-y	quebecIdY	QuebecIdY	QUEBEC_ID_Y	Quebec-Id-Y	Quebec Id Y	QUEBEC-ID-Y
+Quebec742	quebec742	quebec742	quebec742	Quebec742	QUEBEC742	Quebec742	Quebec742	QUEBEC742
+QuebecHttpIdCustomerUser	quebec_http_id_customer_user	quebec-http-id-customer-user	quebecHttpIdCustomerUser	QuebecHttpIdCustomerUser	QUEBEC_HTTP_ID_CUSTOMER_USER	Quebec-Http-Id-Customer-User	Quebec Http Id Customer User	QUEBEC-HTTP-ID-CUSTOMER-USER
+QuebecJsonLineX	quebec_json_line_x	quebec-json-line-x	quebecJsonLineX	QuebecJsonLineX	QUEBEC_JSON_LINE_X	Quebec-Json-Line-X	Quebec Json Line X	QUEBEC-JSON-LINE-X
+QuebecORDERHTTP7	quebec_orderhttp7	quebec-orderhttp7	quebecOrderhttp7	QuebecOrderhttp7	QUEBEC_ORDERHTTP7	Quebec-Orderhttp7	Quebec Orderhttp7	QUEBEC-ORDERHTTP7
+QuebecOrderOrderXml	quebec_order_order_xml	quebec-order-order-xml	quebecOrderOrderXml	QuebecOrderOrderXml	QUEBEC_ORDER_ORDER_XML	Quebec-Order-Order-Xml	Quebec Order Order Xml	QUEBEC-ORDER-ORDER-XML
+QuebecRequestXml	quebec_request_xml	quebec-request-xml	quebecRequestXml	QuebecRequestXml	QUEBEC_REQUEST_XML	Quebec-Request-Xml	Quebec Request Xml	QUEBEC-REQUEST-XML
+QuebecÉté	quebec_été	quebec-été	quebecÉté	QuebecÉté	QUEBEC_ÉTÉ	Quebec-Été	Quebec Été	QUEBEC-ÉTÉ
+RATE - v2	rate_v2	rate-v2	rateV2	RateV2	RATE_V2	Rate-V2	Rate V2	RATE-V2
+RATE Xml CAFÉ ORDER invoice	rate_xml_café_order_invoice	rate-xml-café-order-invoice	rateXmlCaféOrderInvoice	RateXmlCaféOrderInvoice	RATE_XML_CAFÉ_ORDER_INVOICE	Rate-Xml-Café-Order-Invoice	Rate Xml Café Order Invoice	RATE-XML-CAFÉ-ORDER-INVOICE
+RATEJsonCustomer	rate_json_customer	rate-json-customer	rateJsonCustomer	RateJsonCustomer	RATE_JSON_CUSTOMER	Rate-Json-Customer	Rate Json Customer	RATE-JSON-CUSTOMER
+RATEXMLRATE	ratexmlrate	ratexmlrate	ratexmlrate	Ratexmlrate	RATEXMLRATE	Ratexmlrate	Ratexmlrate	RATEXMLRATE
+RATE_A_STATUS_ID	rate_a_status_id	rate-a-status-id	rateAStatusId	RateAStatusId	RATE_A_STATUS_ID	Rate-A-Status-Id	Rate A Status Id	RATE-A-STATUS-ID
+RATE_B_URL_INVOICE_B	rate_b_url_invoice_b	rate-b-url-invoice-b	rateBUrlInvoiceB	RateBUrlInvoiceB	RATE_B_URL_INVOICE_B	Rate-B-Url-Invoice-B	Rate B Url Invoice B	RATE-B-URL-INVOICE-B
+RATE_NAME_B	rate_name_b	rate-name-b	rateNameB	RateNameB	RATE_NAME_B	Rate-Name-B	Rate Name B	RATE-NAME-B
+REQUEST	request	request	request	Request	REQUEST	Request	Request	REQUEST
+REQUEST-url	request_url	request-url	requestUrl	RequestUrl	REQUEST_URL	Request-Url	Request Url	REQUEST-URL
+REQUESTA	requesta	requesta	requesta	Requesta	REQUESTA	Requesta	Requesta	REQUESTA
+REQUESTBORDER	requestborder	requestborder	requestborder	Requestborder	REQUESTBORDER	Requestborder	Requestborder	REQUESTBORDER
+REQUEST_42_RATE_ÉTÉ_XML	request_42_rate_été_xml	request-42-rate-été-xml	request42RateÉtéXml	Request42RateÉtéXml	REQUEST_42_RATE_ÉTÉ_XML	Request-42-Rate-Été-Xml	Request 42 Rate Été Xml	REQUEST-42-RATE-ÉTÉ-XML
+REQUEST_RATE_MONTRÉAL	request_rate_montréal	request-rate-montréal	requestRateMontréal	RequestRateMontréal	REQUEST_RATE_MONTRÉAL	Request-Rate-Montréal	Request Rate Montréal	REQUEST-RATE-MONTRÉAL
+REQUEST_REQUEST_42_42	request_request_42_42	request-request-42-42	requestRequest4242	RequestRequest4242	REQUEST_REQUEST_42_42	Request-Request-42-42	Request Request 42 42	REQUEST-REQUEST-42-42
+REQUEST_URL_JSON_B	request_url_json_b	request-url-json-b	requestUrlJsonB	RequestUrlJsonB	REQUEST_URL_JSON_B	Request-Url-Json-B	Request Url Json B	REQUEST-URL-JSON-B
+REQUEST_URL_ÉTÉ	request_url_été	request-url-été	requestUrlÉté	RequestUrlÉté	REQUEST_URL_ÉTÉ	Request-Url-Été	Request Url Été	REQUEST-URL-ÉTÉ
+Rate	rate	rate	rate	Rate	RATE	Rate	Rate	RATE
+Rate42ÉtéMontréalMontréal	rate42_été_montréal_montréal	rate42-été-montréal-montréal	rate42ÉtéMontréalMontréal	Rate42ÉtéMontréalMontréal	RATE42_ÉTÉ_MONTRÉAL_MONTRÉAL	Rate42-Été-Montréal-Montréal	Rate42 Été Montréal Montréal	RATE42-ÉTÉ-MONTRÉAL-MONTRÉAL
+RateAddress	rate_address	rate-address	rateAddress	RateAddress	RATE_ADDRESS	Rate-Address	Rate Address	RATE-ADDRESS
+RateApi	rate_api	rate-api	rateApi	RateApi	RATE_API	Rate-Api	Rate Api	RATE-API
+RateIdHttp	rate_id_http	rate-id-http	rateIdHttp	RateIdHttp	RATE_ID_HTTP	Rate-Id-Http	Rate Id Http	RATE-ID-HTTP
+RateLine	rate_line	rate-line	rateLine	RateLine	RATE_LINE	Rate-Line	Rate Line	RATE-LINE
+RateRate7User	rate_rate7_user	rate-rate7-user	rateRate7User	RateRate7User	RATE_RATE7_USER	Rate-Rate7-User	Rate Rate7 User	RATE-RATE7-USER
+Request	request	request	request	Request	REQUEST	Request	Request	REQUEST
+Request 42 Rate 42 7	request_42_rate_42_7	request-42-rate-42-7	request42Rate427	Request42Rate427	REQUEST_42_RATE_42_7	Request-42-Rate-42-7	Request 42 Rate 42 7	REQUEST-42-RATE-42-7
+RequestINVOICENameInvoiceLine	request_invoice_name_invoice_line	request-invoice-name-invoice-line	requestInvoiceNameInvoiceLine	RequestInvoiceNameInvoiceLine	REQUEST_INVOICE_NAME_INVOICE_LINE	Request-Invoice-Name-Invoice-Line	Request Invoice Name Invoice Line	REQUEST-INVOICE-NAME-INVOICE-LINE
+RequestInvoiceJson7User	request_invoice_json7_user	request-invoice-json7-user	requestInvoiceJson7User	RequestInvoiceJson7User	REQUEST_INVOICE_JSON7_USER	Request-Invoice-Json7-User	Request Invoice Json7 User	REQUEST-INVOICE-JSON7-USER
+RequestInvoiceShippingInvoiceJson	request_invoice_shipping_invoice_json	request-invoice-shipping-invoice-json	requestInvoiceShippingInvoiceJson	RequestInvoiceShippingInvoiceJson	REQUEST_INVOICE_SHIPPING_INVOICE_JSON	Request-Invoice-Shipping-Invoice-Json	Request Invoice Shipping Invoice Json	REQUEST-INVOICE-SHIPPING-INVOICE-JSON
+RequestJsonRateApi	request_json_rate_api	request-json-rate-api	requestJsonRateApi	RequestJsonRateApi	REQUEST_JSON_RATE_API	Request-Json-Rate-Api	Request Json Rate Api	REQUEST-JSON-RATE-API
+RequestV2RequestCustomer	request_v2_request_customer	request-v2-request-customer	requestV2RequestCustomer	RequestV2RequestCustomer	REQUEST_V2_REQUEST_CUSTOMER	Request-V2-Request-Customer	Request V2 Request Customer	REQUEST-V2-REQUEST-CUSTOMER
+RequestV2YMontréalStatus	request_v2y_montréal_status	request-v2y-montréal-status	requestV2yMontréalStatus	RequestV2yMontréalStatus	REQUEST_V2Y_MONTRÉAL_STATUS	Request-V2y-Montréal-Status	Request V2y Montréal Status	REQUEST-V2Y-MONTRÉAL-STATUS
+RequestXmlCustomer	request_xml_customer	request-xml-customer	requestXmlCustomer	RequestXmlCustomer	REQUEST_XML_CUSTOMER	Request-Xml-Customer	Request Xml Customer	REQUEST-XML-CUSTOMER
+Request_été_API_USER	request_été_api_user	request-été-api-user	requestÉtéApiUser	RequestÉtéApiUser	REQUEST_ÉTÉ_API_USER	Request-Été-Api-User	Request Été Api User	REQUEST-ÉTÉ-API-USER
+SHIPPING - A	shipping_a	shipping-a	shippingA	ShippingA	SHIPPING_A	Shipping-A	Shipping A	SHIPPING-A
+SHIPPING - ADDRESS - Quebec - Http	shipping_address_quebec_http	shipping-address-quebec-http	shippingAddressQuebecHttp	ShippingAddressQuebecHttp	SHIPPING_ADDRESS_QUEBEC_HTTP	Shipping-Address-Quebec-Http	Shipping Address Quebec Http	SHIPPING-ADDRESS-QUEBEC-HTTP
+SHIPPINGADDRESSBYB	shippingaddressbyb	shippingaddressbyb	shippingaddressbyb	Shippingaddressbyb	SHIPPINGADDRESSBYB	Shippingaddressbyb	Shippingaddressbyb	SHIPPINGADDRESSBYB
+SHIPPINGHTTPAJson	shippinghttpa_json	shippinghttpa-json	shippinghttpaJson	ShippinghttpaJson	SHIPPINGHTTPA_JSON	Shippinghttpa-Json	Shippinghttpa Json	SHIPPINGHTTPA-JSON
+SHIPPING_7_REQUEST_RATE	shipping_7_request_rate	shipping-7-request-rate	shipping7RequestRate	Shipping7RequestRate	SHIPPING_7_REQUEST_RATE	Shipping-7-Request-Rate	Shipping 7 Request Rate	SHIPPING-7-REQUEST-RATE
+SHIPPING_QUEBEC_A_ID	shipping_quebec_a_id	shipping-quebec-a-id	shippingQuebecAId	ShippingQuebecAId	SHIPPING_QUEBEC_A_ID	Shipping-Quebec-A-Id	Shipping Quebec A Id	SHIPPING-QUEBEC-A-ID
+SHIPPING_URL	shipping_url	shipping-url	shippingUrl	ShippingUrl	SHIPPING_URL	Shipping-Url	Shipping Url	SHIPPING-URL
+SHIPPING_USER_SHIPPING	shipping_user_shipping	shipping-user-shipping	shippingUserShipping	ShippingUserShipping	SHIPPING_USER_SHIPPING	Shipping-User-Shipping	Shipping User Shipping	SHIPPING-USER-SHIPPING
+STATUS-42-V2-rate-name	status_42_v2_rate_name	status-42-v2-rate-name	status42V2RateName	Status42V2RateName	STATUS_42_V2_RATE_NAME	Status-42-V2-Rate-Name	Status 42 V2 Rate Name	STATUS-42-V2-RATE-NAME
+STATUS-Status-X	status_status_x	status-status-x	statusStatusX	StatusStatusX	STATUS_STATUS_X	Status-Status-X	Status Status X	STATUS-STATUS-X
+STATUSCafé	status_café	status-café	statusCafé	StatusCafé	STATUS_CAFÉ	Status-Café	Status Café	STATUS-CAFÉ
+STATUSXMLIDNAME	statusxmlidname	statusxmlidname	statusxmlidname	Statusxmlidname	STATUSXMLIDNAME	Statusxmlidname	Statusxmlidname	STATUSXMLIDNAME
+STATUSXmlURLMontréalApi	status_xml_url_montréal_api	status-xml-url-montréal-api	statusXmlUrlMontréalApi	StatusXmlUrlMontréalApi	STATUS_XML_URL_MONTRÉAL_API	Status-Xml-Url-Montréal-Api	Status Xml Url Montréal Api	STATUS-XML-URL-MONTRÉAL-API
+STATUS_ID_QUEBEC_USER_ÉTÉ	status_id_quebec_user_été	status-id-quebec-user-été	statusIdQuebecUserÉté	StatusIdQuebecUserÉté	STATUS_ID_QUEBEC_USER_ÉTÉ	Status-Id-Quebec-User-Été	Status Id Quebec User Été	STATUS-ID-QUEBEC-USER-ÉTÉ
+STATUS_URL_HTTP_STATUS_ADDRESS	status_url_http_status_address	status-url-http-status-address	statusUrlHttpStatusAddress	StatusUrlHttpStatusAddress	STATUS_URL_HTTP_STATUS_ADDRESS	Status-Url-Http-Status-Address	Status Url Http Status Address	STATUS-URL-HTTP-STATUS-ADDRESS
+STATUS_USER_ADDRESS_SHIPPING	status_user_address_shipping	status-user-address-shipping	statusUserAddressShipping	StatusUserAddressShipping	STATUS_USER_ADDRESS_SHIPPING	Status-User-Address-Shipping	Status User Address Shipping	STATUS-USER-ADDRESS-SHIPPING
+STATUS_Y_X_42	status_y_x_42	status-y-x-42	statusYX42	StatusYX42	STATUS_Y_X_42	Status-Y-X-42	Status Y X 42	STATUS-Y-X-42
+ShippingApi	shipping_api	shipping-api	shippingApi	ShippingApi	SHIPPING_API	Shipping-Api	Shipping Api	SHIPPING-API
+ShippingMONTRÉALINVOICE	shipping_montréalinvoice	shipping-montréalinvoice	shippingMontréalinvoice	ShippingMontréalinvoice	SHIPPING_MONTRÉALINVOICE	Shipping-Montréalinvoice	Shipping Montréalinvoice	SHIPPING-MONTRÉALINVOICE
+ShippingMontréal	shipping_montréal	shipping-montréal	shippingMontréal	ShippingMontréal	SHIPPING_MONTRÉAL	Shipping-Montréal	Shipping Montréal	SHIPPING-MONTRÉAL
+ShippingRequestHtml5	shipping_request_html5	shipping-request-html5	shippingRequestHtml5	ShippingRequestHtml5	SHIPPING_REQUEST_HTML5	Shipping-Request-Html5	Shipping Request Html5	SHIPPING-REQUEST-HTML5
+ShippingRequestOrderÉtéApi	shipping_request_order_été_api	shipping-request-order-été-api	shippingRequestOrderÉtéApi	ShippingRequestOrderÉtéApi	SHIPPING_REQUEST_ORDER_ÉTÉ_API	Shipping-Request-Order-Été-Api	Shipping Request Order Été Api	SHIPPING-REQUEST-ORDER-ÉTÉ-API
+ShippingXmlOrderY	shipping_xml_order_y	shipping-xml-order-y	shippingXmlOrderY	ShippingXmlOrderY	SHIPPING_XML_ORDER_Y	Shipping-Xml-Order-Y	Shipping Xml Order Y	SHIPPING-XML-ORDER-Y
+ShippingYA	shipping_ya	shipping-ya	shippingYa	ShippingYa	SHIPPING_YA	Shipping-Ya	Shipping Ya	SHIPPING-YA
+ShippingYV2CaféShipping	shipping_yv2_café_shipping	shipping-yv2-café-shipping	shippingYv2CaféShipping	ShippingYv2CaféShipping	SHIPPING_YV2_CAFÉ_SHIPPING	Shipping-Yv2-Café-Shipping	Shipping Yv2 Café Shipping	SHIPPING-YV2-CAFÉ-SHIPPING
+Status	status	status	status	Status	STATUS	Status	Status	STATUS
+StatusADDRESSREQUEST	status_addressrequest	status-addressrequest	statusAddressrequest	StatusAddressrequest	STATUS_ADDRESSREQUEST	Status-Addressrequest	Status Addressrequest	STATUS-ADDRESSREQUEST
+StatusCustomerApi42	status_customer_api42	status-customer-api42	statusCustomerApi42	StatusCustomerApi42	STATUS_CUSTOMER_API42	Status-Customer-Api42	Status Customer Api42	STATUS-CUSTOMER-API42
+StatusXmlV2Url	status_xml_v2_url	status-xml-v2-url	statusXmlV2Url	StatusXmlV2Url	STATUS_XML_V2_URL	Status-Xml-V2-Url	Status Xml V2 Url	STATUS-XML-V2-URL
+StatusY	status_y	status-y	statusY	StatusY	STATUS_Y	Status-Y	Status Y	STATUS-Y
+URL	url	url	url	Url	URL	Url	Url	URL
+URLXQUEBEC7	urlxquebec7	urlxquebec7	urlxquebec7	Urlxquebec7	URLXQUEBEC7	Urlxquebec7	Urlxquebec7	URLXQUEBEC7
+URL_42	url_42	url-42	url42	Url42	URL_42	Url-42	Url 42	URL-42
+URL_V2_CAFÉ_API_HTML5	url_v2_café_api_html5	url-v2-café-api-html5	urlV2CaféApiHtml5	UrlV2CaféApiHtml5	URL_V2_CAFÉ_API_HTML5	Url-V2-Café-Api-Html5	Url V2 Café Api Html5	URL-V2-CAFÉ-API-HTML5
+URL_Y_Order_Montréal	url_y_order_montréal	url-y-order-montréal	urlYOrderMontréal	UrlYOrderMontréal	URL_Y_ORDER_MONTRÉAL	Url-Y-Order-Montréal	Url Y Order Montréal	URL-Y-ORDER-MONTRÉAL
+URL_ÉTÉ_ID	url_été_id	url-été-id	urlÉtéId	UrlÉtéId	URL_ÉTÉ_ID	Url-Été-Id	Url Été Id	URL-ÉTÉ-ID
+USER_LINE_B	user_line_b	user-line-b	userLineB	UserLineB	USER_LINE_B	User-Line-B	User Line B	USER-LINE-B
+USER_SHIPPING_B_URL_CAFÉ	user_shipping_b_url_café	user-shipping-b-url-café	userShippingBUrlCafé	UserShippingBUrlCafé	USER_SHIPPING_B_URL_CAFÉ	User-Shipping-B-Url-Café	User Shipping B Url Café	USER-SHIPPING-B-URL-CAFÉ
+USER_SHIPPING_REQUEST_ID_INVOICE	user_shipping_request_id_invoice	user-shipping-request-id-invoice	userShippingRequestIdInvoice	UserShippingRequestIdInvoice	USER_SHIPPING_REQUEST_ID_INVOICE	User-Shipping-Request-Id-Invoice	User Shipping Request Id Invoice	USER-SHIPPING-REQUEST-ID-INVOICE
+USER_URL_LINE_XML_ÉTÉ	user_url_line_xml_été	user-url-line-xml-été	userUrlLineXmlÉté	UserUrlLineXmlÉté	USER_URL_LINE_XML_ÉTÉ	User-Url-Line-Xml-Été	User Url Line Xml Été	USER-URL-LINE-XML-ÉTÉ
+USER_XML_LINE_JSON_LINE	user_xml_line_json_line	user-xml-line-json-line	userXmlLineJsonLine	UserXmlLineJsonLine	USER_XML_LINE_JSON_LINE	User-Xml-Line-Json-Line	User Xml Line Json Line	USER-XML-LINE-JSON-LINE
+Url-42-request-Status	url_42_request_status	url-42-request-status	url42RequestStatus	Url42RequestStatus	URL_42_REQUEST_STATUS	Url-42-Request-Status	Url 42 Request Status	URL-42-REQUEST-STATUS
+Url.shipping.Id	url_shipping_id	url-shipping-id	urlShippingId	UrlShippingId	URL_SHIPPING_ID	Url-Shipping-Id	Url Shipping Id	URL-SHIPPING-ID
+UrlCustomerRateCaféUrl	url_customer_rate_café_url	url-customer-rate-café-url	urlCustomerRateCaféUrl	UrlCustomerRateCaféUrl	URL_CUSTOMER_RATE_CAFÉ_URL	Url-Customer-Rate-Café-Url	Url Customer Rate Café Url	URL-CUSTOMER-RATE-CAFÉ-URL
+UrlHttpSTATUS	url_http_status	url-http-status	urlHttpStatus	UrlHttpStatus	URL_HTTP_STATUS	Url-Http-Status	Url Http Status	URL-HTTP-STATUS
+UrlLineHttpNameRate	url_line_http_name_rate	url-line-http-name-rate	urlLineHttpNameRate	UrlLineHttpNameRate	URL_LINE_HTTP_NAME_RATE	Url-Line-Http-Name-Rate	Url Line Http Name Rate	URL-LINE-HTTP-NAME-RATE
+UrlStatusRate	url_status_rate	url-status-rate	urlStatusRate	UrlStatusRate	URL_STATUS_RATE	Url-Status-Rate	Url Status Rate	URL-STATUS-RATE
+Url_User_Y	url_user_y	url-user-y	urlUserY	UrlUserY	URL_USER_Y	Url-User-Y	Url User Y	URL-USER-Y
+UserInvoice	user_invoice	user-invoice	userInvoice	UserInvoice	USER_INVOICE	User-Invoice	User Invoice	USER-INVOICE
+UserJson	user_json	user-json	userJson	UserJson	USER_JSON	User-Json	User Json	USER-JSON
+UserJsonShippingStatus	user_json_shipping_status	user-json-shipping-status	userJsonShippingStatus	UserJsonShippingStatus	USER_JSON_SHIPPING_STATUS	User-Json-Shipping-Status	User Json Shipping Status	USER-JSON-SHIPPING-STATUS
+UserLine	user_line	user-line	userLine	UserLine	USER_LINE	User-Line	User Line	USER-LINE
+UserShippingShippingIdInvoice	user_shipping_shipping_id_invoice	user-shipping-shipping-id-invoice	userShippingShippingIdInvoice	UserShippingShippingIdInvoice	USER_SHIPPING_SHIPPING_ID_INVOICE	User-Shipping-Shipping-Id-Invoice	User Shipping Shipping Id Invoice	USER-SHIPPING-SHIPPING-ID-INVOICE
+UserX	user_x	user-x	userX	UserX	USER_X	User-X	User X	USER-X
+UserÉtéCaféCafé	user_été_café_café	user-été-café-café	userÉtéCaféCafé	UserÉtéCaféCafé	USER_ÉTÉ_CAFÉ_CAFÉ	User-Été-Café-Café	User Été Café Café	USER-ÉTÉ-CAFÉ-CAFÉ
+V2	v2	v2	v2	V2	V2	V2	V2	V2
+V2.user	v2_user	v2-user	v2User	V2User	V2_USER	V2-User	V2 User	V2-USER
+V2AJSONJsonCUSTOMER	v2ajson_json_customer	v2ajson-json-customer	v2ajsonJsonCustomer	V2ajsonJsonCustomer	V2AJSON_JSON_CUSTOMER	V2ajson-Json-Customer	V2ajson Json Customer	V2AJSON-JSON-CUSTOMER
+V2B	v2b	v2b	v2b	V2b	V2B	V2b	V2b	V2B
+V2Customer	v2_customer	v2-customer	v2Customer	V2Customer	V2_CUSTOMER	V2-Customer	V2 Customer	V2-CUSTOMER
+V2UserXUserShipping	v2_user_x_user_shipping	v2-user-x-user-shipping	v2UserXUserShipping	V2UserXUserShipping	V2_USER_X_USER_SHIPPING	V2-User-X-User-Shipping	V2 User X User Shipping	V2-USER-X-USER-SHIPPING
+V2Xml	v2_xml	v2-xml	v2Xml	V2Xml	V2_XML	V2-Xml	V2 Xml	V2-XML
+V2YRateXQuebec	v2y_rate_x_quebec	v2y-rate-x-quebec	v2yRateXQuebec	V2yRateXQuebec	V2Y_RATE_X_QUEBEC	V2y-Rate-X-Quebec	V2y Rate X Quebec	V2Y-RATE-X-QUEBEC
+V2_7_X_HTML5	v2_7_x_html5	v2-7-x-html5	v27XHtml5	V27XHtml5	V2_7_X_HTML5	V2-7-X-Html5	V2 7 X Html5	V2-7-X-HTML5
+V2_7_address	v2_7_address	v2-7-address	v27Address	V27Address	V2_7_ADDRESS	V2-7-Address	V2 7 Address	V2-7-ADDRESS
+V2_ID_HTML5_SHIPPING_X	v2_id_html5_shipping_x	v2-id-html5-shipping-x	v2IdHtml5ShippingX	V2IdHtml5ShippingX	V2_ID_HTML5_SHIPPING_X	V2-Id-Html5-Shipping-X	V2 Id Html5 Shipping X	V2-ID-HTML5-SHIPPING-X
+V2_V2	v2_v2	v2-v2	v2V2	V2V2	V2_V2	V2-V2	V2 V2	V2-V2
+V2_X_ADDRESS	v2_x_address	v2-x-address	v2XAddress	V2XAddress	V2_X_ADDRESS	V2-X-Address	V2 X Address	V2-X-ADDRESS
+X	x	x	x	X	X	X	X	X
+X7MontréalQUEBECCafé	x7_montréal_quebec_café	x7-montréal-quebec-café	x7MontréalQuebecCafé	X7MontréalQuebecCafé	X7_MONTRÉAL_QUEBEC_CAFÉ	X7-Montréal-Quebec-Café	X7 Montréal Quebec Café	X7-MONTRÉAL-QUEBEC-CAFÉ
+XApiIdJsonQuebec	x_api_id_json_quebec	x-api-id-json-quebec	xApiIdJsonQuebec	XApiIdJsonQuebec	X_API_ID_JSON_QUEBEC	X-Api-Id-Json-Quebec	X Api Id Json Quebec	X-API-ID-JSON-QUEBEC
+XCaféCustomerJson42	x_café_customer_json42	x-café-customer-json42	xCaféCustomerJson42	XCaféCustomerJson42	X_CAFÉ_CUSTOMER_JSON42	X-Café-Customer-Json42	X Café Customer Json42	X-CAFÉ-CUSTOMER-JSON42
+XCustomer42	x_customer42	x-customer42	xCustomer42	XCustomer42	X_CUSTOMER42	X-Customer42	X Customer42	X-CUSTOMER42
+XHttpJson	x_http_json	x-http-json	xHttpJson	XHttpJson	X_HTTP_JSON	X-Http-Json	X Http Json	X-HTTP-JSON
+XIdShippingJson	x_id_shipping_json	x-id-shipping-json	xIdShippingJson	XIdShippingJson	X_ID_SHIPPING_JSON	X-Id-Shipping-Json	X Id Shipping Json	X-ID-SHIPPING-JSON
+XInvoiceId	x_invoice_id	x-invoice-id	xInvoiceId	XInvoiceId	X_INVOICE_ID	X-Invoice-Id	X Invoice Id	X-INVOICE-ID
+XML	xml	xml	xml	Xml	XML	Xml	Xml	XML
+XML.B.QUEBEC	xml_b_quebec	xml-b-quebec	xmlBQuebec	XmlBQuebec	XML_B_QUEBEC	Xml-B-Quebec	Xml B Quebec	XML-B-QUEBEC
+XMLYJson	xmly_json	xmly-json	xmlyJson	XmlyJson	XMLY_JSON	Xmly-Json	Xmly Json	XMLY-JSON
+XML_ADDRESS_HTTP_XML_URL	xml_address_http_xml_url	xml-address-http-xml-url	xmlAddressHttpXmlUrl	XmlAddressHttpXmlUrl	XML_ADDRESS_HTTP_XML_URL	Xml-Address-Http-Xml-Url	Xml Address Http Xml Url	XML-ADDRESS-HTTP-XML-URL
+XML_ADDRESS_ORDER	xml_address_order	xml-address-order	xmlAddressOrder	XmlAddressOrder	XML_ADDRESS_ORDER	Xml-Address-Order	Xml Address Order	XML-ADDRESS-ORDER
+XML_ORDER_ÉTÉ	xml_order_été	xml-order-été	xmlOrderÉté	XmlOrderÉté	XML_ORDER_ÉTÉ	Xml-Order-Été	Xml Order Été	XML-ORDER-ÉTÉ
+XML_QUEBEC_USER_MONTRÉAL	xml_quebec_user_montréal	xml-quebec-user-montréal	xmlQuebecUserMontréal	XmlQuebecUserMontréal	XML_QUEBEC_USER_MONTRÉAL	Xml-Quebec-User-Montréal	Xml Quebec User Montréal	XML-QUEBEC-USER-MONTRÉAL
+XML_RATE_URL	xml_rate_url	xml-rate-url	xmlRateUrl	XmlRateUrl	XML_RATE_URL	Xml-Rate-Url	Xml Rate Url	XML-RATE-URL
+XML__a	xml_a	xml-a	xmlA	XmlA	XML_A	Xml-A	Xml A	XML-A
+XML_v2_USER	xml_v2_user	xml-v2-user	xmlV2User	XmlV2User	XML_V2_USER	Xml-V2-User	Xml V2 User	XML-V2-USER
+XORDERREQUESTUrl	xorderrequest_url	xorderrequest-url	xorderrequestUrl	XorderrequestUrl	XORDERREQUEST_URL	Xorderrequest-Url	Xorderrequest Url	XORDERREQUEST-URL
+XXLine	xx_line	xx-line	xxLine	XxLine	XX_LINE	Xx-Line	Xx Line	XX-LINE
+XY	xy	xy	xy	Xy	XY	Xy	Xy	XY
+XYId	xy_id	xy-id	xyId	XyId	XY_ID	Xy-Id	Xy Id	XY-ID
+X_ADDRESS_HTTP	x_address_http	x-address-http	xAddressHttp	XAddressHttp	X_ADDRESS_HTTP	X-Address-Http	X Address Http	X-ADDRESS-HTTP
+X_NAME_SHIPPING_7	x_name_shipping_7	x-name-shipping-7	xNameShipping7	XNameShipping7	X_NAME_SHIPPING_7	X-Name-Shipping-7	X Name Shipping 7	X-NAME-SHIPPING-7
+X_URL	x_url	x-url	xUrl	XUrl	X_URL	X-Url	X Url	X-URL
+X_USER_ORDER_LINE	x_user_order_line	x-user-order-line	xUserOrderLine	XUserOrderLine	X_USER_ORDER_LINE	X-User-Order-Line	X User Order Line	X-USER-ORDER-LINE
+X_X_ORDER	x_x_order	x-x-order	xXOrder	XXOrder	X_X_ORDER	X-X-Order	X X Order	X-X-ORDER
+X_X_URL	x_x_url	x-x-url	xXUrl	XXUrl	X_X_URL	X-X-Url	X X Url	X-X-URL
+X__Café__api	x_café_api	x-café-api	xCaféApi	XCaféApi	X_CAFÉ_API	X-Café-Api	X Café Api	X-CAFÉ-API
+X_ÉTÉ_V2_B	x_été_v2_b	x-été-v2-b	xÉtéV2B	XÉtéV2B	X_ÉTÉ_V2_B	X-Été-V2-B	X Été V2 B	X-ÉTÉ-V2-B
+Xml	xml	xml	xml	Xml	XML	Xml	Xml	XML
+XmlAddressUserB	xml_address_user_b	xml-address-user-b	xmlAddressUserB	XmlAddressUserB	XML_ADDRESS_USER_B	Xml-Address-User-B	Xml Address User B	XML-ADDRESS-USER-B
+XmlBRequestQuebec	xml_b_request_quebec	xml-b-request-quebec	xmlBRequestQuebec	XmlBRequestQuebec	XML_B_REQUEST_QUEBEC	Xml-B-Request-Quebec	Xml B Request Quebec	XML-B-REQUEST-QUEBEC
+XmlCafé	xml_café	xml-café	xmlCafé	XmlCafé	XML_CAFÉ	Xml-Café	Xml Café	XML-CAFÉ
+XmlIdV2	xml_id_v2	xml-id-v2	xmlIdV2	XmlIdV2	XML_ID_V2	Xml-Id-V2	Xml Id V2	XML-ID-V2
+XÉTÉQuebecStatusHTML5	xété_quebec_status_html5	xété-quebec-status-html5	xétéQuebecStatusHtml5	XétéQuebecStatusHtml5	XÉTÉ_QUEBEC_STATUS_HTML5	Xété-Quebec-Status-Html5	Xété Quebec Status Html5	XÉTÉ-QUEBEC-STATUS-HTML5
+XÉtéApi	x_été_api	x-été-api	xÉtéApi	XÉtéApi	X_ÉTÉ_API	X-Été-Api	X Été Api	X-ÉTÉ-API
+Y	y	y	y	Y	Y	Y	Y	Y
+Y - X - rate	y_x_rate	y-x-rate	yXRate	YXRate	Y_X_RATE	Y-X-Rate	Y X Rate	Y-X-RATE
+Y.Café	y_café	y-café	yCafé	YCafé	Y_CAFÉ	Y-Café	Y Café	Y-CAFÉ
+Y7CAFÉRate	y7café_rate	y7café-rate	y7caféRate	Y7caféRate	Y7CAFÉ_RATE	Y7café-Rate	Y7café Rate	Y7CAFÉ-RATE
+YAIdA	ya_id_a	ya-id-a	yaIdA	YaIdA	YA_ID_A	Ya-Id-A	Ya Id A	YA-ID-A
+YHtml5ApiHttpÉté	y_html5_api_http_été	y-html5-api-http-été	yHtml5ApiHttpÉté	YHtml5ApiHttpÉté	Y_HTML5_API_HTTP_ÉTÉ	Y-Html5-Api-Http-Été	Y Html5 Api Http Été	Y-HTML5-API-HTTP-ÉTÉ
+YHtml5Shipping	y_html5_shipping	y-html5-shipping	yHtml5Shipping	YHtml5Shipping	Y_HTML5_SHIPPING	Y-Html5-Shipping	Y Html5 Shipping	Y-HTML5-SHIPPING
+YIdX	y_id_x	y-id-x	yIdX	YIdX	Y_ID_X	Y-Id-X	Y Id X	Y-ID-X
+YLine	y_line	y-line	yLine	YLine	Y_LINE	Y-Line	Y Line	Y-LINE
+YShippingXml	y_shipping_xml	y-shipping-xml	yShippingXml	YShippingXml	Y_SHIPPING_XML	Y-Shipping-Xml	Y Shipping Xml	Y-SHIPPING-XML
+YUrl	y_url	y-url	yUrl	YUrl	Y_URL	Y-Url	Y Url	Y-URL
+YV2AddressY	yv2_address_y	yv2-address-y	yv2AddressY	Yv2AddressY	YV2_ADDRESS_Y	Yv2-Address-Y	Yv2 Address Y	YV2-ADDRESS-Y
+YXOrderB	yx_order_b	yx-order-b	yxOrderB	YxOrderB	YX_ORDER_B	Yx-Order-B	Yx Order B	YX-ORDER-B
+YXXMontréal	yxx_montréal	yxx-montréal	yxxMontréal	YxxMontréal	YXX_MONTRÉAL	Yxx-Montréal	Yxx Montréal	YXX-MONTRÉAL
+Y_A_CAFÉ_JSON_API	y_a_café_json_api	y-a-café-json-api	yACaféJsonApi	YACaféJsonApi	Y_A_CAFÉ_JSON_API	Y-A-Café-Json-Api	Y A Café Json Api	Y-A-CAFÉ-JSON-API
+Y_INVOICE_USER	y_invoice_user	y-invoice-user	yInvoiceUser	YInvoiceUser	Y_INVOICE_USER	Y-Invoice-User	Y Invoice User	Y-INVOICE-USER
+Y_ÉTÉ_ADDRESS	y_été_address	y-été-address	yÉtéAddress	YÉtéAddress	Y_ÉTÉ_ADDRESS	Y-Été-Address	Y Été Address	Y-ÉTÉ-ADDRESS
+YÉtéCaféV2	y_été_café_v2	y-été-café-v2	yÉtéCaféV2	YÉtéCaféV2	Y_ÉTÉ_CAFÉ_V2	Y-Été-Café-V2	Y Été Café V2	Y-ÉTÉ-CAFÉ-V2
+_ 1-ééÉ-	1_éé_é	1-éé-é	1ÉéÉ	1ÉéÉ	1_ÉÉ_É	1-Éé-É	1 Éé É	1-ÉÉ-É
+_-z1é	z1é	z1é	z1é	Z1é	Z1É	Z1é	Z1é	Z1É
+_-É	é	é	é	É	É	É	É	É
+_1	1	1	1	1	1	1	1	1
+_1-	1	1	1	1	1	1	1	1
+_1AéBb	1aé_bb	1aé-bb	1aéBb	1aéBb	1AÉ_BB	1aé-Bb	1aé Bb	1AÉ-BB
+_1BbÉ11-a	1bb_é11_a	1bb-é11-a	1bbÉ11A	1bbÉ11A	1BB_É11_A	1bb-É11-A	1bb É11 A	1BB-É11-A
+_1_aÉz_éB	1_a_éz_é_b	1-a-éz-é-b	1AÉzÉB	1AÉzÉB	1_A_ÉZ_É_B	1-A-Éz-É-B	1 A Éz É B	1-A-ÉZ-É-B
+_A-a	a_a	a-a	aA	AA	A_A	A-A	A A	A-A
+_AaBéB	aa_bé_b	aa-bé-b	aaBéB	AaBéB	AA_BÉ_B	Aa-Bé-B	Aa Bé B	AA-BÉ-B
+_Aab BéBB	aab_bé_bb	aab-bé-bb	aabBéBb	AabBéBb	AAB_BÉ_BB	Aab-Bé-Bb	Aab Bé Bb	AAB-BÉ-BB
+_Ab1 zé	ab1_zé	ab1-zé	ab1Zé	Ab1Zé	AB1_ZÉ	Ab1-Zé	Ab1 Zé	AB1-ZÉ
+_Aba	aba	aba	aba	Aba	ABA	Aba	Aba	ABA
+_Az	az	az	az	Az	AZ	Az	Az	AZ
+_Az1aabA1	az1aab_a1	az1aab-a1	az1aabA1	Az1aabA1	AZ1AAB_A1	Az1aab-A1	Az1aab A1	AZ1AAB-A1
+_AÉ BaAbÉ	aé_ba_ab_é	aé-ba-ab-é	aéBaAbÉ	AéBaAbÉ	AÉ_BA_AB_É	Aé-Ba-Ab-É	Aé Ba Ab É	AÉ-BA-AB-É
+_B	b	b	b	B	B	B	B	B
+_BB-11_z	bb_11_z	bb-11-z	bb11Z	Bb11Z	BB_11_Z	Bb-11-Z	Bb 11 Z	BB-11-Z
+_B_1bzéab	b_1bzéab	b-1bzéab	b1bzéab	B1bzéab	B_1BZÉAB	B-1bzéab	B 1bzéab	B-1BZÉAB
+_BaÉzé	ba_ézé	ba-ézé	baÉzé	BaÉzé	BA_ÉZÉ	Ba-Ézé	Ba Ézé	BA-ÉZÉ
+__-_								
+__A1A	a1a	a1a	a1a	A1a	A1A	A1a	A1a	A1A
+__abéaB-z	abéa_b_z	abéa-b-z	abéaBZ	AbéaBZ	ABÉA_B_Z	Abéa-B-Z	Abéa B Z	ABÉA-B-Z
+__z_	z	z	z	Z	Z	Z	Z	Z
+__ÉA-	éa	éa	éa	Éa	ÉA	Éa	Éa	ÉA
+__é_b1a	é_b1a	é-b1a	éB1a	ÉB1a	É_B1A	É-B1a	É B1a	É-B1A
+_a	a	a	a	A	A	A	A	A
+_a AbbAzÉ	a_abb_az_é	a-abb-az-é	aAbbAzÉ	AAbbAzÉ	A_ABB_AZ_É	A-Abb-Az-É	A Abb Az É	A-ABB-AZ-É
+_a _aa A	a_aa_a	a-aa-a	aAaA	AAaA	A_AA_A	A-Aa-A	A Aa A	A-AA-A
+_b	b	b	b	B	B	B	B	B
+_bé	bé	bé	bé	Bé	BÉ	Bé	Bé	BÉ
+_z-aÉAa-	z_a_é_aa	z-a-é-aa	zAÉAa	ZAÉAa	Z_A_É_AA	Z-A-É-Aa	Z A É Aa	Z-A-É-AA
+_z1	z1	z1	z1	Z1	Z1	Z1	Z1	Z1
+_z1z	z1z	z1z	z1z	Z1z	Z1Z	Z1z	Z1z	Z1Z
+_z_bzAB_	z_bz_ab	z-bz-ab	zBzAb	ZBzAb	Z_BZ_AB	Z-Bz-Ab	Z Bz Ab	Z-BZ-AB
+_É	é	é	é	É	É	É	É	É
+_ÉA	éa	éa	éa	Éa	ÉA	Éa	Éa	ÉA
+_ÉABzb	éa_bzb	éa-bzb	éaBzb	ÉaBzb	ÉA_BZB	Éa-Bzb	Éa Bzb	ÉA-BZB
+_é	é	é	é	É	É	É	É	É
+_é -	é	é	é	É	É	É	É	É
+_é-é1b_bz	é_é1b_bz	é-é1b-bz	éÉ1bBz	ÉÉ1bBz	É_É1B_BZ	É-É1b-Bz	É É1b Bz	É-É1B-BZ
+_é1-	é1	é1	é1	É1	É1	É1	É1	É1
+_éBzéaB	é_bzéa_b	é-bzéa-b	éBzéaB	ÉBzéaB	É_BZÉA_B	É-Bzéa-B	É Bzéa B	É-BZÉA-B
+_éaz_éAÉ	éaz_é_aé	éaz-é-aé	éazÉAé	ÉazÉAé	ÉAZ_É_AÉ	Éaz-É-Aé	Éaz É Aé	ÉAZ-É-AÉ
+_éé aé	éé_aé	éé-aé	ééAé	ÉéAé	ÉÉ_AÉ	Éé-Aé	Éé Aé	ÉÉ-AÉ
+a	a	a	a	A	A	A	A	A
+a BAAA	a_baaa	a-baaa	aBaaa	ABaaa	A_BAAA	A-Baaa	A Baaa	A-BAAA
+a BAz	a_b_az	a-b-az	aBAz	ABAz	A_B_AZ	A-B-Az	A B Az	A-B-AZ
+a Ba1 _	a_ba1	a-ba1	aBa1	ABa1	A_BA1	A-Ba1	A Ba1	A-BA1
+a café shipping url name	a_café_shipping_url_name	a-café-shipping-url-name	aCaféShippingUrlName	ACaféShippingUrlName	A_CAFÉ_SHIPPING_URL_NAME	A-Café-Shipping-Url-Name	A Café Shipping Url Name	A-CAFÉ-SHIPPING-URL-NAME
+a customer http	a_customer_http	a-customer-http	aCustomerHttp	ACustomerHttp	A_CUSTOMER_HTTP	A-Customer-Http	A Customer Http	A-CUSTOMER-HTTP
+a html5	a_html5	a-html5	aHtml5	AHtml5	A_HTML5	A-Html5	A Html5	A-HTML5
+a invoice café 42 v2	a_invoice_café_42_v2	a-invoice-café-42-v2	aInvoiceCafé42V2	AInvoiceCafé42V2	A_INVOICE_CAFÉ_42_V2	A-Invoice-Café-42-V2	A Invoice Café 42 V2	A-INVOICE-CAFÉ-42-V2
+a rate 7 rate 7	a_rate_7_rate_7	a-rate-7-rate-7	aRate7Rate7	ARate7Rate7	A_RATE_7_RATE_7	A-Rate-7-Rate-7	A Rate 7 Rate 7	A-RATE-7-RATE-7
+a shipping shipping id xml	a_shipping_shipping_id_xml	a-shipping-shipping-id-xml	aShippingShippingIdXml	AShippingShippingIdXml	A_SHIPPING_SHIPPING_ID_XML	A-Shipping-Shipping-Id-Xml	A Shipping Shipping Id Xml	A-SHIPPING-SHIPPING-ID-XML
+a y b api	a_y_b_api	a-y-b-api	aYBApi	AYBApi	A_Y_B_API	A-Y-B-Api	A Y B Api	A-Y-B-API
+a- Aéa	a_aéa	a-aéa	aAéa	AAéa	A_AÉA	A-Aéa	A Aéa	A-AÉA
+a- B_	a_b	a-b	aB	AB	A_B	A-B	A B	A-B
+a-1z	a_1z	a-1z	a1z	A1z	A_1Z	A-1z	A 1z	A-1Z
+a-B_ A1 -	a_b_a1	a-b-a1	aBA1	ABA1	A_B_A1	A-B-A1	A B A1	A-B-A1
+a-__zé	a_zé	a-zé	aZé	AZé	A_ZÉ	A-Zé	A Zé	A-ZÉ
+a-bz	a_bz	a-bz	aBz	ABz	A_BZ	A-Bz	A Bz	A-BZ
+a-café	a_café	a-café	aCafé	ACafé	A_CAFÉ	A-Café	A Café	A-CAFÉ
+a-quebec-http-été-rate	a_quebec_http_été_rate	a-quebec-http-été-rate	aQuebecHttpÉtéRate	AQuebecHttpÉtéRate	A_QUEBEC_HTTP_ÉTÉ_RATE	A-Quebec-Http-Été-Rate	A Quebec Http Été Rate	A-QUEBEC-HTTP-ÉTÉ-RATE
+a-request-id	a_request_id	a-request-id	aRequestId	ARequestId	A_REQUEST_ID	A-Request-Id	A Request Id	A-REQUEST-ID
+a-ÉéézBz	a_éééz_bz	a-éééz-bz	aÉéézBz	AÉéézBz	A_ÉÉÉZ_BZ	A-Éééz-Bz	A Éééz Bz	A-ÉÉÉZ-BZ
+a-ébÉ1	a_éb_é1	a-éb-é1	aÉbÉ1	AÉbÉ1	A_ÉB_É1	A-Éb-É1	A Éb É1	A-ÉB-É1
+a1AÉAé-	a1_aé_aé	a1-aé-aé	a1AéAé	A1AéAé	A1_AÉ_AÉ	A1-Aé-Aé	A1 Aé Aé	A1-AÉ-AÉ
+a1B   ÉÉ	a1_b_éé	a1-b-éé	a1BÉé	A1BÉé	A1_B_ÉÉ	A1-B-Éé	A1 B Éé	A1-B-ÉÉ
+a1B -É_A	a1_b_é_a	a1-b-é-a	a1BÉA	A1BÉA	A1_B_É_A	A1-B-É-A	A1 B É A	A1-B-É-A
+a1_aB	a1_a_b	a1-a-b	a1AB	A1AB	A1_A_B	A1-A-B	A1 A B	A1-A-B
+a1_aÉ1éÉ-	a1_a_é1é_é	a1-a-é1é-é	a1AÉ1éÉ	A1AÉ1éÉ	A1_A_É1É_É	A1-A-É1é-É	A1 A É1é É	A1-A-É1É-É
+a1a	a1a	a1a	a1a	A1a	A1A	A1a	A1a	A1A
+aA  É_	a_a_é	a-a-é	aAÉ	AAÉ	A_A_É	A-A-É	A A É	A-A-É
+aAB	a_ab	a-ab	aAb	AAb	A_AB	A-Ab	A Ab	A-AB
+aA_1_a	a_a_1_a	a-a-1-a	aA1A	AA1A	A_A_1_A	A-A-1-A	A A 1 A	A-A-1-A
+aAa  Éé_	a_aa_éé	a-aa-éé	aAaÉé	AAaÉé	A_AA_ÉÉ	A-Aa-Éé	A Aa Éé	A-AA-ÉÉ
+aAa_BB	a_aa_bb	a-aa-bb	aAaBb	AAaBb	A_AA_BB	A-Aa-Bb	A Aa Bb	A-AA-BB
+aB-	a_b	a-b	aB	AB	A_B	A-B	A B	A-B
+aBA_	a_ba	a-ba	aBa	ABa	A_BA	A-Ba	A Ba	A-BA
+aHttp	a_http	a-http	aHttp	AHttp	A_HTTP	A-Http	A Http	A-HTTP
+aRate	a_rate	a-rate	aRate	ARate	A_RATE	A-Rate	A Rate	A-RATE
+aYNameRequestUser	a_y_name_request_user	a-y-name-request-user	aYNameRequestUser	AYNameRequestUser	A_Y_NAME_REQUEST_USER	A-Y-Name-Request-User	A Y Name Request User	A-Y-NAME-REQUEST-USER
+a_--Éz	a_éz	a-éz	aÉz	AÉz	A_ÉZ	A-Éz	A Éz	A-ÉZ
+a_1_-a	a_1_a	a-1-a	a1A	A1A	A_1_A	A-1-A	A 1 A	A-1-A
+a_B--A	a_b_a	a-b-a	aBA	ABA	A_B_A	A-B-A	A B A	A-B-A
+a_b_b_invoice_address	a_b_b_invoice_address	a-b-b-invoice-address	aBBInvoiceAddress	ABBInvoiceAddress	A_B_B_INVOICE_ADDRESS	A-B-B-Invoice-Address	A B B Invoice Address	A-B-B-INVOICE-ADDRESS
+a_request	a_request	a-request	aRequest	ARequest	A_REQUEST	A-Request	A Request	A-REQUEST
+aaÉ	aa_é	aa-é	aaÉ	AaÉ	AA_É	Aa-É	Aa É	AA-É
+aba-	aba	aba	aba	Aba	ABA	Aba	Aba	ABA
+abzB- -BÉ	abz_b_bé	abz-b-bé	abzBBé	AbzBBé	ABZ_B_BÉ	Abz-B-Bé	Abz B Bé	ABZ-B-BÉ
+address	address	address	address	Address	ADDRESS	Address	Address	ADDRESS
+address 42	address_42	address-42	address42	Address42	ADDRESS_42	Address-42	Address 42	ADDRESS-42
+address api café http	address_api_café_http	address-api-café-http	addressApiCaféHttp	AddressApiCaféHttp	ADDRESS_API_CAFÉ_HTTP	Address-Api-Café-Http	Address Api Café Http	ADDRESS-API-CAFÉ-HTTP
+address b id	address_b_id	address-b-id	addressBId	AddressBId	ADDRESS_B_ID	Address-B-Id	Address B Id	ADDRESS-B-ID
+address invoice	address_invoice	address-invoice	addressInvoice	AddressInvoice	ADDRESS_INVOICE	Address-Invoice	Address Invoice	ADDRESS-INVOICE
+address quebec a	address_quebec_a	address-quebec-a	addressQuebecA	AddressQuebecA	ADDRESS_QUEBEC_A	Address-Quebec-A	Address Quebec A	ADDRESS-QUEBEC-A
+address user quebec invoice v2	address_user_quebec_invoice_v2	address-user-quebec-invoice-v2	addressUserQuebecInvoiceV2	AddressUserQuebecInvoiceV2	ADDRESS_USER_QUEBEC_INVOICE_V2	Address-User-Quebec-Invoice-V2	Address User Quebec Invoice V2	ADDRESS-USER-QUEBEC-INVOICE-V2
+address-api-café	address_api_café	address-api-café	addressApiCafé	AddressApiCafé	ADDRESS_API_CAFÉ	Address-Api-Café	Address Api Café	ADDRESS-API-CAFÉ
+address-id-json	address_id_json	address-id-json	addressIdJson	AddressIdJson	ADDRESS_ID_JSON	Address-Id-Json	Address Id Json	ADDRESS-ID-JSON
+address-rate	address_rate	address-rate	addressRate	AddressRate	ADDRESS_RATE	Address-Rate	Address Rate	ADDRESS-RATE
+address-url-b-customer	address_url_b_customer	address-url-b-customer	addressUrlBCustomer	AddressUrlBCustomer	ADDRESS_URL_B_CUSTOMER	Address-Url-B-Customer	Address Url B Customer	ADDRESS-URL-B-CUSTOMER
+addressApiRate7Name	address_api_rate7_name	address-api-rate7-name	addressApiRate7Name	AddressApiRate7Name	ADDRESS_API_RATE7_NAME	Address-Api-Rate7-Name	Address Api Rate7 Name	ADDRESS-API-RATE7-NAME
+addressCustomerQuebec	address_customer_quebec	address-customer-quebec	addressCustomerQuebec	AddressCustomerQuebec	ADDRESS_CUSTOMER_QUEBEC	Address-Customer-Quebec	Address Customer Quebec	ADDRESS-CUSTOMER-QUEBEC
+addressOrder	address_order	address-order	addressOrder	AddressOrder	ADDRESS_ORDER	Address-Order	Address Order	ADDRESS-ORDER
+addressRateStatus	address_rate_status	address-rate-status	addressRateStatus	AddressRateStatus	ADDRESS_RATE_STATUS	Address-Rate-Status	Address Rate Status	ADDRESS-RATE-STATUS
+addressY	address_y	address-y	addressY	AddressY	ADDRESS_Y	Address-Y	Address Y	ADDRESS-Y
+address__RATE__SHIPPING__7	address_rate_shipping_7	address-rate-shipping-7	addressRateShipping7	AddressRateShipping7	ADDRESS_RATE_SHIPPING_7	Address-Rate-Shipping-7	Address Rate Shipping 7	ADDRESS-RATE-SHIPPING-7
+address_api_xml_été	address_api_xml_été	address-api-xml-été	addressApiXmlÉté	AddressApiXmlÉté	ADDRESS_API_XML_ÉTÉ	Address-Api-Xml-Été	Address Api Xml Été	ADDRESS-API-XML-ÉTÉ
+address_shipping_name_xml	address_shipping_name_xml	address-shipping-name-xml	addressShippingNameXml	AddressShippingNameXml	ADDRESS_SHIPPING_NAME_XML	Address-Shipping-Name-Xml	Address Shipping Name Xml	ADDRESS-SHIPPING-NAME-XML
+api	api	api	api	Api	API	Api	Api	API
+api customer user api	api_customer_user_api	api-customer-user-api	apiCustomerUserApi	ApiCustomerUserApi	API_CUSTOMER_USER_API	Api-Customer-User-Api	Api Customer User Api	API-CUSTOMER-USER-API
+api html5 invoice	api_html5_invoice	api-html5-invoice	apiHtml5Invoice	ApiHtml5Invoice	API_HTML5_INVOICE	Api-Html5-Invoice	Api Html5 Invoice	API-HTML5-INVOICE
+api json 7	api_json_7	api-json-7	apiJson7	ApiJson7	API_JSON_7	Api-Json-7	Api Json 7	API-JSON-7
+api name rate	api_name_rate	api-name-rate	apiNameRate	ApiNameRate	API_NAME_RATE	Api-Name-Rate	Api Name Rate	API-NAME-RATE
+api user Quebec REQUEST Status	api_user_quebec_request_status	api-user-quebec-request-status	apiUserQuebecRequestStatus	ApiUserQuebecRequestStatus	API_USER_QUEBEC_REQUEST_STATUS	Api-User-Quebec-Request-Status	Api User Quebec Request Status	API-USER-QUEBEC-REQUEST-STATUS
+api été montréal customer	api_été_montréal_customer	api-été-montréal-customer	apiÉtéMontréalCustomer	ApiÉtéMontréalCustomer	API_ÉTÉ_MONTRÉAL_CUSTOMER	Api-Été-Montréal-Customer	Api Été Montréal Customer	API-ÉTÉ-MONTRÉAL-CUSTOMER
+api-7-montréal-café-http	api_7_montréal_café_http	api-7-montréal-café-http	api7MontréalCaféHttp	Api7MontréalCaféHttp	API_7_MONTRÉAL_CAFÉ_HTTP	Api-7-Montréal-Café-Http	Api 7 Montréal Café Http	API-7-MONTRÉAL-CAFÉ-HTTP
+api-api-json-b	api_api_json_b	api-api-json-b	apiApiJsonB	ApiApiJsonB	API_API_JSON_B	Api-Api-Json-B	Api Api Json B	API-API-JSON-B
+api-html5	api_html5	api-html5	apiHtml5	ApiHtml5	API_HTML5	Api-Html5	Api Html5	API-HTML5
+api-id	api_id	api-id	apiId	ApiId	API_ID	Api-Id	Api Id	API-ID
+api-line-html5-y	api_line_html5_y	api-line-html5-y	apiLineHtml5Y	ApiLineHtml5Y	API_LINE_HTML5_Y	Api-Line-Html5-Y	Api Line Html5 Y	API-LINE-HTML5-Y
+api-name-name-customer-url	api_name_name_customer_url	api-name-name-customer-url	apiNameNameCustomerUrl	ApiNameNameCustomerUrl	API_NAME_NAME_CUSTOMER_URL	Api-Name-Name-Customer-Url	Api Name Name Customer Url	API-NAME-NAME-CUSTOMER-URL
+api-rate-customer-html5-été	api_rate_customer_html5_été	api-rate-customer-html5-été	apiRateCustomerHtml5Été	ApiRateCustomerHtml5Été	API_RATE_CUSTOMER_HTML5_ÉTÉ	Api-Rate-Customer-Html5-Été	Api Rate Customer Html5 Été	API-RATE-CUSTOMER-HTML5-ÉTÉ
+api.JSON.url.xml	api_json_url_xml	api-json-url-xml	apiJsonUrlXml	ApiJsonUrlXml	API_JSON_URL_XML	Api-Json-Url-Xml	Api Json Url Xml	API-JSON-URL-XML
+apiIdLine	api_id_line	api-id-line	apiIdLine	ApiIdLine	API_ID_LINE	Api-Id-Line	Api Id Line	API-ID-LINE
+apiV242XX	api_v242xx	api-v242xx	apiV242xx	ApiV242xx	API_V242XX	Api-V242xx	Api V242xx	API-V242XX
+apiXApiQuebec42	api_x_api_quebec42	api-x-api-quebec42	apiXApiQuebec42	ApiXApiQuebec42	API_X_API_QUEBEC42	Api-X-Api-Quebec42	Api X Api Quebec42	API-X-API-QUEBEC42
+apiXLine	api_x_line	api-x-line	apiXLine	ApiXLine	API_X_LINE	Api-X-Line	Api X Line	API-X-LINE
+api_address_invoice	api_address_invoice	api-address-invoice	apiAddressInvoice	ApiAddressInvoice	API_ADDRESS_INVOICE	Api-Address-Invoice	Api Address Invoice	API-ADDRESS-INVOICE
+api_html5	api_html5	api-html5	apiHtml5	ApiHtml5	API_HTML5	Api-Html5	Api Html5	API-HTML5
+api_http	api_http	api-http	apiHttp	ApiHttp	API_HTTP	Api-Http	Api Http	API-HTTP
+api_invoice_id_quebec	api_invoice_id_quebec	api-invoice-id-quebec	apiInvoiceIdQuebec	ApiInvoiceIdQuebec	API_INVOICE_ID_QUEBEC	Api-Invoice-Id-Quebec	Api Invoice Id Quebec	API-INVOICE-ID-QUEBEC
+api_rate_y_xml_status	api_rate_y_xml_status	api-rate-y-xml-status	apiRateYXmlStatus	ApiRateYXmlStatus	API_RATE_Y_XML_STATUS	Api-Rate-Y-Xml-Status	Api Rate Y Xml Status	API-RATE-Y-XML-STATUS
+api_status_user_café_7	api_status_user_café_7	api-status-user-café-7	apiStatusUserCafé7	ApiStatusUserCafé7	API_STATUS_USER_CAFÉ_7	Api-Status-User-Café-7	Api Status User Café 7	API-STATUS-USER-CAFÉ-7
+api_y	api_y	api-y	apiY	ApiY	API_Y	Api-Y	Api Y	API-Y
+azA	az_a	az-a	azA	AzA	AZ_A	Az-A	Az A	AZ-A
+azzAÉA	azz_aéa	azz-aéa	azzAéa	AzzAéa	AZZ_AÉA	Azz-Aéa	Azz Aéa	AZZ-AÉA
+azzaz	azzaz	azzaz	azzaz	Azzaz	AZZAZ	Azzaz	Azzaz	AZZAZ
+azébAÉzAb	azéb_a_éz_ab	azéb-a-éz-ab	azébAÉzAb	AzébAÉzAb	AZÉB_A_ÉZ_AB	Azéb-A-Éz-Ab	Azéb A Éz Ab	AZÉB-A-ÉZ-AB
+aÉ	a_é	a-é	aÉ	AÉ	A_É	A-É	A É	A-É
+aÉA	a_éa	a-éa	aÉa	AÉa	A_ÉA	A-Éa	A Éa	A-ÉA
+aÉB1-b-_a	a_éb1_b_a	a-éb1-b-a	aÉb1BA	AÉb1BA	A_ÉB1_B_A	A-Éb1-B-A	A Éb1 B A	A-ÉB1-B-A
+aÉÉÉébBéz	a_éé_ééb_béz	a-éé-ééb-béz	aÉéÉébBéz	AÉéÉébBéz	A_ÉÉ_ÉÉB_BÉZ	A-Éé-Ééb-Béz	A Éé Ééb Béz	A-ÉÉ-ÉÉB-BÉZ
+aÉéb_-	a_ééb	a-ééb	aÉéb	AÉéb	A_ÉÉB	A-Ééb	A Ééb	A-ÉÉB
+aé __	aé	aé	aé	Aé	AÉ	Aé	Aé	AÉ
+aé aÉ	aé_a_é	aé-a-é	aéAÉ	AéAÉ	AÉ_A_É	Aé-A-É	Aé A É	AÉ-A-É
+aé11zé	aé11zé	aé11zé	aé11zé	Aé11zé	AÉ11ZÉ	Aé11zé	Aé11zé	AÉ11ZÉ
+aé_A_-	aé_a	aé-a	aéA	AéA	AÉ_A	Aé-A	Aé A	AÉ-A
+aéazÉ	aéaz_é	aéaz-é	aéazÉ	AéazÉ	AÉAZ_É	Aéaz-É	Aéaz É	AÉAZ-É
+aéaÉ1	aéa_é1	aéa-é1	aéaÉ1	AéaÉ1	AÉA_É1	Aéa-É1	Aéa É1	AÉA-É1
+aéz_a	aéz_a	aéz-a	aézA	AézA	AÉZ_A	Aéz-A	Aéz A	AÉZ-A
+b	b	b	b	B	B	B	B	B
+b B- 1_	b_b_1	b-b-1	bB1	BB1	B_B_1	B-B-1	B B 1	B-B-1
+b __	b	b	b	B	B	B	B	B
+b quebec a status y	b_quebec_a_status_y	b-quebec-a-status-y	bQuebecAStatusY	BQuebecAStatusY	B_QUEBEC_A_STATUS_Y	B-Quebec-A-Status-Y	B Quebec A Status Y	B-QUEBEC-A-STATUS-Y
+b rate	b_rate	b-rate	bRate	BRate	B_RATE	B-Rate	B Rate	B-RATE
+b url b	b_url_b	b-url-b	bUrlB	BUrlB	B_URL_B	B-Url-B	B Url B	B-URL-B
+b-	b	b	b	B	B	B	B	B
+b- bB	b_b_b	b-b-b	bBB	BBB	B_B_B	B-B-B	B B B	B-B-B
+b-AÉBa1éa	b_aé_ba1éa	b-aé-ba1éa	bAéBa1éa	BAéBa1éa	B_AÉ_BA1ÉA	B-Aé-Ba1éa	B Aé Ba1éa	B-AÉ-BA1ÉA
+b-a-json-42	b_a_json_42	b-a-json-42	bAJson42	BAJson42	B_A_JSON_42	B-A-Json-42	B A Json 42	B-A-JSON-42
+b-http-id-status	b_http_id_status	b-http-id-status	bHttpIdStatus	BHttpIdStatus	B_HTTP_ID_STATUS	B-Http-Id-Status	B Http Id Status	B-HTTP-ID-STATUS
+b-name-7-http	b_name_7_http	b-name-7-http	bName7Http	BName7Http	B_NAME_7_HTTP	B-Name-7-Http	B Name 7 Http	B-NAME-7-HTTP
+b-order-order-montréal-request	b_order_order_montréal_request	b-order-order-montréal-request	bOrderOrderMontréalRequest	BOrderOrderMontréalRequest	B_ORDER_ORDER_MONTRÉAL_REQUEST	B-Order-Order-Montréal-Request	B Order Order Montréal Request	B-ORDER-ORDER-MONTRÉAL-REQUEST
+b1	b1	b1	b1	B1	B1	B1	B1	B1
+b1 BAa-	b1_b_aa	b1-b-aa	b1BAa	B1BAa	B1_B_AA	B1-B-Aa	B1 B Aa	B1-B-AA
+b1 z	b1_z	b1-z	b1Z	B1Z	B1_Z	B1-Z	B1 Z	B1-Z
+b1-	b1	b1	b1	B1	B1	B1	B1	B1
+b1zbz_-1É	b1zbz_1é	b1zbz-1é	b1zbz1é	B1zbz1é	B1ZBZ_1É	B1zbz-1é	B1zbz 1é	B1ZBZ-1É
+bA -1az	b_a_1az	b-a-1az	bA1az	BA1az	B_A_1AZ	B-A-1az	B A 1az	B-A-1AZ
+bAB éé	b_ab_éé	b-ab-éé	bAbÉé	BAbÉé	B_AB_ÉÉ	B-Ab-Éé	B Ab Éé	B-AB-ÉÉ
+bAId	b_a_id	b-a-id	bAId	BAId	B_A_ID	B-A-Id	B A Id	B-A-ID
+bA_ÉéaÉ1A	b_a_ééa_é1a	b-a-ééa-é1a	bAÉéaÉ1a	BAÉéaÉ1a	B_A_ÉÉA_É1A	B-A-Ééa-É1a	B A Ééa É1a	B-A-ÉÉA-É1A
+bAa-bÉ_	b_aa_b_é	b-aa-b-é	bAaBÉ	BAaBÉ	B_AA_B_É	B-Aa-B-É	B Aa B É	B-AA-B-É
+bAbz	b_abz	b-abz	bAbz	BAbz	B_ABZ	B-Abz	B Abz	B-ABZ
+bAÉb-Bb	b_a_éb_bb	b-a-éb-bb	bAÉbBb	BAÉbBb	B_A_ÉB_BB	B-A-Éb-Bb	B A Éb Bb	B-A-ÉB-BB
+bB	b_b	b-b	bB	BB	B_B	B-B	B B	B-B
+bB_é  a	b_b_é_a	b-b-é-a	bBÉA	BBÉA	B_B_É_A	B-B-É-A	B B É A	B-B-É-A
+bBa _ÉA1a	b_ba_éa1a	b-ba-éa1a	bBaÉa1a	BBaÉa1a	B_BA_ÉA1A	B-Ba-Éa1a	B Ba Éa1a	B-BA-ÉA1A
+bBzé1-É_	b_bzé1_é	b-bzé1-é	bBzé1É	BBzé1É	B_BZÉ1_É	B-Bzé1-É	B Bzé1 É	B-BZÉ1-É
+bBzéz-B-é	b_bzéz_b_é	b-bzéz-b-é	bBzézBÉ	BBzézBÉ	B_BZÉZ_B_É	B-Bzéz-B-É	B Bzéz B É	B-BZÉZ-B-É
+bCafé	b_café	b-café	bCafé	BCafé	B_CAFÉ	B-Café	B Café	B-CAFÉ
+bLine	b_line	b-line	bLine	BLine	B_LINE	B-Line	B Line	B-LINE
+b_	b	b	b	B	B	B	B	B
+b_ _ab	b_ab	b-ab	bAb	BAb	B_AB	B-Ab	B Ab	B-AB
+b_BÉa1b	b_b_éa1b	b-b-éa1b	bBÉa1b	BBÉa1b	B_B_ÉA1B	B-B-Éa1b	B B Éa1b	B-B-ÉA1B
+b__Rate__42	b_rate_42	b-rate-42	bRate42	BRate42	B_RATE_42	B-Rate-42	B Rate 42	B-RATE-42
+b_a_rate_line	b_a_rate_line	b-a-rate-line	bARateLine	BARateLine	B_A_RATE_LINE	B-A-Rate-Line	B A Rate Line	B-A-RATE-LINE
+b_invoice_http	b_invoice_http	b-invoice-http	bInvoiceHttp	BInvoiceHttp	B_INVOICE_HTTP	B-Invoice-Http	B Invoice Http	B-INVOICE-HTTP
+b_line_café	b_line_café	b-line-café	bLineCafé	BLineCafé	B_LINE_CAFÉ	B-Line-Café	B Line Café	B-LINE-CAFÉ
+b_line_json_montréal	b_line_json_montréal	b-line-json-montréal	bLineJsonMontréal	BLineJsonMontréal	B_LINE_JSON_MONTRÉAL	B-Line-Json-Montréal	B Line Json Montréal	B-LINE-JSON-MONTRÉAL
+b_line_line_status_v2	b_line_line_status_v2	b-line-line-status-v2	bLineLineStatusV2	BLineLineStatusV2	B_LINE_LINE_STATUS_V2	B-Line-Line-Status-V2	B Line Line Status V2	B-LINE-LINE-STATUS-V2
+b_order	b_order	b-order	bOrder	BOrder	B_ORDER	B-Order	B Order	B-ORDER
+b_shipping_montréal_invoice	b_shipping_montréal_invoice	b-shipping-montréal-invoice	bShippingMontréalInvoice	BShippingMontréalInvoice	B_SHIPPING_MONTRÉAL_INVOICE	B-Shipping-Montréal-Invoice	B Shipping Montréal Invoice	B-SHIPPING-MONTRÉAL-INVOICE
+b_v2	b_v2	b-v2	bV2	BV2	B_V2	B-V2	B V2	B-V2
+b_x	b_x	b-x	bX	BX	B_X	B-X	B X	B-X
+b_z	b_z	b-z	bZ	BZ	B_Z	B-Z	B Z	B-Z
+b_z_é	b_z_é	b-z-é	bZÉ	BZÉ	B_Z_É	B-Z-É	B Z É	B-Z-É
+b_É	b_é	b-é	bÉ	BÉ	B_É	B-É	B É	B-É
+b_ÉB	b_éb	b-éb	bÉb	BÉb	B_ÉB	B-Éb	B Éb	B-ÉB
+b_é1_ééAB	b_é1_éé_ab	b-é1-éé-ab	bÉ1ÉéAb	BÉ1ÉéAb	B_É1_ÉÉ_AB	B-É1-Éé-Ab	B É1 Éé Ab	B-É1-ÉÉ-AB
+b_éa	b_éa	b-éa	bÉa	BÉa	B_ÉA	B-Éa	B Éa	B-ÉA
+b_éa A-	b_éa_a	b-éa-a	bÉaA	BÉaA	B_ÉA_A	B-Éa-A	B Éa A	B-ÉA-A
+ba	ba	ba	ba	Ba	BA	Ba	Ba	BA
+ba-_	ba	ba	ba	Ba	BA	Ba	Ba	BA
+baA b1Éé	ba_a_b1_éé	ba-a-b1-éé	baAB1Éé	BaAB1Éé	BA_A_B1_ÉÉ	Ba-A-B1-Éé	Ba A B1 Éé	BA-A-B1-ÉÉ
+baAa	ba_aa	ba-aa	baAa	BaAa	BA_AA	Ba-Aa	Ba Aa	BA-AA
+baB	ba_b	ba-b	baB	BaB	BA_B	Ba-B	Ba B	BA-B
+baB-1Aé_	ba_b_1aé	ba-b-1aé	baB1aé	BaB1aé	BA_B_1AÉ	Ba-B-1aé	Ba B 1aé	BA-B-1AÉ
+ba_1ba1	ba_1ba1	ba-1ba1	ba1ba1	Ba1ba1	BA_1BA1	Ba-1ba1	Ba 1ba1	BA-1BA1
+baz	baz	baz	baz	Baz	BAZ	Baz	Baz	BAZ
+bazA_-	baz_a	baz-a	bazA	BazA	BAZ_A	Baz-A	Baz A	BAZ-A
+bazz1b	bazz1b	bazz1b	bazz1b	Bazz1b	BAZZ1B	Bazz1b	Bazz1b	BAZZ1B
+bazzba-	bazzba	bazzba	bazzba	Bazzba	BAZZBA	Bazzba	Bazzba	BAZZBA
+bb-aAAa	bb_a_a_aa	bb-a-a-aa	bbAAAa	BbAAAa	BB_A_A_AA	Bb-A-A-Aa	Bb A A Aa	BB-A-A-AA
+bbAbé	bb_abé	bb-abé	bbAbé	BbAbé	BB_ABÉ	Bb-Abé	Bb Abé	BB-ABÉ
+bb_a	bb_a	bb-a	bbA	BbA	BB_A	Bb-A	Bb A	BB-A
+bbbA-Ééz	bbb_a_ééz	bbb-a-ééz	bbbAÉéz	BbbAÉéz	BBB_A_ÉÉZ	Bbb-A-Ééz	Bbb A Ééz	BBB-A-ÉÉZ
+bbz1-	bbz1	bbz1	bbz1	Bbz1	BBZ1	Bbz1	Bbz1	BBZ1
+bbzzA_A	bbzz_a_a	bbzz-a-a	bbzzAA	BbzzAA	BBZZ_A_A	Bbzz-A-A	Bbzz A A	BBZZ-A-A
+bz-É	bz_é	bz-é	bzÉ	BzÉ	BZ_É	Bz-É	Bz É	BZ-É
+bzaBé	bza_bé	bza-bé	bzaBé	BzaBé	BZA_BÉ	Bza-Bé	Bza Bé	BZA-BÉ
+bzb A-1	bzb_a_1	bzb-a-1	bzbA1	BzbA1	BZB_A_1	Bzb-A-1	Bzb A 1	BZB-A-1
+bzb1_ a-	bzb1_a	bzb1-a	bzb1A	Bzb1A	BZB1_A	Bzb1-A	Bzb1 A	BZB1-A
+bzzab	bzzab	bzzab	bzzab	Bzzab	BZZAB	Bzzab	Bzzab	BZZAB
+bÉ z1b_	b_é_z1b	b-é-z1b	bÉZ1b	BÉZ1b	B_É_Z1B	B-É-Z1b	B É Z1b	B-É-Z1B
+bÉ_	b_é	b-é	bÉ	BÉ	B_É	B-É	B É	B-É
+bÉ_abba-	b_é_abba	b-é-abba	bÉAbba	BÉAbba	B_É_ABBA	B-É-Abba	B É Abba	B-É-ABBA
+bÉtéApiUser	b_été_api_user	b-été-api-user	bÉtéApiUser	BÉtéApiUser	B_ÉTÉ_API_USER	B-Été-Api-User	B Été Api User	B-ÉTÉ-API-USER
+bÉtéXmlUrlCafé	b_été_xml_url_café	b-été-xml-url-café	bÉtéXmlUrlCafé	BÉtéXmlUrlCafé	B_ÉTÉ_XML_URL_CAFÉ	B-Été-Xml-Url-Café	B Été Xml Url Café	B-ÉTÉ-XML-URL-CAFÉ
+bÉÉ	b_éé	b-éé	bÉé	BÉé	B_ÉÉ	B-Éé	B Éé	B-ÉÉ
+bÉÉ1éz	b_éé1éz	b-éé1éz	bÉé1éz	BÉé1éz	B_ÉÉ1ÉZ	B-Éé1éz	B Éé1éz	B-ÉÉ1ÉZ
+bÉézA-z_	b_ééz_a_z	b-ééz-a-z	bÉézAZ	BÉézAZ	B_ÉÉZ_A_Z	B-Ééz-A-Z	B Ééz A Z	B-ÉÉZ-A-Z
+bé éÉ--az	bé_é_é_az	bé-é-é-az	béÉÉAz	BéÉÉAz	BÉ_É_É_AZ	Bé-É-É-Az	Bé É É Az	BÉ-É-É-AZ
+bébézBbz	bébéz_bbz	bébéz-bbz	bébézBbz	BébézBbz	BÉBÉZ_BBZ	Bébéz-Bbz	Bébéz Bbz	BÉBÉZ-BBZ
+béÉbé1	bé_ébé1	bé-ébé1	béÉbé1	BéÉbé1	BÉ_ÉBÉ1	Bé-Ébé1	Bé Ébé1	BÉ-ÉBÉ1
+café XML html5 rate JSON	café_xml_html5_rate_json	café-xml-html5-rate-json	caféXmlHtml5RateJson	CaféXmlHtml5RateJson	CAFÉ_XML_HTML5_RATE_JSON	Café-Xml-Html5-Rate-Json	Café Xml Html5 Rate Json	CAFÉ-XML-HTML5-RATE-JSON
+café line id	café_line_id	café-line-id	caféLineId	CaféLineId	CAFÉ_LINE_ID	Café-Line-Id	Café Line Id	CAFÉ-LINE-ID
+café x a v2 a	café_x_a_v2_a	café-x-a-v2-a	caféXAV2A	CaféXAV2A	CAFÉ_X_A_V2_A	Café-X-A-V2-A	Café X A V2 A	CAFÉ-X-A-V2-A
+café y 42 a montréal	café_y_42_a_montréal	café-y-42-a-montréal	caféY42AMontréal	CaféY42AMontréal	CAFÉ_Y_42_A_MONTRÉAL	Café-Y-42-A-Montréal	Café Y 42 A Montréal	CAFÉ-Y-42-A-MONTRÉAL
+café-api-json-rate-html5	café_api_json_rate_html5	café-api-json-rate-html5	caféApiJsonRateHtml5	CaféApiJsonRateHtml5	CAFÉ_API_JSON_RATE_HTML5	Café-Api-Json-Rate-Html5	Café Api Json Rate Html5	CAFÉ-API-JSON-RATE-HTML5
+café-http-id-request-customer	café_http_id_request_customer	café-http-id-request-customer	caféHttpIdRequestCustomer	CaféHttpIdRequestCustomer	CAFÉ_HTTP_ID_REQUEST_CUSTOMER	Café-Http-Id-Request-Customer	Café Http Id Request Customer	CAFÉ-HTTP-ID-REQUEST-CUSTOMER
+café-montréal	café_montréal	café-montréal	caféMontréal	CaféMontréal	CAFÉ_MONTRÉAL	Café-Montréal	Café Montréal	CAFÉ-MONTRÉAL
+café-v2	café_v2	café-v2	caféV2	CaféV2	CAFÉ_V2	Café-V2	Café V2	CAFÉ-V2
+caféAddress	café_address	café-address	caféAddress	CaféAddress	CAFÉ_ADDRESS	Café-Address	Café Address	CAFÉ-ADDRESS
+caféB	café_b	café-b	caféB	CaféB	CAFÉ_B	Café-B	Café B	CAFÉ-B
+caféCafé	café_café	café-café	caféCafé	CaféCafé	CAFÉ_CAFÉ	Café-Café	Café Café	CAFÉ-CAFÉ
+caféCustomerInvoice	café_customer_invoice	café-customer-invoice	caféCustomerInvoice	CaféCustomerInvoice	CAFÉ_CUSTOMER_INVOICE	Café-Customer-Invoice	Café Customer Invoice	CAFÉ-CUSTOMER-INVOICE
+caféShippingBShipping	café_shipping_b_shipping	café-shipping-b-shipping	caféShippingBShipping	CaféShippingBShipping	CAFÉ_SHIPPING_B_SHIPPING	Café-Shipping-B-Shipping	Café Shipping B Shipping	CAFÉ-SHIPPING-B-SHIPPING
+caféUserMontréal	café_user_montréal	café-user-montréal	caféUserMontréal	CaféUserMontréal	CAFÉ_USER_MONTRÉAL	Café-User-Montréal	Café User Montréal	CAFÉ-USER-MONTRÉAL
+caféUserMontréal42Order	café_user_montréal42_order	café-user-montréal42-order	caféUserMontréal42Order	CaféUserMontréal42Order	CAFÉ_USER_MONTRÉAL42_ORDER	Café-User-Montréal42-Order	Café User Montréal42 Order	CAFÉ-USER-MONTRÉAL42-ORDER
+café_7	café_7	café-7	café7	Café7	CAFÉ_7	Café-7	Café 7	CAFÉ-7
+café_café	café_café	café-café	caféCafé	CaféCafé	CAFÉ_CAFÉ	Café-Café	Café Café	CAFÉ-CAFÉ
+café_shipping_café	café_shipping_café	café-shipping-café	caféShippingCafé	CaféShippingCafé	CAFÉ_SHIPPING_CAFÉ	Café-Shipping-Café	Café Shipping Café	CAFÉ-SHIPPING-CAFÉ
+café_x	café_x	café-x	caféX	CaféX	CAFÉ_X	Café-X	Café X	CAFÉ-X
+customer 42 quebec	customer_42_quebec	customer-42-quebec	customer42Quebec	Customer42Quebec	CUSTOMER_42_QUEBEC	Customer-42-Quebec	Customer 42 Quebec	CUSTOMER-42-QUEBEC
+customer b v2 v2	customer_b_v2_v2	customer-b-v2-v2	customerBV2V2	CustomerBV2V2	CUSTOMER_B_V2_V2	Customer-B-V2-V2	Customer B V2 V2	CUSTOMER-B-V2-V2
+customer café y	customer_café_y	customer-café-y	customerCaféY	CustomerCaféY	CUSTOMER_CAFÉ_Y	Customer-Café-Y	Customer Café Y	CUSTOMER-CAFÉ-Y
+customer customer quebec xml	customer_customer_quebec_xml	customer-customer-quebec-xml	customerCustomerQuebecXml	CustomerCustomerQuebecXml	CUSTOMER_CUSTOMER_QUEBEC_XML	Customer-Customer-Quebec-Xml	Customer Customer Quebec Xml	CUSTOMER-CUSTOMER-QUEBEC-XML
+customer-name-line-b	customer_name_line_b	customer-name-line-b	customerNameLineB	CustomerNameLineB	CUSTOMER_NAME_LINE_B	Customer-Name-Line-B	Customer Name Line B	CUSTOMER-NAME-LINE-B
+customer-name-user	customer_name_user	customer-name-user	customerNameUser	CustomerNameUser	CUSTOMER_NAME_USER	Customer-Name-User	Customer Name User	CUSTOMER-NAME-USER
+customer-status-shipping	customer_status_shipping	customer-status-shipping	customerStatusShipping	CustomerStatusShipping	CUSTOMER_STATUS_SHIPPING	Customer-Status-Shipping	Customer Status Shipping	CUSTOMER-STATUS-SHIPPING
+customer-user-v2-b-user	customer_user_v2_b_user	customer-user-v2-b-user	customerUserV2BUser	CustomerUserV2BUser	CUSTOMER_USER_V2_B_USER	Customer-User-V2-B-User	Customer User V2 B User	CUSTOMER-USER-V2-B-USER
+customer.Rate	customer_rate	customer-rate	customerRate	CustomerRate	CUSTOMER_RATE	Customer-Rate	Customer Rate	CUSTOMER-RATE
+customer.status.user.status	customer_status_user_status	customer-status-user-status	customerStatusUserStatus	CustomerStatusUserStatus	CUSTOMER_STATUS_USER_STATUS	Customer-Status-User-Status	Customer Status User Status	CUSTOMER-STATUS-USER-STATUS
+customer42Status42	customer42_status42	customer42-status42	customer42Status42	Customer42Status42	CUSTOMER42_STATUS42	Customer42-Status42	Customer42 Status42	CUSTOMER42-STATUS42
+customer7	customer7	customer7	customer7	Customer7	CUSTOMER7	Customer7	Customer7	CUSTOMER7
+customerCaféÉtéRequest	customer_café_été_request	customer-café-été-request	customerCaféÉtéRequest	CustomerCaféÉtéRequest	CUSTOMER_CAFÉ_ÉTÉ_REQUEST	Customer-Café-Été-Request	Customer Café Été Request	CUSTOMER-CAFÉ-ÉTÉ-REQUEST
+customerLineInvoiceMontréal	customer_line_invoice_montréal	customer-line-invoice-montréal	customerLineInvoiceMontréal	CustomerLineInvoiceMontréal	CUSTOMER_LINE_INVOICE_MONTRÉAL	Customer-Line-Invoice-Montréal	Customer Line Invoice Montréal	CUSTOMER-LINE-INVOICE-MONTRÉAL
+customerOrder	customer_order	customer-order	customerOrder	CustomerOrder	CUSTOMER_ORDER	Customer-Order	Customer Order	CUSTOMER-ORDER
+customerRate	customer_rate	customer-rate	customerRate	CustomerRate	CUSTOMER_RATE	Customer-Rate	Customer Rate	CUSTOMER-RATE
+customerYYUrl	customer_yy_url	customer-yy-url	customerYyUrl	CustomerYyUrl	CUSTOMER_YY_URL	Customer-Yy-Url	Customer Yy Url	CUSTOMER-YY-URL
+customer__montréal__api	customer_montréal_api	customer-montréal-api	customerMontréalApi	CustomerMontréalApi	CUSTOMER_MONTRÉAL_API	Customer-Montréal-Api	Customer Montréal Api	CUSTOMER-MONTRÉAL-API
+customer_customer_http_status_Invoice	customer_customer_http_status_invoice	customer-customer-http-status-invoice	customerCustomerHttpStatusInvoice	CustomerCustomerHttpStatusInvoice	CUSTOMER_CUSTOMER_HTTP_STATUS_INVOICE	Customer-Customer-Http-Status-Invoice	Customer Customer Http Status Invoice	CUSTOMER-CUSTOMER-HTTP-STATUS-INVOICE
+customer_invoice_url_name	customer_invoice_url_name	customer-invoice-url-name	customerInvoiceUrlName	CustomerInvoiceUrlName	CUSTOMER_INVOICE_URL_NAME	Customer-Invoice-Url-Name	Customer Invoice Url Name	CUSTOMER-INVOICE-URL-NAME
+customer_order_user	customer_order_user	customer-order-user	customerOrderUser	CustomerOrderUser	CUSTOMER_ORDER_USER	Customer-Order-User	Customer Order User	CUSTOMER-ORDER-USER
+customer_request_42_v2_quebec	customer_request_42_v2_quebec	customer-request-42-v2-quebec	customerRequest42V2Quebec	CustomerRequest42V2Quebec	CUSTOMER_REQUEST_42_V2_QUEBEC	Customer-Request-42-V2-Quebec	Customer Request 42 V2 Quebec	CUSTOMER-REQUEST-42-V2-QUEBEC
+customer_url	customer_url	customer-url	customerUrl	CustomerUrl	CUSTOMER_URL	Customer-Url	Customer Url	CUSTOMER-URL
+customer_v2_été	customer_v2_été	customer-v2-été	customerV2Été	CustomerV2Été	CUSTOMER_V2_ÉTÉ	Customer-V2-Été	Customer V2 Été	CUSTOMER-V2-ÉTÉ
+html5 été y b	html5_été_y_b	html5-été-y-b	html5ÉtéYB	Html5ÉtéYB	HTML5_ÉTÉ_Y_B	Html5-Été-Y-B	Html5 Été Y B	HTML5-ÉTÉ-Y-B
+html5-a-html5-url-id	html5_a_html5_url_id	html5-a-html5-url-id	html5AHtml5UrlId	Html5AHtml5UrlId	HTML5_A_HTML5_URL_ID	Html5-A-Html5-Url-Id	Html5 A Html5 Url Id	HTML5-A-HTML5-URL-ID
+html5-html5-http-rate-address	html5_html5_http_rate_address	html5-html5-http-rate-address	html5Html5HttpRateAddress	Html5Html5HttpRateAddress	HTML5_HTML5_HTTP_RATE_ADDRESS	Html5-Html5-Http-Rate-Address	Html5 Html5 Http Rate Address	HTML5-HTML5-HTTP-RATE-ADDRESS
+html5-line-v2	html5_line_v2	html5-line-v2	html5LineV2	Html5LineV2	HTML5_LINE_V2	Html5-Line-V2	Html5 Line V2	HTML5-LINE-V2
+html5-montréal-7-id	html5_montréal_7_id	html5-montréal-7-id	html5Montréal7Id	Html5Montréal7Id	HTML5_MONTRÉAL_7_ID	Html5-Montréal-7-Id	Html5 Montréal 7 Id	HTML5-MONTRÉAL-7-ID
+html5-quebec	html5_quebec	html5-quebec	html5Quebec	Html5Quebec	HTML5_QUEBEC	Html5-Quebec	Html5 Quebec	HTML5-QUEBEC
+html5-quebec-api-été-request	html5_quebec_api_été_request	html5-quebec-api-été-request	html5QuebecApiÉtéRequest	Html5QuebecApiÉtéRequest	HTML5_QUEBEC_API_ÉTÉ_REQUEST	Html5-Quebec-Api-Été-Request	Html5 Quebec Api Été Request	HTML5-QUEBEC-API-ÉTÉ-REQUEST
+html5-url-café-quebec-y	html5_url_café_quebec_y	html5-url-café-quebec-y	html5UrlCaféQuebecY	Html5UrlCaféQuebecY	HTML5_URL_CAFÉ_QUEBEC_Y	Html5-Url-Café-Quebec-Y	Html5 Url Café Quebec Y	HTML5-URL-CAFÉ-QUEBEC-Y
+html5-user	html5_user	html5-user	html5User	Html5User	HTML5_USER	Html5-User	Html5 User	HTML5-USER
+html5-y-été	html5_y_été	html5-y-été	html5YÉté	Html5YÉté	HTML5_Y_ÉTÉ	Html5-Y-Été	Html5 Y Été	HTML5-Y-ÉTÉ
+html5_42	html5_42	html5-42	html542	Html542	HTML5_42	Html5-42	Html5 42	HTML5-42
+html5_api_status_user_url	html5_api_status_user_url	html5-api-status-user-url	html5ApiStatusUserUrl	Html5ApiStatusUserUrl	HTML5_API_STATUS_USER_URL	Html5-Api-Status-User-Url	Html5 Api Status User Url	HTML5-API-STATUS-USER-URL
+html5_b	html5_b	html5-b	html5B	Html5B	HTML5_B	Html5-B	Html5 B	HTML5-B
+html5_name	html5_name	html5-name	html5Name	Html5Name	HTML5_NAME	Html5-Name	Html5 Name	HTML5-NAME
+html5_shipping	html5_shipping	html5-shipping	html5Shipping	Html5Shipping	HTML5_SHIPPING	Html5-Shipping	Html5 Shipping	HTML5-SHIPPING
+http - y - y - CUSTOMER	http_y_y_customer	http-y-y-customer	httpYYCustomer	HttpYYCustomer	HTTP_Y_Y_CUSTOMER	Http-Y-Y-Customer	Http Y Y Customer	HTTP-Y-Y-CUSTOMER
+http 7 invoice html5 montréal	http_7_invoice_html5_montréal	http-7-invoice-html5-montréal	http7InvoiceHtml5Montréal	Http7InvoiceHtml5Montréal	HTTP_7_INVOICE_HTML5_MONTRÉAL	Http-7-Invoice-Html5-Montréal	Http 7 Invoice Html5 Montréal	HTTP-7-INVOICE-HTML5-MONTRÉAL
+http api request	http_api_request	http-api-request	httpApiRequest	HttpApiRequest	HTTP_API_REQUEST	Http-Api-Request	Http Api Request	HTTP-API-REQUEST
+http line shipping v2	http_line_shipping_v2	http-line-shipping-v2	httpLineShippingV2	HttpLineShippingV2	HTTP_LINE_SHIPPING_V2	Http-Line-Shipping-V2	Http Line Shipping V2	HTTP-LINE-SHIPPING-V2
+http y b v2	http_y_b_v2	http-y-b-v2	httpYBV2	HttpYBV2	HTTP_Y_B_V2	Http-Y-B-V2	Http Y B V2	HTTP-Y-B-V2
+http-café-line-id-name	http_café_line_id_name	http-café-line-id-name	httpCaféLineIdName	HttpCaféLineIdName	HTTP_CAFÉ_LINE_ID_NAME	Http-Café-Line-Id-Name	Http Café Line Id Name	HTTP-CAFÉ-LINE-ID-NAME
+http-customer-json-a-été	http_customer_json_a_été	http-customer-json-a-été	httpCustomerJsonAÉté	HttpCustomerJsonAÉté	HTTP_CUSTOMER_JSON_A_ÉTÉ	Http-Customer-Json-A-Été	Http Customer Json A Été	HTTP-CUSTOMER-JSON-A-ÉTÉ
+http-id	http_id	http-id	httpId	HttpId	HTTP_ID	Http-Id	Http Id	HTTP-ID
+http-invoice	http_invoice	http-invoice	httpInvoice	HttpInvoice	HTTP_INVOICE	Http-Invoice	Http Invoice	HTTP-INVOICE
+http-été-address	http_été_address	http-été-address	httpÉtéAddress	HttpÉtéAddress	HTTP_ÉTÉ_ADDRESS	Http-Été-Address	Http Été Address	HTTP-ÉTÉ-ADDRESS
+httpAOrder	http_a_order	http-a-order	httpAOrder	HttpAOrder	HTTP_A_ORDER	Http-A-Order	Http A Order	HTTP-A-ORDER
+httpCustomer	http_customer	http-customer	httpCustomer	HttpCustomer	HTTP_CUSTOMER	Http-Customer	Http Customer	HTTP-CUSTOMER
+http_Url	http_url	http-url	httpUrl	HttpUrl	HTTP_URL	Http-Url	Http Url	HTTP-URL
+http_http_shipping	http_http_shipping	http-http-shipping	httpHttpShipping	HttpHttpShipping	HTTP_HTTP_SHIPPING	Http-Http-Shipping	Http Http Shipping	HTTP-HTTP-SHIPPING
+http_json_7_line	http_json_7_line	http-json-7-line	httpJson7Line	HttpJson7Line	HTTP_JSON_7_LINE	Http-Json-7-Line	Http Json 7 Line	HTTP-JSON-7-LINE
+http_name_quebec	http_name_quebec	http-name-quebec	httpNameQuebec	HttpNameQuebec	HTTP_NAME_QUEBEC	Http-Name-Quebec	Http Name Quebec	HTTP-NAME-QUEBEC
+id JSON B request a	id_json_b_request_a	id-json-b-request-a	idJsonBRequestA	IdJsonBRequestA	ID_JSON_B_REQUEST_A	Id-Json-B-Request-A	Id Json B Request A	ID-JSON-B-REQUEST-A
+id Xml b Status	id_xml_b_status	id-xml-b-status	idXmlBStatus	IdXmlBStatus	ID_XML_B_STATUS	Id-Xml-B-Status	Id Xml B Status	ID-XML-B-STATUS
+id a	id_a	id-a	idA	IdA	ID_A	Id-A	Id A	ID-A
+id a xml line été	id_a_xml_line_été	id-a-xml-line-été	idAXmlLineÉté	IdAXmlLineÉté	ID_A_XML_LINE_ÉTÉ	Id-A-Xml-Line-Été	Id A Xml Line Été	ID-A-XML-LINE-ÉTÉ
+id b y 42	id_b_y_42	id-b-y-42	idBY42	IdBY42	ID_B_Y_42	Id-B-Y-42	Id B Y 42	ID-B-Y-42
+id invoice json v2	id_invoice_json_v2	id-invoice-json-v2	idInvoiceJsonV2	IdInvoiceJsonV2	ID_INVOICE_JSON_V2	Id-Invoice-Json-V2	Id Invoice Json V2	ID-INVOICE-JSON-V2
+id shipping y	id_shipping_y	id-shipping-y	idShippingY	IdShippingY	ID_SHIPPING_Y	Id-Shipping-Y	Id Shipping Y	ID-SHIPPING-Y
+id-7-user-shipping-montréal	id_7_user_shipping_montréal	id-7-user-shipping-montréal	id7UserShippingMontréal	Id7UserShippingMontréal	ID_7_USER_SHIPPING_MONTRÉAL	Id-7-User-Shipping-Montréal	Id 7 User Shipping Montréal	ID-7-USER-SHIPPING-MONTRÉAL
+id-id	id_id	id-id	idId	IdId	ID_ID	Id-Id	Id Id	ID-ID
+id-line-été-request-montréal	id_line_été_request_montréal	id-line-été-request-montréal	idLineÉtéRequestMontréal	IdLineÉtéRequestMontréal	ID_LINE_ÉTÉ_REQUEST_MONTRÉAL	Id-Line-Été-Request-Montréal	Id Line Été Request Montréal	ID-LINE-ÉTÉ-REQUEST-MONTRÉAL
+id-rate-b-json	id_rate_b_json	id-rate-b-json	idRateBJson	IdRateBJson	ID_RATE_B_JSON	Id-Rate-B-Json	Id Rate B Json	ID-RATE-B-JSON
+id-request	id_request	id-request	idRequest	IdRequest	ID_REQUEST	Id-Request	Id Request	ID-REQUEST
+id-v2	id_v2	id-v2	idV2	IdV2	ID_V2	Id-V2	Id V2	ID-V2
+id-v2-xml-url	id_v2_xml_url	id-v2-xml-url	idV2XmlUrl	IdV2XmlUrl	ID_V2_XML_URL	Id-V2-Xml-Url	Id V2 Xml Url	ID-V2-XML-URL
+idAddress	id_address	id-address	idAddress	IdAddress	ID_ADDRESS	Id-Address	Id Address	ID-ADDRESS
+idBOrder	id_b_order	id-b-order	idBOrder	IdBOrder	ID_B_ORDER	Id-B-Order	Id B Order	ID-B-ORDER
+idUserBA	id_user_ba	id-user-ba	idUserBa	IdUserBa	ID_USER_BA	Id-User-Ba	Id User Ba	ID-USER-BA
+id_café_url	id_café_url	id-café-url	idCaféUrl	IdCaféUrl	ID_CAFÉ_URL	Id-Café-Url	Id Café Url	ID-CAFÉ-URL
+id_id_api	id_id_api	id-id-api	idIdApi	IdIdApi	ID_ID_API	Id-Id-Api	Id Id Api	ID-ID-API
+id_shipping_42_a_name	id_shipping_42_a_name	id-shipping-42-a-name	idShipping42AName	IdShipping42AName	ID_SHIPPING_42_A_NAME	Id-Shipping-42-A-Name	Id Shipping 42 A Name	ID-SHIPPING-42-A-NAME
+id_status_quebec	id_status_quebec	id-status-quebec	idStatusQuebec	IdStatusQuebec	ID_STATUS_QUEBEC	Id-Status-Quebec	Id Status Quebec	ID-STATUS-QUEBEC
+idÉtéXml	id_été_xml	id-été-xml	idÉtéXml	IdÉtéXml	ID_ÉTÉ_XML	Id-Été-Xml	Id Été Xml	ID-ÉTÉ-XML
+invoice	invoice	invoice	invoice	Invoice	INVOICE	Invoice	Invoice	INVOICE
+invoice 42 customer shipping customer	invoice_42_customer_shipping_customer	invoice-42-customer-shipping-customer	invoice42CustomerShippingCustomer	Invoice42CustomerShippingCustomer	INVOICE_42_CUSTOMER_SHIPPING_CUSTOMER	Invoice-42-Customer-Shipping-Customer	Invoice 42 Customer Shipping Customer	INVOICE-42-CUSTOMER-SHIPPING-CUSTOMER
+invoice 7 quebec	invoice_7_quebec	invoice-7-quebec	invoice7Quebec	Invoice7Quebec	INVOICE_7_QUEBEC	Invoice-7-Quebec	Invoice 7 Quebec	INVOICE-7-QUEBEC
+invoice a name json 7	invoice_a_name_json_7	invoice-a-name-json-7	invoiceANameJson7	InvoiceANameJson7	INVOICE_A_NAME_JSON_7	Invoice-A-Name-Json-7	Invoice A Name Json 7	INVOICE-A-NAME-JSON-7
+invoice a x url	invoice_a_x_url	invoice-a-x-url	invoiceAXUrl	InvoiceAXUrl	INVOICE_A_X_URL	Invoice-A-X-Url	Invoice A X Url	INVOICE-A-X-URL
+invoice url shipping quebec customer	invoice_url_shipping_quebec_customer	invoice-url-shipping-quebec-customer	invoiceUrlShippingQuebecCustomer	InvoiceUrlShippingQuebecCustomer	INVOICE_URL_SHIPPING_QUEBEC_CUSTOMER	Invoice-Url-Shipping-Quebec-Customer	Invoice Url Shipping Quebec Customer	INVOICE-URL-SHIPPING-QUEBEC-CUSTOMER
+invoice xml line y	invoice_xml_line_y	invoice-xml-line-y	invoiceXmlLineY	InvoiceXmlLineY	INVOICE_XML_LINE_Y	Invoice-Xml-Line-Y	Invoice Xml Line Y	INVOICE-XML-LINE-Y
+invoice-html5	invoice_html5	invoice-html5	invoiceHtml5	InvoiceHtml5	INVOICE_HTML5	Invoice-Html5	Invoice Html5	INVOICE-HTML5
+invoice-http-name-address-42	invoice_http_name_address_42	invoice-http-name-address-42	invoiceHttpNameAddress42	InvoiceHttpNameAddress42	INVOICE_HTTP_NAME_ADDRESS_42	Invoice-Http-Name-Address-42	Invoice Http Name Address 42	INVOICE-HTTP-NAME-ADDRESS-42
+invoice-y	invoice_y	invoice-y	invoiceY	InvoiceY	INVOICE_Y	Invoice-Y	Invoice Y	INVOICE-Y
+invoice.a.Html5.CUSTOMER.invoice	invoice_a_html5_customer_invoice	invoice-a-html5-customer-invoice	invoiceAHtml5CustomerInvoice	InvoiceAHtml5CustomerInvoice	INVOICE_A_HTML5_CUSTOMER_INVOICE	Invoice-A-Html5-Customer-Invoice	Invoice A Html5 Customer Invoice	INVOICE-A-HTML5-CUSTOMER-INVOICE
+invoiceLine	invoice_line	invoice-line	invoiceLine	InvoiceLine	INVOICE_LINE	Invoice-Line	Invoice Line	INVOICE-LINE
+invoiceY	invoice_y	invoice-y	invoiceY	InvoiceY	INVOICE_Y	Invoice-Y	Invoice Y	INVOICE-Y
+invoice_7_id	invoice_7_id	invoice-7-id	invoice7Id	Invoice7Id	INVOICE_7_ID	Invoice-7-Id	Invoice 7 Id	INVOICE-7-ID
+invoice_html5	invoice_html5	invoice-html5	invoiceHtml5	InvoiceHtml5	INVOICE_HTML5	Invoice-Html5	Invoice Html5	INVOICE-HTML5
+invoice_http_html5_invoice_7	invoice_http_html5_invoice_7	invoice-http-html5-invoice-7	invoiceHttpHtml5Invoice7	InvoiceHttpHtml5Invoice7	INVOICE_HTTP_HTML5_INVOICE_7	Invoice-Http-Html5-Invoice-7	Invoice Http Html5 Invoice 7	INVOICE-HTTP-HTML5-INVOICE-7
+invoice_invoice	invoice_invoice	invoice-invoice	invoiceInvoice	InvoiceInvoice	INVOICE_INVOICE	Invoice-Invoice	Invoice Invoice	INVOICE-INVOICE
+invoice_y	invoice_y	invoice-y	invoiceY	InvoiceY	INVOICE_Y	Invoice-Y	Invoice Y	INVOICE-Y
+invoice_y_address_x_name	invoice_y_address_x_name	invoice-y-address-x-name	invoiceYAddressXName	InvoiceYAddressXName	INVOICE_Y_ADDRESS_X_NAME	Invoice-Y-Address-X-Name	Invoice Y Address X Name	INVOICE-Y-ADDRESS-X-NAME
+json	json	json	json	Json	JSON	Json	Json	JSON
+json - name - X - status	json_name_x_status	json-name-x-status	jsonNameXStatus	JsonNameXStatus	JSON_NAME_X_STATUS	Json-Name-X-Status	Json Name X Status	JSON-NAME-X-STATUS
+json api address http html5	json_api_address_http_html5	json-api-address-http-html5	jsonApiAddressHttpHtml5	JsonApiAddressHttpHtml5	JSON_API_ADDRESS_HTTP_HTML5	Json-Api-Address-Http-Html5	Json Api Address Http Html5	JSON-API-ADDRESS-HTTP-HTML5
+json café user montréal	json_café_user_montréal	json-café-user-montréal	jsonCaféUserMontréal	JsonCaféUserMontréal	JSON_CAFÉ_USER_MONTRÉAL	Json-Café-User-Montréal	Json Café User Montréal	JSON-CAFÉ-USER-MONTRÉAL
+json-7-order	json_7_order	json-7-order	json7Order	Json7Order	JSON_7_ORDER	Json-7-Order	Json 7 Order	JSON-7-ORDER
+json-json	json_json	json-json	jsonJson	JsonJson	JSON_JSON	Json-Json	Json Json	JSON-JSON
+json-status-line-html5-status	json_status_line_html5_status	json-status-line-html5-status	jsonStatusLineHtml5Status	JsonStatusLineHtml5Status	JSON_STATUS_LINE_HTML5_STATUS	Json-Status-Line-Html5-Status	Json Status Line Html5 Status	JSON-STATUS-LINE-HTML5-STATUS
+json-url-y-shipping	json_url_y_shipping	json-url-y-shipping	jsonUrlYShipping	JsonUrlYShipping	JSON_URL_Y_SHIPPING	Json-Url-Y-Shipping	Json Url Y Shipping	JSON-URL-Y-SHIPPING
+json-user	json_user	json-user	jsonUser	JsonUser	JSON_USER	Json-User	Json User	JSON-USER
+json-x-42	json_x_42	json-x-42	jsonX42	JsonX42	JSON_X_42	Json-X-42	Json X 42	JSON-X-42
+jsonAddress	json_address	json-address	jsonAddress	JsonAddress	JSON_ADDRESS	Json-Address	Json Address	JSON-ADDRESS
+jsonRateX	json_rate_x	json-rate-x	jsonRateX	JsonRateX	JSON_RATE_X	Json-Rate-X	Json Rate X	JSON-RATE-X
+jsonUser	json_user	json-user	jsonUser	JsonUser	JSON_USER	Json-User	Json User	JSON-USER
+jsonXmlShippingV2Rate	json_xml_shipping_v2_rate	json-xml-shipping-v2-rate	jsonXmlShippingV2Rate	JsonXmlShippingV2Rate	JSON_XML_SHIPPING_V2_RATE	Json-Xml-Shipping-V2-Rate	Json Xml Shipping V2 Rate	JSON-XML-SHIPPING-V2-RATE
+json__SHIPPING__a	json_shipping_a	json-shipping-a	jsonShippingA	JsonShippingA	JSON_SHIPPING_A	Json-Shipping-A	Json Shipping A	JSON-SHIPPING-A
+json_address	json_address	json-address	jsonAddress	JsonAddress	JSON_ADDRESS	Json-Address	Json Address	JSON-ADDRESS
+json_café_url	json_café_url	json-café-url	jsonCaféUrl	JsonCaféUrl	JSON_CAFÉ_URL	Json-Café-Url	Json Café Url	JSON-CAFÉ-URL
+json_shipping	json_shipping	json-shipping	jsonShipping	JsonShipping	JSON_SHIPPING	Json-Shipping	Json Shipping	JSON-SHIPPING
+line api	line_api	line-api	lineApi	LineApi	LINE_API	Line-Api	Line Api	LINE-API
+line-HTTP-Name-USER	line_http_name_user	line-http-name-user	lineHttpNameUser	LineHttpNameUser	LINE_HTTP_NAME_USER	Line-Http-Name-User	Line Http Name User	LINE-HTTP-NAME-USER
+line-invoice-7-quebec	line_invoice_7_quebec	line-invoice-7-quebec	lineInvoice7Quebec	LineInvoice7Quebec	LINE_INVOICE_7_QUEBEC	Line-Invoice-7-Quebec	Line Invoice 7 Quebec	LINE-INVOICE-7-QUEBEC
+line-montréal-42-café-x	line_montréal_42_café_x	line-montréal-42-café-x	lineMontréal42CaféX	LineMontréal42CaféX	LINE_MONTRÉAL_42_CAFÉ_X	Line-Montréal-42-Café-X	Line Montréal 42 Café X	LINE-MONTRÉAL-42-CAFÉ-X
+line-y-shipping-été	line_y_shipping_été	line-y-shipping-été	lineYShippingÉté	LineYShippingÉté	LINE_Y_SHIPPING_ÉTÉ	Line-Y-Shipping-Été	Line Y Shipping Été	LINE-Y-SHIPPING-ÉTÉ
+lineMontréalRate	line_montréal_rate	line-montréal-rate	lineMontréalRate	LineMontréalRate	LINE_MONTRÉAL_RATE	Line-Montréal-Rate	Line Montréal Rate	LINE-MONTRÉAL-RATE
+lineXmlHttp	line_xml_http	line-xml-http	lineXmlHttp	LineXmlHttp	LINE_XML_HTTP	Line-Xml-Http	Line Xml Http	LINE-XML-HTTP
+line_Café_Montréal_order_LINE	line_café_montréal_order_line	line-café-montréal-order-line	lineCaféMontréalOrderLine	LineCaféMontréalOrderLine	LINE_CAFÉ_MONTRÉAL_ORDER_LINE	Line-Café-Montréal-Order-Line	Line Café Montréal Order Line	LINE-CAFÉ-MONTRÉAL-ORDER-LINE
+line__montréal	line_montréal	line-montréal	lineMontréal	LineMontréal	LINE_MONTRÉAL	Line-Montréal	Line Montréal	LINE-MONTRÉAL
+line_invoice	line_invoice	line-invoice	lineInvoice	LineInvoice	LINE_INVOICE	Line-Invoice	Line Invoice	LINE-INVOICE
+line_rate_customer_http	line_rate_customer_http	line-rate-customer-http	lineRateCustomerHttp	LineRateCustomerHttp	LINE_RATE_CUSTOMER_HTTP	Line-Rate-Customer-Http	Line Rate Customer Http	LINE-RATE-CUSTOMER-HTTP
+line_request_xml_y	line_request_xml_y	line-request-xml-y	lineRequestXmlY	LineRequestXmlY	LINE_REQUEST_XML_Y	Line-Request-Xml-Y	Line Request Xml Y	LINE-REQUEST-XML-Y
+line_url_rate_status_a	line_url_rate_status_a	line-url-rate-status-a	lineUrlRateStatusA	LineUrlRateStatusA	LINE_URL_RATE_STATUS_A	Line-Url-Rate-Status-A	Line Url Rate Status A	LINE-URL-RATE-STATUS-A
+montréal 42	montréal_42	montréal-42	montréal42	Montréal42	MONTRÉAL_42	Montréal-42	Montréal 42	MONTRÉAL-42
+montréal b http url v2	montréal_b_http_url_v2	montréal-b-http-url-v2	montréalBHttpUrlV2	MontréalBHttpUrlV2	MONTRÉAL_B_HTTP_URL_V2	Montréal-B-Http-Url-V2	Montréal B Http Url V2	MONTRÉAL-B-HTTP-URL-V2
+montréal http	montréal_http	montréal-http	montréalHttp	MontréalHttp	MONTRÉAL_HTTP	Montréal-Http	Montréal Http	MONTRÉAL-HTTP
+montréal invoice	montréal_invoice	montréal-invoice	montréalInvoice	MontréalInvoice	MONTRÉAL_INVOICE	Montréal-Invoice	Montréal Invoice	MONTRÉAL-INVOICE
+montréal-42-http	montréal_42_http	montréal-42-http	montréal42Http	Montréal42Http	MONTRÉAL_42_HTTP	Montréal-42-Http	Montréal 42 Http	MONTRÉAL-42-HTTP
+montréal-address	montréal_address	montréal-address	montréalAddress	MontréalAddress	MONTRÉAL_ADDRESS	Montréal-Address	Montréal Address	MONTRÉAL-ADDRESS
+montréal-http-address	montréal_http_address	montréal-http-address	montréalHttpAddress	MontréalHttpAddress	MONTRÉAL_HTTP_ADDRESS	Montréal-Http-Address	Montréal Http Address	MONTRÉAL-HTTP-ADDRESS
+montréal-json-id-quebec	montréal_json_id_quebec	montréal-json-id-quebec	montréalJsonIdQuebec	MontréalJsonIdQuebec	MONTRÉAL_JSON_ID_QUEBEC	Montréal-Json-Id-Quebec	Montréal Json Id Quebec	MONTRÉAL-JSON-ID-QUEBEC
+montréal-y-json-address	montréal_y_json_address	montréal-y-json-address	montréalYJsonAddress	MontréalYJsonAddress	MONTRÉAL_Y_JSON_ADDRESS	Montréal-Y-Json-Address	Montréal Y Json Address	MONTRÉAL-Y-JSON-ADDRESS
+montréalAddressMontréal	montréal_address_montréal	montréal-address-montréal	montréalAddressMontréal	MontréalAddressMontréal	MONTRÉAL_ADDRESS_MONTRÉAL	Montréal-Address-Montréal	Montréal Address Montréal	MONTRÉAL-ADDRESS-MONTRÉAL
+montréalCaféLineInvoice	montréal_café_line_invoice	montréal-café-line-invoice	montréalCaféLineInvoice	MontréalCaféLineInvoice	MONTRÉAL_CAFÉ_LINE_INVOICE	Montréal-Café-Line-Invoice	Montréal Café Line Invoice	MONTRÉAL-CAFÉ-LINE-INVOICE
+montréalInvoiceUrl77	montréal_invoice_url77	montréal-invoice-url77	montréalInvoiceUrl77	MontréalInvoiceUrl77	MONTRÉAL_INVOICE_URL77	Montréal-Invoice-Url77	Montréal Invoice Url77	MONTRÉAL-INVOICE-URL77
+montréalName7Line	montréal_name7_line	montréal-name7-line	montréalName7Line	MontréalName7Line	MONTRÉAL_NAME7_LINE	Montréal-Name7-Line	Montréal Name7 Line	MONTRÉAL-NAME7-LINE
+montréalRequest	montréal_request	montréal-request	montréalRequest	MontréalRequest	MONTRÉAL_REQUEST	Montréal-Request	Montréal Request	MONTRÉAL-REQUEST
+montréal_café_user	montréal_café_user	montréal-café-user	montréalCaféUser	MontréalCaféUser	MONTRÉAL_CAFÉ_USER	Montréal-Café-User	Montréal Café User	MONTRÉAL-CAFÉ-USER
+montréal_status_montréal	montréal_status_montréal	montréal-status-montréal	montréalStatusMontréal	MontréalStatusMontréal	MONTRÉAL_STATUS_MONTRÉAL	Montréal-Status-Montréal	Montréal Status Montréal	MONTRÉAL-STATUS-MONTRÉAL
+montréal_x_customer	montréal_x_customer	montréal-x-customer	montréalXCustomer	MontréalXCustomer	MONTRÉAL_X_CUSTOMER	Montréal-X-Customer	Montréal X Customer	MONTRÉAL-X-CUSTOMER
+name name 7	name_name_7	name-name-7	nameName7	NameName7	NAME_NAME_7	Name-Name-7	Name Name 7	NAME-NAME-7
+name quebec	name_quebec	name-quebec	nameQuebec	NameQuebec	NAME_QUEBEC	Name-Quebec	Name Quebec	NAME-QUEBEC
+name quebec rate http customer	name_quebec_rate_http_customer	name-quebec-rate-http-customer	nameQuebecRateHttpCustomer	NameQuebecRateHttpCustomer	NAME_QUEBEC_RATE_HTTP_CUSTOMER	Name-Quebec-Rate-Http-Customer	Name Quebec Rate Http Customer	NAME-QUEBEC-RATE-HTTP-CUSTOMER
+name request	name_request	name-request	nameRequest	NameRequest	NAME_REQUEST	Name-Request	Name Request	NAME-REQUEST
+name user html5	name_user_html5	name-user-html5	nameUserHtml5	NameUserHtml5	NAME_USER_HTML5	Name-User-Html5	Name User Html5	NAME-USER-HTML5
+name y status Invoice	name_y_status_invoice	name-y-status-invoice	nameYStatusInvoice	NameYStatusInvoice	NAME_Y_STATUS_INVOICE	Name-Y-Status-Invoice	Name Y Status Invoice	NAME-Y-STATUS-INVOICE
+name-42-invoice	name_42_invoice	name-42-invoice	name42Invoice	Name42Invoice	NAME_42_INVOICE	Name-42-Invoice	Name 42 Invoice	NAME-42-INVOICE
+name-json-y-montréal-xml	name_json_y_montréal_xml	name-json-y-montréal-xml	nameJsonYMontréalXml	NameJsonYMontréalXml	NAME_JSON_Y_MONTRÉAL_XML	Name-Json-Y-Montréal-Xml	Name Json Y Montréal Xml	NAME-JSON-Y-MONTRÉAL-XML
+name-montréal	name_montréal	name-montréal	nameMontréal	NameMontréal	NAME_MONTRÉAL	Name-Montréal	Name Montréal	NAME-MONTRÉAL
+nameInvoiceA	name_invoice_a	name-invoice-a	nameInvoiceA	NameInvoiceA	NAME_INVOICE_A	Name-Invoice-A	Name Invoice A	NAME-INVOICE-A
+nameNameMontréal	name_name_montréal	name-name-montréal	nameNameMontréal	NameNameMontréal	NAME_NAME_MONTRÉAL	Name-Name-Montréal	Name Name Montréal	NAME-NAME-MONTRÉAL
+nameQuebecApi	name_quebec_api	name-quebec-api	nameQuebecApi	NameQuebecApi	NAME_QUEBEC_API	Name-Quebec-Api	Name Quebec Api	NAME-QUEBEC-API
+nameStatusHtml5Html5	name_status_html5_html5	name-status-html5-html5	nameStatusHtml5Html5	NameStatusHtml5Html5	NAME_STATUS_HTML5_HTML5	Name-Status-Html5-Html5	Name Status Html5 Html5	NAME-STATUS-HTML5-HTML5
+nameUrl	name_url	name-url	nameUrl	NameUrl	NAME_URL	Name-Url	Name Url	NAME-URL
+nameXXXml	name_xx_xml	name-xx-xml	nameXxXml	NameXxXml	NAME_XX_XML	Name-Xx-Xml	Name Xx Xml	NAME-XX-XML
+nameYV2ShippingCustomer	name_yv2_shipping_customer	name-yv2-shipping-customer	nameYv2ShippingCustomer	NameYv2ShippingCustomer	NAME_YV2_SHIPPING_CUSTOMER	Name-Yv2-Shipping-Customer	Name Yv2 Shipping Customer	NAME-YV2-SHIPPING-CUSTOMER
+name_b_customer_y	name_b_customer_y	name-b-customer-y	nameBCustomerY	NameBCustomerY	NAME_B_CUSTOMER_Y	Name-B-Customer-Y	Name B Customer Y	NAME-B-CUSTOMER-Y
+name_status_invoice_customer	name_status_invoice_customer	name-status-invoice-customer	nameStatusInvoiceCustomer	NameStatusInvoiceCustomer	NAME_STATUS_INVOICE_CUSTOMER	Name-Status-Invoice-Customer	Name Status Invoice Customer	NAME-STATUS-INVOICE-CUSTOMER
+name_x_invoice_café_42	name_x_invoice_café_42	name-x-invoice-café-42	nameXInvoiceCafé42	NameXInvoiceCafé42	NAME_X_INVOICE_CAFÉ_42	Name-X-Invoice-Café-42	Name X Invoice Café 42	NAME-X-INVOICE-CAFÉ-42
+name_été_url_address	name_été_url_address	name-été-url-address	nameÉtéUrlAddress	NameÉtéUrlAddress	NAME_ÉTÉ_URL_ADDRESS	Name-Été-Url-Address	Name Été Url Address	NAME-ÉTÉ-URL-ADDRESS
+order - Y - SHIPPING	order_y_shipping	order-y-shipping	orderYShipping	OrderYShipping	ORDER_Y_SHIPPING	Order-Y-Shipping	Order Y Shipping	ORDER-Y-SHIPPING
+order b invoice	order_b_invoice	order-b-invoice	orderBInvoice	OrderBInvoice	ORDER_B_INVOICE	Order-B-Invoice	Order B Invoice	ORDER-B-INVOICE
+order id	order_id	order-id	orderId	OrderId	ORDER_ID	Order-Id	Order Id	ORDER-ID
+order status user	order_status_user	order-status-user	orderStatusUser	OrderStatusUser	ORDER_STATUS_USER	Order-Status-User	Order Status User	ORDER-STATUS-USER
+order xml	order_xml	order-xml	orderXml	OrderXml	ORDER_XML	Order-Xml	Order Xml	ORDER-XML
+order xml json user b	order_xml_json_user_b	order-xml-json-user-b	orderXmlJsonUserB	OrderXmlJsonUserB	ORDER_XML_JSON_USER_B	Order-Xml-Json-User-B	Order Xml Json User B	ORDER-XML-JSON-USER-B
+order y rate quebec	order_y_rate_quebec	order-y-rate-quebec	orderYRateQuebec	OrderYRateQuebec	ORDER_Y_RATE_QUEBEC	Order-Y-Rate-Quebec	Order Y Rate Quebec	ORDER-Y-RATE-QUEBEC
+order-a-7-request	order_a_7_request	order-a-7-request	orderA7Request	OrderA7Request	ORDER_A_7_REQUEST	Order-A-7-Request	Order A 7 Request	ORDER-A-7-REQUEST
+order-html5-x-été	order_html5_x_été	order-html5-x-été	orderHtml5XÉté	OrderHtml5XÉté	ORDER_HTML5_X_ÉTÉ	Order-Html5-X-Été	Order Html5 X Été	ORDER-HTML5-X-ÉTÉ
+order-http	order_http	order-http	orderHttp	OrderHttp	ORDER_HTTP	Order-Http	Order Http	ORDER-HTTP
+order-order-montréal-montréal	order_order_montréal_montréal	order-order-montréal-montréal	orderOrderMontréalMontréal	OrderOrderMontréalMontréal	ORDER_ORDER_MONTRÉAL_MONTRÉAL	Order-Order-Montréal-Montréal	Order Order Montréal Montréal	ORDER-ORDER-MONTRÉAL-MONTRÉAL
+order-status-x	order_status_x	order-status-x	orderStatusX	OrderStatusX	ORDER_STATUS_X	Order-Status-X	Order Status X	ORDER-STATUS-X
+order-user-status-quebec	order_user_status_quebec	order-user-status-quebec	orderUserStatusQuebec	OrderUserStatusQuebec	ORDER_USER_STATUS_QUEBEC	Order-User-Status-Quebec	Order User Status Quebec	ORDER-USER-STATUS-QUEBEC
+order-y-xml-url	order_y_xml_url	order-y-xml-url	orderYXmlUrl	OrderYXmlUrl	ORDER_Y_XML_URL	Order-Y-Xml-Url	Order Y Xml Url	ORDER-Y-XML-URL
+order.Été.7.CUSTOMER.URL	order_été_7_customer_url	order-été-7-customer-url	orderÉté7CustomerUrl	OrderÉté7CustomerUrl	ORDER_ÉTÉ_7_CUSTOMER_URL	Order-Été-7-Customer-Url	Order Été 7 Customer Url	ORDER-ÉTÉ-7-CUSTOMER-URL
+order77	order77	order77	order77	Order77	ORDER77	Order77	Order77	ORDER77
+orderAddress42Api	order_address42_api	order-address42-api	orderAddress42Api	OrderAddress42Api	ORDER_ADDRESS42_API	Order-Address42-Api	Order Address42 Api	ORDER-ADDRESS42-API
+orderApi	order_api	order-api	orderApi	OrderApi	ORDER_API	Order-Api	Order Api	ORDER-API
+orderCustomerRequest	order_customer_request	order-customer-request	orderCustomerRequest	OrderCustomerRequest	ORDER_CUSTOMER_REQUEST	Order-Customer-Request	Order Customer Request	ORDER-CUSTOMER-REQUEST
+orderUrlCafé	order_url_café	order-url-café	orderUrlCafé	OrderUrlCafé	ORDER_URL_CAFÉ	Order-Url-Café	Order Url Café	ORDER-URL-CAFÉ
+orderV27ApiX	order_v27_api_x	order-v27-api-x	orderV27ApiX	OrderV27ApiX	ORDER_V27_API_X	Order-V27-Api-X	Order V27 Api X	ORDER-V27-API-X
+orderXLine42Name	order_x_line42_name	order-x-line42-name	orderXLine42Name	OrderXLine42Name	ORDER_X_LINE42_NAME	Order-X-Line42-Name	Order X Line42 Name	ORDER-X-LINE42-NAME
+order_Quebec_A_LINE_request	order_quebec_a_line_request	order-quebec-a-line-request	orderQuebecALineRequest	OrderQuebecALineRequest	ORDER_QUEBEC_A_LINE_REQUEST	Order-Quebec-A-Line-Request	Order Quebec A Line Request	ORDER-QUEBEC-A-LINE-REQUEST
+order_address	order_address	order-address	orderAddress	OrderAddress	ORDER_ADDRESS	Order-Address	Order Address	ORDER-ADDRESS
+order_invoice	order_invoice	order-invoice	orderInvoice	OrderInvoice	ORDER_INVOICE	Order-Invoice	Order Invoice	ORDER-INVOICE
+quebec	quebec	quebec	quebec	Quebec	QUEBEC	Quebec	Quebec	QUEBEC
+quebec 7 été x	quebec_7_été_x	quebec-7-été-x	quebec7ÉtéX	Quebec7ÉtéX	QUEBEC_7_ÉTÉ_X	Quebec-7-Été-X	Quebec 7 Été X	QUEBEC-7-ÉTÉ-X
+quebec api html5 café	quebec_api_html5_café	quebec-api-html5-café	quebecApiHtml5Café	QuebecApiHtml5Café	QUEBEC_API_HTML5_CAFÉ	Quebec-Api-Html5-Café	Quebec Api Html5 Café	QUEBEC-API-HTML5-CAFÉ
+quebec café	quebec_café	quebec-café	quebecCafé	QuebecCafé	QUEBEC_CAFÉ	Quebec-Café	Quebec Café	QUEBEC-CAFÉ
+quebec customer montréal café name	quebec_customer_montréal_café_name	quebec-customer-montréal-café-name	quebecCustomerMontréalCaféName	QuebecCustomerMontréalCaféName	QUEBEC_CUSTOMER_MONTRÉAL_CAFÉ_NAME	Quebec-Customer-Montréal-Café-Name	Quebec Customer Montréal Café Name	QUEBEC-CUSTOMER-MONTRÉAL-CAFÉ-NAME
+quebec x id 7	quebec_x_id_7	quebec-x-id-7	quebecXId7	QuebecXId7	QUEBEC_X_ID_7	Quebec-X-Id-7	Quebec X Id 7	QUEBEC-X-ID-7
+quebec-html5-v2-shipping-B	quebec_html5_v2_shipping_b	quebec-html5-v2-shipping-b	quebecHtml5V2ShippingB	QuebecHtml5V2ShippingB	QUEBEC_HTML5_V2_SHIPPING_B	Quebec-Html5-V2-Shipping-B	Quebec Html5 V2 Shipping B	QUEBEC-HTML5-V2-SHIPPING-B
+quebec-invoice-api	quebec_invoice_api	quebec-invoice-api	quebecInvoiceApi	QuebecInvoiceApi	QUEBEC_INVOICE_API	Quebec-Invoice-Api	Quebec Invoice Api	QUEBEC-INVOICE-API
+quebec-v2-quebec	quebec_v2_quebec	quebec-v2-quebec	quebecV2Quebec	QuebecV2Quebec	QUEBEC_V2_QUEBEC	Quebec-V2-Quebec	Quebec V2 Quebec	QUEBEC-V2-QUEBEC
+quebec-été	quebec_été	quebec-été	quebecÉté	QuebecÉté	QUEBEC_ÉTÉ	Quebec-Été	Quebec Été	QUEBEC-ÉTÉ
+quebec-été-x-quebec	quebec_été_x_quebec	quebec-été-x-quebec	quebecÉtéXQuebec	QuebecÉtéXQuebec	QUEBEC_ÉTÉ_X_QUEBEC	Quebec-Été-X-Quebec	Quebec Été X Quebec	QUEBEC-ÉTÉ-X-QUEBEC
+quebecB	quebec_b	quebec-b	quebecB	QuebecB	QUEBEC_B	Quebec-B	Quebec B	QUEBEC-B
+quebecRateStatus	quebec_rate_status	quebec-rate-status	quebecRateStatus	QuebecRateStatus	QUEBEC_RATE_STATUS	Quebec-Rate-Status	Quebec Rate Status	QUEBEC-RATE-STATUS
+quebecV2RateOrder	quebec_v2_rate_order	quebec-v2-rate-order	quebecV2RateOrder	QuebecV2RateOrder	QUEBEC_V2_RATE_ORDER	Quebec-V2-Rate-Order	Quebec V2 Rate Order	QUEBEC-V2-RATE-ORDER
+quebec_api_url_b_7	quebec_api_url_b_7	quebec-api-url-b-7	quebecApiUrlB7	QuebecApiUrlB7	QUEBEC_API_URL_B_7	Quebec-Api-Url-B-7	Quebec Api Url B 7	QUEBEC-API-URL-B-7
+quebec_id	quebec_id	quebec-id	quebecId	QuebecId	QUEBEC_ID	Quebec-Id	Quebec Id	QUEBEC-ID
+quebec_xml_request	quebec_xml_request	quebec-xml-request	quebecXmlRequest	QuebecXmlRequest	QUEBEC_XML_REQUEST	Quebec-Xml-Request	Quebec Xml Request	QUEBEC-XML-REQUEST
+rate JSON y	rate_json_y	rate-json-y	rateJsonY	RateJsonY	RATE_JSON_Y	Rate-Json-Y	Rate Json Y	RATE-JSON-Y
+rate café	rate_café	rate-café	rateCafé	RateCafé	RATE_CAFÉ	Rate-Café	Rate Café	RATE-CAFÉ
+rate montréal	rate_montréal	rate-montréal	rateMontréal	RateMontréal	RATE_MONTRÉAL	Rate-Montréal	Rate Montréal	RATE-MONTRÉAL
+rate request	rate_request	rate-request	rateRequest	RateRequest	RATE_REQUEST	Rate-Request	Rate Request	RATE-REQUEST
+rate y customer request	rate_y_customer_request	rate-y-customer-request	rateYCustomerRequest	RateYCustomerRequest	RATE_Y_CUSTOMER_REQUEST	Rate-Y-Customer-Request	Rate Y Customer Request	RATE-Y-CUSTOMER-REQUEST
+rate-b-quebec	rate_b_quebec	rate-b-quebec	rateBQuebec	RateBQuebec	RATE_B_QUEBEC	Rate-B-Quebec	Rate B Quebec	RATE-B-QUEBEC
+rate-request-order-address	rate_request_order_address	rate-request-order-address	rateRequestOrderAddress	RateRequestOrderAddress	RATE_REQUEST_ORDER_ADDRESS	Rate-Request-Order-Address	Rate Request Order Address	RATE-REQUEST-ORDER-ADDRESS
+rateStatusAddress	rate_status_address	rate-status-address	rateStatusAddress	RateStatusAddress	RATE_STATUS_ADDRESS	Rate-Status-Address	Rate Status Address	RATE-STATUS-ADDRESS
+rateStatusRequestCustomerRate	rate_status_request_customer_rate	rate-status-request-customer-rate	rateStatusRequestCustomerRate	RateStatusRequestCustomerRate	RATE_STATUS_REQUEST_CUSTOMER_RATE	Rate-Status-Request-Customer-Rate	Rate Status Request Customer Rate	RATE-STATUS-REQUEST-CUSTOMER-RATE
+request	request	request	request	Request	REQUEST	Request	Request	REQUEST
+request b id invoice	request_b_id_invoice	request-b-id-invoice	requestBIdInvoice	RequestBIdInvoice	REQUEST_B_ID_INVOICE	Request-B-Id-Invoice	Request B Id Invoice	REQUEST-B-ID-INVOICE
+request café line url	request_café_line_url	request-café-line-url	requestCaféLineUrl	RequestCaféLineUrl	REQUEST_CAFÉ_LINE_URL	Request-Café-Line-Url	Request Café Line Url	REQUEST-CAFÉ-LINE-URL
+request-montréal-api	request_montréal_api	request-montréal-api	requestMontréalApi	RequestMontréalApi	REQUEST_MONTRÉAL_API	Request-Montréal-Api	Request Montréal Api	REQUEST-MONTRÉAL-API
+request-url-api-api	request_url_api_api	request-url-api-api	requestUrlApiApi	RequestUrlApiApi	REQUEST_URL_API_API	Request-Url-Api-Api	Request Url Api Api	REQUEST-URL-API-API
+requestApiCustomer	request_api_customer	request-api-customer	requestApiCustomer	RequestApiCustomer	REQUEST_API_CUSTOMER	Request-Api-Customer	Request Api Customer	REQUEST-API-CUSTOMER
+requestBÉté	request_b_été	request-b-été	requestBÉté	RequestBÉté	REQUEST_B_ÉTÉ	Request-B-Été	Request B Été	REQUEST-B-ÉTÉ
+requestRequestInvoice	request_request_invoice	request-request-invoice	requestRequestInvoice	RequestRequestInvoice	REQUEST_REQUEST_INVOICE	Request-Request-Invoice	Request Request Invoice	REQUEST-REQUEST-INVOICE
+requestUser	request_user	request-user	requestUser	RequestUser	REQUEST_USER	Request-User	Request User	REQUEST-USER
+requestV2	request_v2	request-v2	requestV2	RequestV2	REQUEST_V2	Request-V2	Request V2	REQUEST-V2
+request_a_html5_y_rate	request_a_html5_y_rate	request-a-html5-y-rate	requestAHtml5YRate	RequestAHtml5YRate	REQUEST_A_HTML5_Y_RATE	Request-A-Html5-Y-Rate	Request A Html5 Y Rate	REQUEST-A-HTML5-Y-RATE
+request_café_v2_url_xml	request_café_v2_url_xml	request-café-v2-url-xml	requestCaféV2UrlXml	RequestCaféV2UrlXml	REQUEST_CAFÉ_V2_URL_XML	Request-Café-V2-Url-Xml	Request Café V2 Url Xml	REQUEST-CAFÉ-V2-URL-XML
+shipping xml Url id	shipping_xml_url_id	shipping-xml-url-id	shippingXmlUrlId	ShippingXmlUrlId	SHIPPING_XML_URL_ID	Shipping-Xml-Url-Id	Shipping Xml Url Id	SHIPPING-XML-URL-ID
+shipping-line	shipping_line	shipping-line	shippingLine	ShippingLine	SHIPPING_LINE	Shipping-Line	Shipping Line	SHIPPING-LINE
+shipping-order-café	shipping_order_café	shipping-order-café	shippingOrderCafé	ShippingOrderCafé	SHIPPING_ORDER_CAFÉ	Shipping-Order-Café	Shipping Order Café	SHIPPING-ORDER-CAFÉ
+shipping42Été	shipping42_été	shipping42-été	shipping42Été	Shipping42Été	SHIPPING42_ÉTÉ	Shipping42-Été	Shipping42 Été	SHIPPING42-ÉTÉ
+shippingApiInvoiceXml	shipping_api_invoice_xml	shipping-api-invoice-xml	shippingApiInvoiceXml	ShippingApiInvoiceXml	SHIPPING_API_INVOICE_XML	Shipping-Api-Invoice-Xml	Shipping Api Invoice Xml	SHIPPING-API-INVOICE-XML
+shippingHtml5User	shipping_html5_user	shipping-html5-user	shippingHtml5User	ShippingHtml5User	SHIPPING_HTML5_USER	Shipping-Html5-User	Shipping Html5 User	SHIPPING-HTML5-USER
+shippingId	shipping_id	shipping-id	shippingId	ShippingId	SHIPPING_ID	Shipping-Id	Shipping Id	SHIPPING-ID
+shippingJsonHtml5Rate	shipping_json_html5_rate	shipping-json-html5-rate	shippingJsonHtml5Rate	ShippingJsonHtml5Rate	SHIPPING_JSON_HTML5_RATE	Shipping-Json-Html5-Rate	Shipping Json Html5 Rate	SHIPPING-JSON-HTML5-RATE
+shippingNameBHttpRequest	shipping_name_b_http_request	shipping-name-b-http-request	shippingNameBHttpRequest	ShippingNameBHttpRequest	SHIPPING_NAME_B_HTTP_REQUEST	Shipping-Name-B-Http-Request	Shipping Name B Http Request	SHIPPING-NAME-B-HTTP-REQUEST
+shippingStatus	shipping_status	shipping-status	shippingStatus	ShippingStatus	SHIPPING_STATUS	Shipping-Status	Shipping Status	SHIPPING-STATUS
+shipping_42_request_42_api	shipping_42_request_42_api	shipping-42-request-42-api	shipping42Request42Api	Shipping42Request42Api	SHIPPING_42_REQUEST_42_API	Shipping-42-Request-42-Api	Shipping 42 Request 42 Api	SHIPPING-42-REQUEST-42-API
+shipping_invoice_shipping_y	shipping_invoice_shipping_y	shipping-invoice-shipping-y	shippingInvoiceShippingY	ShippingInvoiceShippingY	SHIPPING_INVOICE_SHIPPING_Y	Shipping-Invoice-Shipping-Y	Shipping Invoice Shipping Y	SHIPPING-INVOICE-SHIPPING-Y
+shipping_url	shipping_url	shipping-url	shippingUrl	ShippingUrl	SHIPPING_URL	Shipping-Url	Shipping Url	SHIPPING-URL
+shipping_url_café_http_id	shipping_url_café_http_id	shipping-url-café-http-id	shippingUrlCaféHttpId	ShippingUrlCaféHttpId	SHIPPING_URL_CAFÉ_HTTP_ID	Shipping-Url-Café-Http-Id	Shipping Url Café Http Id	SHIPPING-URL-CAFÉ-HTTP-ID
+status	status	status	status	Status	STATUS	Status	Status	STATUS
+status café b	status_café_b	status-café-b	statusCaféB	StatusCaféB	STATUS_CAFÉ_B	Status-Café-B	Status Café B	STATUS-CAFÉ-B
+status customer	status_customer	status-customer	statusCustomer	StatusCustomer	STATUS_CUSTOMER	Status-Customer	Status Customer	STATUS-CUSTOMER
+status html5 id address	status_html5_id_address	status-html5-id-address	statusHtml5IdAddress	StatusHtml5IdAddress	STATUS_HTML5_ID_ADDRESS	Status-Html5-Id-Address	Status Html5 Id Address	STATUS-HTML5-ID-ADDRESS
+status quebec html5 api	status_quebec_html5_api	status-quebec-html5-api	statusQuebecHtml5Api	StatusQuebecHtml5Api	STATUS_QUEBEC_HTML5_API	Status-Quebec-Html5-Api	Status Quebec Html5 Api	STATUS-QUEBEC-HTML5-API
+status rate	status_rate	status-rate	statusRate	StatusRate	STATUS_RATE	Status-Rate	Status Rate	STATUS-RATE
+status shipping b request	status_shipping_b_request	status-shipping-b-request	statusShippingBRequest	StatusShippingBRequest	STATUS_SHIPPING_B_REQUEST	Status-Shipping-B-Request	Status Shipping B Request	STATUS-SHIPPING-B-REQUEST
+status v2 status html5	status_v2_status_html5	status-v2-status-html5	statusV2StatusHtml5	StatusV2StatusHtml5	STATUS_V2_STATUS_HTML5	Status-V2-Status-Html5	Status V2 Status Html5	STATUS-V2-STATUS-HTML5
+status-y-v2-été-42	status_y_v2_été_42	status-y-v2-été-42	statusYV2Été42	StatusYV2Été42	STATUS_Y_V2_ÉTÉ_42	Status-Y-V2-Été-42	Status Y V2 Été 42	STATUS-Y-V2-ÉTÉ-42
+status-été	status_été	status-été	statusÉté	StatusÉté	STATUS_ÉTÉ	Status-Été	Status Été	STATUS-ÉTÉ
+status.montréal.Address.42.CAFÉ	status_montréal_address_42_café	status-montréal-address-42-café	statusMontréalAddress42Café	StatusMontréalAddress42Café	STATUS_MONTRÉAL_ADDRESS_42_CAFÉ	Status-Montréal-Address-42-Café	Status Montréal Address 42 Café	STATUS-MONTRÉAL-ADDRESS-42-CAFÉ
+statusMontréalOrderJson	status_montréal_order_json	status-montréal-order-json	statusMontréalOrderJson	StatusMontréalOrderJson	STATUS_MONTRÉAL_ORDER_JSON	Status-Montréal-Order-Json	Status Montréal Order Json	STATUS-MONTRÉAL-ORDER-JSON
+statusQuebecJsonHtml5Id	status_quebec_json_html5_id	status-quebec-json-html5-id	statusQuebecJsonHtml5Id	StatusQuebecJsonHtml5Id	STATUS_QUEBEC_JSON_HTML5_ID	Status-Quebec-Json-Html5-Id	Status Quebec Json Html5 Id	STATUS-QUEBEC-JSON-HTML5-ID
+status_STATUS	status_status	status-status	statusStatus	StatusStatus	STATUS_STATUS	Status-Status	Status Status	STATUS-STATUS
+status_a_id_b	status_a_id_b	status-a-id-b	statusAIdB	StatusAIdB	STATUS_A_ID_B	Status-A-Id-B	Status A Id B	STATUS-A-ID-B
+status_html5	status_html5	status-html5	statusHtml5	StatusHtml5	STATUS_HTML5	Status-Html5	Status Html5	STATUS-HTML5
+status_http	status_http	status-http	statusHttp	StatusHttp	STATUS_HTTP	Status-Http	Status Http	STATUS-HTTP
+status_json_name_name_status	status_json_name_name_status	status-json-name-name-status	statusJsonNameNameStatus	StatusJsonNameNameStatus	STATUS_JSON_NAME_NAME_STATUS	Status-Json-Name-Name-Status	Status Json Name Name Status	STATUS-JSON-NAME-NAME-STATUS
+status_y_request	status_y_request	status-y-request	statusYRequest	StatusYRequest	STATUS_Y_REQUEST	Status-Y-Request	Status Y Request	STATUS-Y-REQUEST
+url	url	url	url	Url	URL	Url	Url	URL
+url - API	url_api	url-api	urlApi	UrlApi	URL_API	Url-Api	Url Api	URL-API
+url user id	url_user_id	url-user-id	urlUserId	UrlUserId	URL_USER_ID	Url-User-Id	Url User Id	URL-USER-ID
+url-api	url_api	url-api	urlApi	UrlApi	URL_API	Url-Api	Url Api	URL-API
+url-café-user-order	url_café_user_order	url-café-user-order	urlCaféUserOrder	UrlCaféUserOrder	URL_CAFÉ_USER_ORDER	Url-Café-User-Order	Url Café User Order	URL-CAFÉ-USER-ORDER
+url-html5-http-café	url_html5_http_café	url-html5-http-café	urlHtml5HttpCafé	UrlHtml5HttpCafé	URL_HTML5_HTTP_CAFÉ	Url-Html5-Http-Café	Url Html5 Http Café	URL-HTML5-HTTP-CAFÉ
+url-invoice-http	url_invoice_http	url-invoice-http	urlInvoiceHttp	UrlInvoiceHttp	URL_INVOICE_HTTP	Url-Invoice-Http	Url Invoice Http	URL-INVOICE-HTTP
+url-line	url_line	url-line	urlLine	UrlLine	URL_LINE	Url-Line	Url Line	URL-LINE
+url-url-Xml	url_url_xml	url-url-xml	urlUrlXml	UrlUrlXml	URL_URL_XML	Url-Url-Xml	Url Url Xml	URL-URL-XML
+url427	url427	url427	url427	Url427	URL427	Url427	Url427	URL427
+urlCustomerOrder	url_customer_order	url-customer-order	urlCustomerOrder	UrlCustomerOrder	URL_CUSTOMER_ORDER	Url-Customer-Order	Url Customer Order	URL-CUSTOMER-ORDER
+urlInvoice	url_invoice	url-invoice	urlInvoice	UrlInvoice	URL_INVOICE	Url-Invoice	Url Invoice	URL-INVOICE
+url_Quebec_B_Request	url_quebec_b_request	url-quebec-b-request	urlQuebecBRequest	UrlQuebecBRequest	URL_QUEBEC_B_REQUEST	Url-Quebec-B-Request	Url Quebec B Request	URL-QUEBEC-B-REQUEST
+url_http_html5_v2_rate	url_http_html5_v2_rate	url-http-html5-v2-rate	urlHttpHtml5V2Rate	UrlHttpHtml5V2Rate	URL_HTTP_HTML5_V2_RATE	Url-Http-Html5-V2-Rate	Url Http Html5 V2 Rate	URL-HTTP-HTML5-V2-RATE
+url_order_name	url_order_name	url-order-name	urlOrderName	UrlOrderName	URL_ORDER_NAME	Url-Order-Name	Url Order Name	URL-ORDER-NAME
+url_shipping_y_café	url_shipping_y_café	url-shipping-y-café	urlShippingYCafé	UrlShippingYCafé	URL_SHIPPING_Y_CAFÉ	Url-Shipping-Y-Café	Url Shipping Y Café	URL-SHIPPING-Y-CAFÉ
+url_v2_quebec	url_v2_quebec	url-v2-quebec	urlV2Quebec	UrlV2Quebec	URL_V2_QUEBEC	Url-V2-Quebec	Url V2 Quebec	URL-V2-QUEBEC
+urlÉtéUser	url_été_user	url-été-user	urlÉtéUser	UrlÉtéUser	URL_ÉTÉ_USER	Url-Été-User	Url Été User	URL-ÉTÉ-USER
+user	user	user	user	User	USER	User	User	USER
+user customer id user	user_customer_id_user	user-customer-id-user	userCustomerIdUser	UserCustomerIdUser	USER_CUSTOMER_ID_USER	User-Customer-Id-User	User Customer Id User	USER-CUSTOMER-ID-USER
+user html5	user_html5	user-html5	userHtml5	UserHtml5	USER_HTML5	User-Html5	User Html5	USER-HTML5
+user id y	user_id_y	user-id-y	userIdY	UserIdY	USER_ID_Y	User-Id-Y	User Id Y	USER-ID-Y
+user quebec 42	user_quebec_42	user-quebec-42	userQuebec42	UserQuebec42	USER_QUEBEC_42	User-Quebec-42	User Quebec 42	USER-QUEBEC-42
+user status shipping	user_status_shipping	user-status-shipping	userStatusShipping	UserStatusShipping	USER_STATUS_SHIPPING	User-Status-Shipping	User Status Shipping	USER-STATUS-SHIPPING
+user y REQUEST HTML5 Line	user_y_request_html5_line	user-y-request-html5-line	userYRequestHtml5Line	UserYRequestHtml5Line	USER_Y_REQUEST_HTML5_LINE	User-Y-Request-Html5-Line	User Y Request Html5 Line	USER-Y-REQUEST-HTML5-LINE
+user-REQUEST	user_request	user-request	userRequest	UserRequest	USER_REQUEST	User-Request	User Request	USER-REQUEST
+user-a	user_a	user-a	userA	UserA	USER_A	User-A	User A	USER-A
+user-customer-json-quebec-été	user_customer_json_quebec_été	user-customer-json-quebec-été	userCustomerJsonQuebecÉté	UserCustomerJsonQuebecÉté	USER_CUSTOMER_JSON_QUEBEC_ÉTÉ	User-Customer-Json-Quebec-Été	User Customer Json Quebec Été	USER-CUSTOMER-JSON-QUEBEC-ÉTÉ
+user-quebec-json-x-line	user_quebec_json_x_line	user-quebec-json-x-line	userQuebecJsonXLine	UserQuebecJsonXLine	USER_QUEBEC_JSON_X_LINE	User-Quebec-Json-X-Line	User Quebec Json X Line	USER-QUEBEC-JSON-X-LINE
+userCaféJson	user_café_json	user-café-json	userCaféJson	UserCaféJson	USER_CAFÉ_JSON	User-Café-Json	User Café Json	USER-CAFÉ-JSON
+userCustomerShipping	user_customer_shipping	user-customer-shipping	userCustomerShipping	UserCustomerShipping	USER_CUSTOMER_SHIPPING	User-Customer-Shipping	User Customer Shipping	USER-CUSTOMER-SHIPPING
+userHtml5ÉtéId	user_html5_été_id	user-html5-été-id	userHtml5ÉtéId	UserHtml5ÉtéId	USER_HTML5_ÉTÉ_ID	User-Html5-Été-Id	User Html5 Été Id	USER-HTML5-ÉTÉ-ID
+user_b_shipping	user_b_shipping	user-b-shipping	userBShipping	UserBShipping	USER_B_SHIPPING	User-B-Shipping	User B Shipping	USER-B-SHIPPING
+user_café_shipping	user_café_shipping	user-café-shipping	userCaféShipping	UserCaféShipping	USER_CAFÉ_SHIPPING	User-Café-Shipping	User Café Shipping	USER-CAFÉ-SHIPPING
+user_order_été	user_order_été	user-order-été	userOrderÉté	UserOrderÉté	USER_ORDER_ÉTÉ	User-Order-Été	User Order Été	USER-ORDER-ÉTÉ
+user_url_ADDRESS_Api_b	user_url_address_api_b	user-url-address-api-b	userUrlAddressApiB	UserUrlAddressApiB	USER_URL_ADDRESS_API_B	User-Url-Address-Api-B	User Url Address Api B	USER-URL-ADDRESS-API-B
+user_xml_line_url	user_xml_line_url	user-xml-line-url	userXmlLineUrl	UserXmlLineUrl	USER_XML_LINE_URL	User-Xml-Line-Url	User Xml Line Url	USER-XML-LINE-URL
+userÉtéCustomerMontréal	user_été_customer_montréal	user-été-customer-montréal	userÉtéCustomerMontréal	UserÉtéCustomerMontréal	USER_ÉTÉ_CUSTOMER_MONTRÉAL	User-Été-Customer-Montréal	User Été Customer Montréal	USER-ÉTÉ-CUSTOMER-MONTRÉAL
+v2 html5 café	v2_html5_café	v2-html5-café	v2Html5Café	V2Html5Café	V2_HTML5_CAFÉ	V2-Html5-Café	V2 Html5 Café	V2-HTML5-CAFÉ
+v2 rate address user a	v2_rate_address_user_a	v2-rate-address-user-a	v2RateAddressUserA	V2RateAddressUserA	V2_RATE_ADDRESS_USER_A	V2-Rate-Address-User-A	V2 Rate Address User A	V2-RATE-ADDRESS-USER-A
+v2 shipping	v2_shipping	v2-shipping	v2Shipping	V2Shipping	V2_SHIPPING	V2-Shipping	V2 Shipping	V2-SHIPPING
+v2 status user api	v2_status_user_api	v2-status-user-api	v2StatusUserApi	V2StatusUserApi	V2_STATUS_USER_API	V2-Status-User-Api	V2 Status User Api	V2-STATUS-USER-API
+v2 v2	v2_v2	v2-v2	v2V2	V2V2	V2_V2	V2-V2	V2 V2	V2-V2
+v2-api-café-shipping-api	v2_api_café_shipping_api	v2-api-café-shipping-api	v2ApiCaféShippingApi	V2ApiCaféShippingApi	V2_API_CAFÉ_SHIPPING_API	V2-Api-Café-Shipping-Api	V2 Api Café Shipping Api	V2-API-CAFÉ-SHIPPING-API
+v2-b-name	v2_b_name	v2-b-name	v2BName	V2BName	V2_B_NAME	V2-B-Name	V2 B Name	V2-B-NAME
+v2-invoice-a	v2_invoice_a	v2-invoice-a	v2InvoiceA	V2InvoiceA	V2_INVOICE_A	V2-Invoice-A	V2 Invoice A	V2-INVOICE-A
+v2-json-order-7-invoice	v2_json_order_7_invoice	v2-json-order-7-invoice	v2JsonOrder7Invoice	V2JsonOrder7Invoice	V2_JSON_ORDER_7_INVOICE	V2-Json-Order-7-Invoice	V2 Json Order 7 Invoice	V2-JSON-ORDER-7-INVOICE
+v2-line-y-http-url	v2_line_y_http_url	v2-line-y-http-url	v2LineYHttpUrl	V2LineYHttpUrl	V2_LINE_Y_HTTP_URL	V2-Line-Y-Http-Url	V2 Line Y Http Url	V2-LINE-Y-HTTP-URL
+v2-xml-customer-quebec	v2_xml_customer_quebec	v2-xml-customer-quebec	v2XmlCustomerQuebec	V2XmlCustomerQuebec	V2_XML_CUSTOMER_QUEBEC	V2-Xml-Customer-Quebec	V2 Xml Customer Quebec	V2-XML-CUSTOMER-QUEBEC
+v2-été-x	v2_été_x	v2-été-x	v2ÉtéX	V2ÉtéX	V2_ÉTÉ_X	V2-Été-X	V2 Été X	V2-ÉTÉ-X
+v2AddressOrderInvoice	v2_address_order_invoice	v2-address-order-invoice	v2AddressOrderInvoice	V2AddressOrderInvoice	V2_ADDRESS_ORDER_INVOICE	V2-Address-Order-Invoice	V2 Address Order Invoice	V2-ADDRESS-ORDER-INVOICE
+v2CaféAXV2	v2_café_axv2	v2-café-axv2	v2CaféAxv2	V2CaféAxv2	V2_CAFÉ_AXV2	V2-Café-Axv2	V2 Café Axv2	V2-CAFÉ-AXV2
+v2CaféHtml5Customer	v2_café_html5_customer	v2-café-html5-customer	v2CaféHtml5Customer	V2CaféHtml5Customer	V2_CAFÉ_HTML5_CUSTOMER	V2-Café-Html5-Customer	V2 Café Html5 Customer	V2-CAFÉ-HTML5-CUSTOMER
+v2Order	v2_order	v2-order	v2Order	V2Order	V2_ORDER	V2-Order	V2 Order	V2-ORDER
+v2V2YXX	v2_v2yxx	v2-v2yxx	v2V2yxx	V2V2yxx	V2_V2YXX	V2-V2yxx	V2 V2yxx	V2-V2YXX
+v2_quebec_v2_name	v2_quebec_v2_name	v2-quebec-v2-name	v2QuebecV2Name	V2QuebecV2Name	V2_QUEBEC_V2_NAME	V2-Quebec-V2-Name	V2 Quebec V2 Name	V2-QUEBEC-V2-NAME
+x	x	x	x	X	X	X	X	X
+x id a html5	x_id_a_html5	x-id-a-html5	xIdAHtml5	XIdAHtml5	X_ID_A_HTML5	X-Id-A-Html5	X Id A Html5	X-ID-A-HTML5
+x invoice line xml	x_invoice_line_xml	x-invoice-line-xml	xInvoiceLineXml	XInvoiceLineXml	X_INVOICE_LINE_XML	X-Invoice-Line-Xml	X Invoice Line Xml	X-INVOICE-LINE-XML
+x order address id	x_order_address_id	x-order-address-id	xOrderAddressId	XOrderAddressId	X_ORDER_ADDRESS_ID	X-Order-Address-Id	X Order Address Id	X-ORDER-ADDRESS-ID
+x v2	x_v2	x-v2	xV2	XV2	X_V2	X-V2	X V2	X-V2
+x-a-order-api	x_a_order_api	x-a-order-api	xAOrderApi	XAOrderApi	X_A_ORDER_API	X-A-Order-Api	X A Order Api	X-A-ORDER-API
+x-api	x_api	x-api	xApi	XApi	X_API	X-Api	X Api	X-API
+x-http-request	x_http_request	x-http-request	xHttpRequest	XHttpRequest	X_HTTP_REQUEST	X-Http-Request	X Http Request	X-HTTP-REQUEST
+x-order-json	x_order_json	x-order-json	xOrderJson	XOrderJson	X_ORDER_JSON	X-Order-Json	X Order Json	X-ORDER-JSON
+x-xml	x_xml	x-xml	xXml	XXml	X_XML	X-Xml	X Xml	X-XML
+x42ShippingMontréal	x42_shipping_montréal	x42-shipping-montréal	x42ShippingMontréal	X42ShippingMontréal	X42_SHIPPING_MONTRÉAL	X42-Shipping-Montréal	X42 Shipping Montréal	X42-SHIPPING-MONTRÉAL
+xAddressQuebec	x_address_quebec	x-address-quebec	xAddressQuebec	XAddressQuebec	X_ADDRESS_QUEBEC	X-Address-Quebec	X Address Quebec	X-ADDRESS-QUEBEC
+xNameX	x_name_x	x-name-x	xNameX	XNameX	X_NAME_X	X-Name-X	X Name X	X-NAME-X
+x_7_42	x_7_42	x-7-42	x742	X742	X_7_42	X-7-42	X 7 42	X-7-42
+x__Quebec__y__Name__API	x_quebec_y_name_api	x-quebec-y-name-api	xQuebecYNameApi	XQuebecYNameApi	X_QUEBEC_Y_NAME_API	X-Quebec-Y-Name-Api	X Quebec Y Name Api	X-QUEBEC-Y-NAME-API
+x_y_api_name_y	x_y_api_name_y	x-y-api-name-y	xYApiNameY	XYApiNameY	X_Y_API_NAME_Y	X-Y-Api-Name-Y	X Y Api Name Y	X-Y-API-NAME-Y
+xml invoice request user	xml_invoice_request_user	xml-invoice-request-user	xmlInvoiceRequestUser	XmlInvoiceRequestUser	XML_INVOICE_REQUEST_USER	Xml-Invoice-Request-User	Xml Invoice Request User	XML-INVOICE-REQUEST-USER
+xml-api-http	xml_api_http	xml-api-http	xmlApiHttp	XmlApiHttp	XML_API_HTTP	Xml-Api-Http	Xml Api Http	XML-API-HTTP
+xml-id-line-order-request	xml_id_line_order_request	xml-id-line-order-request	xmlIdLineOrderRequest	XmlIdLineOrderRequest	XML_ID_LINE_ORDER_REQUEST	Xml-Id-Line-Order-Request	Xml Id Line Order Request	XML-ID-LINE-ORDER-REQUEST
+xml-json-v2	xml_json_v2	xml-json-v2	xmlJsonV2	XmlJsonV2	XML_JSON_V2	Xml-Json-V2	Xml Json V2	XML-JSON-V2
+xml-line-quebec-html5	xml_line_quebec_html5	xml-line-quebec-html5	xmlLineQuebecHtml5	XmlLineQuebecHtml5	XML_LINE_QUEBEC_HTML5	Xml-Line-Quebec-Html5	Xml Line Quebec Html5	XML-LINE-QUEBEC-HTML5
+xml-name-7-api	xml_name_7_api	xml-name-7-api	xmlName7Api	XmlName7Api	XML_NAME_7_API	Xml-Name-7-Api	Xml Name 7 Api	XML-NAME-7-API
+xml-request-quebec-7	xml_request_quebec_7	xml-request-quebec-7	xmlRequestQuebec7	XmlRequestQuebec7	XML_REQUEST_QUEBEC_7	Xml-Request-Quebec-7	Xml Request Quebec 7	XML-REQUEST-QUEBEC-7
+xml-url-42-invoice	xml_url_42_invoice	xml-url-42-invoice	xmlUrl42Invoice	XmlUrl42Invoice	XML_URL_42_INVOICE	Xml-Url-42-Invoice	Xml Url 42 Invoice	XML-URL-42-INVOICE
+xmlApiBLine	xml_api_b_line	xml-api-b-line	xmlApiBLine	XmlApiBLine	XML_API_B_LINE	Xml-Api-B-Line	Xml Api B Line	XML-API-B-LINE
+xmlBApiRequestB	xml_b_api_request_b	xml-b-api-request-b	xmlBApiRequestB	XmlBApiRequestB	XML_B_API_REQUEST_B	Xml-B-Api-Request-B	Xml B Api Request B	XML-B-API-REQUEST-B
+xmlHtml5ApiV2Id	xml_html5_api_v2_id	xml-html5-api-v2-id	xmlHtml5ApiV2Id	XmlHtml5ApiV2Id	XML_HTML5_API_V2_ID	Xml-Html5-Api-V2-Id	Xml Html5 Api V2 Id	XML-HTML5-API-V2-ID
+xmlShippingHttpAddress	xml_shipping_http_address	xml-shipping-http-address	xmlShippingHttpAddress	XmlShippingHttpAddress	XML_SHIPPING_HTTP_ADDRESS	Xml-Shipping-Http-Address	Xml Shipping Http Address	XML-SHIPPING-HTTP-ADDRESS
+xml_line_shipping_invoice_order	xml_line_shipping_invoice_order	xml-line-shipping-invoice-order	xmlLineShippingInvoiceOrder	XmlLineShippingInvoiceOrder	XML_LINE_SHIPPING_INVOICE_ORDER	Xml-Line-Shipping-Invoice-Order	Xml Line Shipping Invoice Order	XML-LINE-SHIPPING-INVOICE-ORDER
+xml_quebec_Api	xml_quebec_api	xml-quebec-api	xmlQuebecApi	XmlQuebecApi	XML_QUEBEC_API	Xml-Quebec-Api	Xml Quebec Api	XML-QUEBEC-API
+xml_été_id_customer_order	xml_été_id_customer_order	xml-été-id-customer-order	xmlÉtéIdCustomerOrder	XmlÉtéIdCustomerOrder	XML_ÉTÉ_ID_CUSTOMER_ORDER	Xml-Été-Id-Customer-Order	Xml Été Id Customer Order	XML-ÉTÉ-ID-CUSTOMER-ORDER
+y	y	y	y	Y	Y	Y	Y	Y
+y api a order	y_api_a_order	y-api-a-order	yApiAOrder	YApiAOrder	Y_API_A_ORDER	Y-Api-A-Order	Y Api A Order	Y-API-A-ORDER
+y html5 xml user	y_html5_xml_user	y-html5-xml-user	yHtml5XmlUser	YHtml5XmlUser	Y_HTML5_XML_USER	Y-Html5-Xml-User	Y Html5 Xml User	Y-HTML5-XML-USER
+y invoice xml status	y_invoice_xml_status	y-invoice-xml-status	yInvoiceXmlStatus	YInvoiceXmlStatus	Y_INVOICE_XML_STATUS	Y-Invoice-Xml-Status	Y Invoice Xml Status	Y-INVOICE-XML-STATUS
+y-a-json-status-xml	y_a_json_status_xml	y-a-json-status-xml	yAJsonStatusXml	YAJsonStatusXml	Y_A_JSON_STATUS_XML	Y-A-Json-Status-Xml	Y A Json Status Xml	Y-A-JSON-STATUS-XML
+y-json-montréal-42	y_json_montréal_42	y-json-montréal-42	yJsonMontréal42	YJsonMontréal42	Y_JSON_MONTRÉAL_42	Y-Json-Montréal-42	Y Json Montréal 42	Y-JSON-MONTRÉAL-42
+y-rate	y_rate	y-rate	yRate	YRate	Y_RATE	Y-Rate	Y Rate	Y-RATE
+y.b.line	y_b_line	y-b-line	yBLine	YBLine	Y_B_LINE	Y-B-Line	Y B Line	Y-B-LINE
+y.été	y_été	y-été	yÉté	YÉté	Y_ÉTÉ	Y-Été	Y Été	Y-ÉTÉ
+yA	y_a	y-a	yA	YA	Y_A	Y-A	Y A	Y-A
+yOrderJson	y_order_json	y-order-json	yOrderJson	YOrderJson	Y_ORDER_JSON	Y-Order-Json	Y Order Json	Y-ORDER-JSON
+yStatus	y_status	y-status	yStatus	YStatus	Y_STATUS	Y-Status	Y Status	Y-STATUS
+y_http	y_http	y-http	yHttp	YHttp	Y_HTTP	Y-Http	Y Http	Y-HTTP
+z _-AAé	z_a_aé	z-a-aé	zAAé	ZAAé	Z_A_AÉ	Z-A-Aé	Z A Aé	Z-A-AÉ
+z é__-bA_	z_é_b_a	z-é-b-a	zÉBA	ZÉBA	Z_É_B_A	Z-É-B-A	Z É B A	Z-É-B-A
+z--abéA--	z_abé_a	z-abé-a	zAbéA	ZAbéA	Z_ABÉ_A	Z-Abé-A	Z Abé A	Z-ABÉ-A
+z-a	z_a	z-a	zA	ZA	Z_A	Z-A	Z A	Z-A
+z-ÉéaBÉ	z_ééa_bé	z-ééa-bé	zÉéaBé	ZÉéaBé	Z_ÉÉA_BÉ	Z-Ééa-Bé	Z Ééa Bé	Z-ÉÉA-BÉ
+z1	z1	z1	z1	Z1	Z1	Z1	Z1	Z1
+z1 111	z1_111	z1-111	z1111	Z1111	Z1_111	Z1-111	Z1 111	Z1-111
+z1- b_	z1_b	z1-b	z1B	Z1B	Z1_B	Z1-B	Z1 B	Z1-B
+z1AaéAA	z1_aaé_aa	z1-aaé-aa	z1AaéAa	Z1AaéAa	Z1_AAÉ_AA	Z1-Aaé-Aa	Z1 Aaé Aa	Z1-AAÉ-AA
+z1b1B 1z1	z1b1_b_1z1	z1b1-b-1z1	z1b1B1z1	Z1b1B1z1	Z1B1_B_1Z1	Z1b1-B-1z1	Z1b1 B 1z1	Z1B1-B-1Z1
+z1bé z	z1bé_z	z1bé-z	z1béZ	Z1béZ	Z1BÉ_Z	Z1bé-Z	Z1bé Z	Z1BÉ-Z
+z1z	z1z	z1z	z1z	Z1z	Z1Z	Z1z	Z1z	Z1Z
+zA1é z	z_a1é_z	z-a1é-z	zA1éZ	ZA1éZ	Z_A1É_Z	Z-A1é-Z	Z A1é Z	Z-A1É-Z
+zAa-B_	z_aa_b	z-aa-b	zAaB	ZAaB	Z_AA_B	Z-Aa-B	Z Aa B	Z-AA-B
+zAb_A	z_ab_a	z-ab-a	zAbA	ZAbA	Z_AB_A	Z-Ab-A	Z Ab A	Z-AB-A
+zAÉbaB	z_a_éba_b	z-a-éba-b	zAÉbaB	ZAÉbaB	Z_A_ÉBA_B	Z-A-Éba-B	Z A Éba B	Z-A-ÉBA-B
+zAéBÉ-B-	z_aé_bé_b	z-aé-bé-b	zAéBéB	ZAéBéB	Z_AÉ_BÉ_B	Z-Aé-Bé-B	Z Aé Bé B	Z-AÉ-BÉ-B
+zB1a_zAa	z_b1a_z_aa	z-b1a-z-aa	zB1aZAa	ZB1aZAa	Z_B1A_Z_AA	Z-B1a-Z-Aa	Z B1a Z Aa	Z-B1A-Z-AA
+zBÉb	z_b_éb	z-b-éb	zBÉb	ZBÉb	Z_B_ÉB	Z-B-Éb	Z B Éb	Z-B-ÉB
+z_1-aaa	z_1_aaa	z-1-aaa	z1Aaa	Z1Aaa	Z_1_AAA	Z-1-Aaa	Z 1 Aaa	Z-1-AAA
+z_1ÉABB	z_1éabb	z-1éabb	z1éabb	Z1éabb	Z_1ÉABB	Z-1éabb	Z 1éabb	Z-1ÉABB
+z__	z	z	z	Z	Z	Z	Z	Z
+z_é-B_ba	z_é_b_ba	z-é-b-ba	zÉBBa	ZÉBBa	Z_É_B_BA	Z-É-B-Ba	Z É B Ba	Z-É-B-BA
+z_éé	z_éé	z-éé	zÉé	ZÉé	Z_ÉÉ	Z-Éé	Z Éé	Z-ÉÉ
+za	za	za	za	Za	ZA	Za	Za	ZA
+zaÉa	za_éa	za-éa	zaÉa	ZaÉa	ZA_ÉA	Za-Éa	Za Éa	ZA-ÉA
+zb-BB1éaB	zb_bb1éa_b	zb-bb1éa-b	zbBb1éaB	ZbBb1éaB	ZB_BB1ÉA_B	Zb-Bb1éa-B	Zb Bb1éa B	ZB-BB1ÉA-B
+zbB	zb_b	zb-b	zbB	ZbB	ZB_B	Zb-B	Zb B	ZB-B
+zb_  bba	zb_bba	zb-bba	zbBba	ZbBba	ZB_BBA	Zb-Bba	Zb Bba	ZB-BBA
+zbbzBAéz	zbbz_b_aéz	zbbz-b-aéz	zbbzBAéz	ZbbzBAéz	ZBBZ_B_AÉZ	Zbbz-B-Aéz	Zbbz B Aéz	ZBBZ-B-AÉZ
+zbzA 1	zbz_a_1	zbz-a-1	zbzA1	ZbzA1	ZBZ_A_1	Zbz-A-1	Zbz A 1	ZBZ-A-1
+zz	zz	zz	zz	Zz	ZZ	Zz	Zz	ZZ
+zz1B	zz1_b	zz1-b	zz1B	Zz1B	ZZ1_B	Zz1-B	Zz1 B	ZZ1-B
+zzA1-1_	zz_a1_1	zz-a1-1	zzA11	ZzA11	ZZ_A1_1	Zz-A1-1	Zz A1 1	ZZ-A1-1
+zzAaAa	zz_aa_aa	zz-aa-aa	zzAaAa	ZzAaAa	ZZ_AA_AA	Zz-Aa-Aa	Zz Aa Aa	ZZ-AA-AA
+zzbbAzaza	zzbb_azaza	zzbb-azaza	zzbbAzaza	ZzbbAzaza	ZZBB_AZAZA	Zzbb-Azaza	Zzbb Azaza	ZZBB-AZAZA
+zzzzAÉ	zzzz_aé	zzzz-aé	zzzzAé	ZzzzAé	ZZZZ_AÉ	Zzzz-Aé	Zzzz Aé	ZZZZ-AÉ
+zÉ	z_é	z-é	zÉ	ZÉ	Z_É	Z-É	Z É	Z-É
+zÉ_--a--	z_é_a	z-é-a	zÉA	ZÉA	Z_É_A	Z-É-A	Z É A	Z-É-A
+zÉ_-A zzb	z_é_a_zzb	z-é-a-zzb	zÉAZzb	ZÉAZzb	Z_É_A_ZZB	Z-É-A-Zzb	Z É A Zzb	Z-É-A-ZZB
+zÉé1-b1é1	z_éé1_b1é1	z-éé1-b1é1	zÉé1B1é1	ZÉé1B1é1	Z_ÉÉ1_B1É1	Z-Éé1-B1é1	Z Éé1 B1é1	Z-ÉÉ1-B1É1
+zÉé_	z_éé	z-éé	zÉé	ZÉé	Z_ÉÉ	Z-Éé	Z Éé	Z-ÉÉ
+zé	zé	zé	zé	Zé	ZÉ	Zé	Zé	ZÉ
+zéz éz	zéz_éz	zéz-éz	zézÉz	ZézÉz	ZÉZ_ÉZ	Zéz-Éz	Zéz Éz	ZÉZ-ÉZ
+zéÉ	zé_é	zé-é	zéÉ	ZéÉ	ZÉ_É	Zé-É	Zé É	ZÉ-É
+É	é	é	é	É	É	É	É	É
+É 1	é_1	é-1	é1	É1	É_1	É-1	É 1	É-1
+É aaé-zAz	é_aaé_z_az	é-aaé-z-az	éAaéZAz	ÉAaéZAz	É_AAÉ_Z_AZ	É-Aaé-Z-Az	É Aaé Z Az	É-AAÉ-Z-AZ
+É b	é_b	é-b	éB	ÉB	É_B	É-B	É B	É-B
+É éBBaÉ	é_é_b_ba_é	é-é-b-ba-é	éÉBBaÉ	ÉÉBBaÉ	É_É_B_BA_É	É-É-B-Ba-É	É É B Ba É	É-É-B-BA-É
+É-- 1aB	é_1a_b	é-1a-b	é1aB	É1aB	É_1A_B	É-1a-B	É 1a B	É-1A-B
+É-BA	é_ba	é-ba	éBa	ÉBa	É_BA	É-Ba	É Ba	É-BA
+É-a -ÉA	é_a_éa	é-a-éa	éAÉa	ÉAÉa	É_A_ÉA	É-A-Éa	É A Éa	É-A-ÉA
+É-zBaÉbAé	é_z_ba_éb_aé	é-z-ba-éb-aé	éZBaÉbAé	ÉZBaÉbAé	É_Z_BA_ÉB_AÉ	É-Z-Ba-Éb-Aé	É Z Ba Éb Aé	É-Z-BA-ÉB-AÉ
+É-ÉzA	é_éz_a	é-éz-a	éÉzA	ÉÉzA	É_ÉZ_A	É-Éz-A	É Éz A	É-ÉZ-A
+É-é	é_é	é-é	éÉ	ÉÉ	É_É	É-É	É É	É-É
+É1Aaz1é	é1_aaz1é	é1-aaz1é	é1Aaz1é	É1Aaz1é	É1_AAZ1É	É1-Aaz1é	É1 Aaz1é	É1-AAZ1É
+É1a	é1a	é1a	é1a	É1a	É1A	É1a	É1a	É1A
+É1aaA-_	é1aa_a	é1aa-a	é1aaA	É1aaA	É1AA_A	É1aa-A	É1aa A	É1AA-A
+ÉA	éa	éa	éa	Éa	ÉA	Éa	Éa	ÉA
+ÉA A	éa_a	éa-a	éaA	ÉaA	ÉA_A	Éa-A	Éa A	ÉA-A
+ÉA-	éa	éa	éa	Éa	ÉA	Éa	Éa	ÉA
+ÉA1É AAé-	éa1é_a_aé	éa1é-a-aé	éa1éAAé	Éa1éAAé	ÉA1É_A_AÉ	Éa1é-A-Aé	Éa1é A Aé	ÉA1É-A-AÉ
+ÉAA	éaa	éaa	éaa	Éaa	ÉAA	Éaa	Éaa	ÉAA
+ÉAa-	é_aa	é-aa	éAa	ÉAa	É_AA	É-Aa	É Aa	É-AA
+ÉAaé 1--	é_aaé_1	é-aaé-1	éAaé1	ÉAaé1	É_AAÉ_1	É-Aaé-1	É Aaé 1	É-AAÉ-1
+ÉAz-zÉ1	é_az_z_é1	é-az-z-é1	éAzZÉ1	ÉAzZÉ1	É_AZ_Z_É1	É-Az-Z-É1	É Az Z É1	É-AZ-Z-É1
+ÉAézé	é_aézé	é-aézé	éAézé	ÉAézé	É_AÉZÉ	É-Aézé	É Aézé	É-AÉZÉ
+ÉB -1 é	éb_1_é	éb-1-é	éb1É	Éb1É	ÉB_1_É	Éb-1-É	Éb 1 É	ÉB-1-É
+ÉB1	éb1	éb1	éb1	Éb1	ÉB1	Éb1	Éb1	ÉB1
+ÉB_	éb	éb	éb	Éb	ÉB	Éb	Éb	ÉB
+ÉBa aBA	é_ba_a_ba	é-ba-a-ba	éBaABa	ÉBaABa	É_BA_A_BA	É-Ba-A-Ba	É Ba A Ba	É-BA-A-BA
+ÉBz-z1a b	é_bz_z1a_b	é-bz-z1a-b	éBzZ1aB	ÉBzZ1aB	É_BZ_Z1A_B	É-Bz-Z1a-B	É Bz Z1a B	É-BZ-Z1A-B
+ÉTÉCustomer7	été_customer7	été-customer7	étéCustomer7	ÉtéCustomer7	ÉTÉ_CUSTOMER7	Été-Customer7	Été Customer7	ÉTÉ-CUSTOMER7
+ÉTÉSHIPPINGÉTÉ	étéshippingété	étéshippingété	étéshippingété	Étéshippingété	ÉTÉSHIPPINGÉTÉ	Étéshippingété	Étéshippingété	ÉTÉSHIPPINGÉTÉ
+ÉTÉ_7	été_7	été-7	été7	Été7	ÉTÉ_7	Été-7	Été 7	ÉTÉ-7
+ÉTÉ_B_API_B_XML	été_b_api_b_xml	été-b-api-b-xml	étéBApiBXml	ÉtéBApiBXml	ÉTÉ_B_API_B_XML	Été-B-Api-B-Xml	Été B Api B Xml	ÉTÉ-B-API-B-XML
+ÉTÉ_NAME	été_name	été-name	étéName	ÉtéName	ÉTÉ_NAME	Été-Name	Été Name	ÉTÉ-NAME
+ÉTÉ_QUEBEC_XML_HTML5_QUEBEC	été_quebec_xml_html5_quebec	été-quebec-xml-html5-quebec	étéQuebecXmlHtml5Quebec	ÉtéQuebecXmlHtml5Quebec	ÉTÉ_QUEBEC_XML_HTML5_QUEBEC	Été-Quebec-Xml-Html5-Quebec	Été Quebec Xml Html5 Quebec	ÉTÉ-QUEBEC-XML-HTML5-QUEBEC
+É_1-	é_1	é-1	é1	É1	É_1	É-1	É 1	É-1
+É_zBABÉ	é_z_babé	é-z-babé	éZBabé	ÉZBabé	É_Z_BABÉ	É-Z-Babé	É Z Babé	É-Z-BABÉ
+É_ézbzAz	é_ézbz_az	é-ézbz-az	éÉzbzAz	ÉÉzbzAz	É_ÉZBZ_AZ	É-Ézbz-Az	É Ézbz Az	É-ÉZBZ-AZ
+É_éÉB_bÉ	é_é_éb_b_é	é-é-éb-b-é	éÉÉbBÉ	ÉÉÉbBÉ	É_É_ÉB_B_É	É-É-Éb-B-É	É É Éb B É	É-É-ÉB-B-É
+É_éé1	é_éé1	é-éé1	éÉé1	ÉÉé1	É_ÉÉ1	É-Éé1	É Éé1	É-ÉÉ1
+Éa_Aé _	éa_aé	éa-aé	éaAé	ÉaAé	ÉA_AÉ	Éa-Aé	Éa Aé	ÉA-AÉ
+Éb	éb	éb	éb	Éb	ÉB	Éb	Éb	ÉB
+Éb1	éb1	éb1	éb1	Éb1	ÉB1	Éb1	Éb1	ÉB1
+Éb1-BÉ	éb1_bé	éb1-bé	éb1Bé	Éb1Bé	ÉB1_BÉ	Éb1-Bé	Éb1 Bé	ÉB1-BÉ
+Éb1AAÉ-	éb1_aaé	éb1-aaé	éb1Aaé	Éb1Aaé	ÉB1_AAÉ	Éb1-Aaé	Éb1 Aaé	ÉB1-AAÉ
+ÉbÉzÉ	éb_éz_é	éb-éz-é	ébÉzÉ	ÉbÉzÉ	ÉB_ÉZ_É	Éb-Éz-É	Éb Éz É	ÉB-ÉZ-É
+Été	été	été	été	Été	ÉTÉ	Été	Été	ÉTÉ
+Été7Order	été7_order	été7-order	été7Order	Été7Order	ÉTÉ7_ORDER	Été7-Order	Été7 Order	ÉTÉ7-ORDER
+ÉtéA	été_a	été-a	étéA	ÉtéA	ÉTÉ_A	Été-A	Été A	ÉTÉ-A
+ÉtéHttpSTATUS	été_http_status	été-http-status	étéHttpStatus	ÉtéHttpStatus	ÉTÉ_HTTP_STATUS	Été-Http-Status	Été Http Status	ÉTÉ-HTTP-STATUS
+ÉtéIdShipping	été_id_shipping	été-id-shipping	étéIdShipping	ÉtéIdShipping	ÉTÉ_ID_SHIPPING	Été-Id-Shipping	Été Id Shipping	ÉTÉ-ID-SHIPPING
+ÉtéJson42	été_json42	été-json42	étéJson42	ÉtéJson42	ÉTÉ_JSON42	Été-Json42	Été Json42	ÉTÉ-JSON42
+ÉtéName	été_name	été-name	étéName	ÉtéName	ÉTÉ_NAME	Été-Name	Été Name	ÉTÉ-NAME
+ÉtéQuebecCustomerMONTRÉALB	été_quebec_customer_montréalb	été-quebec-customer-montréalb	étéQuebecCustomerMontréalb	ÉtéQuebecCustomerMontréalb	ÉTÉ_QUEBEC_CUSTOMER_MONTRÉALB	Été-Quebec-Customer-Montréalb	Été Quebec Customer Montréalb	ÉTÉ-QUEBEC-CUSTOMER-MONTRÉALB
+ÉtéXmlQuebec	été_xml_quebec	été-xml-quebec	étéXmlQuebec	ÉtéXmlQuebec	ÉTÉ_XML_QUEBEC	Été-Xml-Quebec	Été Xml Quebec	ÉTÉ-XML-QUEBEC
+Éz 1bB	éz_1b_b	éz-1b-b	éz1bB	Éz1bB	ÉZ_1B_B	Éz-1b-B	Éz 1b B	ÉZ-1B-B
+Éz-	éz	éz	éz	Éz	ÉZ	Éz	Éz	ÉZ
+Ézz-Aa	ézz_aa	ézz-aa	ézzAa	ÉzzAa	ÉZZ_AA	Ézz-Aa	Ézz Aa	ÉZZ-AA
+ÉzézÉa_ A	ézéz_éa_a	ézéz-éa-a	ézézÉaA	ÉzézÉaA	ÉZÉZ_ÉA_A	Ézéz-Éa-A	Ézéz Éa A	ÉZÉZ-ÉA-A
+ÉÉé	é_éé	é-éé	éÉé	ÉÉé	É_ÉÉ	É-Éé	É Éé	É-ÉÉ
+Éé	éé	éé	éé	Éé	ÉÉ	Éé	Éé	ÉÉ
+Éé-_zzéÉ	éé_zzé_é	éé-zzé-é	ééZzéÉ	ÉéZzéÉ	ÉÉ_ZZÉ_É	Éé-Zzé-É	Éé Zzé É	ÉÉ-ZZÉ-É
+Ééa-aB é	ééa_a_b_é	ééa-a-b-é	ééaABÉ	ÉéaABÉ	ÉÉA_A_B_É	Ééa-A-B-É	Ééa A B É	ÉÉA-A-B-É
+Ééa1_z b	ééa1_z_b	ééa1-z-b	ééa1ZB	Ééa1ZB	ÉÉA1_Z_B	Ééa1-Z-B	Ééa1 Z B	ÉÉA1-Z-B
+é 1Bz	é_1bz	é-1bz	é1bz	É1bz	É_1BZ	É-1bz	É 1bz	É-1BZ
+é Ab_b_z	é_ab_b_z	é-ab-b-z	éAbBZ	ÉAbBZ	É_AB_B_Z	É-Ab-B-Z	É Ab B Z	É-AB-B-Z
+é--	é	é	é	É	É	É	É	É
+é-1_	é_1	é-1	é1	É1	É_1	É-1	É 1	É-1
+é-Aa-A- é	é_aa_a_é	é-aa-a-é	éAaAÉ	ÉAaAÉ	É_AA_A_É	É-Aa-A-É	É Aa A É	É-AA-A-É
+é-AéA é	é_aé_a_é	é-aé-a-é	éAéAÉ	ÉAéAÉ	É_AÉ_A_É	É-Aé-A-É	É Aé A É	É-AÉ-A-É
+é-ÉbaéBz	é_ébaé_bz	é-ébaé-bz	éÉbaéBz	ÉÉbaéBz	É_ÉBAÉ_BZ	É-Ébaé-Bz	É Ébaé Bz	É-ÉBAÉ-BZ
+é-éAAz	é_é_a_az	é-é-a-az	éÉAAz	ÉÉAAz	É_É_A_AZ	É-É-A-Az	É É A Az	É-É-A-AZ
+é-éB11É	é_é_b11é	é-é-b11é	éÉB11é	ÉÉB11é	É_É_B11É	É-É-B11é	É É B11é	É-É-B11É
+é1 éb	é1_éb	é1-éb	é1Éb	É1Éb	É1_ÉB	É1-Éb	É1 Éb	É1-ÉB
+é1-	é1	é1	é1	É1	É1	É1	É1	É1
+é1- É	é1_é	é1-é	é1É	É1É	É1_É	É1-É	É1 É	É1-É
+é1_bzA	é1_bz_a	é1-bz-a	é1BzA	É1BzA	É1_BZ_A	É1-Bz-A	É1 Bz A	É1-BZ-A
+éA -B_a	é_a_b_a	é-a-b-a	éABA	ÉABA	É_A_B_A	É-A-B-A	É A B A	É-A-B-A
+éAbbaÉ	é_abba_é	é-abba-é	éAbbaÉ	ÉAbbaÉ	É_ABBA_É	É-Abba-É	É Abba É	É-ABBA-É
+éB-a1 ÉéÉ	é_b_a1_éé_é	é-b-a1-éé-é	éBA1ÉéÉ	ÉBA1ÉéÉ	É_B_A1_ÉÉ_É	É-B-A1-Éé-É	É B A1 Éé É	É-B-A1-ÉÉ-É
+éBB	é_bb	é-bb	éBb	ÉBb	É_BB	É-Bb	É Bb	É-BB
+éBzzz1éz	é_bzzz1éz	é-bzzz1éz	éBzzz1éz	ÉBzzz1éz	É_BZZZ1ÉZ	É-Bzzz1éz	É Bzzz1éz	É-BZZZ1ÉZ
+é_-É éA	é_é_é_a	é-é-é-a	éÉÉA	ÉÉÉA	É_É_É_A	É-É-É-A	É É É A	É-É-É-A
+é_A éAa	é_a_é_aa	é-a-é-aa	éAÉAa	ÉAÉAa	É_A_É_AA	É-A-É-Aa	É A É Aa	É-A-É-AA
+é__AbAbB	é_ab_ab_b	é-ab-ab-b	éAbAbB	ÉAbAbB	É_AB_AB_B	É-Ab-Ab-B	É Ab Ab B	É-AB-AB-B
+é_z	é_z	é-z	éZ	ÉZ	É_Z	É-Z	É Z	É-Z
+é_É_aé	é_é_aé	é-é-aé	éÉAé	ÉÉAé	É_É_AÉ	É-É-Aé	É É Aé	É-É-AÉ
+éa	éa	éa	éa	Éa	ÉA	Éa	Éa	ÉA
+éaaBÉ-	éaa_bé	éaa-bé	éaaBé	ÉaaBé	ÉAA_BÉ	Éaa-Bé	Éaa Bé	ÉAA-BÉ
+éabÉA1z	éab_éa1z	éab-éa1z	éabÉa1z	ÉabÉa1z	ÉAB_ÉA1Z	Éab-Éa1z	Éab Éa1z	ÉAB-ÉA1Z
+éazz-_	éazz	éazz	éazz	Éazz	ÉAZZ	Éazz	Éazz	ÉAZZ
+éaé	éaé	éaé	éaé	Éaé	ÉAÉ	Éaé	Éaé	ÉAÉ
+ébAz	éb_az	éb-az	ébAz	ÉbAz	ÉB_AZ	Éb-Az	Éb Az	ÉB-AZ
+éb_aéé	éb_aéé	éb-aéé	ébAéé	ÉbAéé	ÉB_AÉÉ	Éb-Aéé	Éb Aéé	ÉB-AÉÉ
+ébaBzAéA-	éba_bz_aé_a	éba-bz-aé-a	ébaBzAéA	ÉbaBzAéA	ÉBA_BZ_AÉ_A	Éba-Bz-Aé-A	Éba Bz Aé A	ÉBA-BZ-AÉ-A
+ébb-_az-é	ébb_az_é	ébb-az-é	ébbAzÉ	ÉbbAzÉ	ÉBB_AZ_É	Ébb-Az-É	Ébb Az É	ÉBB-AZ-É
+été line y shipping	été_line_y_shipping	été-line-y-shipping	étéLineYShipping	ÉtéLineYShipping	ÉTÉ_LINE_Y_SHIPPING	Été-Line-Y-Shipping	Été Line Y Shipping	ÉTÉ-LINE-Y-SHIPPING
+été v2 url	été_v2_url	été-v2-url	étéV2Url	ÉtéV2Url	ÉTÉ_V2_URL	Été-V2-Url	Été V2 Url	ÉTÉ-V2-URL
+été x order	été_x_order	été-x-order	étéXOrder	ÉtéXOrder	ÉTÉ_X_ORDER	Été-X-Order	Été X Order	ÉTÉ-X-ORDER
+été-a-y-invoice	été_a_y_invoice	été-a-y-invoice	étéAYInvoice	ÉtéAYInvoice	ÉTÉ_A_Y_INVOICE	Été-A-Y-Invoice	Été A Y Invoice	ÉTÉ-A-Y-INVOICE
+été-customer-status-b-7	été_customer_status_b_7	été-customer-status-b-7	étéCustomerStatusB7	ÉtéCustomerStatusB7	ÉTÉ_CUSTOMER_STATUS_B_7	Été-Customer-Status-B-7	Été Customer Status B 7	ÉTÉ-CUSTOMER-STATUS-B-7
+été-id	été_id	été-id	étéId	ÉtéId	ÉTÉ_ID	Été-Id	Été Id	ÉTÉ-ID
+été-request-id	été_request_id	été-request-id	étéRequestId	ÉtéRequestId	ÉTÉ_REQUEST_ID	Été-Request-Id	Été Request Id	ÉTÉ-REQUEST-ID
+été-url-http	été_url_http	été-url-http	étéUrlHttp	ÉtéUrlHttp	ÉTÉ_URL_HTTP	Été-Url-Http	Été Url Http	ÉTÉ-URL-HTTP
+été-xml-montréal	été_xml_montréal	été-xml-montréal	étéXmlMontréal	ÉtéXmlMontréal	ÉTÉ_XML_MONTRÉAL	Été-Xml-Montréal	Été Xml Montréal	ÉTÉ-XML-MONTRÉAL
+été42JsonAHtml5	été42_json_a_html5	été42-json-a-html5	été42JsonAHtml5	Été42JsonAHtml5	ÉTÉ42_JSON_A_HTML5	Été42-Json-A-Html5	Été42 Json A Html5	ÉTÉ42-JSON-A-HTML5
+étéRequestRateHtml5V2	été_request_rate_html5_v2	été-request-rate-html5-v2	étéRequestRateHtml5V2	ÉtéRequestRateHtml5V2	ÉTÉ_REQUEST_RATE_HTML5_V2	Été-Request-Rate-Html5-V2	Été Request Rate Html5 V2	ÉTÉ-REQUEST-RATE-HTML5-V2
+étéUrlShipping	été_url_shipping	été-url-shipping	étéUrlShipping	ÉtéUrlShipping	ÉTÉ_URL_SHIPPING	Été-Url-Shipping	Été Url Shipping	ÉTÉ-URL-SHIPPING
+étéV2A	été_v2a	été-v2a	étéV2a	ÉtéV2a	ÉTÉ_V2A	Été-V2a	Été V2a	ÉTÉ-V2A
+été_7	été_7	été-7	été7	Été7	ÉTÉ_7	Été-7	Été 7	ÉTÉ-7
+été_line_line_api_b	été_line_line_api_b	été-line-line-api-b	étéLineLineApiB	ÉtéLineLineApiB	ÉTÉ_LINE_LINE_API_B	Été-Line-Line-Api-B	Été Line Line Api B	ÉTÉ-LINE-LINE-API-B
+été_order_x_7_user	été_order_x_7_user	été-order-x-7-user	étéOrderX7User	ÉtéOrderX7User	ÉTÉ_ORDER_X_7_USER	Été-Order-X-7-User	Été Order X 7 User	ÉTÉ-ORDER-X-7-USER
+été_rate_address_invoice	été_rate_address_invoice	été-rate-address-invoice	étéRateAddressInvoice	ÉtéRateAddressInvoice	ÉTÉ_RATE_ADDRESS_INVOICE	Été-Rate-Address-Invoice	Été Rate Address Invoice	ÉTÉ-RATE-ADDRESS-INVOICE
+ézBbaAb	éz_bba_ab	éz-bba-ab	ézBbaAb	ÉzBbaAb	ÉZ_BBA_AB	Éz-Bba-Ab	Éz Bba Ab	ÉZ-BBA-AB
+éza zzé_a	éza_zzé_a	éza-zzé-a	ézaZzéA	ÉzaZzéA	ÉZA_ZZÉ_A	Éza-Zzé-A	Éza Zzé A	ÉZA-ZZÉ-A
+ézÉB1_	éz_éb1	éz-éb1	ézÉb1	ÉzÉb1	ÉZ_ÉB1	Éz-Éb1	Éz Éb1	ÉZ-ÉB1
+éÉ	é_é	é-é	éÉ	ÉÉ	É_É	É-É	É É	É-É
+éÉAé 1	é_é_aé_1	é-é-aé-1	éÉAé1	ÉÉAé1	É_É_AÉ_1	É-É-Aé-1	É É Aé 1	É-É-AÉ-1
+éÉBA	é_éba	é-éba	éÉba	ÉÉba	É_ÉBA	É-Éba	É Éba	É-ÉBA
+éÉz-é_1	é_éz_é_1	é-éz-é-1	éÉzÉ1	ÉÉzÉ1	É_ÉZ_É_1	É-Éz-É-1	É Éz É 1	É-ÉZ-É-1
+éÉzBAé	é_éz_b_aé	é-éz-b-aé	éÉzBAé	ÉÉzBAé	É_ÉZ_B_AÉ	É-Éz-B-Aé	É Éz B Aé	É-ÉZ-B-AÉ
+éÉéé é_1	é_ééé_é_1	é-ééé-é-1	éÉééÉ1	ÉÉééÉ1	É_ÉÉÉ_É_1	É-Ééé-É-1	É Ééé É 1	É-ÉÉÉ-É-1
+éé	éé	éé	éé	Éé	ÉÉ	Éé	Éé	ÉÉ
+éé__	éé	éé	éé	Éé	ÉÉ	Éé	Éé	ÉÉ
+ééaaB-bz	ééaa_b_bz	ééaa-b-bz	ééaaBBz	ÉéaaBBz	ÉÉAA_B_BZ	Ééaa-B-Bz	Ééaa B Bz	ÉÉAA-B-BZ
+éébé	éébé	éébé	éébé	Éébé	ÉÉBÉ	Éébé	Éébé	ÉÉBÉ
+éézBéé-11	ééz_béé_11	ééz-béé-11	éézBéé11	ÉézBéé11	ÉÉZ_BÉÉ_11	Ééz-Béé-11	Ééz Béé 11	ÉÉZ-BÉÉ-11

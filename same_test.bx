@@ -1,0 +1,140 @@
+/*
+  same_test.bx: inflect does the usual names in one pass (quick,
+  quick_phrase, quick_ascii) and the others the long way. Both must say the
+  same thing: here on thousands of random names. Then: a type and its table
+  are the inverse of each other.
+*/
+
+import crypto
+import inflect
+
+// A number from 0 to n - 1.
+private fn roll(n: Int) -> Int {
+  let b = crypto.random_bytes(2)
+  (b.byte(0) * 256 + b.byte(1)) % n
+}
+
+private fn pick(list: List[String]) -> String {
+  list[roll(list.len())]
+}
+
+// A name of random parts: humps, dashes, capitals, digits, punctuation.
+private fn random_name() -> String {
+  let parts = [
+    "order",
+    "Line",
+    "XML",
+    "URLs",
+    "IPv4",
+    "a",
+    "B",
+    "2",
+    "42",
+    "s",
+    "v",
+    "_",
+    "-",
+    " ",
+    ".",
+    "__",
+    "é",
+    "É",
+    "it's",
+    "'",
+    "&",
+    "@",
+    "İ",
+    "ß",
+    "of",
+    "people",
+    "Boxes",
+  ]
+  var s = ""
+  for _i in 0..1 + roll(7) {
+    s = s + pick(parts)
+  }
+  s
+}
+
+// ================================================================ one pass or the long way
+
+fn test_the_one_pass_cases_are_the_long_ones() {
+  // An acronym nobody writes turns the one pass off.
+  let slow = inflect.english().acronyms(["Zzzzzz"])
+  for _i in 0..4000 {
+    let s = random_name()
+    let expected = [
+      slow.snake(s),
+      slow.kebab(s),
+      slow.camel(s),
+      slow.pascal(s),
+      slow.constant(s),
+      slow.train(s),
+      slow.cobol(s),
+      slow.dot(s),
+      slow.path(s),
+      slow.flat(s),
+    ]
+    let short = [
+      inflect.snake(s),
+      inflect.kebab(s),
+      inflect.camel(s),
+      inflect.pascal(s),
+      inflect.constant(s),
+      inflect.train(s),
+      inflect.cobol(s),
+      inflect.dot(s),
+      inflect.path(s),
+      inflect.flat(s),
+    ]
+    assert_eq("{s}: {short.join(" ")}", "{s}: {expected.join(" ")}")
+    let en = inflect.english()
+    let value = [
+      en.snake(s),
+      en.kebab(s),
+      en.camel(s),
+      en.pascal(s),
+      en.constant(s),
+      en.train(s),
+      en.cobol(s),
+      en.dot(s),
+      en.path(s),
+      en.flat(s),
+    ]
+    assert_eq("{s}: {value.join(" ")}", "{s}: {expected.join(" ")}")
+  }
+}
+
+fn test_the_one_pass_phrases_are_the_long_ones() {
+  let slow = inflect.english().same("zzzzzz")
+  let first = ["order", "point", "passer", "attorney", "court", "mother", "runner", "big", "x", "news", "of", "rendez", "end"]
+  let last = ["line", "by", "general", "martial", "up", "law", "sale", "box", "people", "vous", "status", "s", "bus", "elect", "public"]
+  let middle = ["_", "-", " ", "_of_", "-in-", " of the ", ".", "/", "  "]
+  for a in first {
+    for b in last {
+      for m in middle {
+        let s = a + m + b
+        assert_eq("{s}: {inflect.plural(s)}", "{s}: {slow.plural(s)}")
+        assert_eq("{s}: {inflect.singular(s)}", "{s}: {slow.singular(s)}")
+        assert_eq("{s}: {inflect.english().plural(s)}", "{s}: {slow.plural(s)}")
+      }
+    }
+  }
+  for _i in 0..2000 {
+    let s = random_name()
+    assert_eq("{s}: {inflect.plural(s)}", "{s}: {slow.plural(s)}")
+    assert_eq("{s}: {inflect.singular(s)}", "{s}: {slow.singular(s)}")
+  }
+}
+
+fn test_the_one_pass_slugs_are_the_long_ones() {
+  let texts = ["Café", "l'été", "×", "½", "©", "ÿ", "Œ", "ǅ", "&", " & ", "@", "it's", "北京", "Ł", "ſ", "İ", "ı"]
+  for _i in 0..3000 {
+    var s = random_name()
+    for _j in 0..roll(4) {
+      s = s + pick(texts)
+    }
+    assert_eq("{s}: {inflect.slug(s)}", "{s}: {inflect.slugs().make(s)}")
+    assert_eq("{s}: {inflect.ascii(s)}", "{s}: {inflect.spelled_out(s, "en", "", false)}")
+  }
+}

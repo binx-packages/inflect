@@ -1,0 +1,440 @@
+/*
+  inflect_test.bx: plurals and singulars in phrases, counts and ordinals,
+  your own words, other languages, and the names a framework needs.
+*/
+
+import fs
+import inflect
+
+// ================================================================ one and many
+
+fn test_the_short_functions() {
+  assert_eq(inflect.plural("category"), "categories")
+  assert_eq(inflect.singular("people"), "person")
+  assert_eq(inflect.plural_for("coffee", 1), "coffee")
+  assert_eq(inflect.plural_for("coffee", 2), "coffees")
+  assert_eq(inflect.plural_for("coffees", 1), "coffee")
+  assert_eq(inflect.plural_for("coffee", 0), "coffees")
+  assert_eq(inflect.plural_for("degree", -1), "degree")
+  assert_eq(inflect.count("latte", 3), "3 lattes")
+  assert_eq(inflect.count("latte", 1), "1 latte")
+  assert(inflect.is_plural("people"))
+  assert(not inflect.is_plural("person"))
+  assert(inflect.is_singular("person"))
+  assert(not inflect.is_singular("people"))
+  assert(inflect.is_plural("sheep") and inflect.is_singular("sheep"))
+}
+
+fn test_the_regular_rules() {
+  let pairs = {
+    "bagel": "bagels",
+    "box": "boxes",
+    "church": "churches",
+    "dish": "dishes",
+    "class": "classes",
+    "status": "statuses",
+    "day": "days",
+    "city": "cities",
+    "soliloquy": "soliloquies",
+    "analysis": "analyses",
+    "crisis": "crises",
+    "waltz": "waltzes",
+    "house": "houses",
+    "cause": "causes",
+    "bus": "buses",
+    "tie": "ties",
+    "smith": "smiths",
+    "hero": "heroes",
+    "photo": "photos",
+    "shipment": "shipments",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(inflect.plural(one), many)
+    assert_eq(inflect.plural(many), many)
+    assert_eq(inflect.singular(many), one)
+    assert_eq(inflect.singular(one), one)
+  }
+}
+
+fn test_capitals_stay() {
+  assert_eq(inflect.plural("PERSON"), "PEOPLE")
+  assert_eq(inflect.plural("Person"), "People")
+  assert_eq(inflect.singular("PEOPLE"), "PERSON")
+  assert_eq(inflect.singular("People"), "Person")
+  assert_eq(inflect.plural("ORDER"), "ORDERS")
+  assert_eq(inflect.plural("Order"), "Orders")
+  assert_eq(inflect.plural("CITY"), "CITIES")
+  assert_eq(inflect.plural("ID"), "IDs")
+  assert_eq(inflect.plural("PDF"), "PDFs")
+  assert_eq(inflect.singular("URLs"), "URL")
+  assert_eq(inflect.plural("X"), "Xes")
+  assert_eq(inflect.plural("Élan"), "Élans")
+}
+
+fn test_a_phrase_changes_the_word_that_counts() {
+  let pairs = {
+    "order line": "order lines",
+    "mother-in-law": "mothers-in-law",
+    "Mother-in-Law": "Mothers-in-Law",
+    "passer-by": "passers-by",
+    "runner-up": "runners-up",
+    "looker-on": "lookers-on",
+    "attorney general": "attorneys general",
+    "court martial": "courts martial",
+    "president elect": "presidents elect",
+    "notary public": "notaries public",
+    "heir apparent": "heirs apparent",
+    "poet laureate": "poets laureate",
+    "professor emeritus": "professors emeritus",
+    "knight errant": "knights errant",
+    "point of sale": "points of sale",
+    "point_of_sale": "points_of_sale",
+    "PointOfSale": "PointsOfSale",
+    "port of the city": "ports of the city",
+    "editor in chief": "editors in chief",
+    "sergeant at arms": "sergeants at arms",
+    "secretary general": "secretaries general",
+    "end of day report": "end of day reports",
+    "man at work": "man at works",
+    "house in order": "house in orders",
+    "out of office": "out of offices",
+    "all the house": "all the houses",
+    "rendez-vous": "rendez-vous",
+    "OrderLine": "OrderLines",
+    "HTTPRequest": "HTTPRequests",
+    "order!": "orders!",
+    "(box)": "(boxes)",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(inflect.plural(one), many)
+    assert_eq(inflect.singular(many), one)
+  }
+  assert_eq(inflect.plural("..."), "...")
+  assert_eq(inflect.plural(""), "")
+  assert_eq(inflect.singular(""), "")
+  assert_eq(inflect.plural("general public"), "general publics")
+}
+
+// ================================================================ your own words
+
+// é and è start with the same byte: the plural must not be cut inside a letter.
+fn test_an_own_word_whose_accent_changes() {
+  assert_eq(inflect.english().word("até", "atè").plural("Até"), "Atè")
+}
+
+fn test_own_words() {
+  let i = inflect.english().word("octopus", "octopodes").same("merch").with_words({"tuque": "tuqz"})
+  assert_eq(i.plural("octopus"), "octopodes")
+  assert_eq(i.plural("Octopus"), "Octopodes")
+  assert_eq(i.plural("OCTOPUS"), "OCTOPODES")
+  assert_eq(i.plural("octopodes"), "octopodes")
+  assert_eq(i.singular("octopodes"), "octopus")
+  assert_eq(i.singular("octopus"), "octopus")
+  assert_eq(i.plural("MerchItem"), "MerchItems")
+  assert_eq(i.plural("Merch"), "Merch")
+  assert_eq(i.plural("tuque"), "tuqz")
+  assert_eq(i.singular("tuqz"), "tuque")
+  assert_eq(i.plural("order"), "orders")
+}
+
+fn test_own_words_with_capitals_and_phrases() {
+  let i = inflect.english()
+    .word("iPhone", "iPhones")
+    .word("man of war", "men-of-war")
+    .word("goodbye", "so long all")
+  assert_eq(i.plural("iphone"), "iPhones")
+  assert_eq(i.plural("iPhone"), "iPhones")
+  assert_eq(i.singular("iPhones"), "iPhone")
+  assert_eq(i.singular("iphones"), "iPhone")
+  assert_eq(i.plural("my iphone"), "my iPhones")
+  assert_eq(i.plural("Man of War"), "Men of War")
+  assert_eq(i.plural("MAN OF WAR"), "MEN OF WAR")
+  assert_eq(i.plural("man_of_war"), "men_of_war")
+  assert_eq(i.singular("men-of-war"), "man-of-war")
+  assert_eq(i.plural("goodbye"), "so long all")
+  assert_eq(i.singular("so long all"), "goodbye")
+}
+
+fn test_own_endings() {
+  let i = inflect.english().ending("us", "i").ending("ius", "ii")
+  assert_eq(i.plural("status"), "stati")
+  assert_eq(i.plural("genius"), "genii")
+  assert_eq(i.plural("genii"), "genii")
+  assert_eq(i.singular("genii"), "genius")
+  assert_eq(i.plural("us"), inflect.plural("us"))
+  assert_eq(i.plural("order"), "orders")
+  assert_eq(i.singular("orders"), "order")
+
+  // The last one added wins.
+  assert_eq(inflect.english().ending("x", "xen").ending("x", "xes").plural("box"), "boxes")
+
+  // The s of the answer isn't taken for a word to change.
+  assert_eq(inflect.english().ending("x", "xes").plural("boxes"), "boxes")
+}
+
+fn plural_of_vip(word: String) -> String? {
+  word.starts_with("vip") ? word + "z" : none
+}
+
+fn singular_of_vip(word: String) -> String? {
+  word.starts_with("vip") and word.ends_with("z") ? word.slice(0, word.len() - 1) : none
+}
+
+fn test_a_rule_as_a_function() {
+  let i = inflect.english().plurals_by(plural_of_vip).singulars_by(singular_of_vip)
+  assert_eq(i.plural("vip"), "vipz")
+  assert_eq(i.singular("vipz"), "vip")
+  assert_eq(i.plural("order"), "orders")
+  assert_eq(i.singular("orders"), "order")
+  assert_eq(i.plural("order_line"), "order_lines")
+  assert_eq(inflect.english().singulars_by(singular_of_vip).singular("big vipz"), "big vip")
+}
+
+// ================================================================ French, and a language of your own
+
+fn test_french_phrases() {
+  let fr = inflect.french()
+  let pairs = {
+    "carte bancaire": "cartes bancaires",
+    "numéro de commande": "numéros de commande",
+    "LigneDeCommande": "LignesDeCommande",
+    "arc-en-ciel": "arcs-en-ciel",
+    "chou-fleur": "choux-fleurs",
+    "ouvre-boîte": "ouvre-boîtes",
+    "demi-heure": "demi-heures",
+    "grand-mère": "grands-mères",
+    "rendez-vous": "rendez-vous",
+    "porte-monnaie": "porte-monnaie",
+    "chef-d'œuvre": "chefs-d'œuvre",
+    "hors-d’œuvre": "hors-d’œuvre",
+    "trompe-l'œil": "trompe-l'œil",
+    "gratte-ciel": "gratte-ciels",
+    "basse-cour": "basses-cours",
+    "e-mail": "e-mails",
+    "ÉVÉNEMENT": "ÉVÉNEMENTS",
+    "Journal": "Journaux",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(fr.plural(one), many)
+    assert_eq(fr.singular(many), one)
+  }
+  assert_eq(fr.plural("de la"), "de las")
+  assert_eq(fr.plural("ŒIL"), "YEUX")
+  assert_eq(fr.singular("Québécois"), "Québécois")
+  assert_eq(fr.singular("succès"), "succès")
+  assert_eq(fr.singular("chevaux"), "cheval")
+  assert_eq(fr.singular("bateaux"), "bateau")
+  assert_eq(fr.plural("chaise pour la terrasse du café de Montréal"), "chaises pour la terrasse du café de Montréal")
+}
+
+fn spanish() -> inflect.Inflector {
+  inflect.language()
+    .ending("", "es")
+    .ending("a", "as")
+    .ending("e", "es")
+    .ending("o", "os")
+    .ending("z", "ces")
+    .ending("ión", "iones")
+    .word("lunes", "lunes")
+    .every_word()
+    .ordinals_by(fn(n) => "{n}.º")
+}
+
+fn test_a_language_of_your_own() {
+  let es = spanish()
+  assert_eq(es.plural("casa"), "casas")
+  assert_eq(es.plural("luz"), "luces")
+  assert_eq(es.singular("luces"), "luz")
+  assert_eq(es.plural("camión"), "camiones")
+  assert_eq(es.singular("camiones"), "camión")
+  assert_eq(es.plural("ciudad"), "ciudades")
+  assert_eq(es.plural("lunes"), "lunes")
+  assert_eq(es.plural("tarjeta roja"), "tarjetas rojas")
+  assert_eq(es.ordinal(3), "3.º")
+  assert_eq(es.from_ordinal("3.º") ?? 0, 3)
+  assert_eq(es.from_ordinal("3º") ?? 0, 0)
+  assert_eq(es.apa("casa de campo"), "Casa De Campo")
+
+  // Without a rule, nothing changes.
+  let none_yet = inflect.language()
+  assert_eq(none_yet.plural("casa roja"), "casa roja")
+  assert_eq(none_yet.singular("casas"), "casas")
+  assert_eq(none_yet.ordinal(3), "3.")
+  assert_eq(none_yet.count("casa", 2), "2 casa")
+}
+
+// ================================================================ numbers
+
+fn test_ordinals() {
+  let expected = {
+    0: "0th",
+    1: "1st",
+    2: "2nd",
+    3: "3rd",
+    4: "4th",
+    10: "10th",
+    11: "11th",
+    12: "12th",
+    13: "13th",
+    21: "21st",
+    22: "22nd",
+    101: "101st",
+    111: "111th",
+    112: "112th",
+    1003: "1003rd",
+    -1: "-1st",
+    -11: "-11th",
+  }
+  for n in expected.keys() {
+    let text = expected[n] ?? ""
+    assert_eq(inflect.ordinal(n), text)
+    assert_eq(inflect.from_ordinal(text) ?? 999, n)
+  }
+  for bad in ["", "th", "1", "1th", "2st", "11st", "3rds", "-", "99999999999999999999th", "x1st"] {
+    assert_eq(inflect.from_ordinal(bad) ?? -7, -7)
+  }
+  assert_eq(inflect.from_ordinal("3RD") ?? 0, 3)
+}
+
+fn test_french_ordinals() {
+  let fr = inflect.french()
+  assert_eq(fr.ordinal(1), "1er")
+  assert_eq(fr.feminine().ordinal(1), "1re")
+  assert_eq(fr.ordinal(2), "2e")
+  assert_eq(fr.feminine().ordinal(21), "21e")
+  let read = {"1er": 1, "1re": 1, "1ère": 1, "2e": 2, "2nd": 2, "2nde": 2, "3ème": 3, "100e": 100}
+  for text in read.keys() {
+    assert_eq(fr.from_ordinal(text) ?? 0, read[text] ?? -1)
+  }
+  for bad in ["1e", "3er", "3nd", "2"] {
+    assert_eq(fr.from_ordinal(bad) ?? 0, 0)
+  }
+}
+
+fn test_counts() {
+  let en = inflect.english().thousands(",")
+  assert_eq(en.count("order", 0), "0 orders")
+  assert_eq(en.count("order", 999), "999 orders")
+  assert_eq(en.count("order", 1234), "1,234 orders")
+  assert_eq(en.count("order", 1234567), "1,234,567 orders")
+  assert_eq(en.count("order", -12345), "-12,345 orders")
+  assert_eq(en.count("order", -123), "-123 orders")
+
+  // Zero takes the singular in French.
+  let fr = inflect.french().thousands(" ")
+  assert_eq(fr.count("café", 0), "0 café")
+  assert_eq(fr.count("café", 1), "1 café")
+  assert_eq(fr.count("café", 12500), "12 500 cafés")
+  assert_eq(inflect.english().singular_when(fn(n) => n % 10 == 1).count("order", 21), "21 order")
+}
+
+// ================================================================ names for a framework
+
+fn test_tables_and_addresses() {
+  assert_eq(inflect.table("OrderLine"), "order_lines")
+  assert_eq(inflect.table("shop.orders.OrderLine"), "order_lines")
+  assert_eq(inflect.table("Person"), "people")
+  assert_eq(inflect.table("PointOfSale"), "points_of_sale")
+  assert_eq(inflect.address("OrderLine"), "order-lines")
+  assert_eq(inflect.address("Category"), "categories")
+  assert_eq(inflect.type_name("order_lines"), "OrderLine")
+  assert_eq(inflect.type_name("order-lines"), "OrderLine")
+  assert_eq(inflect.type_name("points-of-sale"), "PointOfSale")
+  assert_eq(inflect.foreign_key("OrderLine"), "order_line_id")
+  assert_eq(inflect.foreign_type("order_line_id"), "OrderLine")
+  assert_eq(inflect.foreign_type("order_line"), "OrderLine")
+  assert_eq(inflect.pivot("Product", "Order"), "order_product")
+  assert_eq(inflect.pivot("shop.Order", "Product"), "order_product")
+
+  let own = inflect.english().key_name("uuid").acronyms(["API", "OAuth"]).word("Merch", "merch")
+  assert_eq(own.foreign_key("APIKey"), "api_key_uuid")
+  assert_eq(own.foreign_type("api_key_uuid"), "APIKey")
+  assert_eq(own.table("OAuthToken"), "oauth_tokens")
+  assert_eq(own.type_name("oauth_tokens"), "OAuthToken")
+  assert_eq(own.address("APIKey"), "api-keys")
+  assert_eq(own.table("Merch"), "merch")
+  assert_eq(inflect.french().table("LigneDeCommande"), "lignes_de_commande")
+}
+
+/*
+  Every noun of the list as a type, alone and as the end of a longer name: the
+  table and the address give the type back. All but 24: some share their
+  plural with another word (basis and base are bases), and some plurals are
+  words of their own that keep their s (goods, savings).
+*/
+fn test_a_type_and_its_table_are_the_inverse_of_each_other() -> ! {
+  var lost: List[String] = []
+  var n = 0
+  for line in fs.read("testdata/english.txt")?.trim().split("\n") {
+    let one = line.split("\t")[0]
+    let name = inflect.upper_first(one)
+    n += 1
+    if inflect.type_name(inflect.table(name)) != name {
+      lost.push(one)
+      continue
+    }
+    for longer in ["Montreal" + name, "Old" + name + "Order", "V2" + name] {
+      assert_eq(inflect.type_name(inflect.table(longer)), longer)
+      assert_eq(inflect.type_name(inflect.address(longer)), longer)
+      assert_eq(inflect.foreign_type(inflect.foreign_key(longer)), longer)
+    }
+  }
+  assert_eq(n, 4699)
+  assert_eq(
+    lost.join(" "),
+    "acoustic aery ax basis blintz by crossroad datum dis doggy good hanky hippy his "
+    + "mean medium phonetic pickax saving short shucks sis taxis us"
+  )
+}
+
+fn test_base_and_module() {
+  assert_eq(inflect.base("shop.orders.OrderLine"), "OrderLine")
+  assert_eq(inflect.base("shop::OrderLine"), "OrderLine")
+  assert_eq(inflect.base("App\\Models\\Order"), "Order")
+  assert_eq(inflect.base("models/order"), "order")
+  assert_eq(inflect.base("Order"), "Order")
+  assert_eq(inflect.base(""), "")
+  assert_eq(inflect.module("shop.orders.OrderLine"), "shop.orders")
+  assert_eq(inflect.module("shop::orders::OrderLine"), "shop::orders")
+  assert_eq(inflect.module("Order"), "")
+  assert_eq(inflect.module(".Order"), "")
+}
+
+// ================================================================ text
+
+fn test_text() {
+  assert_eq(inflect.initials("Café de Montréal"), "CDM")
+  assert_eq(inflect.initials("école   polytechnique (1873)"), "ÉP1")
+  assert_eq(inflect.initials(""), "")
+  assert_eq(inflect.word_count("  A latte,\n and a croissant "), 5)
+  assert_eq(inflect.word_count(" "), 0)
+  assert_eq(inflect.first_words("A latte and a croissant", 2, "..."), "A latte...")
+  assert_eq(inflect.first_words("A latte", 2, "..."), "A latte")
+  assert_eq(inflect.first_words("A latte", 0, "..."), "...")
+  assert_eq(inflect.first_words("", 0, "..."), "")
+  assert_eq(inflect.upper_first("été"), "Été")
+  assert_eq(inflect.upper_first(""), "")
+  assert_eq(inflect.lower_first("Été"), "été")
+  assert_eq(inflect.upper_words("vieux PORT, l'été"), "Vieux PORT, L'Été")
+  assert_eq(inflect.upper_words(""), "")
+}
+
+fn test_limit() {
+  assert_eq(inflect.limit("A latte in Montréal", 19, "..."), "A latte in Montréal")
+  assert_eq(inflect.limit("A latte in Montréal", 18, "..."), "A latte in...")
+  assert_eq(inflect.limit("A latte in Montréal", 10, "..."), "A latte in...")
+  assert_eq(inflect.limit("Montréal est belle", 5, "…"), "Montr…")
+  assert_eq(inflect.limit("Montréal est belle", 6, "…"), "Montré…")
+  assert_eq(inflect.limit("Montréal", 0, "…"), "…")
+  assert_eq(inflect.limit("Montréal", -5, "…"), "…")
+}
+
+fn test_wrap() {
+  assert_eq(inflect.wrap("A latte and a croissant", 10), "A latte\nand a\ncroissant")
+  assert_eq(inflect.wrap("one\n\ntwo three", 20), "one\n\ntwo three")
+  assert_eq(inflect.wrap("Saint-Jean-sur-Richelieu et Laval", 5), "Saint-Jean-sur-Richelieu\net\nLaval")
+  assert_eq(inflect.wrap("", 5), "")
+}

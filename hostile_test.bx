@@ -1,0 +1,87 @@
+/*
+  hostile_test.bx: text made to be slow. Every function must take a time that
+  grows with the text and no more: ten times the text, about ten times the
+  time. Each shape is run on 20,000 and on 200,000 pieces, and may take 40
+  times longer (a function that compares everything with everything takes 100
+  times longer), or less than half a second.
+*/
+
+import inflect
+import time
+
+let SMALL_SIZE = 20_000
+
+// How long f takes on this text, in milliseconds.
+private fn cost(f: fn(String) -> Int, text: String) -> Int {
+  let from = time.now_ms()
+  let _ = f(text)
+  time.now_ms() - from
+}
+
+private fn check_shapes(name: String, f: fn(String) -> Int) {
+  for shape in ["a", "A", "aB", "a-", "-", "'s", "a's ", "é", "É", "İ", "北", "é'", "of ", "1", "&", "AAb", "が", "한", "a.b ", "sses", "\n"] {
+    let small = cost(f, shape.repeat(SMALL_SIZE))
+    let large = cost(f, shape.repeat(SMALL_SIZE * 10))
+    assert(large < small * 40 or large < 500, "{name} of many '{shape}': {small} ms, then {large} ms")
+  }
+}
+
+fn test_words_and_phrases() {
+  check_shapes("plural", fn(s) => inflect.plural(s).len())
+  check_shapes("singular", fn(s) => inflect.singular(s).len())
+  let fr = inflect.french()
+  check_shapes("french plural", fn(s) => fr.plural(s).len())
+  check_shapes("french singular", fn(s) => fr.singular(s).len())
+  let own = inflect.english().word("a b", "a c").ending("ab", "b").every_word()
+  check_shapes("own plural", fn(s) => own.plural(s).len())
+}
+
+fn test_cases() {
+  check_shapes("snake", fn(s) => inflect.snake(s).len())
+  check_shapes("words", fn(s) => inflect.words(s).len())
+  check_shapes("table", fn(s) => inflect.table(s).len())
+  check_shapes("title", fn(s) => inflect.title(s).len())
+  check_shapes("apa", fn(s) => inflect.apa(s).len())
+  let own = inflect.english().acronyms(["AB", "ID"]).digits_apart().keep(".")
+  check_shapes("own snake", fn(s) => own.snake(s).len())
+  check_shapes("own pascal", fn(s) => own.pascal(s).len())
+}
+
+fn test_slugs_and_ascii() {
+  check_shapes("slug", fn(s) => inflect.slug(s).len())
+  check_shapes("ascii", fn(s) => inflect.ascii(s).len())
+  let german = inflect.slugs().language("de").max(150_000).keep_repeats().replace("a", "bb").replace("-", "é")
+  check_shapes("own slug", fn(s) => german.make(s).len())
+  let cut = inflect.slugs().max(150_000).keep_repeats().cut_words().keep_case()
+  check_shapes("cut slug", fn(s) => cut.make("x" + s + "x").len())
+  check_shapes("unicode slug", fn(s) => inflect.slugs().unicode().make(s).len())
+}
+
+fn test_text() {
+  check_shapes("limit", fn(s) => inflect.limit(s, 30_000, "").len())
+  check_shapes("wrap", fn(s) => inflect.wrap(s, 40).len())
+  check_shapes("first words", fn(s) => inflect.first_words(s, 9_000, "").len())
+  check_shapes("initials", fn(s) => inflect.initials(s).len())
+  check_shapes("base", fn(s) => inflect.base(s).len() + inflect.module(s).len())
+  check_shapes("from ordinal", fn(s) => inflect.from_ordinal(s) ?? 0)
+}
+
+private fn character(n: Int) -> String {
+  var w = inflect.Writer()
+  w.char(n)
+  w.done()
+}
+
+// Bytes that mean nothing: control characters and characters without a name.
+fn test_odd_characters() {
+  let odd = "\0\t\r"
+  assert_eq(inflect.slug(odd), "")
+  assert_eq(inflect.words(odd), [])
+  assert_eq(inflect.plural(odd), odd)
+  for n in [0x378, 0xFFFF, 0x10FFFF, 0x1F600, 0xE000] {
+    let s = character(n)
+    assert_eq(inflect.ascii(s), "")
+    assert_eq(inflect.slug("a" + s + "b"), "a-b")
+    assert_eq(inflect.snake("a" + s + "B"), "a_b")
+  }
+}
