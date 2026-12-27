@@ -1,0 +1,141 @@
+/*
+  inflect_bench.bx: benchmarks (binx bench). The same words as the Go and
+  Rust programs of bench/: README.md has the numbers. Each benchmark is one
+  pass over its list.
+*/
+
+import inflect
+
+private fn ones() -> List[String] {
+  [
+    "category",
+    "order",
+    "person",
+    "box",
+    "status",
+    "invoice",
+    "address",
+    "child",
+    "delivery",
+    "wolf",
+    "matrix",
+    "company",
+    "bus",
+    "quiz",
+    "house",
+    "shipment",
+  ]
+}
+
+private fn manys() -> List[String] {
+  [
+    "categories",
+    "orders",
+    "people",
+    "boxes",
+    "statuses",
+    "invoices",
+    "addresses",
+    "children",
+    "deliveries",
+    "wolves",
+    "matrices",
+    "companies",
+    "buses",
+    "quizzes",
+    "houses",
+    "shipments",
+  ]
+}
+
+private fn names() -> List[String] {
+  [
+    "OrderLine",
+    "XMLHttpRequest",
+    "customerAddress",
+    "shipping_rate_id",
+    "InvoicePayment",
+    "Product",
+    "userAccountSettings",
+    "delivery-window",
+  ]
+}
+
+private fn texts() -> List[String] {
+  [
+    "Café de Montréal",
+    "Les 10 meilleurs bagels du Mile End (2026)",
+    "L'été à Québec: où manger?",
+    "Opening hours & directions",
+  ]
+}
+
+fn bench_plural_16_words() -> Int {
+  var n = 0
+  for w in ones() {
+    n += inflect.plural(w).len()
+  }
+  n
+}
+
+fn bench_singular_16_words() -> Int {
+  var n = 0
+  for w in manys() {
+    n += inflect.singular(w).len()
+  }
+  n
+}
+
+fn bench_snake_8_names() -> Int {
+  var n = 0
+  for w in names() {
+    n += inflect.snake(w).len()
+  }
+  n
+}
+
+fn bench_pascal_8_names() -> Int {
+  var n = 0
+  for w in names() {
+    n += inflect.pascal(w).len()
+  }
+  n
+}
+
+fn bench_table_8_names() -> Int {
+  var n = 0
+  for w in names() {
+    n += inflect.table(w).len()
+  }
+  n
+}
+
+fn bench_slug_4_titles() -> Int {
+  var n = 0
+  for t in texts() {
+    n += inflect.slug(t).len()
+  }
+  n
+}
+
+fn bench_slug_4_titles_in_french() -> Int {
+  let slugs = inflect.slugs().language("fr").max(60)
+  var n = 0
+  for t in texts() {
+    n += slugs.make(t).len()
+  }
+  n
+}
+
+fn bench_ascii_4_titles() -> Int {
+  var n = 0
+  for t in texts() {
+    n += inflect.ascii(t).len()
+  }
+  n
+}
+
+// Making the lists alone, to compare with.
+fn bench_the_lists_alone() -> Int {
+  ones().len() + manys().len() + names().len() + texts().len()
+}
