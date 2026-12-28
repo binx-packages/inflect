@@ -1,0 +1,151 @@
+# Catalan: how words end, and what the end becomes in the plural. It holds for
+# every word that has no line in words.txt; the longest ending wins.
+
+# Most words take an s: banc, bancs. The lines with one consonant say that bancs is
+# a plural already.
+- -s
+-i -is
+-ai -ais
+-ei -eis
+-oi -ois
+-ui -uis
+-di -dis
+-ti -tis
+-qui -quis
+-co -cos
+-o -os
+-u -us
+-b -bs
+-c -cs
+-d -ds
+-f -fs
+-g -gs
+-k -ks
+-l -ls
+-m -ms
+-p -ps
+-r -rs
+-t -ts
+-y -ys
+
+# -a is -es, and the letter before it changes so that it sounds the same: vaca,
+# vaques; botiga, botigues; platja, platges; plaça, places; aigua, aigües.
+-a -es
+-ca -ques
+-ga -gues
+-ja -ges
+-ça -ces
+-gua -gües
+-qua -qües
+-e -es
+
+# When singular() reads -es, it's the e of the word after these letters: viatges,
+# turismes, articles, llibres, trajectes, aires, esteroides.
+-tge -tges
+-sme -smes
+-ble -bles
+-cle -cles
+-ple -ples
+-gle -gles
+-bre -bres
+-cre -cres
+-dre -dres
+-tre -tres
+-pre -pres
+-gre -gres
+-cte -ctes
+-pte -ptes
+-ze -zes
+-aire -aires
+-uire -uires
+-oide -oides
+-metre -metres
+-itme -itmes
+
+# But obra, lletra, pedra, paraula...
+-obra -obres
+-etra -etres
+-edra -edres
+-estra -estres
+-ambra -ambres
+-ompra -ompres
+
+# A stressed vowel at the end takes ns: camió, camions; capellà, capellans; veí,
+# veïns. A word in -n has it already: nen, nens.
+-ó -ons
+-ió -ions
+-n -ns
+-fon -fons
+-en -ens
+-à -ans
+-í -ins
+-è -ens
+-é -ens
+-aí -aïns
+-eí -eïns
+-oí -oïns
+-uí -uïns
+-quí -quins
+-guí -guins
+-ún -uns
+-mú -muns
+
+# These take s only: menú, tabú. Cafè and sofà are in words.txt.
+-ú -ús
+-quès -quesos
+
+# An accent that has to be written: examen, exàmens; origen, orígens.
+-amen -àmens
+-omen -òmens
+-ermen -èrmens
+-igen -ígens
+-ogen -ògens
+-ixen -íxens
+
+# After a sound like s, os: gas, gasos; braç, braços; peix, peixos.
+-s -sos
+-ç -ços
+-x -xos
+-z -zos
+
+# The accent goes away, and s is often written twice: francès, francesos; congrés,
+# congressos; matalàs, matalassos; pastís, pastissos.
+-ès -esos
+-és -essos
+-às -assos
+-ís -isos
+-dís -dissos
+-tís -tissos
+-aís -aïsos
+-ós -osos
+-òs -ossos
+-ss -ssos
+
+# sc, st and xt have two plurals: discos and discs. The first one here is usual.
+-sc -scos -scs
+-st -stos -sts
+-xt -xtos -xts
+-ig -igs
+
+# A plural already, or no plural at all: virus, tòrax, artritis.
+-us -us
+-tipus -tipus
+-au -aus
+-eu -eus
+-iu -ius
+-ou -ous
+-du -dus
+-tu -tus
+-nu -nus
+-ru -rus
+-as -as
+-ces -ces
+-itis -itis
+-àrax -àrax
+-òrax -òrax
+-ps -ps
+-ndex -ndexs
+-ndix -ndixs
+-rtex -rtexs
+-ímax -ímaxs
+-ílex -ílexs

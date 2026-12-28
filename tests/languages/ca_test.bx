@@ -1,0 +1,125 @@
+/*
+  ca_test.bx: Catalan.
+*/
+
+import inflect
+
+fn test_catalan_words() {
+  let ca = inflect.catalan()
+  let pairs = {
+    "client": "clients",
+    "llibre": "llibres",
+    "casa": "cases",
+    "vaca": "vaques",
+    "botiga": "botigues",
+    "platja": "platges",
+    "taronja": "taronges",
+    "plaça": "places",
+    "aigua": "aigües",
+    "camió": "camions",
+    "comissió": "comissions",
+    "capellà": "capellans",
+    "cosí": "cosins",
+    "veí": "veïns",
+    "nen": "nens",
+    "telèfon": "telèfons",
+    "cafè": "cafès",
+    "sofà": "sofàs",
+    "menú": "menús",
+    "examen": "exàmens",
+    "origen": "orígens",
+    "gas": "gasos",
+    "braç": "braços",
+    "peix": "peixos",
+    "francès": "francesos",
+    "procés": "processos",
+    "matalàs": "matalassos",
+    "pastís": "pastissos",
+    "país": "països",
+    "bosc": "boscos",
+    "text": "textos",
+    "mà": "mans",
+    "pa": "pans",
+    "home": "homes",
+    "viatge": "viatges",
+    "article": "articles",
+    "llapis": "llapis",
+    "dilluns": "dilluns",
+    "virus": "virus",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(ca.plural(one), many)
+    assert_eq(ca.plural(many), many)
+    assert_eq(ca.singular(many), one)
+    assert_eq(ca.singular(one), one)
+  }
+
+  // A plural that is read, and not written.
+  assert_eq(ca.singular("discs"), "disc")
+
+  // The dot between two l is a part of the word.
+  assert_eq(ca.plural("pel·lícula"), "pel·lícules")
+  assert_eq(ca.singular("Col·leccions"), "Col·lecció")
+  assert_eq(inflect.slug("Col·lecció d'estiu"), "colleccio-d-estiu")
+  assert_eq(inflect.title("la pel·lícula · avui"), "La Pel·lícula · Avui")
+  assert_eq(inflect.snake("L·Orient"), "l_orient")
+}
+
+fn test_catalan_phrases() {
+  let ca = inflect.catalan()
+  let pairs = {
+    "punt de venda": "punts de venda",
+    "número d'ordre": "números d'ordre",
+    "targeta bancària": "targetes bancàries",
+    "ex-president": "ex-presidents",
+    "LÍNIA": "LÍNIES",
+    "País": "Països",
+    "ONG": "ONG",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(ca.plural(one), many)
+    assert_eq(ca.singular(many), one)
+  }
+}
+
+// 1r, 2n, 3r, 4t, 5è; and an a for a feminine word.
+fn test_catalan_numbers() {
+  let ca = inflect.catalan().thousands(".")
+  assert_eq(ca.count("comanda", 1), "1 comanda")
+  assert_eq(ca.count("comanda", 12500), "12.500 comandes")
+  assert_eq([ca.ordinal(1), ca.ordinal(2), ca.ordinal(3), ca.ordinal(4), ca.ordinal(5), ca.ordinal(21)], ["1r", "2n", "3r", "4t", "5è", "21è"])
+  assert_eq([ca.feminine().ordinal(1), ca.feminine().ordinal(12)], ["1a", "12a"])
+  for text in ["3r", "3a"] {
+    assert_eq(ca.from_ordinal(text) ?? 0, 3)
+  }
+  assert_eq(ca.from_ordinal("5é") ?? 0, 5)
+  assert_eq(ca.from_ordinal("5n") ?? 0, 0)
+}
+
+// The name of a type has no accents.
+fn test_catalan_tables() {
+  let ca = inflect.catalan()
+  let pairs = {
+    "Client": "clients",
+    "Comanda": "comandes",
+    "Categoria": "categories",
+    "Camio": "camions",
+    "Factura": "factures",
+    "Pais": "paisos",
+    "Producte": "productes",
+    "Botiga": "botigues",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(ca.table(one), table)
+    assert_eq(ca.type_name(table), one)
+    assert_eq(ca.foreign_type(ca.foreign_key(one)), one)
+  }
+}
+
+fn test_catalan_texts() {
+  assert_eq(inflect.catalan().apa("una nit a la ciutat vella"), "Una Nit a la Ciutat Vella")
+  assert_eq(inflect.slugs().language(inflect.Ca).make("Pa & vi de Montréal"), "pa-i-vi-de-montreal")
+}

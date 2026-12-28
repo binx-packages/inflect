@@ -1,0 +1,15 @@
+# Galician: which words of a phrase take the plural.
+
+# Every word does: tarxetas bancarias.
+every word: yes
+
+# What follows one of these says which kind it is, and stays: puntos de venda.
+links:
+  de da do das dos a á ao ás aos o os as en na no nas nos con sen por para
+  pola polo e ou que sobre entre ata contra segundo d
+
+# Before a dash, these don't change: ex-presidentes.
+prefixes:
+  ex vice anti auto pre post pro sub super semi multi inter intra mini
+  macro micro non hispano franco anglo luso afro greco euro socio físico
+  técnico político

@@ -1,0 +1,207 @@
+/*
+  languages/nl/rules.bx: the spelling of Dutch plurals, both ways: boom, bomen; bot,
+  botten; brief, brieven; tafel, tafels. The text files beside it have the words that
+  do something else.
+*/
+
+fn plural(w: String) -> String {
+  let n = w.len()
+  if n < 2 or is_plural(w) {
+    return w
+  }
+  let last = w.byte(n - 1)
+  let before = w.byte(n - 2)
+  if last > 122 {
+    return w + "s"
+  }
+  if has_no_vowel(w) {
+    // tv, tv's
+    return w + "'s"
+  }
+  if last == 101 {
+    return w + (before == 101 ? "ën" : "s")
+  }
+  if is_vowel(last) or last == 121 {
+    if last == 105 and is_pair(w, n - 1) {
+      // aardbei, aardbeien
+      return w + "en"
+    }
+    return w + (last == 117 and is_vowel(before) ? "s" : "'s")
+  }
+  if last == 106 or last == 119 or last == 120 or w.ends_with("ch") {
+    return w + "en"
+  }
+  if last == 104 or w.ends_with("ck") or is_weak(w) or takes_s(w) or ends_in_on(w) {
+    return w + "s"
+  }
+  let start = w.slice(0, n - 1)
+  if is_pair(w, n - 2) {
+    // brief, brieven; huis, huizen
+    return start + soft(last) + "en"
+  }
+  if not is_vowel(before) {
+    // golf, golven; hals, halzen; but kans, kansen
+    let changes = last == 102 and (before == 108 or before == 114) or last == 115 and before == 108
+    return start + (changes ? soft(last) : letter(last)) + "en"
+  }
+  if n > 2 and w.byte(n - 3) == before and before != 105 {
+    // boom, bomen; kaas, kazen
+    return w.slice(0, n - 2) + soft(last) + "en"
+  }
+  if before == 105 and (last == 103 or last == 107) and has_earlier(w, n - 2) {
+    // monnik, monniken
+    return w + "en"
+  }
+
+  // bot, botten
+  w + letter(last) + "en"
+}
+
+fn singular(w: String) -> String {
+  for end in ["'s", "’s"] {
+    if w.ends_with(end) {
+      return w.slice(0, w.len() - end.len())
+    }
+  }
+  if w.ends_with("ën") {
+    // ideeën, idee; bacteriën, bacterie
+    let start = w.slice(0, w.len() - 3)
+    return start.ends_with("e") ? start : start + "e"
+  }
+  if not is_plural(w) {
+    return w
+  }
+  if w.ends_with("s") {
+    return w.slice(0, w.len() - 1)
+  }
+  let s = w.slice(0, w.len() - 2)
+  let n = s.len()
+  let last = s.byte(n - 1)
+  let before = s.byte(n - 2)
+  if is_vowel(last) or last == 119 or last == 120 {
+    return s
+  }
+  let start = s.slice(0, n - 1)
+  if last == before {
+    return start
+  }
+  let hard = last == 118 ? "f" : last == 122 ? "s" : letter(last)
+  if not is_vowel(before) or is_pair(s, n - 2) {
+    return start + hard
+  }
+  if before == 105 or last == 114 and is_weak(s) {
+    // monniken, monnik; wonderen, wonder
+    return s
+  }
+  start + letter(before) + hard
+}
+
+// ---------------------------------------------------------------- what a word looks like
+
+private fn is_plural(w: String) -> Bool {
+  let n = w.len()
+  if w.ends_with("'s") or w.ends_with("’s") or w.ends_with("ën") {
+    return true
+  }
+  if n < 5 {
+    return false
+  }
+  if w.ends_with("en") {
+    // Not schoen, nor steen.
+    let before = w.byte(n - 3)
+    return before != 101 and before != 111 and has_earlier(w, n - 2)
+  }
+  if w.byte(n - 1) != 115 {
+    return false
+  }
+  let s = w.slice(0, n - 1)
+  if s.ends_with("e") {
+    return has_earlier(s, n - 2)
+  }
+  if is_weak(s) or takes_s(s) {
+    return true
+  }
+  for end in ["eau", "ieu", "on", "ck", "nk", "b", "g", "m", "ic", "uc", "ew", "wn", "gn"] {
+    if s.ends_with(end) {
+      return true
+    }
+  }
+  false
+}
+
+// The end of tafel, bodem, wagen and computer, which is said without stress: s.
+private fn is_weak(w: String) -> Bool {
+  let n = w.len()
+  if n < 4 or w.byte(n - 2) != 101 {
+    return false
+  }
+  let last = w.byte(n - 1)
+  let ends = last >= 108 and last <= 110 or last == 114
+  ends and not is_vowel(w.byte(n - 3)) and has_earlier(w, n - 2)
+}
+
+// directeur, handelaar, standaard: s, when it isn't the whole word (deur, paard).
+private fn takes_s(w: String) -> Bool {
+  let n = w.len()
+  if w.ends_with("aar") or w.ends_with("eur") or w.ends_with("erd") {
+    return has_earlier(w, n - 3)
+  }
+  w.ends_with("aard") and has_earlier(w, n - 4)
+}
+
+// station, balkon: s; but not zon, nor persoon.
+private fn ends_in_on(w: String) -> Bool {
+  let n = w.len()
+  w.ends_with("on") and has_earlier(w, n - 2) and w.byte(n - 3) != 111
+}
+
+// Is there a vowel before place i, and not right before it?
+private fn has_earlier(w: String, i: Int) -> Bool {
+  for j in 0..i - 1 {
+    let b = w.byte(j)
+    if is_vowel(b) or b == 121 {
+      return true
+    }
+  }
+  false
+}
+
+// Is the letter at i the second one of a vowel written with two: ie, oe, eu, ui,
+// ij, ou, au, ei, ai, oi?
+private fn is_pair(w: String, i: Int) -> Bool {
+  if i < 1 {
+    return false
+  }
+  let a = w.byte(i - 1)
+  match w.byte(i) {
+    101 -> a == 105 or a == 111
+    105 -> a == 97 or a == 101 or a == 111 or a == 117
+    106 -> a == 105
+    117 -> a == 97 or a == 101 or a == 111
+    _ -> false
+  }
+}
+
+private fn has_no_vowel(w: String) -> Bool {
+  for i in 0..w.len() {
+    let b = w.byte(i)
+    if is_vowel(b) or b == 121 or b > 122 {
+      return false
+    }
+  }
+  true
+}
+
+private fn is_vowel(b: Int) -> Bool {
+  b == 97 or b == 101 or b == 105 or b == 111 or b == 117
+}
+
+// f is v between two vowels, and s is z.
+private fn soft(b: Int) -> String {
+  b == 102 ? "v" : b == 115 ? "z" : letter(b)
+}
+
+private fn letter(b: Int) -> String {
+  let one: List[Byte] = [b]
+  one.to_bytes().to_string() ?? ""
+}

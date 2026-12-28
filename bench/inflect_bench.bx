@@ -178,6 +178,22 @@ fn bench_plural_8_words_in_esperanto() -> Int {
   plurals_of(inflect.esperanto(), ["mendo", "libro", "ĉambro", "domo", "urbo", "fakturo", "adreso", "kliento"])
 }
 
+fn bench_plural_8_words_in_german() -> Int {
+  plurals_of(inflect.german(), ["Bestellung", "Buch", "Haus", "Kunde", "Schlüssel", "Rechnung", "Adresse", "Produkt"])
+}
+
+fn bench_plural_8_words_in_dutch() -> Int {
+  plurals_of(inflect.dutch(), ["bestelling", "boek", "huis", "klant", "sleutel", "factuur", "adres", "product"])
+}
+
+fn bench_plural_8_words_in_catalan() -> Int {
+  plurals_of(inflect.catalan(), ["comanda", "llibre", "camió", "país", "clau", "factura", "adreça", "producte"])
+}
+
+fn bench_plural_8_words_in_galician() -> Int {
+  plurals_of(inflect.galician(), ["pedido", "libro", "canción", "animal", "chave", "factura", "enderezo", "produto"])
+}
+
 // The form of a number, in a word with three.
 fn bench_choose_8_numbers_in_russian() -> Int {
   let ru = inflect.language(inflect.Ru)

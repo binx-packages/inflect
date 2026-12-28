@@ -1,0 +1,8 @@
+# German: which words of a phrase take the plural.
+
+# The last one, or the one before the first of these: Glas mit Wasser, Gläser mit
+# Wasser. An adjective stays as it is: rotes Auto, rotes Autos.
+links:
+  ab am an ans auf aus bei beim bis der des durch für gegen im in ins mit nach
+  neben ohne pro seit über um und unter vom von vor während wegen zu zum zur
+  zwischen

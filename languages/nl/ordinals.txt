@@ -1,0 +1,9 @@
+# Dutch: what follows a number to say its place.
+
+# 1e, 2e, 3e
+first: e
+others: e
+
+# What else people write. from_ordinal() reads it, and nothing writes it.
+read first: ste
+read others: de ste

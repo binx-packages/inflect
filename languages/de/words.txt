@@ -1,0 +1,1994 @@
+# German: the words that don't follow endings.txt, in small letters. A word, its
+# plural, then other plurals that people write; a word alone doesn't change.
+
+# ---------------------------------------------------------------- the family, and other words of every day
+
+vater väter
+mutter mütter
+tochter töchter
+bruder brüder
+schwester schwestern
+ende enden
+reise reisen
+kaffee kaffees
+leid leiden
+junge jungen jungs
+herr herren
+plan pläne
+rand ränder
+stirn stirnen
+katze katzen
+hexe hexen
+krise krisen
+sekunde sekunden
+glocke glocken
+dose dosen
+roman romane
+graf grafen
+gehalt gehälter
+montag montage
+kurs kurse
+blase blasen
+flur flure
+kasse kassen
+arm arme
+reich reiche
+wehr wehren
+frost fröste
+leiste leisten
+akte akten
+schlampe schlampen
+stunde stunden
+seite seiten
+sucht süchte
+bande banden
+schulden
+name namen
+gedanke gedanken
+glaube glauben
+wille willen
+herz herzen
+auge augen
+ohr ohren
+bett betten
+hemd hemden
+see seen
+staat staaten
+bauer bauern
+nachbar nachbarn
+vetter vettern
+steuer steuern
+nummer nummern
+kammer kammern
+feder federn
+leiter leitern
+mauer mauern
+schulter schultern
+oper opern
+regel regeln
+insel inseln
+tafel tafeln
+kugel kugeln
+gabel gabeln
+nadel nadeln
+schüssel schüsseln
+fessel fesseln
+kartoffel kartoffeln
+wurzel wurzeln
+zwiebel zwiebeln
+artikel artikel
+garten gärten
+laden läden
+hafen häfen
+ofen öfen
+boden böden
+magen mägen
+faden fäden
+kasten kästen
+graben gräben
+apfel äpfel
+vogel vögel
+mantel mäntel
+nagel nägel
+sattel sättel
+hammer hämmer
+acker äcker
+kloster klöster
+
+# ---------------------------------------------------------------- s
+
+mädel mädels
+kumpel kumpels
+test tests
+safe safes
+deal deals
+job jobs
+shop shops
+start starts
+team teams
+chef chefs
+set sets
+king kings
+gang gänge gangs
+bar bars
+labor labore labors
+park parks
+star stars
+film filme
+club clubs
+hotel hotels
+restaurant restaurants
+ticket tickets
+treff treffs
+match matches matchs
+hobby hobbys
+baby babys
+party partys
+story storys stories
+sherry sherrys
+cola colas
+veranda veranden
+tempo tempos tempi
+scheck schecks
+kredit kredite
+server server
+computer computer
+download downloads
+link links
+account accounts
+
+# ---------------------------------------------------------------- Latin, Greek and other endings
+
+doktor doktoren
+charakter charaktere
+kodex kodizes
+bonus boni bonusse
+privileg privilegien
+ritual rituale
+matrix matrizen
+kaktus kakteen
+atlas atlanten atlasse
+globus globen globusse
+thema themen
+firma firmen
+drama dramen
+skala skalen
+villa villen
+pizza pizzen pizzas
+konto konten
+risiko risiken
+praxis praxen
+basis basen
+analyse analysen
+klima klimata
+komma kommas kommata
+lexikon lexika
+album alben
+datum daten
+studium studien
+studie studien
+ministerium ministerien
+prinzip prinzipien
+material materialien
+mineral mineralien
+fossil fossilien
+adverb adverbien
+tumor tumoren
+tenor tenöre
+general generäle generale
+admiral admirale
+kanal kanäle
+examen examen
+
+# ---------------------------------------------------------------- people named by an adjective: der Kranke
+
+kranke kranken
+heilige heiligen
+fremde fremden
+verwandte verwandten
+bekannte bekannten
+geliebte geliebten
+angestellte angestellten
+beamte beamten
+abgeordnete abgeordneten
+vermisste vermissten
+gefangene gefangenen
+prostituierte prostituierten
+älteste ältesten
+deutsche deutschen
+jugendliche jugendlichen
+erwachsene erwachsenen
+reisende reisenden
+freiwillige freiwilligen
+vorsitzende vorsitzenden
+
+# ---------------------------------------------------------------- words that don't change
+
+plus
+minus
+zirkus zirkusse
+petroleum
+ferien
+leute
+eltern
+kosten
+geschwister
+haufen
+reifen
+posten
+brunnen
+wochenende wochenenden
+fräulein
+
+# ---------------- a plural that no ending gives
+
+aas aase
+abbau abbaue
+abgas abgase
+abreise abreisen
+abt äbte
+abtrünniger abtrünnigen
+abwasser abwässer
+ace aces
+achsel achseln
+acht achten
+acre acres
+act acts
+ade ades
+ader adern
+advokat advokaten
+affront affronts
+aftershave aftershaves
+agenda agenden
+ahn ahnen
+airbag airbags
+airline airlines
+airport airports
+akkordeon akkordeons
+ale ales
+algebra algebren
+alien aliens
+allerbestes allerbeste
+allerwertester allerwertesten
+allerwichtigster allerwichtigste
+alm almen
+alraun alraune
+ambrosia ambrosien
+ampel ampeln
+amt ämter
+andacht andachten
+android androiden
+aneurysma aneurysmen
+angehörige angehörigen
+angel angeln
+angst ängste
+aorta aorten
+arbeitende arbeitenden
+arbeitsloser arbeitslose
+arena arenen
+armer arme
+arsch ärsche
+arsis arsen
+art arten
+arzt ärzte
+ast äste
+atelier ateliers
+aufprall aufpralle
+aufruhr aufruhre
+augenlid augenlider
+aula aulen
+aura auren
+ausflucht ausflüchte
+auster austern
+axt äxte
+bach bäche
+bachelor bachelors
+bagel bagels
+baguette baguettes
+bahn bahnen
+bai baien
+ballast ballaste
+balsam balsame
+bankier bankiers
+barbecue barbecues
+baroness baronessen
+barrel barrels
+barsch barsche
+bart bärte
+basil basils
+bastard bastarde
+bau baue
+bayer bayern
+beat beats
+beef beefs
+begleit begleite
+belang belange
+benzintank benzintanks
+bester beste
+bestes beste
+beton betons
+betrunkener betrunkenen
+bidet bidets
+bien biene
+biest biester
+bike bikes
+billing billings
+bim bims
+bimmel bimmeln
+bit bits
+bizeps bizepse
+blackbox blackboxes
+blacklist blacklists
+blank blanks
+blei bleie
+blinder blinde
+blog blogs
+blond blonds
+bluff bluffs
+blut blute
+blutbank blutbanken
+blutlache blutlachen
+bluttest bluttests
+boarding boardings
+bohrinsel bohrinseln
+bon bons
+bond bonds
+born borne
+boss bosse
+bot bots
+boudoir boudoirs
+bouquet bouquets
+boyfriend boyfriends
+bram bramen
+braut bräute
+brei breie
+brett bretter
+brezel brezeln
+briefing briefings
+brigadier brigadiers
+brownie brownies
+brunn brunnen
+brust brüste
+bräutigam bräutigame
+brüche brüchen
+bub buben
+buch bücher
+buchs buchse
+buddel buddeln
+buffet buffets
+buh buhs
+bulldog bulldogs
+bund bünde
+bursch burschen
+busch büsche
+button buttons
+bär bären
+caddie caddies
+cake cakes
+call calls
+camembert camemberts
+canyon canyons
+car cars
+carol carols
+catering caterings
+cent cents
+chai chais
+chalet chalets
+champion champions
+chamäleon chamäleons
+chanson chansons
+chart charts
+chat chats
+cheddar cheddars
+chefetage chefetagen
+chevalier chevaliers
+chor chöre
+chromosom chromosomen
+chuck chucks
+claim claims
+cloud clouds
+coach coachs
+cockpit cockpits
+code codes
+coil coils
+college colleges
+collie collies
+collier colliers
+colt colts
+comedian comedians
+concha conchae
+convention conventions
+cord cords
+cottage cottages
+coupon coupons
+court courts
+cousin cousins
+credit credits
+creme cremes
+croissant croissants
+croupier croupiers
+cut cuts
+cyborg cyborgs
+d ds
+dancing dancings
+darling darlings
+darm därme
+dart darts
+date dates
+dattel datteln
+dauphin dauphins
+deadline deadlines
+delfin delfine
+depp deppen
+dessert desserts
+dien diene
+diensthabender diensthabende
+dill dille
+dime dimes
+diner diners
+dinosaurus dinosaurier
+disk disks
+dit dits
+dock docks
+domina dominä
+don dons
+dope dopes
+dos dotes
+dossier dossiers
+dreikäsehoch dreikäsehochs
+dressing dressings
+drogentest drogentests
+drohn drohnen
+drugstore drugstores
+drum drums
+dschinn dschinnen
+dude dudes
+duke dukes
+durchreise durchreisen
+edit edits
+edler edle
+ehrenwort ehrenworte
+ei eier
+eierpunsch eierpunsche
+einband einbände
+eins einsen
+eisdiele eisdielen
+elegant elegants
+elektron elektronen
+elf elfen
+elster elstern
+elter eltern
+entertainment entertainments
+equipment equipments
+erika eriken
+erlass erlasse
+erster erste
+erstes erste
+establishment establishments
+etage etagen
+etat etats
+etikett etiketten
+eunuch eunuchen
+event events
+exodus exodusse
+externer externe
+fabel fabeln
+faber fabri
+fackel fackeln
+fake fakes
+fakt fakten
+faktum fakten
+fan fans
+farm farmen
+faser fasern
+fass fässer
+fatum fata
+fauna faunen
+faß fässer
+feeling feelings
+fels felsen
+festival festivals
+feuerleiter feuerleitern
+fiat fiats
+fick ficks
+fiedel fiedeln
+file files
+filet filets
+finish finishs
+fink finken
+firewall firewalls
+fist fiste
+flash flashs
+fleur fleurs
+flint flinte
+flirt flirts
+flunder flundern
+fluß flüsse
+folter foltern
+fond fonds
+font fonts
+football footballs
+fort forts
+fortgeschrittener fortgeschrittene
+foul fouls
+fratz fratze
+frau frauen
+fritz fritzen
+future futures
+fußfessel fußfesseln
+fünfter fünfte
+fünftes fünfte
+fürst fürsten
+gag gags
+game games
+gans gänse
+garagentor garagentore
+garnison garnisonen
+gas gase
+gasleck gaslecks
+gast gäste
+gate gates
+gaul gäule
+gebräu gebräue
+gefallener gefallenen
+gefreiter gefreiten
+gegenwehr gegenwehren
+geheimer geheime
+gehörnter gehörnte
+geisel geiseln
+geist geister
+geißel geißeln
+gel gele
+gelber gelbe
+gelee gelees
+geleit geleite
+gemeinderat gemeinderäte
+gen gene
+gendarm gendarmen
+genesis genesen
+genie genies
+genitale genitalien
+genre genres
+gepard geparde
+ger gere
+geschiedener geschiedene
+gesell gesellen
+getreuer getreuen
+giftgas giftgase
+gig gigs
+gilde gilden
+gin gins
+gips gipse
+glas gläser
+glee glees
+glock glocken
+goblin goblins
+golem golems
+golf golfe
+gondel gondeln
+gott götter
+gourmet gourmets
+grab gräber
+grad grade
+gramm gramme
+grand grands
+grapefruit grapefruits
+gras gräser
+greenhorn greenhorns
+griesgram griesgrame
+grog grogs
+groove grooves
+groupie groupies
+grün grüns
+gulag gulags
+gun guns
+gut güter
+gör gören
+hag hage
+hai haie
+hakim hakims
+halbblut halbblute
+halbinsel halbinseln
+half halfs
+hall halle
+halloween halloweens
+hals hälse
+halsschlagader halsschlagadern
+handel händel
+hangar hangars
+hanswurst hanswurste
+happyend happyends
+hardcore hardcores
+hardware hardwares
+harem harems
+hashtag hashtags
+hau haue
+hauch hauche
+haupttor haupttore
+haus häuser
+hausflur hausflure
+haut häute
+head heads
+headset headsets
+heer heere
+heiland heilande
+heimreise heimreisen
+held helden
+helix helices
+heuer heuern
+hinterbliebener hinterbliebenen
+hinweis hinweise
+hippie hippies
+hirt hirten
+hit hits
+hoch hochs
+hochverrat hochverrate
+hol hols
+holding holdings
+hole holes
+holocaust holocausts
+holodeck holodecks
+homeland homelands
+homepage homepages
+homerun homeruns
+hoodie hoodies
+hops hopse
+host hosts
+hostess hostessen
+hot hots
+hotelbar hotelbars
+hotline hotlines
+hummel hummeln
+hundert hunderten
+hunt hunte
+hut hüte
+hybrider hybriden
+hype hypes
+hüfte hüften
+image images
+intellektueller intellektuellen
+internationale internationales
+intrige intrigen
+ion ionen
+isolierband isolierbänder
+item items
+iwan iwans
+jacht jachten
+jahresgehalt jahresgehälter
+jahrzehnt jahrzehnte
+jarl jarls
+jawort jaworte
+jen jens
+jet jets
+jetlag jetlags
+joghurt joghurts
+jour jours
+jüngerer jüngeren
+kaktee kakteen
+kamel kamele
+kamp kämpe
+kanton kantone
+karriereleiter karriereleitern
+kartoffelpüree kartoffelpürees
+karussell karussells
+kassa kassen
+katz katzen
+kern kerne
+kicher kichern
+kick kicks
+kid kids
+kilt kilts
+kind kinder
+kir kirs
+klacks klackse
+klamm klammen
+klapper klappern
+klaps klapse
+klick klicks
+klischee klischees
+klon klone
+knack knacke
+knall knalle
+knete kneten
+knirps knirpse
+koch köche
+kode kodes
+koitus koitusse
+kokon kokons
+kollaps kollapse
+koloss kolosse
+komplizin komplizinnen
+komtess komtessen
+konsum konsums
+konsument konsumenten
+kontrast kontraste
+konvent konvente
+kosak kosaken
+kosmetik kosmetika
+krach kräche
+kranz kränze
+kratz kratze
+krawall krawalle
+kretin kretins
+krisis krisen
+krypta krypten
+kubus kuben
+kuh kühe
+kuppel kuppeln
+kurbel kurbeln
+kurier kuriere
+kuß küsse
+känguruh kängurus
+l ls
+lab labe
+label labels
+lack lacke
+lamm lämmer
+land länder
+lapp lappen
+lar laren
+latex latizes
+latsch latschen
+lauch lauche
+laus läuse
+lava laven
+leber lebern
+leck lecks
+lediger ledige
+leib leiber
+leichnam leichname
+leine leinen
+lenz lenze
+let lets
+levit leviten
+lex leges
+liberaler liberalen
+licht lichter
+lid lider
+lied lieder
+liga ligen
+like likes
+lira lire
+lob lobe
+location locations
+loch löcher
+lombard lombarde
+lorbeer lorbeeren
+lord lords
+los lose
+luchs luchse
+lump lumpen
+lust lüste
+lyra lyren
+länge längen
+machtwort machtworte
+magd mägde
+mahl mahle
+mai maie
+mais maise
+man mans
+mandel mandeln
+manier manieren
+mann männer
+massengrab massengräber
+mater matern
+maus mäuse
+mauser mausern
+mayor mayors
+meer meere
+melde melden
+membran membranen
+menü menüs
+metapher metaphern
+meteor meteore
+metier metiers
+miez miezen
+milchshake milchshakes
+militär militärs
+milz milzen
+minibar minibars
+minivan minivans
+minotaurus minotauren
+miss misses
+mobile mobiles
+mohn mohne
+mohr mohren
+moloch moloche
+moped mopeds
+mops möpse
+moslem moslems
+mousse mousses
+move moves
+muffin muffins
+mulus muli
+mund münder
+mundharmonika mundharmonikas
+murmel murmeln
+musical musicals
+mustang mustangs
+mythos mythen
+mythus mythen
+mähne mähnen
+möchtegern möchtegerns
+mönch mönche
+müllhalde müllhalden
+n ns
+nachdruck nachdrucke
+nachhut nachhuten
+narr narren
+narzisse narzissen
+narzisst narzissten
+need needs
+nell nells
+nerd nerds
+nerv nerven
+nervengas nervengase
+nerz nerze
+nest nester
+neun neunen
+neustart neustarts
+neutron neutronen
+niere nieren
+niss nissen
+nisse nissen
+not nöte
+notlüge notlügen
+nova novae
+nudel nudeln
+null nullen
+nuß nüsse
+obdachloser obdachlosen
+obelisk obelisken
+oberer oberen
+oberliga oberligen
+ochs ochsen
+oh ohs
+ohnmacht ohnmachten
+oktopus oktopoden
+oller olle
+opossum opossums
+opus opera
+ork orks
+oscar oscars
+outfit outfits
+overall overalls
+p ps
+pacht pachten
+paladin paladine
+palast paläste
+papp pappe
+paprika paprikas
+paradox paradoxe
+parfum parfume
+parfüm parfüms
+partisan partisanen
+pater patres
+pein peinen
+penthouse penthouses
+performance performances
+pest pests
+pfand pfande
+pfau pfauen
+pfefferminz pfefferminze
+phalanx phalangen
+philanthrop philanthropen
+piep piepe
+pieps piepse
+piercing piercings
+pierrot pierrots
+pig pigs
+pin pins
+pinguin pinguine
+pipeline pipelines
+pit pits
+pitbull pitbulls
+playoff playoffs
+playstation playstations
+plunder plundern
+podcast podcasts
+pollack pollacks
+pontifex pontifizes
+popcorn popcorns
+portemonnaie portemonnaies
+post posten
+pott pötte
+prall pralle
+proband probanden
+prof profs
+promenadendeck promenadendecks
+prominenter prominente
+prosit prosits
+prostata prostatae
+proviant proviante
+prozeß prozesse
+präsent präsente
+psalm psalmen
+pub pubs
+pul puls
+pulsader pulsadern
+punk punks
+pup pupe
+pups pupse
+puzzle puzzles
+püree pürees
+quad quads
+quest quests
+quiche quiches
+quint quinten
+radikaler radikale
+rain raine
+ranghöchster ranghöchste
+rassel rasseln
+rat räte
+re res
+regatta regatten
+reicher reichen
+rein reinen
+remake remakes
+reportage reportagen
+requisit requisiten
+resort resorts
+ressort ressorts
+rind rinder
+rindvieh rindviecher
+ritus riten
+roadie roadies
+roastbeef roastbeefs
+rockband rockbands
+ronin ronins
+ross rosse
+rot rots
+roter roten
+rotes roten
+rouge rouges
+roulette roulettes
+rubin rubine
+rum rums
+russe russen
+ruß ruße
+rückreise rückreisen
+sack säcke
+saft säfte
+sahib sahibs
+saloon saloons
+salut salute
+samt samte
+sardin sardinen
+sarkophag sarkophage
+satin satins
+sau säue
+schach schachs
+schatzinsel schatzinseln
+schenk schenken
+scherz scherze
+scheuer scheuern
+schi schier
+schlappohr schlappohren
+schlepptau schlepptaue
+schleuder schleudern
+schleudertrauma schleudertraumata
+schlips schlipse
+schlitzohr schlitzohren
+schneck schnecken
+schuft schufte
+schuß schüsse
+schwiele schwielen
+schwips schwipse
+schwuler schwule
+schwur schwüre
+schützin schützinnen
+scotch scotchs
+sechs sechsen
+seetang seetange
+sekunda sekunden
+selfie selfies
+semmel semmeln
+shilling shillings
+shot shots
+sicht sichten
+sie sies
+sieben siebenen
+sightseeing sightseeings
+sigma sigmas
+signor signori
+sir sirs
+sitcom sitcoms
+site sites
+sketch sketche
+ski skier
+skin skins
+skull skulls
+skunk skunks
+skyline skylines
+slang slangs
+slogan slogans
+slum slums
+smalltalk smalltalks
+smaragd smaragde
+smartphone smartphones
+smog smogs
+smoothie smoothies
+softie softies
+software softwares
+soja sojen
+sojamilch sojamilchen
+sour sours
+souvenir souvenirs
+speer speere
+spiegelei spiegeleier
+spike spikes
+spin spins
+spirit spirits
+sportart sportarten
+sputnik sputniks
+stadtrand stadtränder
+stasis stasen
+statement statements
+stepptanz stepptänze
+stern sterne
+stick sticks
+store stores
+straferlass straferlasse
+straßenrand straßenränder
+streu streuen
+strick stricke
+string strings
+stürze stürzen
+supermodel supermodels
+supernova supernovae
+säge sägen
+süßwasser süßwässer
+tabak tabake
+tablet tablets
+tag tage
+take takes
+tal täler
+tampon tampons
+tang tange
+tank tanks
+tanz tänze
+tara taren
+tarantel taranteln
+tat taten
+tausend tausenden
+tee tees
+teen teens
+teenie teenies
+teer teere
+tellerrand tellerränder
+tempolimit tempolimits
+textil textilien
+tiara tiaren
+tick ticks
+tief tiefs
+toast toasts
+toga togen
+tomahawk tomahawks
+totem totems
+toter tote
+toupet toupets
+trampolin trampoline
+transfer transfers
+transparent transparente
+transvestit transvestiten
+treck trecks
+trenchcoat trenchcoats
+truck trucks
+tränke tränken
+tuba tuben
+tuck tücke
+tunichtgut tunichtgute
+turn turns
+tusse tussen
+tweet tweets
+tür türen
+türk türken
+türkis türkise
+u us
+uhr uhren
+ultraschall ultraschalle
+ungar ungarn
+unruh unruhen
+untergebener untergebenen
+upgrade upgrades
+urin urine
+v vs
+vagabund vagabunden
+van vans
+variable variablen
+verb verben
+verlag verlage
+versicherter versicherte
+verstorbener verstorbenen
+vesper vespern
+viech viecher
+vier vieren
+viertes vierte
+viola violen
+viper vipern
+virus viren
+vivat vivats
+vize vizes
+vorhut vorhuten
+wacht wachten
+wahn wahne
+waldrand waldränder
+wat wats
+wau waue
+website websites
+wechselbalg wechselbälger
+weib weiber
+weih weihen
+weihrauch weihrauche
+weißer weißen
+weißes weißen
+wellenlänge wellenlängen
+welt welten
+wermut wermuts
+widerwort widerworte
+wiking wikinger
+wilder wilde
+wilhelm wilhelms
+wimper wimpern
+windel windeln
+wink winke
+wurm würmer
+wurst würste
+yacht yachten
+yankee yankees
+yen yens
+zar zaren
+zeck zecken
+zeh zehen
+zehn zehnen
+zehnt zehnten
+zentralbank zentralbanken
+zeppelin zeppeline
+zickzack zickzacke
+ziffer ziffern
+zins zinsen
+zitat zitate
+zoll zölle
+zug züge
+zweiter zweite
+zweites zweite
+zyklop zyklopen
+ära ären
+
+# ---------------- a plural that says little about its word
+
+# The plural is a usual one. The line is there for singular(), or so that
+# plural() leaves the plural as it is.
+
+abendessen
+adresse adressen
+affe affen
+affäre affären
+ai ais
+alarmstufe alarmstufen
+alias
+alleinerziehende
+alleinstehende
+allerletzte
+allerwichtigste
+alliierte
+almosen
+alternative alternativen
+amen
+angelrute angelruten
+anliegen
+anruf anrufe
+anzeige anzeigen
+apokalypse apokalypsen
+apotheke apotheken
+arche archen
+are aren
+asbest asbeste
+asche aschen
+atmosphäre atmosphären
+atombombe atombomben
+atrium atrien
+attacke attacken
+aufständische aufständischen
+ausbilder
+auserwählte
+ausländer
+ausrede ausreden
+aussätzige aussätzigen
+auswärtige
+außen
+azteke azteken
+backe backen
+badewanne badewannen
+ballade balladen
+ballen
+banane bananen
+batzen
+baustelle baustellen
+beben
+becken
+bediente
+bedürftige
+befehl befehle
+begehren
+beginn beginne
+begünstigte
+behörde behörden
+beichte beichten
+berechtigte
+berg berge
+berufstätige
+beschuldigte
+beschwerde beschwerden
+beschädigte
+besen
+besiegte
+besitz besitze
+besuch besuche
+bete beten
+beteiligte
+betreffende
+betroffene
+bettlaken
+binde binden
+birne birnen
+bitte bitten
+blade bladen
+blau blaus
+bleibe bleiben
+bleiche bleichen
+blondine blondinen
+blume blumen
+bogen
+bolzen
+bombe bomben
+boot boote
+bote boten
+braten
+breche brechen
+brecheisen
+bremse bremsen
+bresche breschen
+brief briefe
+brosche broschen
+brücke brücken
+brünette
+buche buchen
+bucklige
+bude buden
+bulle bullen
+bus busse
+busen
+buße bußen
+börse börsen
+bügeleisen
+bühne bühnen
+charlotte charlotten
+checkliste checklisten
+chinese chinesen
+chrysantheme chrysanthemen
+cousine cousinen
+dame damen
+daumen
+decke decken
+delegierte
+delirium delirien
+depesche depeschen
+dicke dicken
+dieb diebe
+ding dinge
+dritte dritten
+droge drogen
+drogenabhängige
+drogensüchtige
+drohne drohnen
+dukaten
+dusche duschen
+dutzend dutzende
+ehe ehen
+ehre ehren
+eigelb eigelbe
+eindringling eindringlinge
+eingeborene
+einäugige
+eisen
+elektrische elektrischen
+endstadium endstadien
+enge engen
+engländer
+ente enten
+entscheid entscheide
+entsetzen
+enzyklopädie enzyklopädien
+episode episoden
+erbe erben
+erdbeben
+erde erden
+erdrutsch erdrutsche
+erhängte
+erkrankte
+ernte ernten
+erwählte
+evangelium evangelien
+experte experten
+extrem extreme
+fahne fahnen
+fahrzeug fahrzeuge
+falke falken
+falle fallen
+familienangehörige
+familienessen
+familiengeschichte familiengeschichten
+feige feigen
+feigling feiglinge
+feind feinde
+felsen
+ferne fernen
+festessen
+fett fette
+finne finnen
+fisch fische
+flagge flaggen
+flamme flammen
+flicken
+flieder
+fliege fliegen
+flotte flotten
+flugzeug flugzeuge
+flüchtling flüchtlinge
+fohlen
+folge folgen
+fortschritt fortschritte
+forum foren
+fotoalbum fotoalben
+fotze fotzen
+fresse fressen
+freude freuden
+freund freunde
+fuhre fuhren
+fähre fähren
+föhn föhne
+füllen
+fünfte
+galgen
+garde garden
+gasse gassen
+gaumen
+gebet gebete
+gedicht gedichte
+gedränge
+gedärm gedärme
+gefallen
+gefährdete
+gefühl gefühle
+gehirn gehirne
+geige geigen
+geile geilen
+geistergeschichte geistergeschichten
+geländer
+gemeinde gemeinden
+genosse genossen
+gerücht gerüchte
+geschehen
+geschenk geschenke
+geschichte geschichten
+geschöpf geschöpfe
+gesetz gesetze
+gespräch gespräche
+geste gesten
+getränk getränke
+gewehr gewehre
+gewinn gewinne
+gitarre gitarren
+glatze glatzen
+gnade gnaden
+goldbarren
+graffiti graffitis
+gremium gremien
+grenze grenzen
+grieche griechen
+großtante großtanten
+grube gruben
+größe größen
+gulden
+gutachten
+gutenachtgeschichte gutenachtgeschichten
+gymnasium gymnasien
+haar haare
+haken
+halskette halsketten
+halte halten
+handrücken
+handschuh handschuhe
+happen
+hase hasen
+haudegen
+hauptrolle hauptrollen
+herzleiden
+heterosexuelle
+hilfe hilfen
+hintern
+hirni hirnis
+hirogen
+hirsch hirsche
+hitze hitzen
+hoden
+holländer
+hormon hormone
+hufeisen
+hund hunde
+hure huren
+husten
+hysterie hysterien
+häftling häftlinge
+hälfte hälften
+höhe höhen
+höhle höhlen
+hölle höllen
+hülle hüllen
+hütte hütten
+ideal ideale
+illustrierte
+imperium imperien
+individuum individuen
+infizierte
+initiative initiativen
+interesse interessen
+interessierte
+jacke jacken
+jagen
+jahr jahre
+jahrhundert jahrhunderte
+jammerlappen
+jude juden
+juni junis
+kabine kabinen
+kakerlake kakerlaken
+kampagne kampagnen
+kanone kanonen
+kante kanten
+kapelle kapellen
+karat karate
+karre karren
+karte karten
+kassette kassetten
+katastrophe katastrophen
+kate katen
+kehle kehlen
+kehre kehren
+kerl kerle
+kerze kerzen
+kette ketten
+kiste kisten
+klasse klassen
+klatsche klatschen
+klemme klemmen
+klinge klingen
+knarre knarren
+knoten
+kolben
+kollege kollegen
+kollegium kollegien
+kommentar kommentare
+komplize komplizen
+komponente komponenten
+kondom kondome
+konfitüre konfitüren
+konservative
+konsortium konsortien
+kontakt kontakte
+kontrolle kontrollen
+kostüm kostüme
+kragen
+krankengeschichte krankengeschichten
+krieg kriege
+kriterium kriterien
+krone kronen
+kunde kunden
+kunstgeschichte kunstgeschichten
+kurve kurven
+kurzgeschichte kurzgeschichten
+könig könige
+küken
+küste küsten
+laie laien
+lake laken
+lanze lanzen
+lappen
+laune launen
+leben
+lebensgeschichte lebensgeschichten
+legende legenden
+lehne lehnen
+leiche leichen
+leichenhalle leichenhallen
+leiden
+leise leisen
+leite leiten
+lerche lerchen
+lesbe lesben
+lese lesen
+lichtjahr lichtjahre
+liebe lieben
+liebesgeschichte liebesgeschichten
+liege liegen
+limousine limousinen
+liste listen
+locke locken
+lohnliste lohnlisten
+lokal lokale
+lore loren
+lumen
+lumpen
+lunge lungen
+lusche luschen
+lymphknoten
+lächeln
+löwe löwen
+lücke lücken
+lüge lügen
+lügengeschichte lügengeschichten
+mailänder
+maiskolben
+mal male
+marge margen
+marine marinen
+marionette marionetten
+maroni
+maske masken
+masse massen
+matratze matratzen
+mausoleum mausoleen
+meile meilen
+menge mengen
+messe messen
+methode methoden
+miete mieten
+migräne migränen
+millennium millennien
+milliarde milliarden
+mine minen
+minute minuten
+minze minzen
+mistkerl mistkerle
+mithilfe mithilfen
+mittagessen
+mitte mitten
+mittwoch mittwoche
+mode moden
+modul module
+monat monate
+mord morde
+morgen
+morgengrauen
+motiv motive
+mühe mühen
+mühle mühlen
+münze münzen
+mütze mützen
+nachfahre nachfahren
+nachkomme nachkommen
+nachname nachnamen
+nacken
+nase nasen
+nazi nazis
+neffe neffen
+negativ negative
+neutrale
+nichte nichten
+nische nischen
+nomen
+nonne nonnen
+note noten
+nutte nutten
+nutzen
+nächste nächsten
+nähe nähen
+oberst oberste
+objekt objekte
+ohrring ohrringe
+olive oliven
+orange orangen
+orden
+organ organe
+original originale
+ort orte
+ouvertüre ouvertüren
+paar paare
+packen
+panne pannen
+parodie parodien
+pas
+passagierliste passagierlisten
+passe passen
+patentante patentanten
+patsche patschen
+peperoni
+perfekt perfekte
+perle perlen
+perspektive perspektiven
+perücke perücken
+petersilie petersilien
+pfanne pfannen
+pfeife pfeifen
+pfeil pfeile
+pferd pferde
+pike piken
+pilz pilze
+piste pisten
+pistole pistolen
+plane planen
+pleite pleiten
+pollen
+pore poren
+positiv positive
+presse pressen
+privatsphäre privatsphären
+privilegium privilegien
+problem probleme
+produkt produkte
+profi profis
+projekt projekte
+prominente
+psyche psychen
+pumps
+putsch putsche
+quarantäne quarantänen
+quetsche quetschen
+rakete raketen
+rande randen
+ranken
+rappen
+rasen
+rasse rassen
+rate raten
+recherche recherchen
+recht rechte
+rede reden
+refugium refugien
+regen
+regierungsbeamte
+reihe reihen
+reihenfolge reihenfolgen
+reliquie reliquien
+rennen
+rente renten
+reserve reserven
+rest reste
+riemen
+riese riesen
+ring ringe
+rinne rinnen
+rocken
+roggen
+rohr rohre
+rolle rollen
+roste rosten
+route routen
+routine routinen
+ruf rufe
+rutsch rutsche
+rächer
+röntgen
+rücken
+rüsche rüschen
+sackgasse sackgassen
+sani sanis
+schaf schafe
+schaff schaffe
+schalte schalten
+schande schanden
+schatzsuche schatzsuchen
+scheibe scheiben
+schenke schenken
+schere scheren
+scheune scheunen
+schießeisen
+schildkröte schildkröten
+schinken
+schlange schlangen
+schleiche schleichen
+schleife schleifen
+schlich schliche
+schlichter
+schließe schließen
+schlinge schlingen
+schnauze schnauzen
+schnecke schnecken
+schneide schneiden
+schnelle schnellen
+schrecken
+schritt schritte
+schuh schuhe
+schuld schulden
+schuldgefühl schuldgefühle
+schuppen
+schurke schurken
+schütz schütze
+seele seelen
+seezunge seezungen
+segen
+seide seiden
+seife seifen
+sen
+send sende
+signal signale
+sinn sinne
+sitz sitze
+sklave sklaven
+soiree soireen
+sonde sonden
+sonne sonnen
+sore soren
+sorge sorgen
+sorte sorten
+soße soßen
+spaten
+spende spenden
+spitzname spitznamen
+springen
+spritze spritzen
+stampfe stampfen
+stange stangen
+statue statuen
+stecken
+stelle stellen
+sternenflotte sternenflotten
+steven
+stimme stimmen
+stollen
+strafe strafen
+strecke strecken
+stufe stufen
+stutzen
+stärke stärken
+stör störe
+suche suchen
+suite suiten
+summe summen
+symbol symbole
+symposium symposien
+symptom symptome
+sünde sünden
+tabu tabus
+tankstelle tankstellen
+tante tanten
+tasse tassen
+taste tasten
+taube tauben
+taufe taufen
+teil teile
+telefon telefone
+terrasse terrassen
+territorium territorien
+text texte
+theke theken
+tiefe tiefen
+tinte tinten
+tisch tische
+tod tode
+todesstrafe todesstrafen
+toilette toiletten
+tolle tollen
+tomate tomaten
+tonne tonnen
+torte torten
+totale totalen
+tratsche tratschen
+trauzeuge trauzeugen
+trophäe trophäen
+truhe truhen
+tscheche tschechen
+tutu tutus
+tüte tüten
+unbefugte
+unentschieden
+uni unis
+uniformierte
+unruhe unruhen
+unterfangen
+unterricht unterrichte
+unterzeichnete
+untote
+unverheiratete
+vampir vampire
+vase vasen
+verbannte
+verderben
+verdächtigte
+verfolgte
+verhaftete
+verhalten
+verlangen
+verlust verluste
+verschwinden
+versteck verstecke
+versuch versuche
+verzicht verzichte
+vorfahre vorfahren
+vorgehensweise vorgehensweisen
+vorname vornamen
+vorsingen
+waffe waffen
+wagen
+waise waisen
+wange wangen
+wanne wannen
+wanze wanzen
+wappen
+ware waren
+waschlappen
+weg wege
+weiche weichen
+weihnachten
+weihnachtsgeschichte weihnachtsgeschichten
+weise weisen
+weite weiten
+weizen
+welle wellen
+weltbeste
+wende wenden
+werkzeug werkzeuge
+wert werte
+wesen
+weste westen
+wette wetten
+wiege wiegen
+wiese wiesen
+witwe witwen
+witz witze
+woche wochen
+wohnungssuche wohnungssuchen
+wolke wolken
+wolle wollen
+wort worte
+wunde wunden
+wunschliste wunschlisten
+wärme wärmen
+wäsche wäschen
+würde würden
+wüste wüsten
+zacken
+zahnbürste zahnbürsten
+zeche zechen
+zeile zeilen
+zelle zellen
+zentrale zentralen
+zicke zicken
+ziege ziegen
+zielscheibe zielscheiben
+zigarette zigaretten
+zigarre zigarren
+zimt zimte
+zinken
+zitrone zitronen
+zofe zofen
+zone zonen
+zunge zungen
+zwerg zwerge
+zwilling zwillinge
+zündkerze zündkerzen
+öde öden
+überdosis überdosen
+überrest überreste
+
+# ---------------- words that don't change
+
+a
+aasgeier
+abc
+achtel
+alte
+anchovis
+angelus
+argentinier
+armenier
+as
+australier
+b
+bauchnabel
+belgier
+beobachtungsgabe
+blackjack
+blues
+borg
+bourgeois
+breen
+brie
+büschel
+comes
+creek
+dan
+dollar
+eis
+ellenbogen
+erbauer
+es
+ex
+ferengi
+fischer
+fleischer
+fonds
+gallier
+garaus
+geier
+gelage
+gelb
+geleite
+gelüste
+gerippe
+getriebe
+gewerbe
+gray
+guinness
+haggis
+handgemenge
+handvoll
+jeans
+johannes
+kamikaze
+kanadier
+kazon
+kelvin
+kirsch
+klar
+knie
+knöchel
+kreml
+kugelhagel
+lehn
+logis
+lux
+mach
+magier
+mare
+mark
+masters
+meier
+mille
+milligramm
+moses
+newton
+nexus
+ninja
+ostern
+parcours
+pascal
+pastis
+pik
+pils
+prix
+promille
+q
+quiz
+randale
+rendezvous
+rocks
+s
+sami
+scheibenwischer
+schlaumeier
+schlingel
+schmarrn
+soll
+spaghetti
+spat
+spezies
+striptease
+städter
+taliban
+tan
+tar
+techtelmechtel
+tex
+tote
+vergewaltiger
+volt
+watt
+western
+wichtel
+x
+yakuza
+yuan
+z
+zweier

@@ -1,0 +1,5 @@
+# Dutch: the words a title writes small.
+
+small:
+  aan bij de den der des door een en het in met na naar of om onder op over te
+  ten ter tot uit van voor zonder

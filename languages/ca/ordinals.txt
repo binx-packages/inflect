@@ -1,0 +1,8 @@
+# Catalan: what follows a number to say its place. 1r, 2n, 3r, 4t and 5è are in
+# rules.bx; these are for a feminine word: 1a, 2a.
+
+first feminine: a
+others feminine: a
+
+# What else people write. from_ordinal() reads it, and nothing writes it.
+read others: è é e ena

@@ -1,0 +1,13 @@
+/*
+  languages/ca/rules.bx: Catalan ordinals. The text files beside it say the rest.
+*/
+
+// 1r, 2n, 3r, 4t, and 5è, 11è, 21è: only these four have an end of their own.
+fn ordinal_end(n: Int) -> String {
+  match n {
+    1, 3 -> "r"
+    2 -> "n"
+    4 -> "t"
+    _ -> "è"
+  }
+}

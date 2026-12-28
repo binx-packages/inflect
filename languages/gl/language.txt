@@ -1,0 +1,15 @@
+# Galician: what it's called, and how it counts.
+
+name: Galician
+
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: gl-ES
+
+# How else programs write the language.
+codes: glg
+
+# A type has no accents (Cancion), and in a text people may leave them out.
+accents: optional
+
+# Abbreviations don't change: as ONG, not as ONGs.
+acronyms change: no

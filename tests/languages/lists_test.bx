@@ -94,8 +94,8 @@ fn test_every_line_of_every_list() -> ! {
   }
 }
 
-// An ending holds for longer words too: bcw and the ending. The first line
-// with an ending has it. "- -s" is what holds when no ending does.
+// An ending holds for longer words too: bcw and the ending, or other letters
+// when a longer ending has those. The first line with an ending has it. "- -s" is what holds when no ending does.
 fn test_every_ending_holds_for_longer_words() -> ! {
   for locale in listed() {
     if not fs.exists("{folder(locale)}/endings.txt") {
@@ -104,14 +104,16 @@ fn test_every_ending_holds_for_longer_words() -> ! {
     let rules = inflect.language(locale)
     var wrong: List[String] = []
     var seen: Map[String, Bool] = {}
-    for l in lines_of("{folder(locale)}/endings.txt")? {
+    let lines = lines_of("{folder(locale)}/endings.txt")?
+    for l in lines {
       if l[0] == "-" {
         // Another ending with this plural doesn't have it either.
         seen["bcw" + (l.last() ?? "").replace("-", "")] = true
         continue
       }
-      let one = "bcw" + l[0].slice(1, l[0].len())
-      let many = "bcw" + (l.len() > 1 ? l[1].slice(1, l[1].len()) : one.slice(3, one.len()))
+      let start = start_for(lines, l)
+      let one = start + l[0].slice(1, l[0].len())
+      let many = start + (l.len() > 1 ? l[1].slice(1, l[1].len()) : one.slice(3, one.len()))
       if rules.plural(one) != many {
         wrong.push("{one}: {rules.plural(one)}, not {many}")
       }
@@ -125,18 +127,38 @@ fn test_every_ending_holds_for_longer_words() -> ! {
   }
 }
 
+// Letters that make no longer ending of the list with this one: -wurm is an
+// ending too, so -urm is tried with other ones.
+private fn start_for(lines: List[List[String]], line: List[String]) -> String {
+  for start in ["bcw", "bcx", "bcq", "bcj"] {
+    var free = true
+    for l in lines {
+      for i in 0..2 {
+        let mine = (line.len() > i ? line[i] : line[0]).replace("-", "")
+        let other = (l.len() > i ? l[i] : l[0]).replace("-", "")
+        free = free and not (other.len() > mine.len() and (start + mine).ends_with(other))
+      }
+    }
+    if free {
+      return start
+    }
+  }
+  "bcw"
+}
+
 /*
   A type's table gives the type back, for every word of every list as BinX
-  writes it in a type: Cancion, not Canción. Two words with the same plural
+  writes it in a type: Cancion, not Canción; Haeuser in German. Two words with the same plural
   can't both come back, so the first one of the list has it.
 */
 fn test_every_word_as_a_type() -> ! {
   for locale in listed() {
     let rules = inflect.language(locale)
+    let letters = inflect.slugs().language(locale)
     var wrong: List[String] = []
     var seen: Map[String, Bool] = {}
     for l in lines_of("{folder(locale)}/words.txt")? {
-      let type_name = inflect.pascal(inflect.ascii(l[0]))
+      let type_name = inflect.pascal(letters.make(l[0]))
       let table = rules.table(type_name)
       if not seen.has(table) and rules.type_name(table) != type_name {
         wrong.push("{type_name} {table} {rules.type_name(table)}")

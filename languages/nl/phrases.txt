@@ -1,0 +1,7 @@
+# Dutch: which words of a phrase take the plural.
+
+# The last one, or the one before the first of these: glas met water, glazen met
+# water. An adjective stays as it is: rode auto, rode auto's.
+links:
+  aan achter bij binnen boven buiten door en in met na naar naast of om onder
+  op over per sinds te tegen tot tussen uit van via volgens voor zonder

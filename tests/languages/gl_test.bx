@@ -1,0 +1,104 @@
+/*
+  gl_test.bx: Galician.
+*/
+
+import inflect
+
+fn test_galician_words() {
+  let gl = inflect.galician()
+  let pairs = {
+    "cliente": "clientes",
+    "libro": "libros",
+    "casa": "casas",
+    "canción": "cancións",
+    "camión": "camións",
+    "can": "cans",
+    "xoven": "xovens",
+    "señor": "señores",
+    "luz": "luces",
+    "francés": "franceses",
+    "autobús": "autobuses",
+    "país": "países",
+    "mes": "meses",
+    "animal": "animais",
+    "papel": "papeis",
+    "español": "españois",
+    "azul": "azuis",
+    "barril": "barrís",
+    "perfil": "perfís",
+    "fácil": "fáciles",
+    "túnel": "túneles",
+    "cónsul": "cónsules",
+    "sol": "soles",
+    "lei": "leis",
+    "boi": "bois",
+    "rubí": "rubís",
+    "nome": "nomes",
+    "índice": "índices",
+    "mestre": "mestres",
+    "interese": "intereses",
+    "análise": "análises",
+    "luns": "luns",
+    "lapis": "lapis",
+    "tórax": "tórax",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(gl.plural(one), many)
+    assert_eq(gl.plural(many), many)
+    assert_eq(gl.singular(many), one)
+    assert_eq(gl.singular(one), one)
+  }
+}
+
+fn test_galician_phrases() {
+  let gl = inflect.galician()
+  let pairs = {
+    "punto de venda": "puntos de venda",
+    "tarxeta bancaria": "tarxetas bancarias",
+    "número da orde": "números da orde",
+    "ex-presidente": "ex-presidentes",
+    "ONG": "ONG",
+    "Canción": "Cancións",
+    "LUZ": "LUCES",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(gl.plural(one), many)
+    assert_eq(gl.singular(many), one)
+  }
+}
+
+fn test_galician_numbers() {
+  let gl = inflect.galician().thousands(".")
+  assert_eq(gl.count("pedido", 1), "1 pedido")
+  assert_eq(gl.count("pedido", 12500), "12.500 pedidos")
+  assert_eq([gl.ordinal(1), gl.ordinal(2), gl.feminine().ordinal(3)], ["1º", "2º", "3ª"])
+  assert_eq([gl.from_ordinal("1.º") ?? 0, gl.from_ordinal("3ª") ?? 0], [1, 3])
+}
+
+// The name of a type has no accents.
+fn test_galician_tables() {
+  let gl = inflect.galician()
+  let pairs = {
+    "Cliente": "clientes",
+    "Pedido": "pedidos",
+    "Cancion": "cancions",
+    "Categoria": "categorias",
+    "Produto": "produtos",
+    "Animal": "animais",
+    "Pais": "paises",
+    "Cor": "cores",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(gl.table(one), table)
+    assert_eq(gl.type_name(table), one)
+    assert_eq(gl.foreign_type(gl.foreign_key(one)), one)
+  }
+}
+
+fn test_galician_texts() {
+  assert_eq(inflect.galician().apa("unha noite na cidade vella"), "Unha Noite na Cidade Vella")
+  assert_eq(inflect.slugs().language(inflect.Gl).make("Pan & viño"), "pan-e-vino")
+}

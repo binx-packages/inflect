@@ -1,0 +1,118 @@
+/*
+  de_test.bx: German.
+*/
+
+import inflect
+
+fn test_german_words() {
+  let de = inflect.german()
+  let pairs = {
+    "Kunde": "Kunden",
+    "Rechnung": "Rechnungen",
+    "Bestellung": "Bestellungen",
+    "Produkt": "Produkte",
+    "Haus": "Häuser",
+    "Krankenhaus": "Krankenhäuser",
+    "Buch": "Bücher",
+    "Wörterbuch": "Wörterbücher",
+    "Mann": "Männer",
+    "Frau": "Frauen",
+    "Kind": "Kinder",
+    "Stadt": "Städte",
+    "Baum": "Bäume",
+    "Apfel": "Äpfel",
+    "Garten": "Gärten",
+    "Vater": "Väter",
+    "Tochter": "Töchter",
+    "Hand": "Hände",
+    "Tag": "Tage",
+    "Jahr": "Jahre",
+    "Fenster": "Fenster",
+    "Schlüssel": "Schlüssel",
+    "Mädchen": "Mädchen",
+    "Lehrer": "Lehrer",
+    "Lehrerin": "Lehrerinnen",
+    "Freundschaft": "Freundschaften",
+    "Universität": "Universitäten",
+    "Möglichkeit": "Möglichkeiten",
+    "Nation": "Nationen",
+    "Student": "Studenten",
+    "Museum": "Museen",
+    "Ergebnis": "Ergebnisse",
+    "Auto": "Autos",
+    "Hotel": "Hotels",
+    "Café": "Cafés",
+    "Reise": "Reisen",
+    "Name": "Namen",
+    "Katze": "Katzen",
+    "Straße": "Straßen",
+    "Bus": "Busse",
+    "Bahnhof": "Bahnhöfe",
+    "Datum": "Daten",
+    "Thema": "Themen",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(de.plural(one), many)
+    assert_eq(de.plural(many), many)
+    assert_eq(de.singular(many), one)
+    assert_eq(de.singular(one), one)
+  }
+
+  // Without a keyboard that has ä.
+  assert_eq(de.singular("Haeuser"), "Haus")
+  assert_eq(de.plural("Schluessel"), "Schluessel")
+}
+
+// The last word, or the one before a link.
+fn test_german_phrases() {
+  let de = inflect.german()
+  let pairs = {
+    "Glas mit Wasser": "Gläser mit Wasser",
+    "Haus am See": "Häuser am See",
+    "Geburtstag der Tochter": "Geburtstage der Tochter",
+    "WM-Teilnahme": "WM-Teilnahmen",
+    "STUHL": "STÜHLE",
+    "PDF": "PDFs",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(de.plural(one), many)
+    assert_eq(de.singular(many), one)
+  }
+}
+
+fn test_german_numbers() {
+  let de = inflect.german().thousands(".")
+  assert_eq(de.count("Bestellung", 1), "1 Bestellung")
+  assert_eq(de.count("Bestellung", 12500), "12.500 Bestellungen")
+  assert_eq(de.ordinal(3), "3.")
+  assert_eq([de.from_ordinal("3.") ?? 0, de.from_ordinal("20ste") ?? 0], [3, 20])
+}
+
+// The name of a type has no accents: ä is ae, as in slugs.
+fn test_german_tables() {
+  let de = inflect.german()
+  let pairs = {
+    "Kunde": "kunden",
+    "Bestellung": "bestellungen",
+    "RechnungsPosition": "rechnungs_positionen",
+    "Haus": "haeuser",
+    "Kaeufer": "kaeufer",
+    "Buch": "buecher",
+    "Kategorie": "kategorien",
+    "Adresse": "adressen",
+    "Benutzer": "benutzer",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(de.table(one), table)
+    assert_eq(de.type_name(table), one)
+    assert_eq(de.foreign_type(de.foreign_key(one)), one)
+  }
+}
+
+fn test_german_texts() {
+  assert_eq(inflect.german().apa("ein Abend in der alten Stadt"), "Ein Abend in der Alten Stadt")
+  assert_eq(inflect.slugs().language(inflect.De).make("Käse & Brötchen"), "kaese-und-broetchen")
+}

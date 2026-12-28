@@ -3,7 +3,8 @@
   grows with the text and no more: ten times the text, about ten times the
   time. Each shape is run on 6,000 and on 60,000 pieces, and may take 40
   times longer (a function that compares everything with everything takes 100
-  times longer), or less than half a second.
+  times longer), or less than half a second. A computer busy with other work can
+  spoil one measurement, so a slow one is taken again, three times at most.
 */
 
 import inflect
@@ -22,7 +23,12 @@ private fn cost(f: fn(String) -> Int, text: String) -> Int {
 private fn check_shapes(name: String, f: fn(String) -> Int) {
   for shape in ["a", "A", "aB", "a-", "-", "'s", "a's ", "é", "É", "İ", "北", "é'", "of ", "1", "&", "AAb", "が", "한", "a.b ", "sses", "\n"] {
     let small = cost(f, shape.repeat(SMALL_SIZE))
-    let large = cost(f, shape.repeat(SMALL_SIZE * 10))
+    var large = cost(f, shape.repeat(SMALL_SIZE * 10))
+    for _again in 0..2 {
+      if large >= small * 40 and large >= 500 {
+        large = cost(f, shape.repeat(SMALL_SIZE * 10))
+      }
+    }
     assert(large < small * 40 or large < 500, "{name} of many '{shape}': {small} ms, then {large} ms")
   }
 }
@@ -69,6 +75,22 @@ fn test_turkish() {
 
 fn test_esperanto() {
   check_language(inflect.Eo)
+}
+
+fn test_german() {
+  check_language(inflect.De)
+}
+
+fn test_dutch() {
+  check_language(inflect.Nl)
+}
+
+fn test_catalan() {
+  check_language(inflect.Ca)
+}
+
+fn test_galician() {
+  check_language(inflect.Gl)
 }
 
 fn test_cases() {

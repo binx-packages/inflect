@@ -2,5 +2,14 @@
 
 name: German
 
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: de-DE de-AT de-CH
+
 # How else programs write the language.
-codes: deu
+codes: deu ger
+
+# A type has no accents, and in a text people may write ae for ä: Haeuser.
+accents: optional
+
+# An abbreviation takes a small s: PDFs.
+acronyms take: s

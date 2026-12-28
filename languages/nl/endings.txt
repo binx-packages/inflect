@@ -1,0 +1,162 @@
+# Dutch: the ends that change in a way of their own. rules.bx does all the others,
+# with their spelling: boom, bomen; bot, botten; brief, brieven; tafel, tafels.
+
+-heid -heden
+-man -mannen
+-stad -steden
+-schip -schepen
+-kind -kinderen -kinders
+-lid -leden
+
+# One vowel in the plural too: weg, wegen; glas, glazen.
+-weg -wegen
+-dag -dagen
+-slag -slagen
+-glas -glazen
+-bad -baden
+-pad -paden
+-blad -bladen -bladeren
+-gat -gaten
+-hof -hoven
+-slot -sloten
+-oorlog -oorlogen
+-gebrek -gebreken
+-verdrag -verdragen
+-spel -spellen -spelen
+-stel -stellen
+
+# ik, and its compounds: monnik, monniken; ogenblik, ogenblikken.
+-blik -blikken
+-stuk -stukken
+
+# Stress on the last syllable: theorie, theorieën.
+-logie -logieën
+-grafie -grafieën
+-nomie -nomieën
+-orie -orieën
+-pathie -pathieën
+-fonie -fonieën
+-cratie -cratieën
+-archie -archieën
+-asie -asieën
+-rapie -rapieën
+-tegie -tegieën
+-astie -astieën
+-acie -acieën
+-atie -aties
+-ctie -cties
+
+# Words from Latin, English and French: motor, motoren; film, films.
+-ator -atoren -ators
+-ctor -ctoren -ctors
+-itor -itoren -itors
+-ssor -ssoren -ssors
+-nsor -nsoren -nsors
+-um -ums
+-foon -foons
+-air -airs
+-oir -oirs
+-tair -tairen
+-aurant -aurants
+-eam -eams
+-nch -nches
+-tch -tches
+-adier -adiers
+-ssier -ssiers
+-elier -eliers
+-enier -eniers
+-urier -uriers
+-hoorn -hoorns
+-doorn -doorns
+-club -clubs
+-adeur -adeurs
+-oleur -oleurs
+
+# An s that stays: adres, adressen.
+-dres -dressen
+-eres -eressen
+-ares -aressen
+-vlies -vliezen
+-lens -lenzen
+-mens -mensen
+-oces -ocessen
+-cces -ccessen
+-gres -gressen
+-nses -nsessen
+-dvies -dviezen
+-dans -dansen
+-grens -grenzen
+
+# Words in -en that aren't plurals: vrachtwagen, vrachtwagens.
+-wagen -wagens
+-haven -havens
+-teken -tekens
+-leven -levens
+-wezen -wezens
+-houden -houdens
+-keuken -keukens
+-varken -varkens
+-kussen -kussens
+-borstel -borstels
+-molen -molens
+-toren -torens
+-veulen -veulens
+-laken -lakens
+-examen -examens
+-mogen -mogens
+-komen -komens
+-wapen -wapens
+
+# Others: voorjaar, voorjaren; geestelijke, geestelijken.
+-jaar -jaren
+-paar -paren
+-baar -baren
+-haard -haarden
+-baard -baarden
+-geur -geuren
+-cel -cellen
+-lied -liederen
+-iër -iërs
+-graaf -grafen
+-lijk -lijken
+-ig -igen
+-ige -igen
+-end -enden
+-ende -enden -endes
+-eerde -eerden
+-igde -igden
+-wijze -wijzen
+-deur -deuren
+-keur -keuren
+-leur -leuren
+-itaar -itaren
+-paard -paarden
+-middel -middelen
+-bevel -bevelen
+-isme -ismen -ismes
+-nnee -nnees
+-inee -inees
+-uree -urees
+-oier -oiers
+-aier -aiers
+-eier -eiers
+-uier -uiers
+-eeër -eeërs
+
+# Latin has an a: winkelcentrum, winkelcentra.
+-entrum -entra -entrums
+-orium -oria -oriums
+-iversum -iversa
+-icum -ica
+-icus -ici
+-ium -iums -ia
+
+# What singular() reads: -eren comes from -eer in these.
+-ntoor -ntoren
+-neer -neren
+-heer -heren
+-beer -beren
+-weer -weren
+-meer -meren
+-sfeer -sferen
+-deel -delen

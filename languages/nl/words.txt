@@ -1,0 +1,460 @@
+# Dutch: the words that rules.bx and endings.txt don't do. A word, its plural, then
+# other plurals that people write; a word alone doesn't change.
+
+# ---------------------------------------------------------------- the same words as in endings.txt
+
+man mannen
+stad steden
+schip schepen
+kind kinderen kinders
+lid leden
+weg wegen
+dag dagen
+manier manieren
+graaf graven
+slag slagen
+glas glazen
+god goden
+bad baden
+pad paden
+blad bladen bladeren
+vat vaten
+gat gaten
+hof hoven
+slot sloten
+schot schoten
+lot loten
+spel spellen spelen
+stel stellen
+stuk stukken stuks
+blik blikken
+
+# ---------------------------------------------------------------- one vowel, or another one
+
+ei eieren
+rund runderen
+lam lammeren
+kalf kalveren
+rad raderen
+lied liederen
+goed goederen
+gemoed gemoederen
+gelid gelederen
+volk volken volkeren
+kleed kleden kleren
+dak daken
+verbod verboden
+gebod geboden
+bevel bevelen
+bedrag bedragen
+oorlog oorlogen
+hertog hertogen
+dal dalen
+staf staven
+graf graven
+ras rassen
+smid smeden
+gebrek gebreken
+gebed gebeden
+gen genen
+verlof verloven
+koe koeien
+vlo vlooien
+knie knieën
+drie drieën
+genie genieën
+bacterie bacteriën
+porie poriën
+olie oliën
+industrie industrieën
+fantasie fantasieën
+zee zeeën
+idee ideeën
+ree reeën
+kopie kopieën
+economie economieën
+energie energieën
+categorie categorieën
+melodie melodieën
+galerie galerieën
+democratie democratieën
+calorie calorieën
+ceremonie ceremoniën
+kolonie koloniën kolonies
+
+# ---------------------------------------------------------------- z or s, where the rule says the other one
+
+grens grenzen
+lens lenzen
+mens mensen
+vlies vliezen
+gans ganzen
+laars laarzen
+beurs beurzen
+eis eisen
+kruis kruisen
+paus pausen
+verlies verliezen
+advies adviezen
+adres adressen
+proces processen
+succes successen
+bes bessen
+mes messen
+les lessen
+excuus excuses
+dans dansen
+
+# ---------------------------------------------------------------- three or four letters in the plural's stem
+
+uur uren
+oor oren
+oog ogen
+aap apen
+eed eden
+aas azen
+aal alen
+
+# ---------------------------------------------------------------- s
+
+broer broers
+foto foto's
+drug drugs
+team teams
+hit hits
+jeep jeeps
+sjaal sjaals
+festival festivals
+consul consuls
+captain captains
+eekhoorn eekhoorns
+hoorn hoorns
+pinguïn pinguïns
+tram trams
+interview interviews
+record records
+roman romans
+clown clowns
+dossier dossiers
+truc trucs
+tank tanks
+plastic plastics
+korporaal korporaals
+pastoor pastoors
+plafond plafonds
+café cafés
+jam jams
+oom ooms
+kok koks
+film films
+robot robots
+jet jets
+mail mails
+biljart biljarts
+dessert desserts
+expert experts
+decor decors
+bulletin bulletins
+duel duels
+chalet chalets
+knecht knechts
+camping campings
+club clubs
+flat flats
+chef chefs
+test tests testen
+start starts
+link links
+shirt shirts
+bar bars
+truck trucks
+restaurant restaurants
+luitenant luitenants
+generaal generaals
+majoor majoors
+detail details
+toast toasts
+dollar dollars
+radar radars
+stagiair stagiairs
+bankier bankiers
+koerier koeriers
+passagier passagiers
+winkelier winkeliers
+juwelier juweliers
+kassier kassiers
+barbier barbiers
+premier premiers
+croissant croissants
+abonnement abonnementen
+project projecten
+product producten
+ticket tickets
+munitie
+budget budgetten
+pakket pakketten
+internet internetten
+website websites
+e-mail e-mails
+email emails
+computer computers
+server servers
+laptop laptops
+tablet tablets
+browser browsers
+download downloads
+upload uploads
+account accounts
+token tokens
+trainer trainers
+baby baby's
+hobby hobby's
+pony pony's
+party party's
+bureau bureaus
+niveau niveaus
+cadeau cadeaus
+plateau plateaus
+
+# ---------------------------------------------------------------- en, where s is usual
+
+jaar jaren
+kantoor kantoren
+motor motoren motors
+tumor tumoren tumors
+rotor rotors
+commentaar commentaren
+vers verzen
+pols polsen
+kous kousen
+vrees
+model modellen
+forel forellen
+kapel kapellen
+tabel tabellen
+hotel hotels
+libel libellen
+rebel rebellen
+cassette cassettes
+gevoel gevoelens
+ballon ballonnen
+kolom kolommen
+symptoom symptomen
+centrum centrums centra
+museum museums musea
+medium media mediums
+universum universums universa
+datum datums data
+maximum maxima maximums
+minimum minima minimums
+laboratorium laboratoria
+aquarium aquaria aquariums
+criterium criteria
+zieke zieken
+oudere ouderen
+jongere jongeren
+wonde wonden
+klasse klassen klasses
+voorwaarde voorwaarden
+verdienste verdiensten
+geestelijke geestelijken
+zwangere zwangeren
+volwassene volwassenen
+werkloze werklozen
+reiziger reizigers
+paar paren
+haar haren
+gevaar gevaren
+bezwaar bezwaren
+altaar altaren
+deur deuren
+kleur kleuren
+geur geuren
+scheur scheuren
+wereld werelden
+ster sterren
+water wateren waters
+wonder wonderen
+artikel artikelen artikels
+middel middelen
+getuige getuigen
+gevangene gevangenen
+bekende bekenden
+geliefde geliefden
+dode doden
+wilde wilden
+vreemde vreemden
+gemeente gemeenten gemeentes
+bediende bedienden bediendes
+bode boden bodes
+catalogus catalogi catalogussen
+musicus musici
+politicus politici
+technicus technici
+medicus medici
+historicus historici
+academicus academici
+
+# ---------------------------------------------------------------- words in -en, which look like a plural
+
+jongen jongens
+leugen leugens
+zegen zegens
+vermogen vermogens
+steek steken
+inhoud inhouden
+morgen morgens
+optreden optredens
+overlijden overlijdens
+huishouden huishoudens
+kapitein kapiteins
+wapen wapens
+wagen wagens
+toren torens
+teken tekens
+keuken keukens
+kussen kussens
+leven levens
+wezen wezens
+midden middens
+geheugen geheugens
+varken varkens
+deken dekens
+examen examens
+haven havens
+luchthaven luchthavens
+laken lakens
+regen regens
+raven ravens
+reden redenen
+christen christenen
+heiden heidenen
+veulen veulens
+kuiken kuikens
+molen molens
+oven ovens
+bodem bodems
+verleden verledens
+vermoeden vermoedens
+verlangen verlangens
+genoegen genoegens
+gegeven gegevens
+geweten gewetens
+orden ordens
+exemplaar exemplaren
+seminar seminars
+
+# ---------------------------------------------------------------- the same in the plural, or none
+
+hersenen
+mazelen
+kosten
+ingewanden
+
+# ---------------- a plural that no ending gives
+
+agens agentia
+alcohol alcoholen
+amnion amnionen
+ander anderen
+argentum argenta
+azimut azimuts
+batik batiks
+bergketen bergketens
+bons bonzen
+borstel borstels
+bouw bouws
+buiten buitens
+calculus calculi
+caravan caravans
+chevalier chevaliers
+chutney chutneys
+cognac cognacs
+copie copieën
+corridor corridors
+devies deviezen
+edik edikken
+erfgoed erfgoederen
+fediversum fediversums
+filosofie filosofieën
+forum fora
+gebergte gebergten
+gebeuren gebeurens
+geologie geologies
+gevoelen gevoelens
+googol googols
+gulden guldens
+hamam hamams
+hemel hemelen
+homofoon homofonen
+honderd honderden
+horen horens
+imam imams
+individu individuen
+industrieel industriëlen
+infanterie infanterieën
+katapult katapults
+kneu kneuen
+landgoed landgoederen
+ledeken ledekes
+lemma lemmata
+lettergreep lettergreepen
+lyceum lycea
+mafkees mafkezen
+mailbot mailbots
+mastectomie mastectomieën
+minne minnen
+musical musicals
+nadar nadars
+novelle novellen
+objectief objectieves
+opinie opinien
+overal overals
+pasar pasars
+pin pins
+program programs
+proton protonen
+rundvlees rundvlezen
+sandwich sandwiches
+schildpad schildpadden
+schrijven schrijvens
+solo soli
+strip strips
+synagoge synagogen
+tapir tapirs
+tegen tegens
+tekenfilm tekenfilms
+televisiefilm televisiefilms
+terminal terminals
+thema themata
+theremin theremins
+thesaurus thesauri
+transit transits
+tweede tweeden
+uitgave uitgaven
+vaccin vaccins
+varen varens
+verdrag verdragen
+voren vorens
+waarom waaroms
+wat wats
+zeester zeesterren
+zij zijden
+
+# ---------------- a plural that says little about its word
+
+# The plural is a usual one. The line is there for singular(), or so that
+# plural() leaves the plural as it is.
+
+bewijs bewijzen
+comité comités
+een enen
+frites
+gluten
+kost kosten
+ui uien
+voldoende voldoenden
+
+# ---------------- words that don't change
+
+merguez

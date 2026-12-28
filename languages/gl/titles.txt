@@ -1,0 +1,5 @@
+# Galician: the words a title writes small.
+
+small:
+  a á ao aos as ás ata con contra da das de do dos e en entre na nas no nos o
+  os ou para pola polo por que segundo sen sobre un unha

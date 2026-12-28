@@ -1,0 +1,103 @@
+# Galician: how words end, and what the end becomes in the plural. It holds for
+# every word that has no line in words.txt; the longest ending wins.
+
+# A vowel takes an s, and so do n and foreign words: canción, cancións. The lines
+# with one letter say that cancións is a plural already.
+- -s
+-a -as
+-e -es
+-i -is
+-o -os
+-u -us
+-á -ás
+-ó -ós
+-n -ns
+-b -bs
+-c -cs
+-d -ds
+-g -gs
+-k -ks
+-m -ms
+-p -ps
+-t -ts
+
+# -r and -z take es: señor, señores; luz, luces.
+-r -res
+-z -ces
+
+# -s too when the end of the word is the strong part, and the accent goes away:
+# francés, franceses; autobús, autobuses.
+-ase -ases
+-ose -oses
+-ise -ises
+-és -eses
+-ás -ases
+-ós -oses
+-ús -uses
+-aís -aíses
+
+# When singular() reads -res, -ces or -les, it's the e of the word after these
+# letters: nomes, índices, mestres, intereses.
+-bre -bres
+-cre -cres
+-dre -dres
+-fre -fres
+-gre -gres
+-pre -pres
+-tre -tres
+-rre -rres
+-aire -aires
+-nce -nces
+-rce -rces
+-ble -bles
+-lle -lles
+-nle -nles
+-se -ses
+
+# -l becomes is: animal, animais; papel, papeis; español, españois.
+-al -ais
+-el -eis
+-ol -ois
+-ul -uis
+-il -ís
+-í -ís
+
+# But when an earlier part is the strong one, es: fácil, fáciles; túnel, túneles.
+-ácil -áciles
+-ícil -íciles
+-écil -éciles
+-óctel -ócteles
+-íquel -íqueles
+-útbol -útboles
+-éptil -éptiles
+-aúl -aúles
+-aíl -aíles
+-ócil -óciles
+-útil -útiles
+-éril -ériles
+-ébil -ébiles
+-ósil -ósiles
+-ísil -ísiles
+-óbil -óbiles
+-óbel -óbeles
+-únel -úneles
+-ínel -íneles
+-ánel -áneles
+-ónsul -ónsules
+-árcel -árceles
+-áster -ásteres
+
+# i after a vowel: leis, bois.
+-ei -eis
+-oi -ois
+-sei -seis
+-rei -reis
+-lei -leis
+-boi -bois
+-voi -vois
+
+# A plural already, or no plural at all: luns, tórax, virus.
+-uns -uns
+-x -x
+-us -us
+-is -is

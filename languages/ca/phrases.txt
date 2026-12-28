@@ -1,0 +1,16 @@
+# Catalan: which words of a phrase take the plural.
+
+# Every word does: targetes bancàries.
+every word: yes
+
+# What follows one of these says which kind it is, and stays: punts de venda,
+# números d'ordre.
+links:
+  de d del dels des a al als amb en per pel pels sense sobre entre contra fins
+  la l el els les lo i o u que com segons
+
+# Before a dash, these don't change: ex-presidents.
+prefixes:
+  ex vice anti auto pre post pro sub super semi multi inter intra mini macro
+  micro no hispano franco anglo ibero afro greco euro socio físico tècnico
+  político

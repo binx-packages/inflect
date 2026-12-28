@@ -110,6 +110,9 @@ fn test_the_words_of_every_language() -> ! {
     "ukr": "ta",
     "vie": "va",
     "epo": "kaj",
+    "glg": "e",
+    "ger": "und",
+    "dut": "en",
   }
   for tag in ands.keys() {
     assert_eq("{tag} {inflect.slugs().language(inflect.Locale.from(tag)?).make("&")}", "{tag} {ands[tag] ?? ""}")

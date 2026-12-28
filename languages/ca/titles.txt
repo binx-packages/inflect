@@ -1,0 +1,5 @@
+# Catalan: the words a title writes small.
+
+small:
+  a al als amb com contra d de del dels des el els en entre fins i l la les ni o
+  pel pels per que sense sobre un una

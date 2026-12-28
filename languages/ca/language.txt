@@ -2,5 +2,14 @@
 
 name: Catalan
 
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: ca-ES ca-AD
+
 # How else programs write the language.
 codes: cat
+
+# A type has no accents (Camio), and in a text people may leave them out.
+accents: optional
+
+# Abbreviations don't change: les ONG, not les ONGs.
+acronyms change: no

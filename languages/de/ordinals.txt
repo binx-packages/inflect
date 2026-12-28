@@ -1,0 +1,9 @@
+# German: what follows a number to say its place.
+
+# 1., 2., 3.
+first: .
+others: .
+
+# What else people write. from_ordinal() reads it, and nothing writes it.
+read first: te ter tes ten
+read others: te ter tes ten ste ster stes sten

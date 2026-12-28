@@ -1,0 +1,4 @@
+# Galician: how a slug says & and @.
+
+&: e
+@: arroba

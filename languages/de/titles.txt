@@ -1,0 +1,6 @@
+# German: the words a title writes small.
+
+small:
+  ab als am an auf aus bei bis das dem den der des die ein eine einem einen
+  einer eines für im in ins mit nach oder ohne über um und unter vom von vor zu
+  zum zur

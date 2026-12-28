@@ -1,0 +1,139 @@
+/*
+  nl_test.bx: Dutch.
+*/
+
+import inflect
+
+fn test_dutch_words() {
+  let nl = inflect.dutch()
+  let pairs = {
+    "klant": "klanten",
+    "boek": "boeken",
+    "boom": "bomen",
+    "naam": "namen",
+    "uur": "uren",
+    "bot": "botten",
+    "bus": "bussen",
+    "brief": "brieven",
+    "huis": "huizen",
+    "golf": "golven",
+    "hals": "halzen",
+    "kans": "kansen",
+    "prijs": "prijzen",
+    "bedrijf": "bedrijven",
+    "tafel": "tafels",
+    "computer": "computers",
+    "jongen": "jongens",
+    "directeur": "directeurs",
+    "eigenaar": "eigenaars",
+    "deur": "deuren",
+    "meisje": "meisjes",
+    "ziekte": "ziektes",
+    "bestelling": "bestellingen",
+    "mogelijkheid": "mogelijkheden",
+    "universiteit": "universiteiten",
+    "monnik": "monniken",
+    "foto": "foto's",
+    "auto": "auto's",
+    "baby": "baby's",
+    "tv": "tv's",
+    "café": "cafés",
+    "cadeau": "cadeaus",
+    "idee": "ideeën",
+    "bacterie": "bacteriën",
+    "industrie": "industrieën",
+    "functie": "functies",
+    "partij": "partijen",
+    "aardbei": "aardbeien",
+    "station": "stations",
+    "persoon": "personen",
+    "schoen": "schoenen",
+    "steen": "stenen",
+    "dag": "dagen",
+    "weg": "wegen",
+    "glas": "glazen",
+    "stad": "steden",
+    "schip": "schepen",
+    "kind": "kinderen",
+    "ei": "eieren",
+    "koe": "koeien",
+    "adres": "adressen",
+    "museum": "museums",
+    "taxi": "taxi's",
+    "trouw": "trouwen",
+    "complex": "complexen",
+    "manier": "manieren",
+    "truck": "trucks",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(nl.plural(one), many)
+    assert_eq(nl.plural(many), many)
+    assert_eq(nl.singular(many), one)
+    assert_eq(nl.singular(one), one)
+  }
+
+  // Plurals that are read, and not written.
+  assert_eq(nl.singular("musea"), "museum")
+  assert_eq(nl.singular("foto’s"), "foto")
+  assert_eq(nl.plural("foto’s"), "foto’s")
+  assert_eq(nl.singular("ambtenaren"), "ambtenaar")
+
+  // Nothing to change, or nothing that says how.
+  assert_eq(nl.plural("hè"), "hès")
+  for word in ["x", "5"] {
+    assert_eq(nl.singular(nl.plural(word)), word)
+  }
+}
+
+// The last word, or the one before a link.
+fn test_dutch_phrases() {
+  let nl = inflect.dutch()
+  let pairs = {
+    "glas met water": "glazen met water",
+    "bestelling van klant": "bestellingen van klant",
+    "rode auto": "rode auto's",
+    "Boek": "Boeken",
+    "STOEL": "STOELEN",
+    "PDF": "PDF's",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(nl.plural(one), many)
+    assert_eq(nl.singular(many), one)
+  }
+}
+
+fn test_dutch_numbers() {
+  let nl = inflect.dutch().thousands(".")
+  assert_eq(nl.count("bestelling", 1), "1 bestelling")
+  assert_eq(nl.count("bestelling", 12500), "12.500 bestellingen")
+  assert_eq([nl.ordinal(1), nl.ordinal(3)], ["1e", "3e"])
+  assert_eq([nl.from_ordinal("1ste") ?? 0, nl.from_ordinal("3de") ?? 0], [1, 3])
+}
+
+// The name of a type has no accents.
+fn test_dutch_tables() {
+  let nl = inflect.dutch()
+  let pairs = {
+    "Klant": "klanten",
+    "Bestelling": "bestellingen",
+    "BestelRegel": "bestel_regels",
+    "Categorie": "categorieen",
+    "Product": "producten",
+    "Factuur": "facturen",
+    "Gebruiker": "gebruikers",
+    "Adres": "adressen",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(nl.table(one), table)
+    assert_eq(nl.type_name(table), one)
+    assert_eq(nl.foreign_type(nl.foreign_key(one)), one)
+  }
+}
+
+fn test_dutch_texts() {
+  assert_eq(inflect.dutch().apa("een avond in de oude stad"), "Een Avond in de Oude Stad")
+  assert_eq(inflect.slugs().language(inflect.Nl).make("Brood & kaas"), "brood-en-kaas")
+}

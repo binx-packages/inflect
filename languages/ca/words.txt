@@ -1,0 +1,383 @@
+# Catalan: the words that don't follow endings.txt. A word, its plural, then
+# other plurals that people write; a word alone doesn't change.
+
+# ---------------------------------------------------------------- a short word with an n in the plural
+
+mà mans
+pa pans
+vi vins
+bo bons
+so sons
+to tons
+tro trons
+gra grans
+gran grans
+fan fans
+nan nans
+con cons
+clan clans
+òrgan òrgans
+malson malsons
+contraban contrabans
+caiman caimans
+pla plans
+ple plens
+fre frens
+bé béns
+fi fins
+món mons móns
+do dons
+ca cans
+sa sans
+gla glans
+orfe orfes
+home homes
+jove joves
+marge marges
+orde ordes
+terme termes
+cove coves
+verge verges
+
+# ---------------------------------------------------------------- a stressed vowel, and only an s
+
+sí sís
+sofà sofàs
+cafè cafès
+comitè comitès
+puré purés
+consomé consomés
+trio trios
+lilà lilàs
+perquè perquès
+pagaré pagarés
+suflé suflés
+paté patés
+jaqué jaqués
+dominó dominós
+gigoló gigolós
+cupè cupès
+meló melons
+hobby hobbies
+no nos
+papà papàs
+mamà mamàs
+bebè bebès
+clixé clixés
+esquí esquís
+bisturí bisturís
+colibrí colibrís
+frenesí frenesís
+peroné peronés
+xalet xalets
+te tes
+fe fes
+peu peus
+tabú tabús
+xampú xampús
+ximpanzé ximpanzés
+canapè canapès
+ninot ninots
+bidet bidets
+mercè mercès
+oboè oboès
+jersei jerseis
+pagès pagesos
+
+ràdio ràdios
+estudi estudis
+àudio àudios
+patio patios
+
+# ---------------------------------------------------------------- os, with one s or two
+
+mes mesos
+més mesos
+pes pesos
+pas passos
+cas casos
+gas gasos
+vas vasos
+nas nassos
+ram rams
+os ossos
+gos gossos
+cos cossos
+tros trossos
+gros grossos
+ros rossos
+pis pisos
+gris grisos
+permís permisos
+avís avisos
+compromís compromisos
+paradís paradisos
+país països
+vernís vernissos
+tapís tapissos
+bus busos
+autobús autobusos
+nus nusos
+ús usos
+abús abusos
+gamarús gamarussos
+barnús barnussos
+obús obusos
+talús talussos
+rus russos
+fus fusos
+plus plusos
+curs cursos
+cors corsos
+discurs discursos
+recurs recursos
+concurs concursos
+transcurs transcursos
+tors torsos
+vals valsos
+ras rasos
+mas masos
+bes besos
+suspens suspensos
+marquès marquesos
+dispers dispersos
+vers versos
+univers universos
+descans descansos
+encens encensos
+sens sensos
+cens censos
+consens consensos
+ascens ascensos
+impuls impulsos
+pols polsos
+fals falsos
+pins pinsos
+interès interessos
+estrès estressos
+accés accessos
+arròs arrossos
+espòs esposos
+repòs reposos
+gimnàs gimnasos
+envàs envasos
+matràs matrassos
+ós óssos
+braç braços
+miss misses
+express expressos
+fons fons
+pres presos
+encés encesos
+arrés arresos
+ingrés ingressos
+excés excessos
+
+# ---------------------------------------------------------------- sc, st, xt and ig, one way only
+
+post posts
+rest rests
+test tests
+trust trusts
+boig bojos
+monjo monjos
+boix boixos
+roig rojos
+mig mitjos
+lleig lletjos
+desig desigs desitjos
+raig raigs rajos
+faig fajos
+assaig assaigs assajos
+passeig passeigs passejos
+
+# ---------------------------------------------------------------- -es that comes from -e
+
+pare pares
+mare mares
+frare frares
+dinosaure dinosaures
+deure deures
+somriure somriures
+informe informes
+uniforme uniformes
+mètode mètodes
+període períodes
+episodi episodis
+torpede torpedes
+classe classes
+base bases
+frase frases
+fase fases
+cotxe cotxes
+sèrie sèries
+espècie espècies
+superfície superfícies
+diumenge diumenges
+monge monges
+metge metges
+regne regnes
+signe signes
+gènere gèneres
+compte comptes
+conte contes
+descompte descomptes
+hoste hostes
+nombre nombres
+bisbe bisbes
+arquebisbe arquebisbes
+dente dentes
+catàstrofe catàstrofes
+piràmide piràmides
+imatge imatges
+orgue orgues
+eix eixos
+suite suites
+elit elits
+boutique boutiques
+parquet parquets
+assumpte assumptes
+llegum llegums
+mite mites
+límit límits
+satèl·lit satèl·lits
+semen sèmens
+gluten glútens
+trigemin trigèmins
+mossèn mossens
+suís suïssos
+massís massissos
+esbós esbossos
+embús embussos
+tèlex tèlexs
+topless
+bypass
+timbre timbres
+torre torres
+clau claus
+
+arbre arbres
+extra extres
+dissabte dissabtes
+deute deutes
+dubte dubtes
+comte comtes
+alcalde alcaldes
+forense forenses
+luxe luxes
+sexe sexes
+còmplice còmplices
+síndrome síndromes
+culte cultes
+cine cines
+karate karates
+rifle rifles
+aquelarre aquelarres
+beure beures
+riure riures
+
+# ---------------------------------------------------------------- -es that comes from -a, after letters that say e
+
+platja platges
+mitja mitges
+corretja corretges
+plantilla plantilles
+estable estables
+pobla pobles
+poble pobles
+tecla tecles
+factura factures
+regla regles
+ungla ungles
+sigla sigles
+temple temples
+compra compres
+vespre vespres
+lletra lletres
+quadra quadres
+quadre quadres
+finestra finestres
+mostra mostres
+ostra ostres
+fantasma fantasmes
+missa misses
+passa passes
+metre metres
+cadira cadires
+mira mires
+tira tires
+lira lires
+ira ires
+acta actes
+pinta pintes
+recepta receptes
+ombra ombres
+cambra cambres
+cabra cabres
+febre febres
+fibra fibres
+palanca palanques
+pizza pizzes
+llebre llebres
+sorra sorres
+cendra cendres
+sogra sogres
+dona dones
+roda rodes
+cita cites
+teula teules
+taula taules
+beca beques
+bossa bosses
+
+# ---------------------------------------------------------------- words that don't change
+
+llapis
+atles
+virus
+dilluns
+dimarts
+dimecres
+dijous
+divendres
+temps
+passatemps
+contratemps
+plàncton
+tiquets tiquets
+pelvis
+oasis
+paraigües
+paraigua paraigües
+paracaigudes
+parallamps
+paratges paratges
+gratacels
+trencaclosques
+striptease
+llevaneus
+rentaplats
+rentavaixelles
+obrellaunes
+tocadiscos
+microones
+salvavides
+celobert celoberts
+guardaespatlles
+portaavions
+comptagotes
+marcapassos
+tornavís tornavisos
+bíceps
+campus
+globus
+lotus
+tipus
+caos
+penis
+brindis
+socors
+tríceps
+herpes
+càries
+galàxia galàxies

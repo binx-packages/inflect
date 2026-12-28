@@ -1,0 +1,215 @@
+# Galician: the words that don't follow endings.txt. A word, its plural, then
+# other plurals that people write; a word alone doesn't change.
+
+# ---------------------------------------------------------------- one syllable in -l
+
+sol soles
+útil útiles
+mol moles
+parasol parasoles
+hidromel hidromeles
+caníbal caníbales
+mástil mástiles
+mísil mísiles
+mel meles
+fel feles
+pel peles
+fol foles
+col coles
+tul tules
+mil miles
+cal cales
+sal sales
+mal males
+val vales
+vale vales
+gol goles
+xel xeles
+rol roles
+bol boles
+chal chales
+panel paneis
+alguacil alguacís
+fiel fieis
+
+# ---------------------------------------------------------------- -s
+
+mes meses
+res reses
+gas gases
+deus deuses
+adeus adeuses
+bus buses
+gris grises
+compás compases
+interese intereses
+país países
+ananás ananases
+avó avós
+avoa avoas
+base bases
+fase fases
+frase frases
+clase clases
+crise crises
+tese teses
+análise análises
+hipótese hipóteses
+síntese sínteses
+diocese dioceses
+dose doses
+envase envases
+xefe xefes
+paréntese parénteses
+
+# ---------------------------------------------------------------- -res, -ces and -les that come from -e
+
+árbore árbores
+cor cores
+folclore folclores
+mármore mármores
+cárcere cárceres
+xénero xéneros
+nome nomes
+cruce cruces
+fouce fouces
+doce doces
+índice índices
+apéndice apéndices
+cómplice cómplices
+vértice vértices
+hélice hélices
+disfrace disfraces
+face faces
+enlace enlaces
+coche coches
+baile bailes
+desfile desfiles
+perfil perfís
+detalle detalles
+golpe golpes
+fole foles
+múltiple múltiples
+grave graves
+control controis
+cartel carteis
+hotel hoteis
+aluguer alugueres
+alcalde alcaldes
+cable cables
+
+# ---------------------------------------------------------------- an accent that moves
+
+carácter caracteres carácteres
+réxime réximes
+espécime espécimes
+caché cachés
+
+abril abrís
+aire aires
+ápice ápices
+realce realces
+couce couces
+pus puses
+gres greses
+az aces
+ás ases
+
+# ---------------------------------------------------------------- i, and a word in í
+
+pai pais
+nai nais
+rei reis
+lei leis
+boi bois
+convoi convois
+comboi combois
+avea aveas
+colibrí colibrís
+bisturí bisturís
+esquí esquís
+frenesí frenesís
+xabaril xabarís
+marfil marfís
+tribo tribos
+anís anises
+rubí rubís
+ianqui ianquis
+samurai samurais
+xersei xerseis
+taxi taxis
+bici bicis
+iogur iogures
+chalé chalés
+xamón xamóns
+sofá sofás
+papá papás
+mamá mamás
+menú menús
+tabú tabús
+iglú iglús
+xampú xampús
+bebé bebés
+café cafés
+puré purés
+comité comités
+fe fes
+
+# ---------------------------------------------------------------- foreign words
+
+club clubs clubes
+web webs
+blog blogs
+póster pósters pósteres
+líder líderes
+máster másters
+software softwares
+hardware hardwares
+fax fax faxes
+test tests
+chat chats
+
+# ---------------------------------------------------------------- words that don't change
+
+luns
+martes
+mércores
+menos
+caos
+venus
+mesías
+paracaídas
+status
+cosmos
+alias
+mecenas
+marcapasos
+xoves
+venres
+lapis
+oasis
+virus
+tenis
+iris
+atlas
+campus
+croquis
+maquis
+xuño xuños
+paraugas
+gardacostas
+abrelatas
+abrecartas
+portaavións
+parabrisas
+parachoques
+quebracabezas
+lavalouza lavalouzas
+microondas
+salvavidas
+sacarrollas
+rañaceos
+cumpreanos
+aniversario aniversarios
+arrais
+seis

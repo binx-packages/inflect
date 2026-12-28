@@ -2,5 +2,14 @@
 
 name: Dutch
 
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: nl-NL nl-BE
+
 # How else programs write the language.
-codes: nld
+codes: nld dut
+
+# A type has no accents: Idee has ideeen, and Industrie has industrieen.
+accents: names
+
+# Abbreviations take 's: PDF's.
+acronyms take: 's

@@ -77,8 +77,10 @@ enum Locale {
   // Bosnian: which form a number asks for, and no words
   Bs = "bs"
 
-  // Catalan: letters, signs and which form a number asks for, no plurals yet
+  // Catalan. ca-ES, ca-AD: the same
   Ca = "ca"
+  CaES = "ca-ES"
+  CaAD = "ca-AD"
 
   // Chechen: which form a number asks for, and no words
   Ce = "ce"
@@ -110,8 +112,11 @@ enum Locale {
   // Danish: letters, signs and which form a number asks for, no plurals yet
   Da = "da"
 
-  // German: letters, signs and which form a number asks for, no plurals yet
+  // German. de-DE, de-AT, de-CH: the same
   De = "de"
+  DeDE = "de-DE"
+  DeAT = "de-AT"
+  DeCH = "de-CH"
 
   // Dogri: which form a number asks for, and no words
   Doi = "doi"
@@ -191,8 +196,9 @@ enum Locale {
   // Scottish Gaelic: which form a number asks for, and no words
   Gd = "gd"
 
-  // Galician: which form a number asks for, and no words
+  // Galician. gl-ES: the same
   Gl = "gl"
+  GlES = "gl-ES"
 
   // Swiss German: which form a number asks for, and no words
   Gsw = "gsw"
@@ -410,8 +416,10 @@ enum Locale {
   // Nepali: which form a number asks for, and no words
   Ne = "ne"
 
-  // Dutch: letters, signs and which form a number asks for, no plurals yet
+  // Dutch. nl-NL, nl-BE: the same
   Nl = "nl"
+  NlNL = "nl-NL"
+  NlBE = "nl-BE"
 
   // Ngiemboon: which form a number asks for, and no words
   Nnh = "nnh"
@@ -690,7 +698,7 @@ enum Locale {
   // number asks for, and for some its letters and signs.
   fn has_words(self) -> Bool {
     match self {
-      En, EnUS, EnCA, EnGB, EnAU, Eo, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, It, ItIT, ItCH, Nb, NbNO, Pt, PtBR, PtPT, Tr, TrTR -> true
+      Ca, CaES, CaAD, De, DeDE, DeAT, DeCH, En, EnUS, EnCA, EnGB, EnAU, Eo, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, Gl, GlES, It, ItIT, ItCH, Nb, NbNO, Nl, NlNL, NlBE, Pt, PtBR, PtPT, Tr, TrTR -> true
       _ -> false
     }
   }
@@ -724,6 +732,8 @@ fn by_code(code: String) -> Locale? {
     "brx" -> Brx
     "bs" -> Bs
     "ca" -> Ca
+    "ca-es" -> CaES
+    "ca-ad" -> CaAD
     "cat" -> Ca
     "ce" -> Ce
     "ceb" -> Ceb
@@ -738,7 +748,10 @@ fn by_code(code: String) -> Locale? {
     "da" -> Da
     "dan" -> Da
     "de" -> De
-    "deu" -> De
+    "de-de" -> DeDE
+    "de-at" -> DeAT
+    "de-ch" -> DeCH
+    "deu", "ger" -> De
     "doi" -> Doi
     "dsb" -> Dsb
     "dv" -> Dv
@@ -782,6 +795,8 @@ fn by_code(code: String) -> Locale? {
     "ga" -> Ga
     "gd" -> Gd
     "gl" -> Gl
+    "gl-es" -> GlES
+    "glg" -> Gl
     "gsw" -> Gsw
     "gu" -> Gu
     "guw" -> Guw
@@ -868,7 +883,9 @@ fn by_code(code: String) -> Locale? {
     "nd" -> Nd
     "ne" -> Ne
     "nl" -> Nl
-    "nld" -> Nl
+    "nl-nl" -> NlNL
+    "nl-be" -> NlBE
+    "nld", "dut" -> Nl
     "nnh" -> Nnh
     "nqo" -> Nqo
     "nr" -> Nr
