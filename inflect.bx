@@ -16,6 +16,8 @@
     let fr = inflect.french()
     fr.plural("journal")                                     // journaux
 
+    let quebec = inflect.locale("fr-CA")?                      // the same by its code
+
     let names = inflect.english().acronyms(["ID", "API"])
     names.pascal("api_key_id")                               // APIKeyID
 
@@ -24,27 +26,30 @@
   Every function reads its text from left to right a fixed number of times,
   so the time it takes grows in a straight line with the text.
 
-  Contents: the short functions; letters; settings; words; cases; one word;
-  the rules of English and French; phrases; numbers; names for a framework;
-  titles; text; ASCII; slugs.
-
-  languages/words/tables.bx (irregular words) and letters/unicode.bx (letters) are
-  made by the programs in tools/.
+  This file is the door: every public name, and the settings. The work is done
+  in the folders beside it: letters/, cases/, plurals/, names/, slugs/, text/,
+  and languages/, which holds what each language knows. A public type has to be
+  declared here for a program to name it.
 */
 
-import letters.{unicode}
-import languages.words.{tables}
+import letters.{writer}
+import cases.{rewriting, splitting, titles}
+import languages.{Language, all, en, fr, spelling}
+import names.{names}
+import plurals.{forms, numbers}
+import slugs.{ascii, making}
+import text.{excerpts}
 
 // ================================================================ the short functions
 
 // Many of it: plural("category") is "categories". A plural stays as it is.
 fn plural(word: String) -> String {
-  quick_phrase(word, true) ?: Inflector().plural(word)
+  en.quick_phrase(word, true) ?: Inflector().plural(word)
 }
 
 // One of it: singular("people") is "person".
 fn singular(word: String) -> String {
-  quick_phrase(word, false) ?: Inflector().singular(word)
+  en.quick_phrase(word, false) ?: Inflector().singular(word)
 }
 
 // The word for that many: plural_for("coffee", 1) is "coffee".
@@ -82,52 +87,52 @@ fn words(name: String) -> List[String] {
 
 // order_line
 fn snake(name: String) -> String {
-  quick(name, 95, 0, 0) ?: Inflector().snake(name)
+  rewriting.quick(name, 95, 0, 0) ?: Inflector().snake(name)
 }
 
 // order-line
 fn kebab(name: String) -> String {
-  quick(name, 45, 0, 0) ?: Inflector().kebab(name)
+  rewriting.quick(name, 45, 0, 0) ?: Inflector().kebab(name)
 }
 
 // orderLine
 fn camel(name: String) -> String {
-  quick(name, 0, 0, 1) ?: Inflector().camel(name)
+  rewriting.quick(name, 0, 0, 1) ?: Inflector().camel(name)
 }
 
 // OrderLine: what Laravel calls studly.
 fn pascal(name: String) -> String {
-  quick(name, 0, 1, 1) ?: Inflector().pascal(name)
+  rewriting.quick(name, 0, 1, 1) ?: Inflector().pascal(name)
 }
 
 // ORDER_LINE
 fn constant(name: String) -> String {
-  quick(name, 95, 2, 2) ?: Inflector().constant(name)
+  rewriting.quick(name, 95, 2, 2) ?: Inflector().constant(name)
 }
 
 // Order-Line, like the name of an HTTP header.
 fn train(name: String) -> String {
-  quick(name, 45, 1, 1) ?: Inflector().train(name)
+  rewriting.quick(name, 45, 1, 1) ?: Inflector().train(name)
 }
 
 // ORDER-LINE
 fn cobol(name: String) -> String {
-  quick(name, 45, 2, 2) ?: Inflector().cobol(name)
+  rewriting.quick(name, 45, 2, 2) ?: Inflector().cobol(name)
 }
 
 // order.line
 fn dot(name: String) -> String {
-  quick(name, 46, 0, 0) ?: Inflector().dot(name)
+  rewriting.quick(name, 46, 0, 0) ?: Inflector().dot(name)
 }
 
 // order/line
 fn path(name: String) -> String {
-  quick(name, 47, 0, 0) ?: Inflector().path(name)
+  rewriting.quick(name, 47, 0, 0) ?: Inflector().path(name)
 }
 
 // orderline
 fn flat(name: String) -> String {
-  quick(name, 0, 0, 0) ?: Inflector().flat(name)
+  rewriting.quick(name, 0, 0, 0) ?: Inflector().flat(name)
 }
 
 // Order Line, from a name.
@@ -152,24 +157,24 @@ fn apa(text: String) -> String {
 
 // The table of a type: table("OrderLine") is "order_lines".
 fn table(type_name: String) -> String {
-  let name = snake(base(type_name))
-  quick_phrase(name, true) ?: Inflector().plural(name)
+  let name = snake(names.base(type_name))
+  en.quick_phrase(name, true) ?: Inflector().plural(name)
 }
 
 // The address of a type: address("OrderLine") is "order-lines".
 fn address(type_name: String) -> String {
-  let name = kebab(base(type_name))
-  quick_phrase(name, true) ?: Inflector().plural(name)
+  let name = kebab(names.base(type_name))
+  en.quick_phrase(name, true) ?: Inflector().plural(name)
 }
 
 // The type of a table or an address: type_name("order_lines") is "OrderLine".
 fn type_name(table: String) -> String {
-  pascal(quick_phrase(table, false) ?: Inflector().singular(table))
+  pascal(en.quick_phrase(table, false) ?: Inflector().singular(table))
 }
 
 // The column that points to a type: foreign_key("OrderLine") is "order_line_id".
 fn foreign_key(type_name: String) -> String {
-  snake(base(type_name)) + "_id"
+  snake(names.base(type_name)) + "_id"
 }
 
 // The type a column points to: foreign_type("order_line_id") is "OrderLine".
@@ -184,7 +189,7 @@ fn pivot(a: String, b: String) -> String {
 
 // A web address's part: slug("Café de Montréal") is "cafe-de-montreal".
 fn slug(text: String) -> String {
-  quick_ascii(text, true) ?: Slugs().make(text)
+  ascii.quick_ascii(text, true) ?: Slugs().make(text)
 }
 
 // Is it already a slug?
@@ -197,375 +202,22 @@ fn unique_slug(text: String, taken: fn(String) -> Bool!) -> String! {
   Slugs().unique(text, taken)
 }
 
-// ================================================================ letters
-
-// The kinds of a character: 0 isn't part of a word (a space, a dash).
-let CAPITAL = 1
-
-let SMALL = 2
-
-let DIGIT = 3
-
-// A letter that has no capital: 京, ب.
-let UNCASED = 4
-
-// A mark on the letter before it, like the accent of a decomposed é.
-let MARK = 5
-
-// The character at byte i, times 8, plus how many bytes it takes.
-@inline
-private fn char_at(s: String, i: Int) -> Int {
-  let b = s.byte(i)
-  if b < 128 {
-    return b * 8 + 1
-  }
-  wide_char(s, i, b)
-}
-
-private fn wide_char(s: String, i: Int, b: Int) -> Int {
-  if b < 224 {
-    return ((b & 31) << 6 | s.byte(i + 1) & 63) * 8 + 2
-  }
-  if b < 240 {
-    return ((b & 15) << 12 | (s.byte(i + 1) & 63) << 6 | s.byte(i + 2) & 63) * 8 + 3
-  }
-  ((b & 7) << 18 | (s.byte(i + 1) & 63) << 12 | (s.byte(i + 2) & 63) << 6 | s.byte(i + 3) & 63) * 8 + 4
-}
-
-// Two characters of a table as a number.
-@inline
-private fn pair_at(s: String, i: Int) -> Int {
-  (s.byte(i) - 48) * 64 + s.byte(i + 1) - 48
-}
-
-// Three characters of a table as a number.
-@inline
-private fn triple_at(s: String, i: Int) -> Int {
-  ((s.byte(i) - 48) * 64 + s.byte(i + 1) - 48) * 64 + s.byte(i + 2) - 48
-}
-
-// Where a character's kind is in unicode.KINDS.
-private fn letter_cell(c: Int) -> Int {
-  if c >= 0x20000 {
-    return 0
-  }
-  let page = pair_at(unicode.LETTER_PAGES, (c >> 8) * 2)
-  pair_at(unicode.LETTERS, (page * 256 + (c & 255)) * 2) * 4
-}
-
-private fn kind_of(c: Int) -> Int {
-  if c < 128 {
-    if c >= 97 and c <= 122 {
-      return SMALL
-    }
-    if c >= 65 and c <= 90 {
-      return CAPITAL
-    }
-    if c >= 48 and c <= 57 {
-      return DIGIT
-    }
-    return 0
-  }
-  // The rarest Han characters.
-  if c >= 0x20000 and c < 0x40000 {
-    return UNCASED
-  }
-  unicode.KINDS.byte(letter_cell(c)) - 48
-}
-
-private fn lower_char(c: Int) -> Int {
-  if c < 128 {
-    return c >= 65 and c <= 90 ? c + 32 : c
-  }
-  let cell = letter_cell(c)
-  if unicode.KINDS.byte(cell) - 48 != CAPITAL {
-    return c
-  }
-  c + triple_at(unicode.KINDS, cell + 1) - 65536
-}
-
-private fn upper_char(c: Int) -> Int {
-  if c < 128 {
-    return c >= 97 and c <= 122 ? c - 32 : c
-  }
-  let cell = letter_cell(c)
-  if unicode.KINDS.byte(cell) - 48 == CAPITAL {
-    return c
-  }
-  c + triple_at(unicode.KINDS, cell + 1) - 65536
-}
-
-private fn is_apostrophe(c: Int) -> Bool {
-  c == 39 or c == 0x2019
-}
-
-// Text being written, a character at a time.
-private type Writer {
-  out: List[Byte] = []
-
-  var fn char(self, c: Int) {
-    if c < 128 {
-      self.out.push(c)
-      return
-    }
-    if c < 2048 {
-      self.out.push(192 | c >> 6)
-    } else {
-      if c < 65536 {
-        self.out.push(224 | c >> 12)
-      } else {
-        self.out.push(240 | c >> 18)
-        self.out.push(128 | c >> 12 & 63)
-      }
-      self.out.push(128 | c >> 6 & 63)
-    }
-    self.out.push(128 | c & 63)
-  }
-
-  var fn text(self, s: String) {
-    for i in 0..s.len() {
-      self.out.push(s.byte(i))
-    }
-  }
-
-  // The part of s from a to b, in these letters. Apostrophes are only kept
-  // when `quotes` says so.
-  var fn part(self, s: String, a: Int, b: Int, letters: Letters, quotes: Bool) {
-    var i = a
-    var first = true
-    while i < b {
-      let x = char_at(s, i)
-      let c = x >> 3
-      i += x & 7
-      if not quotes and is_apostrophe(c) {
-        continue
-      }
-      match letters {
-        AsIs -> self.char(c)
-        Upper -> self.big(c)
-        Lower -> self.small(c, first, i >= b)
-        Capital -> {
-          if first {
-            self.big(c)
-          } else {
-            self.small(c, false, i >= b)
-          }
-        }
-      }
-      first = false
-    }
-  }
-
-  // A capital; ß becomes SS.
-  private var fn big(self, c: Int) {
-    if c == 223 {
-      self.out.push(83)
-      self.out.push(83)
-    } else {
-      self.char(upper_char(c))
-    }
-  }
-
-  // A small letter; a Greek Σ that ends its word is ς.
-  private var fn small(self, c: Int, first: Bool, last: Bool) {
-    if c == 0x3A3 and last and not first {
-      self.char(0x3C2)
-    } else {
-      self.char(lower_char(c))
-    }
-  }
-
-  fn ends_in_word(self) -> Bool {
-    let n = self.out.len()
-    n > 0 and is_ascii_word(self.out[n - 1])
-  }
-
-  // A spelling of letters/unicode.bx. `twice` writes its first consonant twice.
-  var fn spelling(self, n: Int, twice: Bool) {
-    var from = triple_at(unicode.STARTS, n * 3)
-    let to = triple_at(unicode.STARTS, n * 3 + 3)
-    if from == to {
-      return
-    }
-    let first = unicode.SPELLINGS.byte(from)
-    if first == 96 {
-      // Hindi and its cousins: a vowel sign takes the place of the a that the
-      // consonant before carries.
-      let last = self.out.len() - 1
-      if last >= 0 and self.out[last] == 97 {
-        self.out.truncate(last)
-      }
-      from += 1
-    } else if twice {
-      // cch is written tch.
-      self.out.push(first == 99 ? 116 : first)
-    }
-    for i in from..to {
-      self.out.push(unicode.SPELLINGS.byte(i))
-    }
-  }
-
-  // Cell n of a table with `width` characters each, without its spaces.
-  var fn cell(self, table: String, n: Int, width: Int) {
-    for i in n * width..(n + 1) * width {
-      if table.byte(i) != 32 {
-        self.out.push(table.byte(i))
-      }
-    }
-  }
-
-  // Japanese: ki and a small ya are kya, shi and a small ya are sha, fu and a
-  // small a are fa.
-  var fn small_kana(self, vowel: Int, c: Int, after_u: Bool) {
-    let n = self.out.len()
-    let y = c == 0x3083 or c == 0x3085 or c == 0x3087 or c >= 0x30E3 and c <= 0x30E7
-    if n > 0 and is_vowel(self.out[n - 1]) {
-      self.out.truncate(n - 1)
-    }
-    if y {
-      let b = n > 1 ? self.out[n - 2] : 0
-      // sha, cha, ja
-      if b != 104 and b != 106 {
-        self.out.push(121)
-      }
-    } else if after_u {
-      // う and a small い: wi.
-      self.out.push(119)
-    }
-    self.out.push(vowel)
-  }
-
-  fn done(self) -> String {
-    self.out.to_bytes().to_string() ?? ""
-  }
-}
-
-// The whole text in these letters.
-private fn relettered(s: String, letters: Letters) -> String {
-  var w = Writer()
-  w.part(s, 0, s.len(), letters, true)
-  w.done()
-}
-
-private fn lower(s: String) -> String {
-  for i in 0..s.len() {
-    if s.byte(i) >= 128 {
-      return relettered(s, Lower)
-    }
-  }
-  s.lower()
-}
-
-/*
-  A name of ASCII letters written another way, in one pass: what most names
-  are. The rules are those of Inflector.bounds(), which does all the others.
-  Gives "" for a name with an accent or an apostrophe. `gap` is the character
-  between two words, or 0; `first` and `rest` are 0 for small letters, 1 for a
-  capital at the start and 2 for capitals only.
-*/
-private fn quick(name: String, gap: Int, first: Int, rest: Int) -> String {
-  let n = name.len()
-  var out: List[Byte] = List.filled(n * 2, 0)
-  var to = 0
-  var last = 0              // 0 between words, 1 after a capital, 2 after a small letter, 3 after digits only
-  var style = first
-  for i in 0..n {
-    let c = name.byte(i)
-    var opens = last == 0
-    var small = c
-    if c >= 97 and c <= 122 {
-      last = 2
-    } else if c >= 65 and c <= 90 {
-      // Order|Line, and the last of several capitals: XML|Http.
-      opens = opens or last == 2 or last == 1 and i + 1 < n and starts_word(name, i + 1)
-      last = 1
-      small = c + 32
-    } else if c >= 48 and c <= 57 {
-      if opens {
-        last = 3
-      }
-    } else {
-      if c >= 128 or c == 39 {
-        return ""
-      }
-      last = 0
-      continue
-    }
-    if opens {
-      if to > 0 {
-        if gap > 0 {
-          out[to] = gap
-          to += 1
-        }
-        style = rest
-      }
-      out[to] = style > 0 and small >= 97 ? small - 32 : small
-    } else {
-      out[to] = style == 2 and small >= 97 ? small - 32 : small
-    }
-    to += 1
-  }
-  out.truncate(to)
-  out.to_bytes().to_string() ?? ""
-}
-
-// 0, 1 or 2 for quick(), or 3 for what it doesn't do.
-private fn style_of(letters: Letters) -> Int {
-  match letters {
-    Lower -> 0
-    Capital -> 1
-    Upper -> 2
-    AsIs -> 3
-  }
-}
-
-// After several capitals: does the small letter at i start a word with the
-// capital before it?
-private fn starts_word(name: String, i: Int) -> Bool {
-  let c = name.byte(i)
-  c >= 97 and c <= 122 and not ends_run(name, i)
-}
-
-// The s of URLs and the v of IPv4 stay with the capitals before them.
-private fn ends_run(name: String, i: Int) -> Bool {
-  let c = name.byte(i)
-  let after = i + 1 < name.len() ? kind_of(name.byte(i + 1)) : 0
-  c == 115 and after != SMALL or c == 118 and after == DIGIT
-}
+// ================================================================ capitals
 
 // The first letter as a capital, the rest as it is: upper_first("laval") is "Laval".
 fn upper_first(text: String) -> String {
-  first_letter(text, Upper)
+  writer.first_letter(text, Upper)
 }
 
 // The first letter small, the rest as it is.
 fn lower_first(text: String) -> String {
-  first_letter(text, Lower)
+  writer.first_letter(text, Lower)
 }
 
 // A capital on every word, the other letters as they are: upper_words("vieux
 // PORT") is "Vieux PORT". title() writes the others small.
 fn upper_words(text: String) -> String {
-  let b = text_words(text)
-  var w = Writer()
-  var at = 0
-  var i = 0
-  while i < b.len() {
-    w.text(text.slice(at, b[i]))
-    at = b[i] + (char_at(text, b[i]) & 7)
-    w.part(text, b[i], at, Upper, true)
-    i += 2
-  }
-  w.text(text.slice(at, text.len()))
-  w.done()
-}
-
-private fn first_letter(text: String, letters: Letters) -> String {
-  if text == "" {
-    return ""
-  }
-  let n = char_at(text, 0) & 7
-  relettered(text.slice(0, n), letters) + text.slice(n, text.len())
+  titles.upper_words(text)
 }
 
 // ================================================================ settings
@@ -587,15 +239,8 @@ type Case {
   rest: Letters = Lower
 }
 
-// The language of the rules. Others has only the ones you add.
-private enum Rules {
-  English
-  French
-  Others
-}
-
 // Words in `one` have their plural in `many`: "z" and "ces" for Spanish.
-private type Ending {
+type Ending {
   one: String
   many: String
 }
@@ -611,7 +256,7 @@ private type Ending {
       .acronyms(["ID", "API"])
 */
 type Inflector {
-  rules: Rules = English
+  language: Language? = none   // English
   to_many: Map[String, String] = {}
   to_one: Map[String, String] = {}
   endings: List[Ending] = []
@@ -629,7 +274,7 @@ type Inflector {
   kept: String = ""
   key: String = "id"
   grouping: String = ""
-  minor: List[String] = []
+  minor: String = ""
 
   // ---------------------------------------------------------------- your own words
 
@@ -642,16 +287,16 @@ type Inflector {
     o.to_one[self.phrase_key(one)] = one
 
     // iphone is one word, iPhone two.
-    o.to_many[lower(one)] = many
-    o.to_many[lower(many)] = many
-    o.to_one[lower(many)] = one
-    o.to_one[lower(one)] = one
+    o.to_many[writer.lower(one)] = many
+    o.to_many[writer.lower(many)] = many
+    o.to_one[writer.lower(many)] = one
+    o.to_one[writer.lower(one)] = one
     o
   }
 
   // How the lists write a word or a phrase.
   private fn phrase_key(self, text: String) -> String {
-    key_of(text, self.bounds(text))
+    splitting.key_of(text, splitting.bounds(self, text))
   }
 
   // Many words and their plurals.
@@ -672,7 +317,7 @@ type Inflector {
   // ending wins, and the last one added when two are as long.
   fn ending(self, one: String, many: String) -> Inflector {
     var o = self
-    o.endings.push(Ending(lower(one), lower(many)))
+    o.endings.push(Ending(writer.lower(one), writer.lower(many)))
     o
   }
 
@@ -736,7 +381,7 @@ type Inflector {
     var o = self
     for a in list {
       if a != "" {
-        o.spelled[lower(a)] = a
+        o.spelled[writer.lower(a)] = a
         o.spelling.push(a)
       }
     }
@@ -782,141 +427,15 @@ type Inflector {
   // The words apa() writes small.
   fn minor_words(self, list: List[String]) -> Inflector {
     var o = self
-    o.minor = list
+    o.minor = list.join(" ")
     o
   }
 
   // ================================================================ words
 
-  // Does this character belong to a word?
-  private fn kind(self, c: Int) -> Int {
-    let k = kind_of(c)
-    if self.only != "" {
-      return has_char(self.only, c) ? 0 : k == 0 ? UNCASED : k
-    }
-    if k == 0 and self.kept != "" and has_char(self.kept, c) {
-      return UNCASED
-    }
-    k
-  }
-
-  /*
-    Where each word starts and ends, in bytes: [0, 5, 5, 9] for OrderLine.
-
-    A word ends at anything that isn't a letter or a digit, before a capital
-    that follows a small letter (order|Line), and before the last of several
-    capitals when a small letter follows (XML|Http). Digits go with the
-    letters before them. "URLs" and "IPv4" stay whole.
-  */
-  private fn bounds(self, s: String) -> List[Int] {
-    var out: List[Int] = []
-    let end = s.len()
-    let known = self.spelling.len() > 0
-    var i = 0
-    var start = -1
-    var last = 0              // the kind of the last letter that has a case
-    var before = 0            // the kind of the character before
-    var before_at = 0         // and where it starts
-    var run = 0               // how many capitals since the last small letter
-    while i < end {
-      let x = char_at(s, i)
-      let c = x >> 3
-      let next = i + (x & 7)
-      let k = self.kind(c)
-      if k == 0 {
-        if start >= 0 and is_apostrophe(c) and is_contraction(s, next) {
-          i = next
-          continue
-        }
-        if start >= 0 {
-          out.push(start)
-          out.push(i)
-          start = -1
-        }
-        i = next
-        continue
-      }
-      if k == MARK and start >= 0 {
-        i = next
-        continue
-      }
-      var opens = start < 0
-      if not opens and not self.no_humps {
-        if k == CAPITAL and last == SMALL {
-          opens = true
-        } else if k == SMALL and run > 1 and before == CAPITAL and not self.stays(s, c, next) {
-          out.push(start)
-          out.push(before_at)
-          start = before_at
-        }
-      }
-      if not opens and self.digits and (k == DIGIT) != (before == DIGIT) {
-        opens = true
-      }
-      if opens {
-        if start >= 0 {
-          out.push(start)
-          out.push(i)
-        }
-        start = i
-        last = 0
-        run = 0
-        if known {
-          let to = self.spelled_until(s, i)
-          if to > i {
-            last = SMALL
-            before = SMALL
-            before_at = i
-            i = to
-            continue
-          }
-        }
-      }
-      if k == CAPITAL {
-        run += 1
-        last = CAPITAL
-      } else if k == SMALL {
-        run = 0
-        last = SMALL
-      }
-      before = k
-      before_at = i
-      i = next
-    }
-    if start >= 0 {
-      out.push(start)
-      out.push(end)
-    }
-    out
-  }
-
-  // After several capitals: the s of URLs and the v of IPv4 don't start a word.
-  private fn stays(self, s: String, c: Int, next: Int) -> Bool {
-    let after = next < s.len() ? kind_of(char_at(s, next) >> 3) : 0
-    c == 115 and after != SMALL and after != MARK or c == 118 and after == DIGIT
-  }
-
-  // Where the longest acronym that starts at i ends, or i.
-  private fn spelled_until(self, s: String, i: Int) -> Int {
-    var best = i
-    for a in self.spelling {
-      var to = i + a.len()
-      if to > best and starts_at(s, i, a) {
-        if to + 1 <= s.len() and s.byte(to) == 115 {
-          to += 1
-        }
-        let after = to < s.len() ? kind_of(char_at(s, to) >> 3) : 0
-        if after != SMALL and after != MARK {
-          best = to
-        }
-      }
-    }
-    best
-  }
-
   // The words of a name, as they're written in it.
   fn words(self, name: String) -> List[String] {
-    let b = self.bounds(name)
+    let b = splitting.bounds(self, name)
     var out: List[String] = []
     var i = 0
     while i < b.len() {
@@ -928,350 +447,72 @@ type Inflector {
 
   // ================================================================ cases
 
-  // The name written another way; `quotes` keeps the apostrophe of don't.
-  private fn rewrite(self, name: String, to: Case, quotes: Bool) -> String {
-    let first = style_of(to.first)
-    let rest = style_of(to.rest)
-    if first < 3 and rest < 3 and to.between.len() < 2 and self.is_usual() {
-      let fast = quick(name, to.between == "" ? 0 : to.between.byte(0), first, rest)
-      if fast != "" {
-        return fast
-      }
-    }
-    let b = self.bounds(name)
-    var w = Writer()
-    var i = 0
-    while i < b.len() {
-      if i > 0 {
-        w.text(to.between)
-      }
-      let letters = i == 0 ? to.first : to.rest
-      let own = self.spelled_as(name, b[i], b[i + 1], letters)
-      if own != "" {
-        w.text(own)
-      } else {
-        w.part(name, b[i], b[i + 1], letters, quotes)
-      }
-      i += 2
-    }
-    w.done()
-  }
-
-  // Are the words found the usual way? Then quick() finds the same ones.
-  private fn is_usual(self) -> Bool {
-    not self.digits and not self.no_humps and self.only == "" and self.kept == "" and self.spelling.len() == 0
-  }
-
-  // Are there words or rules of your own?
-  private fn has_words(self) -> Bool {
-    if self.to_many.len() > 0 or self.endings.len() > 0 {
-      return true
-    }
-    match self.many_by {
-      some(_rule) -> true
-      none -> match self.one_by {
-        some(_rule) -> true
-        none -> false
-      }
-    }
-  }
-
-  // An acronym where a capital goes: "ids" is "IDs". Empty for other words.
-  private fn spelled_as(self, s: String, a: Int, b: Int, letters: Letters) -> String {
-    if self.spelling.len() == 0 or not (letters == Capital) {
-      return ""
-    }
-    let word = lower(s.slice(a, b))
-    match self.spelled[word] {
-      some(own) -> own
-      none -> {
-        if not word.ends_with("s") {
-          return ""
-        }
-        match self.spelled[word.slice(0, word.len() - 1)] {
-          some(own) -> own + "s"
-          none -> ""
-        }
-      }
-    }
-  }
-
   // Any other way to write a name: convert(name, inflect.Case(" ", inflect.Upper,
   // inflect.Lower)).
   fn convert(self, name: String, to: Case) -> String {
-    self.rewrite(name, to, false)
+    rewriting.rewrite(self, name, to, false)
   }
 
   fn snake(self, name: String) -> String {
-    self.rewrite(name, Case("_"), false)
+    rewriting.rewrite(self, name, Case("_"), false)
   }
 
   fn kebab(self, name: String) -> String {
-    self.rewrite(name, Case("-"), false)
+    rewriting.rewrite(self, name, Case("-"), false)
   }
 
   fn camel(self, name: String) -> String {
-    self.rewrite(name, Case("", Lower, Capital), false)
+    rewriting.rewrite(self, name, Case("", Lower, Capital), false)
   }
 
   fn pascal(self, name: String) -> String {
-    self.rewrite(name, Case("", Capital, Capital), false)
+    rewriting.rewrite(self, name, Case("", Capital, Capital), false)
   }
 
   fn constant(self, name: String) -> String {
-    self.rewrite(name, Case("_", Upper, Upper), false)
+    rewriting.rewrite(self, name, Case("_", Upper, Upper), false)
   }
 
   fn train(self, name: String) -> String {
-    self.rewrite(name, Case("-", Capital, Capital), false)
+    rewriting.rewrite(self, name, Case("-", Capital, Capital), false)
   }
 
   fn cobol(self, name: String) -> String {
-    self.rewrite(name, Case("-", Upper, Upper), false)
+    rewriting.rewrite(self, name, Case("-", Upper, Upper), false)
   }
 
   fn dot(self, name: String) -> String {
-    self.rewrite(name, Case("."), false)
+    rewriting.rewrite(self, name, Case("."), false)
   }
 
   fn path(self, name: String) -> String {
-    self.rewrite(name, Case("/"), false)
+    rewriting.rewrite(self, name, Case("/"), false)
   }
 
   fn flat(self, name: String) -> String {
-    self.rewrite(name, Case(""), false)
+    rewriting.rewrite(self, name, Case(""), false)
   }
 
   fn headline(self, name: String) -> String {
-    self.rewrite(name, Case(" ", Capital, Capital), true)
+    rewriting.rewrite(self, name, Case(" ", Capital, Capital), true)
   }
 
   fn sentence(self, name: String) -> String {
-    self.rewrite(name, Case(" ", Capital, Lower), true)
+    rewriting.rewrite(self, name, Case(" ", Capital, Lower), true)
   }
 
   // ================================================================ one word
-
-  // The plural of a word in small letters.
-  private fn many_of(self, w: String) -> String {
-    if self.to_many.len() > 0 {
-      match self.to_many[w] {
-        some(m) -> return m
-        none -> {}
-      }
-    }
-    match self.many_by {
-      some(rule) -> {
-        match rule(w) {
-          some(m) -> return m
-          none -> {}
-        }
-      }
-      none -> {}
-    }
-    if self.endings.len() > 0 {
-      match self.by_ending(w, true) {
-        some(m) -> return m
-        none -> {}
-      }
-    }
-    match self.rules {
-      English -> english_plural(w)
-      French -> french_plural(w)
-      Others -> w
-    }
-  }
-
-  // The singular of a word in small letters.
-  private fn one_of(self, w: String) -> String {
-    if self.to_one.len() > 0 {
-      match self.to_one[w] {
-        some(o) -> return o
-        none -> {}
-      }
-    }
-    match self.one_by {
-      some(rule) -> {
-        match rule(w) {
-          some(o) -> return o
-          none -> {}
-        }
-      }
-      none -> {}
-    }
-    if self.endings.len() > 0 {
-      match self.by_ending(w, false) {
-        some(o) -> return o
-        none -> {}
-      }
-    }
-    match self.rules {
-      English -> english_singular(w)
-      French -> french_singular(w)
-      Others -> w
-    }
-  }
-
-  // Your own endings, the longest first. A word that already ends like the
-  // answer stays: boxes has no plural in "x" -> "xes".
-  private fn by_ending(self, w: String, many: Bool) -> String? {
-    var from = ""
-    var to = ""
-    var found = false
-    for e in self.endings {
-      let a = many ? e.one : e.many
-      if a.len() >= from.len() and w.ends_with(a) and w.len() > a.len() {
-        from = a
-        to = many ? e.many : e.one
-        found = true
-      }
-    }
-    if many {
-      for e in self.endings {
-        if e.many.len() > from.len() and w.ends_with(e.many) and w.len() > e.many.len() {
-          return w
-        }
-      }
-    }
-    if not found {
-      return none
-    }
-    w.slice(0, w.len() - from.len()) + to
-  }
-
-  // A word in its plural or singular, with the capitals it had.
-  private fn turned(self, word: String, many: Bool) -> String {
-    // IDs, POs: capitals and a small s.
-    if not many and word.ends_with("s") {
-      let start = word.slice(0, word.len() - 1)
-      if is_all_capitals(start) and self.is_acronym(start) {
-        return start
-      }
-    }
-    let low = lower(word)
-    let to = many ? self.many_of(low) : self.one_of(low)
-    if to == low {
-      return word
-    }
-    if is_all_capitals(word) {
-      if many and to == low + "s" and self.is_acronym(word) {
-        return word + "s"
-      }
-      return relettered(to, Upper)
-    }
-    // Your own words may have capitals of their own.
-    if lower(to) != to {
-      return to
-    }
-    var same = 0
-    if low.len() == word.len() {
-      same = common(low, to)
-    }
-    if same > 0 {
-      return word.slice(0, same) + to.slice(same, to.len())
-    }
-    if kind_of(char_at(word, 0) >> 3) == CAPITAL {
-      return relettered(to, Capital)
-    }
-    to
-  }
-
-  private fn is_acronym(self, word: String) -> Bool {
-    self.spelled.has(lower(word)) or has_no_vowel(word) or tables.ACRONYMS.contains(" {word} ")
-  }
 
   // ================================================================ phrases
 
   // Many of it. Only the word that counts changes: "points of sale".
   fn plural(self, word: String) -> String {
-    self.phrase(word, true)
+    forms.phrase(self, word, true, false)
   }
 
   // One of it.
   fn singular(self, word: String) -> String {
-    self.phrase(word, false)
-  }
-
-  private fn phrase(self, text: String, many: Bool) -> String {
-    if is_simple(text) {
-      return many ? self.many_of(text) : self.one_of(text)
-    }
-    if self.rules == English and self.is_usual() and not self.has_words() {
-      let fast = quick_phrase(text, many)
-      if fast != "" {
-        return fast
-      }
-    }
-    let b = self.bounds(text)
-    let n = b.len() / 2
-    if n == 0 {
-      return text
-    }
-    if n == 1 {
-      return self.replaced(text, b, [0], many)
-    }
-    match self.known_phrase(text, b, many) {
-      some(t) -> return t
-      none -> {}
-    }
-    match self.rules {
-      English -> self.replaced(text, b, [english_head(text, b)], many)
-      French -> self.replaced(text, b, french_heads(text, b), many)
-      Others -> self.replaced(text, b, self.all_words ? all_of(n) : [n - 1], many)
-    }
-  }
-
-  // The text with these of its words turned.
-  private fn replaced(self, text: String, b: List[Int], which: List[Int], many: Bool) -> String {
-    var parts: List[String] = []
-    var at = 0
-    for i in which {
-      parts.push(text.slice(at, b[2 * i]))
-      parts.push(self.turned(text.slice(b[2 * i], b[2 * i + 1]), many))
-      at = b[2 * i + 1]
-    }
-    parts.push(text.slice(at, text.len()))
-    parts.join("")
-  }
-
-  // A phrase that has its own line in the lists, like rendez-vous.
-  private fn known_phrase(self, text: String, b: List[Int], many: Bool) -> String? {
-    if text.len() > LONGEST_PHRASE and self.to_many.len() == 0 {
-      return none
-    }
-    let key = key_of(text, b)
-    var to = ""
-    let own = many ? self.to_many : self.to_one
-    match own[key] {
-      some(t) -> to = t
-      none -> {
-        to = match self.rules {
-          English -> many ? look_up(ENGLISH_MANY, key, false) : look_up(ENGLISH_ONE, key, false)
-          French -> many ? look_up(FRENCH_MANY, key, false) : look_up(FRENCH_ONE, key, false)
-          Others -> ""
-        }
-      }
-    }
-    if to == "" {
-      return none
-    }
-    // The same number of words: each takes the place, and the capitals, of the
-    // one it replaces.
-    let t = Inflector().bounds(to)
-    if t.len() != b.len() {
-      return to
-    }
-    var parts: List[String] = []
-    var at = 0
-    var i = 0
-    while i < b.len() {
-      parts.push(text.slice(at, b[i]))
-      parts.push(dressed(to.slice(t[i], t[i + 1]), text.slice(b[i], b[i + 1])))
-      at = b[i + 1]
-      i += 2
-    }
-    parts.push(text.slice(at, text.len()))
-    parts.join("")
+    forms.phrase(self, word, false, false)
   }
 
   fn is_plural(self, word: String) -> Bool {
@@ -1284,70 +525,24 @@ type Inflector {
 
   // ================================================================ numbers
 
-  // Does this number take the singular?
-  private fn is_one(self, n: Int) -> Bool {
-    match self.one_when {
-      some(rule) -> rule(n)
-      none -> n == 1 or n == -1 or n == 0 and self.rules == French
-    }
-  }
-
   // The word for that many of it.
   fn plural_for(self, word: String, n: Int) -> String {
-    self.is_one(n) ? self.singular(word) : self.plural(word)
+    numbers.is_one(self, n) ? self.singular(word) : self.plural(word)
   }
 
   // The number and the word for it.
   fn count(self, word: String, n: Int) -> String {
-    "{grouped(n, self.grouping)} {self.plural_for(word, n)}"
+    "{numbers.grouped(n, self.grouping)} {self.plural_for(word, n)}"
   }
 
-  // The place in a row: 1st, 2nd, 3rd; 1er, 2e in French.
+  // The place in a row: 1st, 2nd, 3rd; 1er, 2e in French; 1.º in Spanish.
   fn ordinal(self, n: Int) -> String {
-    match self.ordinal_by {
-      some(rule) -> return rule(n)
-      none -> {}
-    }
-    match self.rules {
-      English -> "{n}{english_ordinal(n)}"
-      French -> n == 1 ? (self.is_feminine ? "1re" : "1er") : "{n}e"
-      Others -> "{n}."
-    }
+    numbers.ordinal(self, n)
   }
 
   // The number of an ordinal: 3 for "3rd", "3e" and "3ème".
   fn from_ordinal(self, text: String) -> Int? {
-    var i = 0
-    if text.len() > 0 and text.byte(0) == 45 {
-      i = 1
-    }
-    while i < text.len() and kind_of(text.byte(i)) == DIGIT {
-      i += 1
-    }
-    let n = match text.slice(0, i).to_int() {
-      some(v) -> v
-      none -> return none
-    }
-    let rest = lower(text.slice(i, text.len()))
-    let good = match self.rules {
-      English -> rest == english_ordinal(n)
-      French -> n == 1 and [
-        "er",
-        "re",
-        "ère",
-        "ere",
-      ].contains(rest) or n == 2 and ["nd", "nde"].contains(rest) or n != 1 and [
-        "e",
-        "ème",
-        "eme",
-        "è",
-      ].contains(rest)
-      Others -> self.ordinal(n) == text
-    }
-    if not good {
-      return none
-    }
-    n
+    numbers.from_ordinal(self, text)
   }
 
   // ================================================================ names for a framework
@@ -1355,22 +550,22 @@ type Inflector {
   // The table of a type: the last part of its name, in snake_case and in the
   // plural.
   fn table(self, type_name: String) -> String {
-    self.phrase(self.snake(base(type_name)), true)
+    names.named(self, self.snake(names.base(type_name)), true)
   }
 
   // The address of a type: the same with dashes.
   fn address(self, type_name: String) -> String {
-    self.phrase(self.kebab(base(type_name)), true)
+    names.named(self, self.kebab(names.base(type_name)), true)
   }
 
   // The type of a table or an address.
   fn type_name(self, table: String) -> String {
-    self.pascal(self.phrase(table, false))
+    self.pascal(names.named(self, table, false))
   }
 
   // The column that points to a type.
   fn foreign_key(self, type_name: String) -> String {
-    self.snake(base(type_name)) + "_" + self.key
+    self.snake(names.base(type_name)) + "_" + self.key
   }
 
   // The type a column points to.
@@ -1385,8 +580,8 @@ type Inflector {
   // The table between two types: both in the singular, in the order of the
   // alphabet.
   fn pivot(self, a: String, b: String) -> String {
-    let x = self.snake(base(a))
-    let y = self.snake(base(b))
+    let x = self.snake(names.base(a))
+    let y = self.snake(names.base(b))
     x < y ? "{x}_{y}" : "{y}_{x}"
   }
 
@@ -1394,52 +589,13 @@ type Inflector {
 
   // A capital on every word of a text, the rest small; the punctuation stays.
   fn title(self, text: String) -> String {
-    self.titled(text, false)
+    titles.titled(self, text, false)
   }
 
   // The same, with the small words of the language (a, of, the) left small,
   // except at the start, at the end and after a colon or a full stop.
   fn apa(self, text: String) -> String {
-    self.titled(text, true)
-  }
-
-  private fn titled(self, text: String, small_words: Bool) -> String {
-    let b = text_words(text)
-    let minor = small_words ? self.small_words() : []
-    var w = Writer()
-    var at = 0
-    var i = 0
-    while i < b.len() {
-      let gap = text.slice(at, b[i])
-      w.text(gap)
-      let own = self.spelled_as(text, b[i], b[i + 1], Capital)
-      if own != "" {
-        w.text(own)
-      } else {
-        var letters: Letters = Capital
-        if small_words and i > 0 and i + 2 < b.len() and not starts_again(gap) {
-          if minor.contains(lower(text.slice(b[i], b[i + 1]))) {
-            letters = Lower
-          }
-        }
-        w.part(text, b[i], b[i + 1], letters, true)
-      }
-      at = b[i + 1]
-      i += 2
-    }
-    w.text(text.slice(at, text.len()))
-    w.done()
-  }
-
-  private fn small_words(self) -> List[String] {
-    if self.minor.len() > 0 {
-      return self.minor
-    }
-    match self.rules {
-      English -> ENGLISH_MINOR
-      French -> FRENCH_MINOR
-      Others -> []
-    }
+    titles.titled(self, text, true)
   }
 }
 
@@ -1449,815 +605,77 @@ fn english() -> Inflector {
 }
 
 fn french() -> Inflector {
-  Inflector(rules: French)
+  Inflector(language: fr.language())
+}
+
+/*
+  The language of a code, as programs get it from a browser or a setting:
+  locale("fr-CA"). fr-CA, fr_CA and fr-ca are the same. A region the package
+  has nothing special for speaks its language: fr-BE is fr. Fails when the
+  language isn't there.
+*/
+fn locale(code: String) -> Inflector! {
+  // English has a quicker way.
+  if (all.known(code) ?? "") == "en" {
+    return english()
+  }
+  match all.find(code) {
+    some(l) -> Inflector(language: l)
+    none -> Invalid("inflect has no language '{code}': it has {locales().join(", ")}")
+  }
+}
+
+// The codes locale() knows: ["en", "fr", "fr-CA"...].
+fn locales() -> List[String] {
+  all.codes()
 }
 
 // A language of your own: it knows no word and no rule until you add them.
 fn language() -> Inflector {
-  Inflector(rules: Others)
-}
-
-// Is this character in the list?
-private fn has_char(chars: String, c: Int) -> Bool {
-  var i = 0
-  while i < chars.len() {
-    let x = char_at(chars, i)
-    if x >> 3 == c {
-      return true
-    }
-    i += x & 7
-  }
-  false
-}
-
-// Does s have `part` at byte i?
-private fn starts_at(s: String, i: Int, part: String) -> Bool {
-  if i + part.len() > s.len() {
-    return false
-  }
-  for j in 0..part.len() {
-    if s.byte(i + j) != part.byte(j) {
-      return false
-    }
-  }
-  true
-}
-
-// After an apostrophe: is it the end of don't, it's, we're, I'll?
-private fn is_contraction(s: String, i: Int) -> Bool {
-  var to = i
-  while to < s.len() and to < i + 3 and kind_of(s.byte(to)) != 0 and s.byte(to) < 128 {
-    to += 1
-  }
-  if to < s.len() and (s.byte(to) >= 128 or kind_of(s.byte(to)) != 0) {
-    return false
-  }
-  match s.slice(i, to).lower() {
-    "s" -> true
-    "t" -> true
-    "d" -> true
-    "m" -> true
-    "re" -> true
-    "ve" -> true
-    "ll" -> true
-    _ -> false
-  }
-}
-
-// ================================================================ the lists
-
-// A table of languages/words/tables.bx, found by its number: a constant text costs
-// nothing where it's used, a list of them would be made again each time.
-let ENGLISH_MANY = 0
-
-let ENGLISH_ONE = 1
-
-let FRENCH_MANY = 2
-
-let FRENCH_ONE = 3
-
-private fn slots_of(which: Int) -> String {
-  match which {
-    0 -> tables.ENGLISH_PLURAL_SLOTS
-    1 -> tables.ENGLISH_SINGULAR_SLOTS
-    2 -> tables.FRENCH_PLURAL_SLOTS
-    _ -> tables.FRENCH_SINGULAR_SLOTS
-  }
-}
-
-private fn pool_of(which: Int) -> String {
-  match which {
-    0 -> tables.ENGLISH_PLURAL_POOL
-    1 -> tables.ENGLISH_SINGULAR_POOL
-    2 -> tables.FRENCH_PLURAL_POOL
-    _ -> tables.FRENCH_SINGULAR_POOL
-  }
-}
-
-// The longest line of the lists, and their longest ending, in bytes.
-let LONGEST_PHRASE = 24
-
-let LONGEST_ENDING = 10
-
-// What the list says about w: its other form, or "" when it has no line. With
-// `endings`, the longest ending that has a line (-man) when the word has none.
-private fn look_up(which: Int, w: String, endings: Bool) -> String {
-  let slots = slots_of(which)
-  let pool = pool_of(which)
-  let mask = slots.len() / 3 - 1
-  let n = w.len()
-  var best = -1
-  var best_from = 0
-  var h = 0
-  var length = 0
-  while length < n and length < LONGEST_PHRASE {
-    length += 1
-    let from = n - length
-    h = (h * 33 + w.byte(from)) & 0xFFFFFF
-    if length == n {
-      let at = entry(slots, pool, mask, h, w, 0, false)
-      if at >= 0 {
-        best = at
-        best_from = 0
-      }
-    } else if endings and length > 1 and length <= LONGEST_ENDING {
-      let at = entry(slots, pool, mask, (h * 33 + 45) & 0xFFFFFF, w, from, true)
-      if at >= 0 {
-        best = at
-        best_from = from
-      }
-    }
-  }
-  if best < 0 {
-    return ""
-  }
-  var to = best
-  while pool.byte(to) != 59 {
-    to += 1
-  }
-  w.slice(0, best_from) + pool.slice(best, to)
-}
-
-// Where the answer for w, from byte `from` on, starts in the pool, or -1.
-private fn entry(slots: String, pool: String, mask: Int, h: Int, w: String, from: Int, ending: Bool) -> Int {
-  var i = h & mask
-  while true {
-    let at = triple_at(slots, i * 3)
-    if at == 0 {
-      return -1
-    }
-    var p = at - 1
-    var same = true
-    if ending {
-      same = pool.byte(p) == 45
-      p += 1
-    }
-    var j = from
-    while same and j < w.len() {
-      same = pool.byte(p) == w.byte(j)
-      p += 1
-      j += 1
-    }
-    if same and pool.byte(p) == 62 {
-      // An ending's answer starts with a dash too.
-      return ending ? p + 2 : p + 1
-    }
-    i = i + 1 & mask
-  }
-}
-
-// ================================================================ the rules of English
-
-private fn is_vowel(b: Int) -> Bool {
-  b == 97 or b == 101 or b == 105 or b == 111 or b == 117
-}
-
-private fn english_plural(w: String) -> String {
-  let known = look_up(ENGLISH_MANY, w, true)
-  if known != "" {
-    return known
-  }
-  let n = w.len()
-  let last = w.byte(n - 1)
-  let before = n > 1 ? w.byte(n - 2) : 0
-  match last {
-    // s
-    115 -> {
-      if before == 115 or before == 117 {
-        return w + "es"
-      }
-      if w.ends_with("sis") or w.ends_with("xis") {
-        return w.slice(0, n - 2) + "es"
-      }
-      // Already a plural: orders.
-      w
-    }
-    // x, z
-    120 -> w + "es"
-    122 -> w + "es"
-    // ch, sh
-    104 -> before == 99 or before == 115 ? w + "es" : w + "s"
-    // y
-    121 -> {
-      if n > 1 and (not is_vowel(before) or w.ends_with("quy")) {
-        return w.slice(0, n - 1) + "ies"
-      }
-      w + "s"
-    }
-    _ -> w + "s"
-  }
-}
-
-private fn english_singular(w: String) -> String {
-  let known = look_up(ENGLISH_ONE, w, true)
-  if known != "" {
-    return known
-  }
-  let n = w.len()
-  if n < 3 or w.byte(n - 1) != 115 {
-    return w
-  }
-  match w.byte(n - 2) {
-    // ss, us: class, status.
-    115 -> return w
-    117 -> return w
-    // sis, xis, itis, polis.
-    105 -> {
-      if w.ends_with("sis") or w.ends_with("xis") or w.ends_with("itis") or w.ends_with("polis") {
-        return w
-      }
-      return w.slice(0, n - 1)
-    }
-    101 -> {}
-    _ -> return w.slice(0, n - 1)
-  }
-  // es
-  if w.ends_with("ies") {
-    return n > 4 ? w.slice(0, n - 3) + "y" : w.slice(0, n - 1)
-  }
-  let without = match w.byte(n - 3) {
-    // sses; uses, but not causes and houses.
-    115 -> n > 4 and (w.byte(n - 4) == 115 or w.byte(n - 4) == 117 and w.byte(n - 5) != 97 and w.byte(n - 5) != 111)
-    // ches, shes
-    104 -> n > 3 and (w.byte(n - 4) == 99 or w.byte(n - 4) == 115)
-    // xes, oes
-    120 -> true
-    111 -> true
-    // zzes, tzes
-    122 -> n > 3 and (w.byte(n - 4) == 122 or w.byte(n - 4) == 116)
-    _ -> false
-  }
-  w.slice(0, without ? n - 2 : n - 1)
-}
-
-// th, st, nd or rd.
-private fn english_ordinal(n: Int) -> String {
-  let tens = n % 100
-  let two = tens < 0 ? -tens : tens
-  if two > 10 and two < 14 {
-    return "th"
-  }
-  match two % 10 {
-    1 -> "st"
-    2 -> "nd"
-    3 -> "rd"
-    _ -> "th"
-  }
-}
-
-/*
-  The plural or singular of small ASCII letters and separators, like
-  order_line or "main street", when the last word is the one that counts: what
-  tables are. Gives "" for anything else, which Inflector.phrase() does.
-*/
-private fn quick_phrase(text: String, many: Bool) -> String {
-  let n = text.len()
-  var start = n             // where the last word starts
-  while start > 0 and text.byte(start - 1) >= 97 and text.byte(start - 1) <= 122 {
-    start -= 1
-  }
-  if start == n {
-    return ""
-  }
-  if start == 0 {
-    return many ? english_plural(text) : english_singular(text)
-  }
-
-  // The word before it: "of" and its like may move the plural.
-  let gap = text.byte(start - 1)
-  if gap != 95 and gap != 45 and gap != 32 {
-    return ""
-  }
-  var from = start - 1
-  while from > 0 and text.byte(from - 1) >= 97 and text.byte(from - 1) <= 122 {
-    from -= 1
-  }
-  if start - 1 - from < 4 {
-    return ""
-  }
-  let last = text.slice(start, n)
-  match last {
-    "by" -> return ""
-    "up" -> return ""
-    "on" -> return ""
-    "elect" -> return ""
-    "martial" -> return ""
-    "public" -> return ""
-    "apparent" -> return ""
-    "laureate" -> return ""
-    "emeritus" -> return ""
-    "errant" -> return ""
-    "general" -> return ""
-    "vous" -> return ""
-    _ -> {}
-  }
-  text.slice(0, start) + (many ? english_plural(last) : english_singular(last))
-}
-
-// Which word of a phrase takes the plural: the last one, but "points" in
-// "points of sale", "mothers" in "mothers-in-law", "attorneys" in "attorneys
-// general".
-private fn english_head(text: String, b: List[Int]) -> Int {
-  let n = b.len() / 2
-  let last = nth(text, b, n - 1)
-  let before = nth(text, b, n - 2)
-  if n > 2 {
-    let first = n - 3
-    match before {
-      "of" -> {
-        if nth(text, b, first) != "out" {
-          return first
-        }
-      }
-      "in" -> {
-        if ["law", "chief", "waiting", "residence", "arms", "command"].contains(last) {
-          return first
-        }
-      }
-      "at" -> {
-        if ["arms", "law", "large"].contains(last) {
-          return first
-        }
-      }
-      "the" -> {
-        if n > 3 and nth(text, b, first) == "of" {
-          return first - 1
-        }
-      }
-      _ -> {}
-    }
-  }
-  let one = english_singular(before)
-  let head = match last {
-    "by" -> one == "passer"
-    "up" -> one == "runner"
-    "on" -> one == "hanger" or one == "looker"
-    "elect" -> true
-    "martial" -> one == "court"
-    "public" -> one == "notary"
-    "apparent" -> one == "heir"
-    "laureate" -> one == "poet" or one == "laureate"
-    "emeritus" -> one == "professor"
-    "errant" -> one == "knight"
-    "general" -> [
-      "attorney",
-      "auditor",
-      "consul",
-      "director",
-      "governor",
-      "postmaster",
-      "secretary",
-      "solicitor",
-      "surgeon",
-    ].contains(one)
-    _ -> false
-  }
-  head ? n - 2 : n - 1
-}
-
-// The words that apa() writes small: articles, and conjunctions and
-// prepositions of three letters or less.
-let ENGLISH_MINOR: List[String] = [
-  "a",
-  "an",
-  "and",
-  "as",
-  "at",
-  "but",
-  "by",
-  "for",
-  "if",
-  "in",
-  "nor",
-  "of",
-  "off",
-  "on",
-  "or",
-  "per",
-  "so",
-  "the",
-  "to",
-  "up",
-  "via",
-  "yet",
-]
-
-// ================================================================ the rules of French
-
-private fn french_plural(w: String) -> String {
-  let known = look_up(FRENCH_MANY, w, true)
-  if known != "" {
-    return known
-  }
-  let n = w.len()
-  let last = w.byte(n - 1)
-  if last == 115 or last == 120 or last == 122 {
-    return w
-  }
-  if w.ends_with("au") or w.ends_with("eu") {
-    return w + "x"
-  }
-  if w.ends_with("al") {
-    return w.slice(0, n - 1) + "ux"
-  }
-  w + "s"
-}
-
-private fn french_singular(w: String) -> String {
-  let known = look_up(FRENCH_ONE, w, true)
-  if known != "" {
-    return known
-  }
-  let n = w.len()
-  let last = w.byte(n - 1)
-  if n < 3 or last != 115 and last != 120 {
-    return w
-  }
-  if last == 120 {
-    if w.ends_with("eaux") {
-      return w.slice(0, n - 1)
-    }
-    return w.ends_with("aux") ? w.slice(0, n - 2) + "l" : w
-  }
-  if w.ends_with("ss") or w.ends_with("ès") or w.ends_with("ais") or w.ends_with("ois") {
-    return w
-  }
-  w.slice(0, n - 1)
-}
-
-// What follows one of these says which kind it is, and stays: numéros de
-// commande.
-let FRENCH_LINKS = " de du des d l la le les à a au aux en sur sous par pour sans avec contre et ou qui que qu "
-
-// Before a dash, these don't change: ouvre-boîtes, demi-heures.
-let FRENCH_PREFIXES = (
-  " abaisse abat accroche afro agit aigre allume amuse anglo anti appuie après archi arrière attache "
-  + "attrape austro auto avant baby bat best bien black blue boy brise by cache cale call camping casse "
-  + "chasse chauffe ciné claque compte contre coupe couvre crève croque cure demi deux entre essuie ex fac "
-  + "fourre franco gagne garde gobe gratte gréco grille hispano in infra inter italo judéo lance "
-  + "lave lèche lève mange méga mi micro mini mono monte multi non nord nu ouvre pare passe perce pèse "
-  + "photo pince porte post pousse pré presse pro protège pseudo quatre pull quart quasi radio ramasse remonte "
-  + "repose réveille rince russo sauf sèche self semi serre side sino socio souffre sous strip sud "
-  + "super sur taille talkie télé tire tourne traîne trans trotte trouble ultra vice vide vidéo "
-)
-
-// Which words of a phrase take the plural: all of them (cartes bancaires), up
-// to the first small word (numéros de commande).
-private fn french_heads(text: String, b: List[Int]) -> List[Int] {
-  let n = b.len() / 2
-  var out: List[Int] = []
-  for i in 0..n {
-    let w = nth(text, b, i)
-    let dash = i + 1 < n and text.byte(b[2 * i + 1]) == 45
-    if dash and (w.len() == 1 or FRENCH_PREFIXES.contains(" {w} ")) {
-      continue
-    }
-    if FRENCH_LINKS.contains(" {w} ") {
-      if out.len() > 0 {
-        break
-      }
-      continue
-    }
-    out.push(i)
-  }
-  out.len() > 0 ? out : [n - 1]
-}
-
-let FRENCH_MINOR: List[String] = [
-  "à",
-  "au",
-  "aux",
-  "avec",
-  "d",
-  "dans",
-  "de",
-  "des",
-  "du",
-  "en",
-  "et",
-  "l",
-  "la",
-  "le",
-  "les",
-  "ou",
-  "par",
-  "pour",
-  "sur",
-  "un",
-  "une",
-]
-
-// ================================================================ words and capitals
-
-// Only small letters from a to z, which is what most words are.
-private fn is_simple(s: String) -> Bool {
-  for i in 0..s.len() {
-    let b = s.byte(i)
-    if b < 97 or b > 122 {
-      return false
-    }
-  }
-  s != ""
-}
-
-// At least two letters, and all of them capitals.
-private fn is_all_capitals(s: String) -> Bool {
-  var i = 0
-  var n = 0
-  while i < s.len() {
-    let x = char_at(s, i)
-    let k = kind_of(x >> 3)
-    if k == SMALL {
-      return false
-    }
-    if k == CAPITAL {
-      n += 1
-    }
-    i += x & 7
-  }
-  n > 1
-}
-
-// PDF, CSV: read letter by letter.
-private fn has_no_vowel(s: String) -> Bool {
-  if s.len() > 5 {
-    return false
-  }
-  for i in 0..s.len() {
-    let b = s.byte(i) | 32
-    if is_vowel(b) or b == 121 {
-      return false
-    }
-  }
-  true
-}
-
-// How many bytes a and b start with in common, in whole characters.
-private fn common(a: String, b: String) -> Int {
-  let most = a.len() < b.len() ? a.len() : b.len()
-  var n = 0
-  while n < most and a.byte(n) == b.byte(n) {
-    n += 1
-  }
-  while n > 0 and n < b.len() and b.byte(n) & 192 == 128 {
-    n -= 1
-  }
-  n
-}
-
-// `word` with the capitals of `like`: all of them, the first, or none.
-private fn dressed(word: String, like: String) -> String {
-  if is_all_capitals(like) {
-    return relettered(word, Upper)
-  }
-  if kind_of(char_at(like, 0) >> 3) == CAPITAL {
-    return upper_first(word)
-  }
-  word
-}
-
-// A word of a phrase, in small letters.
-private fn nth(text: String, b: List[Int], i: Int) -> String {
-  lower(text.slice(b[2 * i], b[2 * i + 1]))
-}
-
-private fn all_of(n: Int) -> List[Int] {
-  var out: List[Int] = []
-  for i in 0..n {
-    out.push(i)
-  }
-  out
-}
-
-// How the lists write a phrase: small letters, a dash between its words.
-private fn key_of(text: String, b: List[Int]) -> String {
-  var parts: List[String] = []
-  for i in 0..b.len() / 2 {
-    parts.push(nth(text, b, i))
-  }
-  parts.join("-")
-}
-
-// 1234567 as "1,234,567".
-private fn grouped(n: Int, between: String) -> String {
-  let s = "{n}"
-  if between == "" {
-    return s
-  }
-  let from = n < 0 ? 1 : 0
-  var parts: List[String] = []
-  var at = from
-  var to = from + (s.len() - from) % 3
-  while at < s.len() {
-    if to > at {
-      parts.push(s.slice(at, to))
-    }
-    at = to
-    to += 3
-    if to > s.len() {
-      break
-    }
-  }
-  s.slice(0, from) + parts.join(between)
+  Inflector(language: Language())
 }
 
 // ================================================================ names of modules
 
-// Where the last part of a full name starts: after the last . : / or \.
-private fn base_at(name: String) -> Int {
-  var i = name.len()
-  while i > 0 {
-    let b = name.byte(i - 1)
-    if b == 46 or b == 58 or b == 47 or b == 92 {
-      return i
-    }
-    i -= 1
-  }
-  0
-}
-
 // The type of a full name: base("shop.orders.OrderLine") is "OrderLine". Also
 // after ::, / and \.
 fn base(name: String) -> String {
-  name.slice(base_at(name), name.len())
+  names.base(name)
 }
 
 // What comes before it: module("shop.orders.OrderLine") is "shop.orders".
 fn module(name: String) -> String {
-  var to = base_at(name)
-  if to > 0 {
-    to -= 1
-  }
-  // :: is one separator.
-  if to > 0 and name.byte(to) == 58 and name.byte(to - 1) == 58 {
-    to -= 1
-  }
-  name.slice(0, to)
+  names.module(name)
 }
 
 // ================================================================ text
 
-// Where the words of a text start and end: letters and digits, with the
-// apostrophe of don't.
-private fn text_words(s: String) -> List[Int] {
-  var out: List[Int] = []
-  var start = -1
-  var i = 0
-  while i < s.len() {
-    let x = char_at(s, i)
-    let c = x >> 3
-    let next = i + (x & 7)
-    if kind_of(c) != 0 {
-      if start < 0 {
-        start = i
-      }
-    } else if start >= 0 and not (is_apostrophe(c) and is_contraction(s, next)) {
-      out.push(start)
-      out.push(i)
-      start = -1
-    }
-    i = next
-  }
-  if start >= 0 {
-    out.push(start)
-    out.push(s.len())
-  }
-  out
-}
-
-// Does a new title start after this punctuation?
-private fn starts_again(gap: String) -> Bool {
-  for mark in [":", ".", "!", "?", "—"] {
-    if gap.contains(mark) {
-      return true
-    }
-  }
-  false
-}
-
 // The first letters of a name, in capitals: initials("Café de Montréal") is "CDM".
 fn initials(text: String) -> String {
-  let b = text_words(text)
-  var w = Writer()
-  var i = 0
-  while i < b.len() {
-    w.part(text, b[i], b[i] + (char_at(text, b[i]) & 7), Upper, true)
-    i += 2
-  }
-  w.done()
-}
-
-private fn is_space(b: Int) -> Bool {
-  b == 32 or b >= 9 and b <= 13
-}
-
-// Where the pieces between spaces start and end.
-private fn pieces(s: String) -> List[Int] {
-  var out: List[Int] = []
-  var start = -1
-  for i in 0..s.len() {
-    if is_space(s.byte(i)) {
-      if start >= 0 {
-        out.push(start)
-        out.push(i)
-        start = -1
-      }
-    } else if start < 0 {
-      start = i
-    }
-  }
-  if start >= 0 {
-    out.push(start)
-    out.push(s.len())
-  }
-  out
+  titles.initials(text)
 }
 
 // How many words a text has.
 fn word_count(text: String) -> Int {
-  pieces(text).len() / 2
+  excerpts.word_count(text)
 }
 
 // The first n words, then `end` when some are missing:
 // first_words("A latte and a croissant", 2, "...") is "A latte...".
 fn first_words(text: String, n: Int, end: String) -> String {
-  let b = pieces(text)
-  if n <= 0 {
-    return b.len() > 0 ? end : text
-  }
-  if b.len() / 2 <= n {
-    return text
-  }
-  text.slice(0, b[2 * n - 1]) + end
-}
-
-// How many characters a text has, marks and all.
-private fn length(s: String) -> Int {
-  var n = 0
-  for i in 0..s.len() {
-    if s.byte(i) & 192 != 128 {
-      n += 1
-    }
-  }
-  n
-}
-
-// Where the character number n starts, or the end.
-private fn nth_char(s: String, n: Int) -> Int {
-  var i = 0
-  var left = n
-  while i < s.len() and left > 0 {
-    i += char_at(s, i) & 7
-    left -= 1
-  }
-  i
+  excerpts.first_words(text, n, end)
 }
 
 // At most `max` characters, then `end` when something is missing. A word is
 // only cut when it's the first and too long by itself.
 fn limit(text: String, max: Int, end: String) -> String {
-  if length(text) <= max {
-    return text
-  }
-  let cut = nth_char(text, max)
-  var to = cut
-  if cut < text.len() and not is_space(text.byte(cut)) {
-    while to > 0 and not is_space(text.byte(to - 1)) {
-      to -= 1
-    }
-  }
-  while to > 0 and is_space(text.byte(to - 1)) {
-    to -= 1
-  }
-  text.slice(0, to > 0 ? to : cut) + end
+  excerpts.limit(text, max, end)
 }
 
 // The text over several lines of at most `width` characters, cut at spaces. A
 // longer word has a line of its own.
 fn wrap(text: String, width: Int) -> String {
-  var lines: List[String] = []
-  for line in text.split("\n") {
-    let b = pieces(line)
-    var i = 0
-    var from = 0
-    var used = 0
-    while i < b.len() {
-      let n = length(line.slice(b[i], b[i + 1]))
-      if used > 0 and used + 1 + n > width {
-        lines.push(line.slice(from, b[i - 1]))
-        used = 0
-      }
-      if used == 0 {
-        from = b[i]
-        used = n
-      } else {
-        used += n + (b[i] - b[i - 1])
-      }
-      i += 2
-    }
-    lines.push(b.len() > 0 ? line.slice(from, b[b.len() - 1]) : "")
-  }
-  lines.join("\n")
+  excerpts.wrap(text, width)
 }
 
 // ================================================================ ASCII
@@ -2265,349 +683,13 @@ fn wrap(text: String, width: Int) -> String {
 // The text with letters from a to z only: ascii("Montréal") is "Montreal",
 // ascii("Київ") is "Kiyiv". What has no spelling (an emoji) is left out.
 fn ascii(text: String) -> String {
-  quick_ascii(text, false) ?: spelled_out(text, "en", "", false)
+  ascii.plain(text)
 }
 
 // The same as one language writes it: ascii_with("Müller", "de", "") is
 // "Mueller". `unknown` takes the place of what has no spelling.
 fn ascii_with(text: String, language: String, unknown: String) -> String {
-  if is_ascii(text) {
-    return text
-  }
-  let code = language_code(language)
-  if not has_own_spelling(code) and unknown == "" {
-    let fast = quick_ascii(text, false)
-    if fast != "" {
-      return fast
-    }
-  }
-  spelled_out(text, code, unknown, false)
-}
-
-private fn is_ascii(s: String) -> Bool {
-  for i in 0..s.len() {
-    if s.byte(i) >= 128 {
-      return false
-    }
-  }
-  true
-}
-
-// The language of a tag ("fr-CA", "deu") in two letters.
-private fn language_code(tag: String) -> String {
-  let low = tag.lower().replace("_", "-")
-  let code = low.split("-").first() ?? ""
-  match code {
-    "bul" -> "bg"
-    "cat" -> "ca"
-    "ces" -> "cs"
-    "dan" -> "da"
-    "deu" -> "de"
-    "ell" -> "el"
-    "gr" -> "el"
-    "eng" -> "en"
-    "spa" -> "es"
-    "est" -> "et"
-    "fin" -> "fi"
-    "fra" -> "fr"
-    "hrv" -> "hr"
-    "hun" -> "hu"
-    "ind" -> "id"
-    "ita" -> "it"
-    "kaz" -> "kk"
-    "kz" -> "kk"
-    "lit" -> "lt"
-    "lav" -> "lv"
-    "mkd" -> "mk"
-    "nld" -> "nl"
-    "nob" -> "nb"
-    "nno" -> "nb"
-    "nn" -> "nb"
-    "no" -> "nb"
-    "pol" -> "pl"
-    "por" -> "pt"
-    "br" -> "pt"
-    "ron" -> "ro"
-    "rus" -> "ru"
-    "slk" -> "sk"
-    "slv" -> "sl"
-    "srp" -> "sr"
-    "swe" -> "sv"
-    "tur" -> "tr"
-    "ukr" -> "uk"
-    "vie" -> "vi"
-    _ -> code
-  }
-}
-
-// How a language says &.
-private fn and_word(language: String) -> String {
-  match language {
-    "bg" -> "i"
-    "ca" -> "i"
-    "cs" -> "a"
-    "da" -> "og"
-    "de" -> "und"
-    "el" -> "kai"
-    "es" -> "y"
-    "et" -> "ja"
-    "fi" -> "ja"
-    "fr" -> "et"
-    "hr" -> "i"
-    "hu" -> "es"
-    "id" -> "dan"
-    "it" -> "e"
-    "kk" -> "jane"
-    "lt" -> "ir"
-    "lv" -> "un"
-    "mk" -> "i"
-    "nb" -> "og"
-    "nl" -> "en"
-    "pl" -> "i"
-    "pt" -> "e"
-    "ro" -> "si"
-    "ru" -> "i"
-    "sk" -> "a"
-    "sl" -> "in"
-    "sr" -> "i"
-    "sv" -> "och"
-    "tr" -> "ve"
-    "uk" -> "ta"
-    "vi" -> "va"
-    _ -> "and"
-  }
-}
-
-// How a language says @, where people don't say "at".
-private fn at_word(language: String) -> String {
-  match language {
-    "ca" -> "arrova"
-    "cs" -> "zavinac"
-    "es" -> "arroba"
-    "fr" -> "arobase"
-    "it" -> "chiocciola"
-    "pt" -> "arroba"
-    "sk" -> "zavinac"
-    _ -> "at"
-  }
-}
-
-// The letters a language spells its own way, small ones; "" for the others.
-// `first`: the letter starts its word.
-private fn own_spelling(language: String, c: Int, first: Bool) -> String {
-  match language {
-    "de" -> match c {
-      0xE4 -> "ae"
-      0xF6 -> "oe"
-      0xFC -> "ue"
-      _ -> ""
-    }
-    "da" -> nordic(c)
-    "nb" -> nordic(c)
-    "hr" -> c == 0x111 ? "dj" : ""
-    "el" -> match c {
-      0x3B2 -> "v"
-      0x3B7 -> "i"
-      0x3AE -> "i"
-      _ -> ""
-    }
-    "bg" -> match c {
-      0x445 -> "h"
-      0x449 -> "sht"
-      0x44A -> "a"
-      _ -> ""
-    }
-    "mk" -> balkan(c)
-    "sr" -> balkan(c)
-    // Ukrainian, the last one of has_own_spelling().
-    _ -> match c {
-      0x433 -> "h"
-      0x438 -> "y"
-      0x439 -> first ? "y" : "i"
-      0x454 -> first ? "ye" : "ie"
-      0x457 -> first ? "yi" : "i"
-      0x44E -> first ? "yu" : "iu"
-      0x44F -> first ? "ya" : "ia"
-      _ -> ""
-    }
-  }
-}
-
-private fn has_own_spelling(language: String) -> Bool {
-  match language {
-    "en" -> false
-    "fr" -> false
-    "de" -> true
-    "da" -> true
-    "nb" -> true
-    "hr" -> true
-    "el" -> true
-    "bg" -> true
-    "mk" -> true
-    "sr" -> true
-    "uk" -> true
-    _ -> false
-  }
-}
-
-private fn nordic(c: Int) -> String {
-  match c {
-    0xE6 -> "ae"
-    0xF8 -> "oe"
-    0xE5 -> "aa"
-    _ -> ""
-  }
-}
-
-// Serbian and Macedonian, as their own Latin letters without the accents.
-private fn balkan(c: Int) -> String {
-  match c {
-    0x436 -> "z"
-    0x445 -> "h"
-    0x446 -> "c"
-    0x447 -> "c"
-    0x448 -> "s"
-    _ -> ""
-  }
-}
-
-// Written with their own small letters after the i of the one before: きゃ is
-// kya. The number is the vowel.
-private fn small_kana(c: Int) -> Int {
-  let k = c >= 0x30A1 and c <= 0x30FA ? c - 96 : c
-  match k {
-    0x3041 -> 97
-    0x3043 -> 105
-    0x3045 -> 117
-    0x3047 -> 101
-    0x3049 -> 111
-    0x3083 -> 97
-    0x3085 -> 117
-    0x3087 -> 111
-    _ -> 0
-  }
-}
-
-private fn is_kana(c: Int) -> Bool {
-  c >= 0x3041 and c <= 0x3096 or c >= 0x30A1 and c <= 0x30FA
-}
-
-private fn is_han(c: Int) -> Bool {
-  c >= 0x3400 and c <= 0x9FFF or c >= 0xF900 and c <= 0xFAFF
-}
-
-// The number of a character's spelling in letters/unicode.bx, or 0.
-private fn spelling_of(c: Int) -> Int {
-  if c >= 0x20000 {
-    return 0
-  }
-  let page = pair_at(unicode.ASCII_PAGES, (c >> 8) * 2)
-  pair_at(unicode.ASCII, (page * 256 + (c & 255)) * 2)
-}
-
-// Korean syllables are made of three letters, written with the official
-// Revised Romanization of each: 2, 3 and 2 characters for each letter.
-let HANGUL_FIRST = "g kkn d ttr m b pps ss  j jjchk t p h "
-
-let HANGUL_VOWEL = "a  ae ya yaeeo e  yeoye o  wa waeoe yo u  wo we wi yu eu ui i  "
-
-let HANGUL_LAST = "  k k ksn njnht l lklmlplsltlplhm p pst t ngt t k t p h "
-
-// The last letter when the next syllable starts with a vowel: 국 is guk, 국어
-// is gugeo.
-let HANGUL_CARRIED = "  g kkgsn njn d r lglmlblsltlpr m b bss ssngj chk t p   "
-
-private fn is_hangul(c: Int) -> Bool {
-  c >= 0xAC00 and c <= 0xD7A3
-}
-
-private fn is_ascii_word(b: Int) -> Bool {
-  b < 128 and kind_of(b) != 0
-}
-
-// ASCII for the text. For a slug, & and @ become words.
-private fn spelled_out(text: String, language: String, unknown: String, words: Bool) -> String {
-  let own = has_own_spelling(language)
-  var w = Writer()
-  var before = 0
-  var doubled = false       // after っ: the next consonant is written twice
-  var i = 0
-  while i < text.len() {
-    let x = char_at(text, i)
-    let c = x >> 3
-    i += x & 7
-    let was = before
-    before = c
-    if c < 128 {
-      if words and (c == 38 or c == 64) {
-        w.char(32)
-        w.text(c == 38 ? and_word(language) : at_word(language))
-        w.char(32)
-        continue
-      }
-      // 北京 cafe: a space after the last syllable.
-      if is_han(was) and is_ascii_word(c) {
-        w.char(32)
-      }
-      w.char(c)
-      continue
-    }
-
-    // Japanese: small letters change the one before.
-    if c == 0x3063 or c == 0x30C3 {
-      doubled = true
-      continue
-    }
-    let small = is_kana(was) ? small_kana(c) : 0
-    if small > 0 {
-      w.small_kana(small, c, was == 0x3046 or was == 0x30A6)
-      continue
-    }
-
-    if own {
-      let low = lower_char(c)
-      let mine = own_spelling(language, low, not w.ends_in_word())
-      if mine != "" {
-        w.text(low == c ? mine : upper_first(mine))
-        continue
-      }
-      // A decomposed ü: u, then its two dots.
-      if c == 0x308 and language == "de" and is_umlaut(was) {
-        w.char(was < 97 and i < text.len() and kind_of(char_at(text, i) >> 3) == CAPITAL ? 69 : 101)
-        continue
-      }
-    }
-
-    let han = is_han(c)
-    if (han or is_han(was)) and w.ends_in_word() {
-      w.char(32)
-    }
-    if is_hangul(c) {
-      let n = c - 0xAC00
-      w.cell(HANGUL_FIRST, n / 588, 2)
-      w.cell(HANGUL_VOWEL, n % 588 / 28, 3)
-      let after = i < text.len() ? (char_at(text, i) >> 3) - 0xAC00 : 0
-      w.cell(after / 588 == 11 and after >= 0 ? HANGUL_CARRIED : HANGUL_LAST, n % 28, 2)
-      continue
-    }
-    let n = spelling_of(c)
-    if n > 0 {
-      w.spelling(n, doubled and is_kana(c))
-    } else if kind_of(c) != MARK {
-      w.text(unknown)
-    }
-    doubled = false
-  }
-  w.done()
-}
-
-private fn is_umlaut(c: Int) -> Bool {
-  match c | 32 {
-    97 -> true
-    111 -> true
-    117 -> true
-    _ -> false
-  }
+  ascii.ascii_with(text, language, unknown)
 }
 
 // ================================================================ slugs
@@ -2622,6 +704,8 @@ private fn is_umlaut(c: Int) -> Bool {
 type Slugs {
   between: String = "-"
   tongue: String = "en"
+  and_word: String = "and"
+  at_word: String = "at"
   most: Int = 0
   cuts: Bool = false
   capitals: Bool = false
@@ -2645,7 +729,10 @@ type Slugs {
   // How letters are spelled, and the words for & and @: .language("de").
   fn language(self, tag: String) -> Slugs {
     var o = self
-    o.tongue = language_code(tag)
+    let signs = spelling.signs(tag)
+    o.tongue = spelling.language_code(tag)
+    o.and_word = signs.and_word
+    o.at_word = signs.at_word
     o
   }
 
@@ -2731,8 +818,7 @@ type Slugs {
 
   // The slug of a text.
   fn make(self, text: String) -> String {
-    let full = self.slugged(self.replaced(text))
-    self.shortened(full ?: self.otherwise, self.most)
+    making.make(self, text)
   }
 
   // Is it a slug already, by these settings?
@@ -2740,278 +826,19 @@ type Slugs {
     text != "" and self.make(text) == text
   }
 
-  // Your own replacements, in one pass: what one writes isn't read again.
-  private fn replaced(self, text: String) -> String {
-    if self.from.len() == 0 {
-      return text
-    }
-    var parts: List[String] = []
-    var at = 0
-    var i = 0
-    while i < text.len() {
-      var best = -1
-      for j in 0..self.from.len() {
-        if starts_at(text, i, self.from[j]) and (best < 0 or self.from[j].len() > self.from[best].len()) {
-          best = j
-        }
-      }
-      if best < 0 {
-        i += char_at(text, i) & 7
-      } else {
-        parts.push(text.slice(at, i))
-        parts.push(self.to[best])
-        i += self.from[best].len()
-        at = i
-      }
-    }
-    parts.push(text.slice(at, text.len()))
-    parts.join("")
-  }
-
-  private fn slugged(self, text: String) -> String {
-    // What has no spelling, an emoji, separates words.
-    let s = self.letters ? text : spelled_out(text, self.tongue, " ", true)
-    var w = Writer()
-    var gap = 0               // separators waiting for the next letter
-    var i = 0
-    while i < s.len() {
-      let x = char_at(s, i)
-      let c = x >> 3
-      i += x & 7
-      if kind_of(c) != 0 or self.kept != "" and has_char(self.kept, c) {
-        if gap > 0 and (w.out.len() > 0 or self.ends) {
-          for _n in 0..self.repeats ? gap : 1 {
-            w.text(self.between)
-          }
-        }
-        gap = 0
-        w.char(self.capitals ? c : lower_char(c))
-      } else if not (is_apostrophe(c) and w.out.len() > 0 and gap == 0 and is_contraction(s, i)) {
-        gap += 1
-      }
-    }
-    if gap > 0 and self.ends {
-      for _n in 0..self.repeats ? gap : 1 {
-        w.text(self.between)
-      }
-    }
-    w.done()
-  }
-
-  // At most `max` characters of a slug, up to the end of a word.
-  private fn shortened(self, slug: String, max: Int) -> String {
-    if max <= 0 or length(slug) <= max {
-      return slug
-    }
-    let cut = nth_char(slug, max)
-    if self.cuts or self.between == "" or starts_at(slug, cut, self.between) {
-      return self.without_end(slug.slice(0, cut))
-    }
-    var to = cut
-    while to > 0 and not starts_at(slug, to, self.between) {
-      to -= 1
-    }
-    self.without_end(slug.slice(0, to > 0 ? to : cut))
-  }
-
-  private fn without_end(self, slug: String) -> String {
-    let n = self.between.len()
-    var to = slug.len()
-    if n > 0 and not self.ends {
-      while to >= n and starts_at(slug, to - n, self.between) {
-        to -= n
-      }
-    }
-    slug.slice(0, to)
-  }
-
-  // The slug with a number, still within max().
-  private fn numbered(self, slug: String, n: Int) -> String {
-    let tail = "{self.between}{n}"
-    if self.most <= 0 {
-      return slug + tail
-    }
-    let room = self.most - length(tail)
-    self.shortened(slug, room > 1 ? room : 1) + tail
-  }
-
   // A slug nobody has: the slug, or the slug with -2, -3... `taken` says
   // which ones exist; it may fail, and so does unique(). After -10 it takes
   // bigger steps, then comes back to a number whose neighbour is taken, so a
   // name used a million times costs about 45 questions.
   fn unique(self, text: String, taken: fn(String) -> Bool!) -> String! {
-    let slug = self.make(text)
-    if slug == "" {
-      return Invalid("nothing in this text to make a slug from: give slugs() a fallback")
-    }
-    if not self.never.contains(slug) {
-      if not taken(slug)? {
-        return slug
-      }
-    }
-    var asked = 1
-    var used = 1              // the highest number known to be taken
-    var n = 2
-    var free = 0              // the lowest number known to be free
-    while free == 0 or free - used > 1 {
-      if asked >= self.most_tries {
-        return Conflict("no free slug for '{slug}' after {asked} tries")
-      }
-      if free > 0 {
-        n = (used + free) / 2
-      }
-      let candidate = self.numbered(slug, n)
-      asked += 1
-      if self.never.contains(candidate) or taken(candidate)? {
-        used = n
-        n = n < 10 ? n + 1 : n * 2
-      } else {
-        free = n
-      }
-    }
-    self.numbered(slug, free)
+    making.unique(self, text, taken)
   }
 
   // The same with the list of those that exist: always the first free number.
   // A text without a letter, and no fallback, gives "".
   fn unique_among(self, text: String, taken: List[String]) -> String {
-    let slug = self.make(text)
-    var used: Map[String, Bool] = {}
-    for t in taken {
-      used[t] = true
-    }
-    for t in self.never {
-      used[t] = true
-    }
-    if slug == "" or not used.has(slug) {
-      return slug
-    }
-    var n = 2
-    while used.has(self.numbered(slug, n)) {
-      n += 1
-    }
-    self.numbered(slug, n)
+    making.unique_among(self, text, taken)
   }
-}
-
-/*
-  Text in English or accented Latin letters, in one pass: as ASCII, or as an
-  English slug. Gives "" for the other alphabets, which spelled_out() does. No
-  spelling is longer than 4 times the bytes it's for (& is -and), so the result
-  fits in a list made once.
-*/
-private fn quick_ascii(text: String, slug: Bool) -> String {
-  let n = text.len()
-  var out: List[Byte] = List.filled(n * 4, 0)
-  var to = 0
-  var gap = false
-  var i = 0
-  while i < n {
-    let c = text.byte(i)
-    if c < 128 {
-      i += 1
-      if slug {
-        let letter = c >= 65 and c <= 90 ? c + 32 : c
-        if not (letter >= 97 and letter <= 122 or c >= 48 and c <= 57) {
-          if c == 39 and to > 0 and not gap {
-            // An accent close by may be spelled 's or 'll: the long way.
-            if near_accent(text, i) {
-              return ""
-            }
-            if is_contraction(text, i) {
-              continue
-            }
-          }
-          gap = to > 0
-          if c == 38 or c == 64 {
-            let word = c == 38 ? "and" : "at"
-            if gap {
-              out[to] = 45
-              to += 1
-            }
-            for j in 0..word.len() {
-              out[to] = word.byte(j)
-              to += 1
-            }
-            gap = true
-          }
-          continue
-        }
-        if gap {
-          out[to] = 45
-          to += 1
-          gap = false
-        }
-        out[to] = letter
-      } else {
-        out[to] = c
-      }
-      to += 1
-      continue
-    }
-
-    // Latin letters are two bytes, up to U+024F.
-    if c > 0xC9 {
-      return ""
-    }
-    let x = (c & 31) << 6 | text.byte(i + 1) & 63
-    i += 2
-    if slug and kind_of(x) == 0 {
-      if x != 0xA0 {
-        return ""
-      }
-      gap = to > 0
-      continue
-    }
-    if gap {
-      out[to] = 45
-      to += 1
-      gap = false
-    }
-    let letter = slug ? lower_char(x) : x
-    if letter < 128 {
-      // The Turkish İ is an i in small letters.
-      out[to] = letter
-      to += 1
-      continue
-    }
-    let s = spelling_of(letter)
-    for j in triple_at(unicode.STARTS, s * 3)..triple_at(unicode.STARTS, s * 3 + 3) {
-      out[to] = unicode.SPELLINGS.byte(j)
-      to += 1
-    }
-  }
-  out.truncate(to)
-  out.to_bytes().to_string() ?? ""
-}
-
-// After an apostrophe: could the letters be an 's or 'll once their accents are
-// gone? Not in l'été, whose é is an e.
-private fn near_accent(s: String, i: Int) -> Bool {
-  if i >= s.len() {
-    return false
-  }
-  let c = char_at(s, i) >> 3
-  let first = c < 128 ? c | 32 : unicode.SPELLINGS.byte(triple_at(unicode.STARTS, spelling_of(c) * 3)) | 32
-  let may = match first {
-    115 -> true
-    116 -> true
-    100 -> true
-    109 -> true
-    114 -> true
-    118 -> true
-    108 -> true
-    _ -> false
-  }
-  if not may {
-    return false
-  }
-  for j in i..(i + 3 < s.len() ? i + 3 : s.len()) {
-    if s.byte(j) >= 128 {
-      return true
-    }
-  }
-  false
 }
 
 // Slugs with settings of their own.

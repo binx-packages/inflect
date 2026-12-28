@@ -1,0 +1,183 @@
+/*
+  cases/splitting.bx: where the words of a name, a phrase and a text start
+  and end.
+*/
+
+import inflect
+import letters.{chars, writer}
+
+// Does this character belong to a word?
+fn kind(set: inflect.Inflector, c: Int) -> Int {
+  let k = chars.kind_of(c)
+  if set.only != "" {
+    return chars.has_char(set.only, c) ? 0 : k == 0 ? chars.UNCASED : k
+  }
+  if k == 0 and set.kept != "" and chars.has_char(set.kept, c) {
+    return chars.UNCASED
+  }
+  k
+}
+
+/*
+  Where each word starts and ends, in bytes: [0, 5, 5, 9] for OrderLine.
+
+  A word ends at anything that isn't a letter or a digit, before a capital
+  that follows a small letter (order|Line), and before the last of several
+  capitals when a small letter follows (XML|Http). Digits go with the
+  letters before them. "URLs" and "IPv4" stay whole.
+*/
+fn bounds(set: inflect.Inflector, s: String) -> List[Int] {
+  var out: List[Int] = []
+  let end = s.len()
+  let known = set.spelling.len() > 0
+  var i = 0
+  var start = -1
+  var last = 0              // the kind of the last letter that has a case
+  var before = 0            // the kind of the character before
+  var before_at = 0         // and where it starts
+  var run = 0               // how many capitals since the last small letter
+  while i < end {
+    let x = chars.char_at(s, i)
+    let c = x >> 3
+    let next = i + (x & 7)
+    let k = kind(set, c)
+    if k == 0 {
+      if start >= 0 and chars.is_apostrophe(c) and chars.is_contraction(s, next) {
+        i = next
+        continue
+      }
+      if start >= 0 {
+        out.push(start)
+        out.push(i)
+        start = -1
+      }
+      i = next
+      continue
+    }
+    if k == chars.MARK and start >= 0 {
+      i = next
+      continue
+    }
+    var opens = start < 0
+    if not opens and not set.no_humps {
+      if k == chars.CAPITAL and last == chars.SMALL {
+        opens = true
+      } else if k == chars.SMALL and run > 1 and before == chars.CAPITAL and not stays(set, s, c, next) {
+        out.push(start)
+        out.push(before_at)
+        start = before_at
+      }
+    }
+    if not opens and set.digits and (k == chars.DIGIT) != (before == chars.DIGIT) {
+      opens = true
+    }
+    if opens {
+      if start >= 0 {
+        out.push(start)
+        out.push(i)
+      }
+      start = i
+      last = 0
+      run = 0
+      if known {
+        let to = spelled_until(set, s, i)
+        if to > i {
+          last = chars.SMALL
+          before = chars.SMALL
+          before_at = i
+          i = to
+          continue
+        }
+      }
+    }
+    if k == chars.CAPITAL {
+      run += 1
+      last = chars.CAPITAL
+    } else if k == chars.SMALL {
+      run = 0
+      last = chars.SMALL
+    }
+    before = k
+    before_at = i
+    i = next
+  }
+  if start >= 0 {
+    out.push(start)
+    out.push(end)
+  }
+  out
+}
+
+// After several capitals: the s of URLs and the v of IPv4 don't start a word.
+fn stays(set: inflect.Inflector, s: String, c: Int, next: Int) -> Bool {
+  let after = next < s.len() ? chars.kind_of(chars.char_at(s, next) >> 3) : 0
+  c == 115 and after != chars.SMALL and after != chars.MARK or c == 118 and after == chars.DIGIT
+}
+
+// Where the longest acronym that starts at i ends, or i.
+fn spelled_until(set: inflect.Inflector, s: String, i: Int) -> Int {
+  var best = i
+  for a in set.spelling {
+    var to = i + a.len()
+    if to > best and chars.starts_at(s, i, a) {
+      if to + 1 <= s.len() and s.byte(to) == 115 {
+        to += 1
+      }
+      let after = to < s.len() ? chars.kind_of(chars.char_at(s, to) >> 3) : 0
+      if after != chars.SMALL and after != chars.MARK {
+        best = to
+      }
+    }
+  }
+  best
+}
+
+// Where the words of a text start and end: letters and digits, with the
+// apostrophe of don't.
+fn text_words(s: String) -> List[Int] {
+  var out: List[Int] = []
+  var start = -1
+  var i = 0
+  while i < s.len() {
+    let x = chars.char_at(s, i)
+    let c = x >> 3
+    let next = i + (x & 7)
+    if chars.kind_of(c) != 0 {
+      if start < 0 {
+        start = i
+      }
+    } else if start >= 0 and not (chars.is_apostrophe(c) and chars.is_contraction(s, next)) {
+      out.push(start)
+      out.push(i)
+      start = -1
+    }
+    i = next
+  }
+  if start >= 0 {
+    out.push(start)
+    out.push(s.len())
+  }
+  out
+}
+
+// A word of a phrase, in small letters.
+fn nth(text: String, b: List[Int], i: Int) -> String {
+  writer.lower(text.slice(b[2 * i], b[2 * i + 1]))
+}
+
+// How the lists write a phrase: small letters, a dash between its words.
+fn key_of(text: String, b: List[Int]) -> String {
+  var parts: List[String] = []
+  for i in 0..b.len() / 2 {
+    parts.push(nth(text, b, i))
+  }
+  parts.join("-")
+}
+
+fn all_of(n: Int) -> List[Int] {
+  var out: List[Int] = []
+  for i in 0..n {
+    out.push(i)
+  }
+  out
+}

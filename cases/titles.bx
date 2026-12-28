@@ -1,0 +1,75 @@
+/*
+  cases/titles.bx: capitals on the words of a text.
+*/
+
+import cases.{rewriting, splitting}
+import inflect
+import letters.{chars, writer}
+import plurals.{forms}
+
+fn titled(set: inflect.Inflector, text: String, small_words: Bool) -> String {
+  let b = splitting.text_words(text)
+  let minor = small_words ? (set.minor ?: forms.language_of(set).minor) : ""
+  var w = writer.Writer()
+  var at = 0
+  var i = 0
+  while i < b.len() {
+    let gap = text.slice(at, b[i])
+    w.text(gap)
+    let own = rewriting.spelled_as(set, text, b[i], b[i + 1], inflect.Capital)
+    if own != "" {
+      w.text(own)
+    } else {
+      var letters: inflect.Letters = inflect.Capital
+      if small_words and i > 0 and i + 2 < b.len() and not starts_again(gap) {
+        if chars.in_list(minor, writer.lower(text.slice(b[i], b[i + 1]))) {
+          letters = inflect.Lower
+        }
+      }
+      w.part(text, b[i], b[i + 1], letters, true)
+    }
+    at = b[i + 1]
+    i += 2
+  }
+  w.text(text.slice(at, text.len()))
+  w.done()
+}
+
+// Does a new title start after this punctuation?
+fn starts_again(gap: String) -> Bool {
+  for mark in [":", ".", "!", "?", "—"] {
+    if gap.contains(mark) {
+      return true
+    }
+  }
+  false
+}
+
+// The first letters of a name, in capitals: initials("Café de Montréal") is "CDM".
+fn initials(text: String) -> String {
+  let b = splitting.text_words(text)
+  var w = writer.Writer()
+  var i = 0
+  while i < b.len() {
+    w.part(text, b[i], b[i] + (chars.char_at(text, b[i]) & 7), inflect.Upper, true)
+    i += 2
+  }
+  w.done()
+}
+
+// A capital on every word, the other letters as they are: upper_words("vieux
+// PORT") is "Vieux PORT". title() writes the others small.
+fn upper_words(text: String) -> String {
+  let b = splitting.text_words(text)
+  var w = writer.Writer()
+  var at = 0
+  var i = 0
+  while i < b.len() {
+    w.text(text.slice(at, b[i]))
+    at = b[i] + (chars.char_at(text, b[i]) & 7)
+    w.part(text, b[i], at, inflect.Upper, true)
+    i += 2
+  }
+  w.text(text.slice(at, text.len()))
+  w.done()
+}

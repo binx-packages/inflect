@@ -1,0 +1,67 @@
+/*
+  languages/language.bx: what a language tells the package. Each language is a
+  file of this folder with a function language() that fills a Language, and a
+  line in languages/all.bx. README.md ("A new language in the package") shows
+  how to add one.
+*/
+
+import languages.{WordList}
+
+// The defaults are those of a language that knows nothing: a word doesn't
+// change, only 1 takes the singular, and 2 is written "2.". Several words in
+// one text have a space, or a new line, between them.
+type Language {
+  // ---------------------------------------------------------------- one word
+
+  // Its list, and the one of a region: a word is looked for there first.
+  words: WordList = WordList()
+  region: WordList = WordList()
+
+  // Rules written in code. Lists are enough for most languages; English has
+  // both, for speed.
+  plural: (fn(String) -> String)? = none
+  singular: (fn(String) -> String)? = none
+
+  // Abbreviations don't change: las ONG, not las ONGs.
+  same_acronyms: Bool = false
+
+  // ---------------------------------------------------------------- phrases
+
+  // Every word takes the plural: cartes bancaires. If not, the last one does.
+  every_word: Bool = false
+
+  // With every_word, the words that end the plural: numéros DE commande.
+  links: String = ""
+
+  // With every_word, what stays before a dash: OUVRE-boîtes.
+  prefixes: String = ""
+
+  // Which word takes the plural, as a function: its place, from 0.
+  head: (fn(String, List[Int]) -> Int)? = none
+
+  // ---------------------------------------------------------------- numbers
+
+  // The numbers that take the singular: "0 1" in French.
+  singular_for: String = "1"
+
+  // What follows 1, 1 feminine, another number, another number feminine.
+  ordinals: String = ". . . ."
+
+  // What else people write after 1, after 2, and after any number but 1.
+  // from_ordinal() reads it too.
+  reads_first: String = ""
+  reads_second: String = ""
+  reads: String = ""
+
+  // The end of an ordinal, as a function: "rd" for 3.
+  ordinal_end: (fn(Int) -> String)? = none
+
+  // ---------------------------------------------------------------- texts
+
+  // The words apa() writes small.
+  minor: String = ""
+
+  // How slugs say & and @.
+  and_word: String = "and"
+  at_word: String = "at"
+}

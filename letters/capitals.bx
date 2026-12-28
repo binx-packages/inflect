@@ -1,0 +1,74 @@
+/*
+  letters/capitals.bx: which capitals a word has, and how to give them to
+  another word.
+*/
+
+import inflect
+import letters.{chars, writer}
+
+// Only small letters from a to z, which is what most words are.
+fn is_simple(s: String) -> Bool {
+  for i in 0..s.len() {
+    let b = s.byte(i)
+    if b < 97 or b > 122 {
+      return false
+    }
+  }
+  s != ""
+}
+
+// At least two letters, and all of them capitals.
+fn is_all_capitals(s: String) -> Bool {
+  var i = 0
+  var n = 0
+  while i < s.len() {
+    let x = chars.char_at(s, i)
+    let k = chars.kind_of(x >> 3)
+    if k == chars.SMALL {
+      return false
+    }
+    if k == chars.CAPITAL {
+      n += 1
+    }
+    i += x & 7
+  }
+  n > 1
+}
+
+// PDF, CSV: read letter by letter.
+fn has_no_vowel(s: String) -> Bool {
+  if s.len() > 5 {
+    return false
+  }
+  for i in 0..s.len() {
+    let b = s.byte(i) | 32
+    if chars.is_vowel(b) or b == 121 {
+      return false
+    }
+  }
+  true
+}
+
+// How many bytes a and b start with in common, in whole characters.
+fn common(a: String, b: String) -> Int {
+  let most = a.len() < b.len() ? a.len() : b.len()
+  var n = 0
+  while n < most and a.byte(n) == b.byte(n) {
+    n += 1
+  }
+  while n > 0 and n < b.len() and b.byte(n) & 192 == 128 {
+    n -= 1
+  }
+  n
+}
+
+// `word` with the capitals of `like`: all of them, the first, or none.
+fn dressed(word: String, like: String) -> String {
+  if is_all_capitals(like) {
+    return writer.relettered(word, inflect.Upper)
+  }
+  if chars.kind_of(chars.char_at(like, 0) >> 3) == chars.CAPITAL {
+    return writer.first_letter(word, inflect.Upper)
+  }
+  word
+}

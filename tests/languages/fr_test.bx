@@ -1,0 +1,126 @@
+/*
+  fr_test.bx: French, and what Canada changes.
+*/
+
+import inflect
+
+fn test_french_rules() {
+  let fr = inflect.french()
+  let pairs = {
+    "commande": "commandes",
+    "journal": "journaux",
+    "bijou": "bijoux",
+    "clou": "clous",
+    "prix": "prix",
+    "bureau": "bureaux",
+    "jeu": "jeux",
+    "pneu": "pneus",
+    "festival": "festivals",
+    "travail": "travaux",
+    "détail": "détails",
+    "nez": "nez",
+    "œil": "yeux",
+    "monsieur": "messieurs",
+    "adresse": "adresses",
+    "facture": "factures",
+    "tuque": "tuques",
+    "dépanneur": "dépanneurs",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(fr.plural(one), many)
+    assert_eq(fr.plural(many), many)
+    assert_eq(fr.singular(many), one)
+    assert_eq(fr.singular(one), one)
+  }
+}
+
+fn test_french_phrases() {
+  let fr = inflect.french()
+  let pairs = {
+    "carte bancaire": "cartes bancaires",
+    "numéro de commande": "numéros de commande",
+    "LigneDeCommande": "LignesDeCommande",
+    "arc-en-ciel": "arcs-en-ciel",
+    "chou-fleur": "choux-fleurs",
+    "ouvre-boîte": "ouvre-boîtes",
+    "demi-heure": "demi-heures",
+    "grand-mère": "grands-mères",
+    "rendez-vous": "rendez-vous",
+    "porte-monnaie": "porte-monnaie",
+    "chef-d'œuvre": "chefs-d'œuvre",
+    "hors-d’œuvre": "hors-d’œuvre",
+    "trompe-l'œil": "trompe-l'œil",
+    "gratte-ciel": "gratte-ciels",
+    "basse-cour": "basses-cours",
+    "e-mail": "e-mails",
+    "ÉVÉNEMENT": "ÉVÉNEMENTS",
+    "Journal": "Journaux",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(fr.plural(one), many)
+    assert_eq(fr.singular(many), one)
+  }
+  assert_eq(fr.plural("de la"), "de las")
+  assert_eq(fr.plural("ŒIL"), "YEUX")
+  assert_eq(fr.singular("Québécois"), "Québécois")
+  assert_eq(fr.singular("succès"), "succès")
+  assert_eq(fr.singular("chevaux"), "cheval")
+  assert_eq(fr.singular("bateaux"), "bateau")
+  assert_eq(fr.plural("chaise pour la terrasse du café de Montréal"), "chaises pour la terrasse du café de Montréal")
+}
+
+fn test_french_ordinals() {
+  let fr = inflect.french()
+  assert_eq(fr.ordinal(1), "1er")
+  assert_eq(fr.feminine().ordinal(1), "1re")
+  assert_eq(fr.ordinal(2), "2e")
+  assert_eq(fr.feminine().ordinal(21), "21e")
+  let read = {"1er": 1, "1re": 1, "1ère": 1, "2e": 2, "2nd": 2, "2nde": 2, "3ème": 3, "100e": 100}
+  for text in read.keys() {
+    assert_eq(fr.from_ordinal(text) ?? 0, read[text] ?? -1)
+  }
+  for bad in ["1e", "3er", "3nd", "2"] {
+    assert_eq(fr.from_ordinal(bad) ?? 0, 0)
+  }
+}
+
+// Zero takes the singular.
+fn test_french_counts() {
+  let fr = inflect.french().thousands(" ")
+  assert_eq(fr.count("café", 0), "0 café")
+  assert_eq(fr.count("café", 1), "1 café")
+  assert_eq(fr.count("café", 12500), "12 500 cafés")
+}
+
+// The names of types have no accents, and email isn't émail.
+fn test_french_tables() {
+  let fr = inflect.french()
+  let pairs = {
+    "LigneDeCommande": "lignes_de_commande",
+    "Proces": "proces",
+    "Voeu": "voeux",
+    "Emeu": "emeus",
+    "Email": "emails",
+    "ApresMidi": "apres_midi",
+    "Eau": "eaux",
+    "Heros": "heros",
+    "Etat": "etats",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(fr.table(one), table)
+    assert_eq(fr.type_name(table), one)
+  }
+}
+
+// What Canada changes: @ is an arobas. The rest is French.
+fn test_french_in_canada() -> ! {
+  let ca = inflect.locale("fr-CA")?
+  assert_eq(ca.plural("journal"), "journaux")
+  assert_eq(ca.ordinal(1), "1er")
+  assert_eq(inflect.slugs().language("fr-CA").make("bagels & cie @ Montréal"), "bagels-et-cie-arobas-montreal")
+  assert_eq(inflect.slugs().language("fr").make("bagels & cie @ Montréal"), "bagels-et-cie-arobase-montreal")
+  assert_eq(inflect.slugs().language("fra_CA").make("@"), "arobas")
+}

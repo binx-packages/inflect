@@ -1,27 +1,47 @@
 """
-words.py: makes languages/words/tables.bx from english.txt and french.txt.
+words.py: makes languages/words/<code>_words.bx from languages/words/<code>.txt,
+for every list there, or for the codes given:
 
-    python3 -I tools/words.py > languages/words/tables.bx
+    python3 -I tools/words.py [fr pt ...]
+
+A list has words, endings and one setting. README.md ("A new language in the
+package") says how to write one.
+
+  camión camiones      a word and its plural, then other plurals singular() reads
+  lunes                a word that doesn't change
+  -ión -iones          an ending, for every longer word without a line of its own
+  - -s                 the shortest ending: what holds for all the others
+  accents: names       the names of types have no accents (Proces for procès)
+  accents: optional    and in a text people may leave them out too
+
+When two lines disagree, the first one wins.
 
 Each language gets two tables: one word to its plural, and a plural to its
-one word. A table is two strings, so a program starts with nothing to build:
+one word. A table is two texts, so a program starts with nothing to build:
 
   SLOTS  a hash table: 3 characters a slot, each worth 6 bits (its code
          minus 48), saying where the entry starts in POOL, plus 1. 0 is free.
   POOL   the entries, one after the other: "mice>mouse;".
 
-Words that inflect.bx's own rules already get right are left out: `rules`
-below are the same rules, and words_test.bx checks every line of the lists
-against the real ones.
+Lines that change nothing (a word the endings already get right) are left out
+of the tables. English also has rules written in languages/en.bx, for speed:
+english_plural and english_singular below are the same ones. The tests check
+every line of the lists against what inflect answers.
 """
 
+import glob
 import os
+import sys
+import unicodedata
 
-HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "languages", "words")
+# The longest word or phrase, and the longest ending, in bytes: the same
+# numbers as in languages/lists.bx.
+LONGEST_PHRASE = 24
+LONGEST_ENDING = 10
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+WORDS = os.path.join(ROOT, "languages", "words")
 VOWELS = "aeiou"
-
-
-# ---------------------------------------------------------------- the rules
 
 
 def english_plural(w):
@@ -52,92 +72,113 @@ def english_singular(w):
     return w[:-1]
 
 
-def french_plural(w):
-    if w.endswith(("s", "x", "z")):
-        return w
-    if w.endswith(("au", "eu")):
-        return w + "x"
-    if w.endswith("al"):
-        return w[:-2] + "aux"
-    return w + "s"
-
-
-def french_singular(w):
-    if len(w) < 3 or w.endswith(("ss", "ès", "ais", "ois")):
-        return w
-    if w.endswith("eaux"):
-        return w[:-1]
-    if w.endswith("aux"):
-        return w[:-3] + "al"
-    if w.endswith("s"):
-        return w[:-1]
+def as_it_is(w):
+    """The other languages have no rule but their endings."""
     return w
 
 
 # ---------------------------------------------------------------- the lists
 
 
-def read(name):
-    lines = []
-    for line in open(os.path.join(HERE, name), encoding="utf-8"):
-        # inflect.bx looks a phrase up with dashes only: hors-d-œuvre.
-        line = line.split("#")[0].replace("'", "-").split()
-        if line:
-            lines.append(line if len(line) > 1 else line * 2)
-    return lines
+def read(code):
+    """(lines, what the list says about accents)"""
+    lines, accents = [], ""
+    path = os.path.join(WORDS, code + ".txt")
+    for number, line in enumerate(open(path, encoding="utf-8"), 1):
+        line = line.split("#")[0].split()
+        if not line:
+            continue
+        if line[0] == "accents:":
+            accents = line[1]
+            if accents not in ("names", "optional"):
+                raise SystemExit(f"{path}:{number}: accents are names or optional")
+            continue
+        # Phrases are looked up with dashes only: hors-d-œuvre.
+        line = [w.replace("'", "-") for w in line]
+        for w in line:
+            if len(w.encode()) > (LONGEST_ENDING + 1 if w[0] == "-" else LONGEST_PHRASE - 1):
+                raise SystemExit(f"{path}:{number}: too long for languages/lists.bx: {w}")
+            if (w[0] == "-") != (line[0][0] == "-"):
+                raise SystemExit(f"{path}:{number}: a word and an ending on one line: {' '.join(line)}")
+        lines.append(line if len(line) > 1 else line * 2)
+    return lines, accents
 
 
-def answer(word, table, rule):
-    """What inflect.bx answers: the whole word, its longest ending, the rule."""
+def plain(w):
+    """The word without its accents, as inflect.ascii writes it."""
+    w = w.replace("œ", "oe").replace("æ", "ae")
+    return "".join(c for c in unicodedata.normalize("NFD", w) if not unicodedata.combining(c))
+
+
+def answer(word, table, rule, shortest):
+    """What inflect answers: the whole word, its longest ending, the rule."""
     if word in table:
         return table[word]
     b = word.encode()
-    for n in range(min(len(b) - 1, 12), 1, -1):
-        end = "-" + b[-n:].decode("utf-8", "replace")
+    for n in range(min(len(b) - 1, LONGEST_ENDING), shortest - 1, -1):
+        end = "-" + b[len(b) - n :].decode("utf-8", "replace")
         if end in table:
-            return b[:-n].decode() + table[end][1:]
+            return b[: len(b) - n].decode() + table[end][1:]
     return rule(word)
 
 
-def tables(name, plural, singular):
-    lines = read(name)
-    many, one = {}, {}
-    done = set()
-
-    # The endings first: they decide which words still need a line.
-    for ends in (True, False):
+def tables(lines, plural, singular, shortest, accents):
+    """(one -> many, many -> one), without what needs no line."""
+    many, one = pairs(lines)
+    if accents == "optional":
+        # The words without their accents come last: they never win. The plural
+        # of one that looks like a plural then (pais, ingles) is for names only.
+        twins = [[plain(w) for w in l] for l in lines if l[0][0] == "-" or l[0][-1] != "s"]
+        more_many, more_one = pairs(twins)
+        many, one = {**more_many, **many}, {**more_one, **one}
         for line in lines:
-            s, p = line[0], line[1]
-            if (s[0] == "-") != ends:
-                continue
-            put(done, many, s, p, plural)
-            put(done, one, s, s, singular)
-            for x in line[1:]:
-                put(done, one, x, s, singular)
-                put(done, many, x, x, plural)
+            if line[0][-1] == "s":
+                one.setdefault(plain(line[1]), plain(line[0]))
+    if accents:
+        # The name of a type has no accents, and is one word for certain: a =
+        # before it. Pais is a country, where pais in a text is parents.
+        names = [[plain(w) for w in l[:2]] for l in lines if l[0][0] != "-" and l[0] != plain(l[0])]
+        more_many, more_one = pairs([l for l in names if l[0] not in {k[0] for k in lines}])
+        many.update({"=" + w: to for w, to in more_many.items()})
+        one.update({"=" + w: to for w, to in more_one.items() if w in {k[1] for k in names}})
+    return needed(many, plural, shortest), needed(one, singular, shortest)
+
+
+def pairs(lines):
+    """What each line says, both ways. The first line has the last word."""
+    many, one = {}, {}
+    for line in lines:
+        many.setdefault(line[0], line[1])
+        one.setdefault(line[0], line[0])
+        for w in line[1:]:
+            one.setdefault(w, line[0])
+            many.setdefault(w, w)
     return many, one
 
 
-def put(done, table, word, to, rule):
-    """Keeps word -> to, unless a line before said otherwise."""
-    if (id(table), word) in done:
-        return
-    done.add((id(table), word))
-    if word[0] == "-":
-        # An ending is only worth a line when a shorter one or the rule differs.
-        if answer("bcd" + word[1:], table, rule) == "bcd" + to[1:]:
-            return
-    elif "-" not in word and answer(word, table, rule) == to:
+def needed(table, rule, shortest):
+    """The entries that a shorter ending or the rule doesn't already give."""
+    out = {}
+    endings = sorted((w for w in table if w[0] == "-"), key=lambda w: len(w.encode()))
+    for w in endings:
+        if answer("bcw" + w[1:], out, rule, shortest) != "bcw" + table[w][1:]:
+            out[w] = table[w]
+    # The words for names last: they need a line when the others answer wrong.
+    for w in sorted((w for w in table if w[0] != "-"), key=lambda w: w[0] == "="):
         # A joined word always has its line: without one, each part changes.
-        return
-    table[word] = to
+        name = w.removeprefix("=")
+        if name in out and out[name] == table[w]:
+            continue
+        if "-" in w or answer(name, out, rule, shortest) != table[w]:
+            out[w] = table[w]
+    return out
 
 
 # ---------------------------------------------------------------- the strings
 
 
 def hashed(word):
-    """The hash of inflect.bx: from the last byte to the first."""
+    """The hash of languages/lists.bx: from the last byte to the first."""
     h = 0
     for c in reversed(word.encode()):
         h = (h * 33 + c) & 0xFFFFFF
@@ -165,33 +206,33 @@ def strings(table):
     return "".join(number(x, 3) for x in slots), "".join(pool)
 
 
-def acronyms():
-    """acronyms.txt on one line, with a space around each."""
-    return " " + " ".join(w for line in read("acronyms.txt") for w in dict.fromkeys(line)) + " "
+def text(s):
+    return "'" + s.replace("\\", "\\\\") + "'"
 
 
-def main():
-    print("/*")
-    print("  languages/words/tables.bx: the English and French words that don't follow the")
-    print("  rules. Made by tools/words.py from the lists in tools/:")
-    print("  change those, never this file.")
-    print("*/")
-    print()
-    print("// Words written in capitals that take a small s: IDs, URLs.")
-    print(f'let ACRONYMS = "{acronyms()}"')
-    for title, name, plural, singular in (
-        ("ENGLISH", "en.txt", english_plural, english_singular),
-        ("FRENCH", "fr.txt", french_plural, french_singular),
-    ):
-        many, one = tables(name, plural, singular)
-        for kind, table in (("PLURAL", many), ("SINGULAR", one)):
-            slots, pool = strings(table)
-            print()
-            print(f"// {title} {kind}: {len(table)} words and endings.")
-            print(f"let {title}_{kind}_SLOTS = '{slots}'".replace("\\", "\\\\"))
-            print()
-            print(f'let {title}_{kind}_POOL = "{pool}"')
+def write(code):
+    lines, accents = read(code)
+    english = code == "en"
+    plural, singular = (english_plural, english_singular) if english else (as_it_is, as_it_is)
+    many, one = tables(lines, plural, singular, 2 if english else 0, accents)
+    out = [
+        "/*",
+        f"  languages/words/{code}_words.bx: made by tools/words.py from {code}.txt. Change",
+        "  that, never this file.",
+        "*/",
+        "",
+        "import languages.{WordList}",
+    ]
+    for kind, table, says in (("MANY", many, "one word to its plural"), ("ONE", one, "a plural to its one word")):
+        slots, pool = strings(table)
+        out += ["", f"// {len(table)} words and endings: {says}."]
+        out += [f"let {kind}_SLOTS = {text(slots)}", "", f"let {kind}_POOL = {text(pool)}"]
+    out += ["", "fn words() -> WordList {", "  WordList(MANY_SLOTS, MANY_POOL, ONE_SLOTS, ONE_POOL)", "}", ""]
+    with open(os.path.join(WORDS, code + "_words.bx"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out))
 
 
 if __name__ == "__main__":
-    main()
+    every = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(WORDS, "*.txt")))
+    for code in sys.argv[1:] or every:
+        write(code)

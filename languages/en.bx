@@ -1,0 +1,238 @@
+/*
+  languages/en.bx: English. Its irregular words are in languages/words/en.txt.
+  It has its rules in code, for speed: it is the language of the short
+  functions.
+*/
+
+import cases.{splitting}
+import languages.{Language, lists}
+import languages.words.{en_words}
+import letters.{chars}
+
+// The shortest ending English looks for. The others start at 0: "- -s", what
+// holds when nothing longer does.
+let SHORTEST_ENDING = 2
+
+let MINOR = "a an and as at but by for if in nor of off on or per so the to up via yet"
+
+fn language() -> Language {
+  Language(
+    words: en_words.words(),
+    plural: plural,
+    singular: singular,
+    head: head,
+    ordinal_end: ordinal_end,
+    minor: MINOR,
+  )
+}
+
+// Another form of a word or a phrase that has its line in the list, or "".
+fn listed(w: String, many: Bool) -> String {
+  if many {
+    return lists.look_up(en_words.MANY_SLOTS, en_words.MANY_POOL, w, lists.NO_ENDING)
+  }
+  lists.look_up(en_words.ONE_SLOTS, en_words.ONE_POOL, w, lists.NO_ENDING)
+}
+
+/*
+  The plural or singular of small ASCII letters and separators, like
+  order_line or "main street", when the last word is the one that counts: what
+  tables are. Gives "" for anything else, which plurals/forms.bx does.
+*/
+fn quick_phrase(text: String, many: Bool) -> String {
+  let n = text.len()
+  var start = n             // where the last word starts
+  while start > 0 and text.byte(start - 1) >= 97 and text.byte(start - 1) <= 122 {
+    start -= 1
+  }
+  if start == n {
+    return ""
+  }
+  if start == 0 {
+    return many ? plural(text) : singular(text)
+  }
+
+  // The word before it: "of" and its like may move the plural.
+  let gap = text.byte(start - 1)
+  if gap != 95 and gap != 45 and gap != 32 {
+    return ""
+  }
+  var from = start - 1
+  while from > 0 and text.byte(from - 1) >= 97 and text.byte(from - 1) <= 122 {
+    from -= 1
+  }
+  if start - 1 - from < 4 {
+    return ""
+  }
+  let last = text.slice(start, n)
+  match last {
+    "by" -> return ""
+    "up" -> return ""
+    "on" -> return ""
+    "elect" -> return ""
+    "martial" -> return ""
+    "public" -> return ""
+    "apparent" -> return ""
+    "laureate" -> return ""
+    "emeritus" -> return ""
+    "errant" -> return ""
+    "general" -> return ""
+    "vous" -> return ""
+    _ -> {}
+  }
+  text.slice(0, start) + (many ? plural(last) : singular(last))
+}
+
+fn plural(w: String) -> String {
+  let known = lists.look_up(en_words.MANY_SLOTS, en_words.MANY_POOL, w, SHORTEST_ENDING)
+  if known != "" {
+    return known
+  }
+  let n = w.len()
+  let last = w.byte(n - 1)
+  let before = n > 1 ? w.byte(n - 2) : 0
+  match last {
+    // s
+    115 -> {
+      if before == 115 or before == 117 {
+        return w + "es"
+      }
+      if w.ends_with("sis") or w.ends_with("xis") {
+        return w.slice(0, n - 2) + "es"
+      }
+      // Already a plural: orders.
+      w
+    }
+    // x, z
+    120 -> w + "es"
+    122 -> w + "es"
+    // ch, sh
+    104 -> before == 99 or before == 115 ? w + "es" : w + "s"
+    // y
+    121 -> {
+      if n > 1 and (not chars.is_vowel(before) or w.ends_with("quy")) {
+        return w.slice(0, n - 1) + "ies"
+      }
+      w + "s"
+    }
+    _ -> w + "s"
+  }
+}
+
+fn singular(w: String) -> String {
+  let known = lists.look_up(en_words.ONE_SLOTS, en_words.ONE_POOL, w, SHORTEST_ENDING)
+  if known != "" {
+    return known
+  }
+  let n = w.len()
+  if n < 3 or w.byte(n - 1) != 115 {
+    return w
+  }
+  match w.byte(n - 2) {
+    // ss, us: class, status.
+    115 -> return w
+    117 -> return w
+    // sis, xis, itis, polis.
+    105 -> {
+      if w.ends_with("sis") or w.ends_with("xis") or w.ends_with("itis") or w.ends_with("polis") {
+        return w
+      }
+      return w.slice(0, n - 1)
+    }
+    101 -> {}
+    _ -> return w.slice(0, n - 1)
+  }
+  // es
+  if w.ends_with("ies") {
+    return n > 4 ? w.slice(0, n - 3) + "y" : w.slice(0, n - 1)
+  }
+  let without = match w.byte(n - 3) {
+    // sses; uses, but not causes and houses.
+    115 -> n > 4 and (w.byte(n - 4) == 115 or w.byte(n - 4) == 117 and w.byte(n - 5) != 97 and w.byte(n - 5) != 111)
+    // ches, shes
+    104 -> n > 3 and (w.byte(n - 4) == 99 or w.byte(n - 4) == 115)
+    // xes, oes
+    120 -> true
+    111 -> true
+    // zzes, tzes
+    122 -> n > 3 and (w.byte(n - 4) == 122 or w.byte(n - 4) == 116)
+    _ -> false
+  }
+  w.slice(0, without ? n - 2 : n - 1)
+}
+
+// th, st, nd or rd.
+fn ordinal_end(n: Int) -> String {
+  let tens = n % 100
+  let two = tens < 0 ? -tens : tens
+  if two > 10 and two < 14 {
+    return "th"
+  }
+  match two % 10 {
+    1 -> "st"
+    2 -> "nd"
+    3 -> "rd"
+    _ -> "th"
+  }
+}
+
+// Which word of a phrase takes the plural: the last one, but "points" in
+// "points of sale", "mothers" in "mothers-in-law", "attorneys" in "attorneys
+// general".
+fn head(text: String, b: List[Int]) -> Int {
+  let n = b.len() / 2
+  let last = splitting.nth(text, b, n - 1)
+  let before = splitting.nth(text, b, n - 2)
+  if n > 2 {
+    let first = n - 3
+    match before {
+      "of" -> {
+        if splitting.nth(text, b, first) != "out" {
+          return first
+        }
+      }
+      "in" -> {
+        if ["law", "chief", "waiting", "residence", "arms", "command"].contains(last) {
+          return first
+        }
+      }
+      "at" -> {
+        if ["arms", "law", "large"].contains(last) {
+          return first
+        }
+      }
+      "the" -> {
+        if n > 3 and splitting.nth(text, b, first) == "of" {
+          return first - 1
+        }
+      }
+      _ -> {}
+    }
+  }
+  let one = singular(before)
+  let at_it = match last {
+    "by" -> one == "passer"
+    "up" -> one == "runner"
+    "on" -> one == "hanger" or one == "looker"
+    "elect" -> true
+    "martial" -> one == "court"
+    "public" -> one == "notary"
+    "apparent" -> one == "heir"
+    "laureate" -> one == "poet" or one == "laureate"
+    "emeritus" -> one == "professor"
+    "errant" -> one == "knight"
+    "general" -> [
+      "attorney",
+      "auditor",
+      "consul",
+      "director",
+      "governor",
+      "postmaster",
+      "secretary",
+      "solicitor",
+      "surgeon",
+    ].contains(one)
+    _ -> false
+  }
+  at_it ? n - 2 : n - 1
+}

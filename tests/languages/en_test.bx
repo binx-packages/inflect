@@ -1,0 +1,83 @@
+/*
+  en_test.bx: English against the 4,699 nouns of tests/data/english.txt, which
+  come from AGID and SCOWL (see NOTICE).
+*/
+
+import fs
+import inflect
+import languages.{en}
+
+// ================================================================ 4,699 nouns
+
+// Where the word list says something else, and why inflect keeps its answer:
+// the README's "Choices" has the reasons.
+let OTHER_PLURALS = 25
+
+let OTHER_SINGULARS = 29
+
+fn test_the_nouns_of_agid_and_scowl() -> ! {
+  var plurals: List[String] = []
+  var singulars: List[String] = []
+  var n = 0
+  for line in fs.read("tests/data/english.txt")?.trim().split("\n") {
+    let p = line.split("\t")
+    let many = p[1].split(" ")
+    if not many.contains(inflect.plural(p[0])) {
+      plurals.push("{p[0]} {inflect.plural(p[0])}")
+    }
+    if inflect.singular(many[0]) != p[0] {
+      singulars.push("{many[0]} {inflect.singular(many[0])}")
+    }
+    n += 1
+  }
+  assert_eq(n, 4699)
+  if plurals.len() != OTHER_PLURALS {
+    assert_eq(plurals, [])
+  }
+  if singulars.len() != OTHER_SINGULARS {
+    assert_eq(singulars, [])
+  }
+}
+
+// A plural stays a plural, and a singular a singular.
+fn test_twice_is_once() -> ! {
+  var wrong: List[String] = []
+  for line in fs.read("tests/data/english.txt")?.trim().split("\n") {
+    let one = line.split("\t")[0]
+    let many = inflect.plural(one)
+    if inflect.plural(many) != many {
+      wrong.push(many)
+    }
+    let back = inflect.singular(many)
+    if inflect.singular(back) != back {
+      wrong.push(back)
+    }
+  }
+  assert_eq(wrong, [])
+}
+
+// English has quick ways of its own; as a Language like the others, it gives
+// the same answers.
+fn test_english_as_a_language() -> ! {
+  let quick = inflect.english()
+  let plain = inflect.Inflector(language: en.language())
+  let names = ["Order", "PointOfSale", "mother-in-law", "attorney general", "IDs", "PDF", "status", "rendez-vous", "court martial"]
+  for name in names {
+    let many = quick.plural(name)
+    assert_eq(plain.plural(name), many)
+    assert_eq(plain.singular(many), quick.singular(many))
+    assert_eq(plain.table(name), quick.table(name))
+    assert_eq(plain.apa("the {name} of the day"), quick.apa("the {name} of the day"))
+  }
+  for line in fs.read("tests/data/english.txt")?.trim().split("\n") {
+    let word = line.split("\t")[0]
+    let many = quick.plural(word)
+    assert_eq(plain.plural(word), many)
+    assert_eq(plain.singular(many), quick.singular(many))
+  }
+  for n in -25..125 {
+    assert_eq(plain.ordinal(n), quick.ordinal(n))
+    assert_eq(plain.count("order", n), quick.count("order", n))
+    assert_eq(plain.from_ordinal(quick.ordinal(n)) ?? 999, n)
+  }
+}

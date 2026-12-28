@@ -1,6 +1,23 @@
-# French words that don't follow the rules in inflect.bx (-eau -eu -au take an
-# x, -al becomes -aux, words in -s -x -z stay). The format is the one of
-# english.txt: singular, plural, then other plurals singular() understands.
+# French: its endings, and the words that don't follow them. The format is
+# explained at the top of tools/words.py. What isn't a word is in
+# languages/fr.bx.
+
+accents: names
+
+# ---------------------------------------------------------------- endings
+
+- -s
+-x -x
+-z -z
+-eux -eux
+-al -aux
+-au -aux
+-eau -eaux
+-eu -eux
+-ss -ss
+-ès -ès
+-ais -ais
+-ois -ois
 
 # ---------------------------------------------------------------- people
 
@@ -675,3 +692,26 @@ mal-aimé mal-aimés
 pense-bête pense-bêtes
 globe-trotter globe-trotters
 disc-jockey disc-jockeys
+
+# ---------------------------------------------------------------- -ès
+
+# The ending has them. Their lines are for names: the type Acces has the table
+# acces, which gives Acces back.
+accès
+procès
+succès
+progrès
+décès
+excès
+abcès
+congrès
+
+# Not émail: the type Email has the table emails.
+email emails
+eau eaux
+
+# ---------------------------------------------------------------- letters
+
+s
+x
+z

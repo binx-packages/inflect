@@ -1,11 +1,7 @@
-# English words that don't follow the rules in inflect.bx.
+# English words that don't follow the rules in languages/en.bx: English is
+# the one language with rules in the code, for speed.
 #
-# A line is: singular, plural, then other plurals that singular() also
-# understands. A word written once is the same in both. "-man -men" is an
-# ending: it holds for every longer word (postman, chairman) that has no line
-# of its own. When two words share a plural (axis, axe), the first line wins.
-#
-# tools/words.py makes languages/words/tables.bx from this file.
+# The format is explained at the top of tools/words.py.
 
 # ---------------------------------------------------------------- people
 

@@ -1,0 +1,101 @@
+/*
+  plurals/numbers.bx: counts (3 lattes) and ordinals (3rd).
+*/
+
+import inflect
+import languages.{Language, en}
+import letters.{chars, writer}
+import plurals.{forms}
+
+// Does this number take the singular?
+fn is_one(set: inflect.Inflector, n: Int) -> Bool {
+  match set.one_when {
+    some(rule) -> rule(n)
+    none -> {
+      match set.language {
+        some(l) -> chars.in_list(l.singular_for, "{n < 0 ? -n : n}")
+        none -> n == 1 or n == -1
+      }
+    }
+  }
+}
+
+// 1234567 as "1,234,567".
+fn grouped(n: Int, between: String) -> String {
+  let s = "{n}"
+  if between == "" {
+    return s
+  }
+  let from = n < 0 ? 1 : 0
+  var parts: List[String] = []
+  var at = from
+  var to = from + (s.len() - from) % 3
+  while at < s.len() {
+    if to > at {
+      parts.push(s.slice(at, to))
+    }
+    at = to
+    to += 3
+    if to > s.len() {
+      break
+    }
+  }
+  s.slice(0, from) + parts.join(between)
+}
+
+// The place in a row: 1st, 2nd, 3rd; 1er, 2e in French; 1.º in Spanish.
+fn ordinal(set: inflect.Inflector, n: Int) -> String {
+  match set.ordinal_by {
+    some(rule) -> return rule(n)
+    none -> {}
+  }
+  let l = match set.language {
+    some(l) -> l
+    none -> return "{n}{en.ordinal_end(n)}"
+  }
+  match l.ordinal_end {
+    some(end) -> return "{n}{end(n)}"
+    none -> {}
+  }
+  let four = l.ordinals.split(" ")
+  "{n}{four[(n == 1 ? 0 : 2) + (set.is_feminine ? 1 : 0)]}"
+}
+
+// The number of an ordinal: 3 for "3rd", "3e" and "3ème".
+fn from_ordinal(set: inflect.Inflector, text: String) -> Int? {
+  var i = 0
+  if text.len() > 0 and text.byte(0) == 45 {
+    i = 1
+  }
+  while i < text.len() and chars.kind_of(text.byte(i)) == chars.DIGIT {
+    i += 1
+  }
+  let n = match text.slice(0, i).to_int() {
+    some(v) -> v
+    none -> return none
+  }
+  let rest = writer.lower(text.slice(i, text.len()))
+  let good = ordinal(set, n) == text or may_follow(forms.language_of(set), n, rest)
+  if not good {
+    return none
+  }
+  n
+}
+
+// May this follow the number n in an ordinal? What ordinal() writes, and what
+// else people write.
+fn may_follow(l: Language, n: Int, rest: String) -> Bool {
+  match l.ordinal_end {
+    some(end) -> return rest == end(n)
+    none -> {}
+  }
+  let four = l.ordinals.split(" ")
+  let from = n == 1 ? 0 : 2
+  if rest == four[from] or rest == four[from + 1] {
+    return true
+  }
+  if n == 1 {
+    return chars.in_list(l.reads_first, rest)
+  }
+  n == 2 and chars.in_list(l.reads_second, rest) or chars.in_list(l.reads, rest)
+}

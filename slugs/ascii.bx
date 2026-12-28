@@ -1,0 +1,283 @@
+/*
+  slugs/ascii.bx: any alphabet with letters from a to z only.
+*/
+
+import inflect
+import languages.{spelling}
+import letters.{chars, unicode, writer}
+
+// The text with letters from a to z only, for no language in particular.
+fn plain(text: String) -> String {
+  quick_ascii(text, false) ?: spelled_out(text, "en", "", "", "")
+}
+
+// The same as one language writes it: ascii_with("Müller", "de", "") is
+// "Mueller". `unknown` takes the place of what has no spelling.
+fn ascii_with(text: String, language: String, unknown: String) -> String {
+  if chars.is_ascii(text) {
+    return text
+  }
+  let code = spelling.language_code(language)
+  if not spelling.has_own_spelling(code) and unknown == "" {
+    let fast = quick_ascii(text, false)
+    if fast != "" {
+      return fast
+    }
+  }
+  spelled_out(text, code, unknown, "", "")
+}
+
+// ASCII for the text. For a slug, & and @ become words: "" leaves them.
+fn spelled_out(text: String, language: String, unknown: String, and_word: String, at_word: String) -> String {
+  let own = spelling.has_own_spelling(language)
+  var w = writer.Writer()
+  var before = 0
+  var doubled = false       // after っ: the next consonant is written twice
+  var i = 0
+  while i < text.len() {
+    let x = chars.char_at(text, i)
+    let c = x >> 3
+    i += x & 7
+    let was = before
+    before = c
+    if c < 128 {
+      if (c == 38 or c == 64) and and_word != "" {
+        w.char(32)
+        w.text(c == 38 ? and_word : at_word)
+        w.char(32)
+        continue
+      }
+      // 北京 cafe: a space after the last syllable.
+      if is_han(was) and chars.is_ascii_word(c) {
+        w.char(32)
+      }
+      w.char(c)
+      continue
+    }
+
+    // Japanese: small letters change the one before.
+    if c == 0x3063 or c == 0x30C3 {
+      doubled = true
+      continue
+    }
+    let small = is_kana(was) ? small_kana(c) : 0
+    if small > 0 {
+      w.small_kana(small, c, was == 0x3046 or was == 0x30A6)
+      continue
+    }
+
+    if own {
+      let low = chars.lower_char(c)
+      let mine = spelling.own_spelling(language, low, not w.ends_in_word())
+      if mine != "" {
+        w.text(low == c ? mine : writer.first_letter(mine, inflect.Upper))
+        continue
+      }
+      // A decomposed ü: u, then its two dots.
+      if c == 0x308 and language == "de" and is_umlaut(was) {
+        w.char(was < 97 and i < text.len() and chars.kind_of(chars.char_at(text, i) >> 3) == chars.CAPITAL ? 69 : 101)
+        continue
+      }
+    }
+
+    let han = is_han(c)
+    if (han or is_han(was)) and w.ends_in_word() {
+      w.char(32)
+    }
+    if is_hangul(c) {
+      let n = c - 0xAC00
+      w.cell(HANGUL_FIRST, n / 588, 2)
+      w.cell(HANGUL_VOWEL, n % 588 / 28, 3)
+      let after = i < text.len() ? (chars.char_at(text, i) >> 3) - 0xAC00 : 0
+      w.cell(after / 588 == 11 and after >= 0 ? HANGUL_CARRIED : HANGUL_LAST, n % 28, 2)
+      continue
+    }
+    let n = spelling_of(c)
+    if n > 0 {
+      w.spelling(n, doubled and is_kana(c))
+    } else if chars.kind_of(c) != chars.MARK {
+      w.text(unknown)
+    }
+    doubled = false
+  }
+  w.done()
+}
+
+fn is_umlaut(c: Int) -> Bool {
+  match c | 32 {
+    97 -> true
+    111 -> true
+    117 -> true
+    _ -> false
+  }
+}
+
+// Written with their own small letters after the i of the one before: きゃ is
+// kya. The number is the vowel.
+fn small_kana(c: Int) -> Int {
+  let k = c >= 0x30A1 and c <= 0x30FA ? c - 96 : c
+  match k {
+    0x3041 -> 97
+    0x3043 -> 105
+    0x3045 -> 117
+    0x3047 -> 101
+    0x3049 -> 111
+    0x3083 -> 97
+    0x3085 -> 117
+    0x3087 -> 111
+    _ -> 0
+  }
+}
+
+fn is_kana(c: Int) -> Bool {
+  c >= 0x3041 and c <= 0x3096 or c >= 0x30A1 and c <= 0x30FA
+}
+
+fn is_han(c: Int) -> Bool {
+  c >= 0x3400 and c <= 0x9FFF or c >= 0xF900 and c <= 0xFAFF
+}
+
+// The number of a character's spelling in inflect_unicode.bx, or 0.
+fn spelling_of(c: Int) -> Int {
+  if c >= 0x20000 {
+    return 0
+  }
+  let page = chars.pair_at(unicode.ASCII_PAGES, (c >> 8) * 2)
+  chars.pair_at(unicode.ASCII, (page * 256 + (c & 255)) * 2)
+}
+
+// Korean syllables are made of three letters, written with the official
+// Revised Romanization of each: 2, 3 and 2 characters for each letter.
+let HANGUL_FIRST = "g kkn d ttr m b pps ss  j jjchk t p h "
+
+let HANGUL_VOWEL = "a  ae ya yaeeo e  yeoye o  wa waeoe yo u  wo we wi yu eu ui i  "
+
+let HANGUL_LAST = "  k k ksn njnht l lklmlplsltlplhm p pst t ngt t k t p h "
+
+// The last letter when the next syllable starts with a vowel: 국 is guk, 국어
+// is gugeo.
+let HANGUL_CARRIED = "  g kkgsn njn d r lglmlblsltlpr m b bss ssngj chk t p   "
+
+fn is_hangul(c: Int) -> Bool {
+  c >= 0xAC00 and c <= 0xD7A3
+}
+
+/*
+  Text in English or accented Latin letters, in one pass: as ASCII, or as an
+  English slug. Gives "" for the other alphabets, which spelled_out() does. No
+  spelling is longer than 4 times the bytes it's for (& is -and), so the result
+  fits in a list made once.
+*/
+fn quick_ascii(text: String, slug: Bool) -> String {
+  let n = text.len()
+  var out: List[Byte] = List.filled(n * 4, 0)
+  var to = 0
+  var gap = false
+  var i = 0
+  while i < n {
+    let c = text.byte(i)
+    if c < 128 {
+      i += 1
+      if slug {
+        let letter = c >= 65 and c <= 90 ? c + 32 : c
+        if not (letter >= 97 and letter <= 122 or c >= 48 and c <= 57) {
+          if c == 39 and to > 0 and not gap {
+            // An accent close by may be spelled 's or 'll: the long way.
+            if near_accent(text, i) {
+              return ""
+            }
+            if chars.is_contraction(text, i) {
+              continue
+            }
+          }
+          gap = to > 0
+          if c == 38 or c == 64 {
+            let word = c == 38 ? "and" : "at"
+            if gap {
+              out[to] = 45
+              to += 1
+            }
+            for j in 0..word.len() {
+              out[to] = word.byte(j)
+              to += 1
+            }
+            gap = true
+          }
+          continue
+        }
+        if gap {
+          out[to] = 45
+          to += 1
+          gap = false
+        }
+        out[to] = letter
+      } else {
+        out[to] = c
+      }
+      to += 1
+      continue
+    }
+
+    // Latin letters are two bytes, up to U+024F.
+    if c > 0xC9 {
+      return ""
+    }
+    let x = (c & 31) << 6 | text.byte(i + 1) & 63
+    i += 2
+    if slug and chars.kind_of(x) == 0 {
+      if x != 0xA0 {
+        return ""
+      }
+      gap = to > 0
+      continue
+    }
+    if gap {
+      out[to] = 45
+      to += 1
+      gap = false
+    }
+    let letter = slug ? chars.lower_char(x) : x
+    if letter < 128 {
+      // The Turkish İ is an i in small letters.
+      out[to] = letter
+      to += 1
+      continue
+    }
+    let s = spelling_of(letter)
+    for j in chars.triple_at(unicode.STARTS, s * 3)..chars.triple_at(unicode.STARTS, s * 3 + 3) {
+      out[to] = unicode.SPELLINGS.byte(j)
+      to += 1
+    }
+  }
+  out.truncate(to)
+  out.to_bytes().to_string() ?? ""
+}
+
+// After an apostrophe: could the letters be an 's or 'll once their accents are
+// gone? Not in l'été, whose é is an e.
+fn near_accent(s: String, i: Int) -> Bool {
+  if i >= s.len() {
+    return false
+  }
+  let c = chars.char_at(s, i) >> 3
+  let first = c < 128 ? c | 32 : unicode.SPELLINGS.byte(chars.triple_at(unicode.STARTS, spelling_of(c) * 3)) | 32
+  let may = match first {
+    115 -> true
+    116 -> true
+    100 -> true
+    109 -> true
+    114 -> true
+    118 -> true
+    108 -> true
+    _ -> false
+  }
+  if not may {
+    return false
+  }
+  for j in i..(i + 3 < s.len() ? i + 3 : s.len()) {
+    if s.byte(j) >= 128 {
+      return true
+    }
+  }
+  false
+}

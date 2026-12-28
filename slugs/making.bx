@@ -1,0 +1,166 @@
+/*
+  slugs/making.bx: slugs, and slugs nobody has.
+*/
+
+import inflect
+import letters.{chars, writer}
+import slugs.{ascii}
+
+// The slug of a text.
+fn make(set: inflect.Slugs, text: String) -> String {
+  let full = slugged(set, replaced(set, text))
+  shortened(set, full ?: set.otherwise, set.most)
+}
+
+// Your own replacements, in one pass: what one writes isn't read again.
+fn replaced(set: inflect.Slugs, text: String) -> String {
+  if set.from.len() == 0 {
+    return text
+  }
+  var parts: List[String] = []
+  var at = 0
+  var i = 0
+  while i < text.len() {
+    var best = -1
+    for j in 0..set.from.len() {
+      if chars.starts_at(text, i, set.from[j]) and (best < 0 or set.from[j].len() > set.from[best].len()) {
+        best = j
+      }
+    }
+    if best < 0 {
+      i += chars.char_at(text, i) & 7
+    } else {
+      parts.push(text.slice(at, i))
+      parts.push(set.to[best])
+      i += set.from[best].len()
+      at = i
+    }
+  }
+  parts.push(text.slice(at, text.len()))
+  parts.join("")
+}
+
+fn slugged(set: inflect.Slugs, text: String) -> String {
+  // What has no spelling, an emoji, separates words.
+  let s = set.letters ? text : ascii.spelled_out(text, set.tongue, " ", set.and_word, set.at_word)
+  var w = writer.Writer()
+  var gap = 0               // separators waiting for the next letter
+  var i = 0
+  while i < s.len() {
+    let x = chars.char_at(s, i)
+    let c = x >> 3
+    i += x & 7
+    if chars.kind_of(c) != 0 or set.kept != "" and chars.has_char(set.kept, c) {
+      if gap > 0 and (w.out.len() > 0 or set.ends) {
+        for _n in 0..set.repeats ? gap : 1 {
+          w.text(set.between)
+        }
+      }
+      gap = 0
+      w.char(set.capitals ? c : chars.lower_char(c))
+    } else if not (chars.is_apostrophe(c) and w.out.len() > 0 and gap == 0 and chars.is_contraction(s, i)) {
+      gap += 1
+    }
+  }
+  if gap > 0 and set.ends {
+    for _n in 0..set.repeats ? gap : 1 {
+      w.text(set.between)
+    }
+  }
+  w.done()
+}
+
+// At most `max` characters of a slug, up to the end of a word.
+fn shortened(set: inflect.Slugs, slug: String, max: Int) -> String {
+  if max <= 0 or chars.length(slug) <= max {
+    return slug
+  }
+  let cut = chars.nth_char(slug, max)
+  if set.cuts or set.between == "" or chars.starts_at(slug, cut, set.between) {
+    return without_end(set, slug.slice(0, cut))
+  }
+  var to = cut
+  while to > 0 and not chars.starts_at(slug, to, set.between) {
+    to -= 1
+  }
+  without_end(set, slug.slice(0, to > 0 ? to : cut))
+}
+
+fn without_end(set: inflect.Slugs, slug: String) -> String {
+  let n = set.between.len()
+  var to = slug.len()
+  if n > 0 and not set.ends {
+    while to >= n and chars.starts_at(slug, to - n, set.between) {
+      to -= n
+    }
+  }
+  slug.slice(0, to)
+}
+
+// The slug with a number, still within max().
+fn numbered(set: inflect.Slugs, slug: String, n: Int) -> String {
+  let tail = "{set.between}{n}"
+  if set.most <= 0 {
+    return slug + tail
+  }
+  let room = set.most - chars.length(tail)
+  shortened(set, slug, room > 1 ? room : 1) + tail
+}
+
+// A slug nobody has: the slug, or the slug with -2, -3... `taken` says
+// which ones exist; it may fail, and so does unique(). After -10 it takes
+// bigger steps, then comes back to a number whose neighbour is taken, so a
+// name used a million times costs about 45 questions.
+fn unique(set: inflect.Slugs, text: String, taken: fn(String) -> Bool!) -> String! {
+  let slug = make(set, text)
+  if slug == "" {
+    return Invalid("nothing in this text to make a slug from: give slugs() a fallback")
+  }
+  if not set.never.contains(slug) {
+    if not taken(slug)? {
+      return slug
+    }
+  }
+  var asked = 1
+  var used = 1              // the highest number known to be taken
+  var n = 2
+  var free = 0              // the lowest number known to be free
+  while free == 0 or free - used > 1 {
+    if asked >= set.most_tries {
+      return Conflict("no free slug for '{slug}' after {asked} tries")
+    }
+    if free > 0 {
+      n = (used + free) / 2
+    }
+    let candidate = numbered(set, slug, n)
+    asked += 1
+    if set.never.contains(candidate) or taken(candidate)? {
+      used = n
+      n = n < 10 ? n + 1 : n * 2
+    } else {
+      free = n
+    }
+  }
+  numbered(set, slug, free)
+}
+
+// The same with the list of those that exist: always the first free number.
+// A text without a letter, and no fallback, gives "".
+fn unique_among(set: inflect.Slugs, text: String, taken: List[String]) -> String {
+  let slug = make(set, text)
+  var used: Map[String, Bool] = {}
+  for t in taken {
+    used[t] = true
+  }
+  for t in set.never {
+    used[t] = true
+  }
+  if slug == "" or not used.has(slug) {
+    return slug
+  }
+  var n = 2
+  while used.has(numbered(set, slug, n)) {
+    n += 1
+  }
+  numbered(set, slug, n)
+}

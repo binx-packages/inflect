@@ -7,6 +7,7 @@
 */
 
 import inflect
+import letters.{writer}
 import time
 
 let SMALL_SIZE = 20_000
@@ -67,7 +68,7 @@ fn test_text() {
 }
 
 private fn character(n: Int) -> String {
-  var w = inflect.Writer()
+  var w = writer.Writer()
   w.char(n)
   w.done()
 }

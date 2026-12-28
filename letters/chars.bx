@@ -1,0 +1,210 @@
+/*
+  letters/chars.bx: one character: its number, its kind, its capital, and small
+  questions about text. The tables are in letters/unicode.bx.
+*/
+
+import letters.{unicode}
+
+// The kinds of a character: 0 isn't part of a word (a space, a dash).
+let CAPITAL = 1
+
+let SMALL = 2
+
+let DIGIT = 3
+
+// A letter that has no capital: 京, ب.
+let UNCASED = 4
+
+// A mark on the letter before it, like the accent of a decomposed é.
+let MARK = 5
+
+// The character at byte i, times 8, plus how many bytes it takes.
+@inline
+fn char_at(s: String, i: Int) -> Int {
+  let b = s.byte(i)
+  if b < 128 {
+    return b * 8 + 1
+  }
+  wide_char(s, i, b)
+}
+
+fn wide_char(s: String, i: Int, b: Int) -> Int {
+  if b < 224 {
+    return ((b & 31) << 6 | s.byte(i + 1) & 63) * 8 + 2
+  }
+  if b < 240 {
+    return ((b & 15) << 12 | (s.byte(i + 1) & 63) << 6 | s.byte(i + 2) & 63) * 8 + 3
+  }
+  ((b & 7) << 18 | (s.byte(i + 1) & 63) << 12 | (s.byte(i + 2) & 63) << 6 | s.byte(i + 3) & 63) * 8 + 4
+}
+
+// Two characters of a table as a number.
+@inline
+fn pair_at(s: String, i: Int) -> Int {
+  (s.byte(i) - 48) * 64 + s.byte(i + 1) - 48
+}
+
+// Three characters of a table as a number.
+@inline
+fn triple_at(s: String, i: Int) -> Int {
+  ((s.byte(i) - 48) * 64 + s.byte(i + 1) - 48) * 64 + s.byte(i + 2) - 48
+}
+
+// Where a character's kind is in inflect_unicode.KINDS.
+fn letter_cell(c: Int) -> Int {
+  if c >= 0x20000 {
+    return 0
+  }
+  let page = pair_at(unicode.LETTER_PAGES, (c >> 8) * 2)
+  pair_at(unicode.LETTERS, (page * 256 + (c & 255)) * 2) * 4
+}
+
+fn kind_of(c: Int) -> Int {
+  if c < 128 {
+    if c >= 97 and c <= 122 {
+      return SMALL
+    }
+    if c >= 65 and c <= 90 {
+      return CAPITAL
+    }
+    if c >= 48 and c <= 57 {
+      return DIGIT
+    }
+    return 0
+  }
+  // The rarest Han characters.
+  if c >= 0x20000 and c < 0x40000 {
+    return UNCASED
+  }
+  unicode.KINDS.byte(letter_cell(c)) - 48
+}
+
+fn lower_char(c: Int) -> Int {
+  if c < 128 {
+    return c >= 65 and c <= 90 ? c + 32 : c
+  }
+  let cell = letter_cell(c)
+  if unicode.KINDS.byte(cell) - 48 != CAPITAL {
+    return c
+  }
+  c + triple_at(unicode.KINDS, cell + 1) - 65536
+}
+
+fn upper_char(c: Int) -> Int {
+  if c < 128 {
+    return c >= 97 and c <= 122 ? c - 32 : c
+  }
+  let cell = letter_cell(c)
+  if unicode.KINDS.byte(cell) - 48 == CAPITAL {
+    return c
+  }
+  c + triple_at(unicode.KINDS, cell + 1) - 65536
+}
+
+fn is_apostrophe(c: Int) -> Bool {
+  c == 39 or c == 0x2019
+}
+
+fn is_vowel(b: Int) -> Bool {
+  b == 97 or b == 101 or b == 105 or b == 111 or b == 117
+}
+
+fn is_space(b: Int) -> Bool {
+  b == 32 or b >= 9 and b <= 13
+}
+
+fn is_ascii(s: String) -> Bool {
+  for i in 0..s.len() {
+    if s.byte(i) >= 128 {
+      return false
+    }
+  }
+  true
+}
+
+fn is_ascii_word(b: Int) -> Bool {
+  b < 128 and kind_of(b) != 0
+}
+
+// Is this character in the list?
+fn has_char(chars: String, c: Int) -> Bool {
+  var i = 0
+  while i < chars.len() {
+    let x = char_at(chars, i)
+    if x >> 3 == c {
+      return true
+    }
+    i += x & 7
+  }
+  false
+}
+
+// Does s have `part` at byte i?
+fn starts_at(s: String, i: Int, part: String) -> Bool {
+  if i + part.len() > s.len() {
+    return false
+  }
+  for j in 0..part.len() {
+    if s.byte(i + j) != part.byte(j) {
+      return false
+    }
+  }
+  true
+}
+
+// After an apostrophe: is it the end of don't, it's, we're, I'll?
+fn is_contraction(s: String, i: Int) -> Bool {
+  var to = i
+  while to < s.len() and to < i + 3 and kind_of(s.byte(to)) != 0 and s.byte(to) < 128 {
+    to += 1
+  }
+  if to < s.len() and (s.byte(to) >= 128 or kind_of(s.byte(to)) != 0) {
+    return false
+  }
+  match s.slice(i, to).lower() {
+    "s" -> true
+    "t" -> true
+    "d" -> true
+    "m" -> true
+    "re" -> true
+    "ve" -> true
+    "ll" -> true
+    _ -> false
+  }
+}
+
+// How many characters a text has, marks and all.
+fn length(s: String) -> Int {
+  var n = 0
+  for i in 0..s.len() {
+    if s.byte(i) & 192 != 128 {
+      n += 1
+    }
+  }
+  n
+}
+
+// Where the character number n starts, or the end.
+fn nth_char(s: String, n: Int) -> Int {
+  var i = 0
+  var left = n
+  while i < s.len() and left > 0 {
+    i += char_at(s, i) & 7
+    left -= 1
+  }
+  i
+}
+
+// Is the word in a list with spaces or new lines between its words?
+fn in_list(list: String, word: String) -> Bool {
+  if word == "" {
+    return false
+  }
+  for i in 0..list.len() - word.len() + 1 {
+    let to = i + word.len()
+    if starts_at(list, i, word) and (i == 0 or list.byte(i - 1) <= 32) and (to == list.len() or list.byte(to) <= 32) {
+      return true
+    }
+  }
+  false
+}

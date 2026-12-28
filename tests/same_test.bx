@@ -7,6 +7,7 @@
 
 import crypto
 import inflect
+import slugs.{ascii}
 
 // A number from 0 to n - 1.
 private fn roll(n: Int) -> Int {
@@ -135,6 +136,6 @@ fn test_the_one_pass_slugs_are_the_long_ones() {
       s = s + pick(texts)
     }
     assert_eq("{s}: {inflect.slug(s)}", "{s}: {inflect.slugs().make(s)}")
-    assert_eq("{s}: {inflect.ascii(s)}", "{s}: {inflect.spelled_out(s, "en", "", false)}")
+    assert_eq("{s}: {inflect.ascii(s)}", "{s}: {ascii.spelled_out(s, "en", "", "", "")}")
   }
 }

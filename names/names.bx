@@ -1,0 +1,51 @@
+/*
+  names/names.bx: the names a framework needs: from a type to its table and
+  back.
+*/
+
+import inflect
+import letters.{chars}
+import plurals.{forms}
+import slugs.{ascii}
+
+/*
+  The plural or singular of a name. BinX has no accents in the name of a
+  type: Cancion has the table canciones, which must give Cancion back, not
+  Canción. So a name without accents gives one without accents.
+*/
+fn named(set: inflect.Inflector, name: String, many: Bool) -> String {
+  let to = forms.phrase(set, name, many, true)
+  chars.is_ascii(name) and not chars.is_ascii(to) ? ascii.plain(to) : to
+}
+
+// Where the last part of a full name starts: after the last . : / or \.
+fn base_at(name: String) -> Int {
+  var i = name.len()
+  while i > 0 {
+    let b = name.byte(i - 1)
+    if b == 46 or b == 58 or b == 47 or b == 92 {
+      return i
+    }
+    i -= 1
+  }
+  0
+}
+
+// The type of a full name: base("shop.orders.OrderLine") is "OrderLine". Also
+// after ::, / and \.
+fn base(name: String) -> String {
+  name.slice(base_at(name), name.len())
+}
+
+// What comes before it: module("shop.orders.OrderLine") is "shop.orders".
+fn module(name: String) -> String {
+  var to = base_at(name)
+  if to > 0 {
+    to -= 1
+  }
+  // :: is one separator.
+  if to > 0 and name.byte(to) == 58 and name.byte(to - 1) == 58 {
+    to -= 1
+  }
+  name.slice(0, to)
+}

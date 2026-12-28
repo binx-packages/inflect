@@ -1,0 +1,138 @@
+/*
+  cases/rewriting.bx: a name written another way: snake_case and its cousins.
+*/
+
+import cases.{splitting}
+import inflect
+import letters.{chars, writer}
+
+/*
+  A name of ASCII letters written another way, in one pass: what most names
+  are. The rules are those of Inflector.bounds(), which does all the others.
+  Gives "" for a name with an accent or an apostrophe. `gap` is the character
+  between two words, or 0; `first` and `rest` are 0 for small letters, 1 for a
+  capital at the start and 2 for capitals only.
+*/
+fn quick(name: String, gap: Int, first: Int, rest: Int) -> String {
+  let n = name.len()
+  var out: List[Byte] = List.filled(n * 2, 0)
+  var to = 0
+  var last = 0              // 0 between words, 1 after a capital, 2 after a small letter, 3 after digits only
+  var style = first
+  for i in 0..n {
+    let c = name.byte(i)
+    var opens = last == 0
+    var small = c
+    if c >= 97 and c <= 122 {
+      last = 2
+    } else if c >= 65 and c <= 90 {
+      // Order|Line, and the last of several capitals: XML|Http.
+      opens = opens or last == 2 or last == 1 and i + 1 < n and starts_word(name, i + 1)
+      last = 1
+      small = c + 32
+    } else if c >= 48 and c <= 57 {
+      if opens {
+        last = 3
+      }
+    } else {
+      if c >= 128 or c == 39 {
+        return ""
+      }
+      last = 0
+      continue
+    }
+    if opens {
+      if to > 0 {
+        if gap > 0 {
+          out[to] = gap
+          to += 1
+        }
+        style = rest
+      }
+      out[to] = style > 0 and small >= 97 ? small - 32 : small
+    } else {
+      out[to] = style == 2 and small >= 97 ? small - 32 : small
+    }
+    to += 1
+  }
+  out.truncate(to)
+  out.to_bytes().to_string() ?? ""
+}
+
+// 0, 1 or 2 for quick(), or 3 for what it doesn't do.
+fn style_of(letters: inflect.Letters) -> Int {
+  match letters {
+    Lower -> 0
+    Capital -> 1
+    Upper -> 2
+    AsIs -> 3
+  }
+}
+
+// After several capitals: does the small letter at i start a word with the
+// capital before it?
+fn starts_word(name: String, i: Int) -> Bool {
+  let c = name.byte(i)
+  c >= 97 and c <= 122 and not ends_run(name, i)
+}
+
+// The s of URLs and the v of IPv4 stay with the capitals before them.
+fn ends_run(name: String, i: Int) -> Bool {
+  let c = name.byte(i)
+  let after = i + 1 < name.len() ? chars.kind_of(name.byte(i + 1)) : 0
+  c == 115 and after != chars.SMALL or c == 118 and after == chars.DIGIT
+}
+
+// The name written another way; `quotes` keeps the apostrophe of don't.
+fn rewrite(set: inflect.Inflector, name: String, to: inflect.Case, quotes: Bool) -> String {
+  let first = style_of(to.first)
+  let rest = style_of(to.rest)
+  if first < 3 and rest < 3 and to.between.len() < 2 and is_usual(set) {
+    let fast = quick(name, to.between == "" ? 0 : to.between.byte(0), first, rest)
+    if fast != "" {
+      return fast
+    }
+  }
+  let b = splitting.bounds(set, name)
+  var w = writer.Writer()
+  var i = 0
+  while i < b.len() {
+    if i > 0 {
+      w.text(to.between)
+    }
+    let letters = i == 0 ? to.first : to.rest
+    let own = spelled_as(set, name, b[i], b[i + 1], letters)
+    if own != "" {
+      w.text(own)
+    } else {
+      w.part(name, b[i], b[i + 1], letters, quotes)
+    }
+    i += 2
+  }
+  w.done()
+}
+
+// Are the words found the usual way? Then quick() finds the same ones.
+fn is_usual(set: inflect.Inflector) -> Bool {
+  not set.digits and not set.no_humps and set.only == "" and set.kept == "" and set.spelling.len() == 0
+}
+
+// An acronym where a capital goes: "ids" is "IDs". Empty for other words.
+fn spelled_as(set: inflect.Inflector, s: String, a: Int, b: Int, letters: inflect.Letters) -> String {
+  if set.spelling.len() == 0 or not (letters == inflect.Capital) {
+    return ""
+  }
+  let word = writer.lower(s.slice(a, b))
+  match set.spelled[word] {
+    some(own) -> own
+    none -> {
+      if not word.ends_with("s") {
+        return ""
+      }
+      match set.spelled[word.slice(0, word.len() - 1)] {
+        some(own) -> own + "s"
+        none -> ""
+      }
+    }
+  }
+}

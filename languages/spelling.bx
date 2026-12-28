@@ -1,0 +1,200 @@
+/*
+  languages/spelling.bx: how languages write their letters with a to z, and
+  how they say & and @. It covers more languages than the plurals: a language
+  with a file of its own says & and @ there.
+*/
+
+import languages.{all}
+
+// How slugs write a language: the words for & and @.
+type Signs {
+  and_word: String
+  at_word: String
+}
+
+// The words of a tag ("fr-CA", "deu"): those of its file in languages/ when it
+// has one.
+fn signs(tag: String) -> Signs {
+  let code = language_code(tag)
+  let first = tag.replace("_", "-").split("-").first() ?? ""
+  match all.find(code + tag.slice(first.len(), tag.len())) {
+    some(l) -> Signs(l.and_word, l.at_word)
+    none -> Signs(and_word(code), at_word(code))
+  }
+}
+
+// The language of a tag in two letters.
+fn language_code(tag: String) -> String {
+  let low = tag.lower().replace("_", "-")
+  let code = low.split("-").first() ?? ""
+  match code {
+    "bul" -> "bg"
+    "cat" -> "ca"
+    "ces" -> "cs"
+    "dan" -> "da"
+    "deu" -> "de"
+    "ell" -> "el"
+    "gr" -> "el"
+    "eng" -> "en"
+    "spa" -> "es"
+    "est" -> "et"
+    "fin" -> "fi"
+    "fra" -> "fr"
+    "hrv" -> "hr"
+    "hun" -> "hu"
+    "ind" -> "id"
+    "ita" -> "it"
+    "kaz" -> "kk"
+    "kz" -> "kk"
+    "lit" -> "lt"
+    "lav" -> "lv"
+    "mkd" -> "mk"
+    "nld" -> "nl"
+    "nob" -> "nb"
+    "nno" -> "nb"
+    "nn" -> "nb"
+    "no" -> "nb"
+    "pol" -> "pl"
+    "por" -> "pt"
+    "br" -> "pt"
+    "ron" -> "ro"
+    "rus" -> "ru"
+    "slk" -> "sk"
+    "slv" -> "sl"
+    "srp" -> "sr"
+    "swe" -> "sv"
+    "tur" -> "tr"
+    "ukr" -> "uk"
+    "vie" -> "vi"
+    _ -> code
+  }
+}
+
+// How a language says &.
+fn and_word(language: String) -> String {
+  match language {
+    "bg" -> "i"
+    "ca" -> "i"
+    "cs" -> "a"
+    "da" -> "og"
+    "de" -> "und"
+    "el" -> "kai"
+    "es" -> "y"
+    "et" -> "ja"
+    "fi" -> "ja"
+    "hr" -> "i"
+    "hu" -> "es"
+    "id" -> "dan"
+    "it" -> "e"
+    "kk" -> "jane"
+    "lt" -> "ir"
+    "lv" -> "un"
+    "mk" -> "i"
+    "nb" -> "og"
+    "nl" -> "en"
+    "pl" -> "i"
+    "pt" -> "e"
+    "ro" -> "si"
+    "ru" -> "i"
+    "sk" -> "a"
+    "sl" -> "in"
+    "sr" -> "i"
+    "sv" -> "och"
+    "tr" -> "ve"
+    "uk" -> "ta"
+    "vi" -> "va"
+    _ -> "and"
+  }
+}
+
+// How a language says @, where people don't say "at".
+fn at_word(language: String) -> String {
+  match language {
+    "ca" -> "arrova"
+    "cs" -> "zavinac"
+    "es" -> "arroba"
+    "it" -> "chiocciola"
+    "pt" -> "arroba"
+    "sk" -> "zavinac"
+    _ -> "at"
+  }
+}
+
+// The letters a language spells its own way, small ones; "" for the others.
+// `first`: the letter starts its word.
+fn own_spelling(language: String, c: Int, first: Bool) -> String {
+  match language {
+    "de" -> match c {
+      0xE4 -> "ae"
+      0xF6 -> "oe"
+      0xFC -> "ue"
+      _ -> ""
+    }
+    "da" -> nordic(c)
+    "nb" -> nordic(c)
+    "hr" -> c == 0x111 ? "dj" : ""
+    "el" -> match c {
+      0x3B2 -> "v"
+      0x3B7 -> "i"
+      0x3AE -> "i"
+      _ -> ""
+    }
+    "bg" -> match c {
+      0x445 -> "h"
+      0x449 -> "sht"
+      0x44A -> "a"
+      _ -> ""
+    }
+    "mk" -> balkan(c)
+    "sr" -> balkan(c)
+    // Ukrainian, the last one of has_own_spelling().
+    _ -> match c {
+      0x433 -> "h"
+      0x438 -> "y"
+      0x439 -> first ? "y" : "i"
+      0x454 -> first ? "ye" : "ie"
+      0x457 -> first ? "yi" : "i"
+      0x44E -> first ? "yu" : "iu"
+      0x44F -> first ? "ya" : "ia"
+      _ -> ""
+    }
+  }
+}
+
+fn has_own_spelling(language: String) -> Bool {
+  match language {
+    "en" -> false
+    "fr" -> false
+    "de" -> true
+    "da" -> true
+    "nb" -> true
+    "hr" -> true
+    "el" -> true
+    "bg" -> true
+    "mk" -> true
+    "sr" -> true
+    "uk" -> true
+    _ -> false
+  }
+}
+
+fn nordic(c: Int) -> String {
+  match c {
+    0xE6 -> "ae"
+    0xF8 -> "oe"
+    0xE5 -> "aa"
+    _ -> ""
+  }
+}
+
+// Serbian and Macedonian, as their own Latin letters without the accents.
+fn balkan(c: Int) -> String {
+  match c {
+    0x436 -> "z"
+    0x445 -> "h"
+    0x446 -> "c"
+    0x447 -> "c"
+    0x448 -> "s"
+    _ -> ""
+  }
+}
