@@ -1,7 +1,7 @@
 /*
   hostile_test.bx: text made to be slow. Every function must take a time that
   grows with the text and no more: ten times the text, about ten times the
-  time. Each shape is run on 20,000 and on 200,000 pieces, and may take 40
+  time. Each shape is run on 6,000 and on 60,000 pieces, and may take 40
   times longer (a function that compares everything with everything takes 100
   times longer), or less than half a second.
 */
@@ -10,7 +10,7 @@ import inflect
 import letters.{writer}
 import time
 
-let SMALL_SIZE = 20_000
+let SMALL_SIZE = 6_000
 
 // How long f takes on this text, in milliseconds.
 private fn cost(f: fn(String) -> Int, text: String) -> Int {

@@ -629,7 +629,7 @@ binx fmt .
 | `case_test.bx` | 1,500 random names in eight cases, against heck; the settings |
 | `slug_test.bx` | Slugs against gosimple/slug, unique slugs, 31 languages, ASCII |
 | `same_test.bx` | The usual names take a short way through the code, the others a long one: both answer the same on 9,000 random texts |
-| `hostile_test.bx` | 21 shapes of slow text, 200,000 pieces long, through 30 functions |
+| `hostile_test.bx` | 21 shapes of slow text, 60,000 pieces long, through 30 functions |
 
 `examples/montreal.bx` is a program that uses most of it.
 
