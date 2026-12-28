@@ -240,7 +240,7 @@ type Case {
 }
 
 // Words in `one` have their plural in `many`: "z" and "ces" for Spanish.
-type Ending {
+private type Ending {
   one: String
   many: String
 }
