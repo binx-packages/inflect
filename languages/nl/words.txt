@@ -240,10 +240,10 @@ gevoel gevoelens
 ballon ballonnen
 kolom kolommen
 symptoom symptomen
-centrum centrums centra
-museum museums musea
+centrum centra centrums
+museum musea museums
 medium media mediums
-universum universums universa
+universum universa universums
 datum datums data
 maximum maxima maximums
 minimum minima minimums

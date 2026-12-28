@@ -5,10 +5,11 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
 The word lists of the package (the .txt files of languages/, the tables made from
 them in made/, and plurals/acronyms.bx) were written for it, with one
-source besides. The words of languages/it/ and languages/nb/, below the part written
-by hand, and the endings of languages/nb/ that say so, were chosen by a program from
-the nouns of Wikidata's lexemes (tools/lexemes.py), which are in the public domain:
-CC0 1.0, https://www.wikidata.org/wiki/Wikidata:Copyright.
+source besides. The words of languages/it/, languages/nb/, languages/nl/ and
+languages/de/, below the part written by hand, and the endings of languages/nb/ and
+languages/de/ that say so, were chosen by a program from the nouns of Wikidata's
+lexemes (tools/lexemes.py), which are in the public domain: CC0 1.0,
+https://www.wikidata.org/wiki/Wikidata:Copyright.
 
 The words of languages/tr/ were checked with the dictionary of Zemberek-NLP
 (https://github.com/ahmetaa/zemberek-nlp), Copyright 2018 Ahmet A. Akın and Mehmet

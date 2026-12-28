@@ -216,24 +216,28 @@ inflect.locale("pt-BR")?.plural("animal")           // animais
 | `Pt`, `PtBR` | Portuguese, as Brazil writes it |
 | `PtPT` | Portuguese in Portugal: zero takes the plural (`0 cafés`), an ordinal has a dot (`1.º`), and a few words have another plural (`hífenes`) |
 | `It`, `ItIT`, `ItCH` | Italian |
+| `De`, `DeDE`, `DeAT`, `DeCH` | German |
+| `Nl`, `NlNL`, `NlBE` | Dutch |
+| `Ca`, `CaES`, `CaAD` | Catalan |
+| `Gl`, `GlES` | Galician |
 | `Nb`, `NbNO` | Norwegian Bokmål. The codes `no` and `nn` give it too |
 | `Tr`, `TrTR` | Turkish |
 | `Eo` | Esperanto |
-| `Bg` `Ca` `Cs` `Da` `De` `El` `Et` `Fi` `Hr` `Hu` `Id` `Kk` `Lt` `Lv` `Mk` `Nl` `Pl` `Ro` `Ru` `Sk` `Sl` `Sr` `Sv` `Uk` `Vi` | Letters and signs, for [slugs](#slugs) and [ASCII](#ascii), and [which form a number asks for](#more-forms-than-two). Their plurals aren't here yet |
-| `Ar`, `Cy`, `Ga`, `He`, `Hi`, `Ja`, `Zh` and 176 more | Only which form a number asks for |
+| `Bg` `Cs` `Da` `El` `Et` `Fi` `Hr` `Hu` `Id` `Kk` `Lt` `Lv` `Mk` `Pl` `Ro` `Ru` `Sk` `Sl` `Sr` `Sv` `Uk` `Vi` | Letters and signs, for [slugs](#slugs) and [ASCII](#ascii), and [which form a number asks for](#more-forms-than-two). Their plurals aren't here yet |
+| `Ar`, `Cy`, `Ga`, `He`, `Hi`, `Ja`, `Zh` and 175 more | Only which form a number asks for |
 
 A language without plurals leaves every word as it is, `has_words()` says which ones, and `locale` refuses them, so that you can choose another:
 
 ```binx
-inflect.De.has_words()                         // false
-inflect.language(inflect.De).plural("Haus")    // Haus
+inflect.Sv.has_words()                         // false
+inflect.language(inflect.Sv).plural("bok")     // bok
 inflect.Locale.from("fr_ca")?                  // fr-CA
-inflect.Locale.all().len()                     // 235
+inflect.Locale.all().len()                     // 243
 ```
 
 `Locale` is an enum with a text, so it can be a field of your own types: it's written `pt-BR` in JSON, in a form and in a database.
 
-Every word of a phrase takes the plural in French, Spanish, Portuguese, Italian and Esperanto, up to the first small word (`de`, `à`, `con`...). A type's name has no accents in BinX, and neither has its table: `Cancion` gives `canciones`, which gives `Cancion` back.
+Every word of a phrase takes the plural in French, Spanish, Portuguese, Italian, Catalan, Galician and Esperanto, up to the first small word (`de`, `à`, `con`...). A type's name has no accents in BinX, and neither has its table: `Cancion` gives `canciones`, which gives `Cancion` back.
 
 ### More forms than two
 
@@ -263,6 +267,7 @@ inflect.choose(3, orders)                      // Many orders
 - **The names are those of Unicode CLDR**, which translators use too: `zero`, `one`, `two`, `few`, `many`, `other`. They say little by themselves: `few` is 2, 3, 4, 22, 23... in Russian, and 3 to 10 in Arabic. `binx run tools/language.bx try ru` shows the numbers of each.
 - **Give the forms your language has.** When the one a number asks for is missing, the nearest one is used, never an empty text.
 - **`zero` is for 0 in every language**, when you give it.
+- **For the forms alone** there's `counting`. It has no words, so it makes a [smaller program](#limits): `inflect.counting(inflect.Ru).choose(3, cats)`.
 - **For a place in a row** there's `choose_place` and `place_form`: `Forms(one: "st", two: "nd", few: "rd", other: "th")` in English.
 
 The rules are those of CLDR 49.1, for its 226 language codes. The tests compare them with every example number that CLDR gives: 12,303 of them for counts, and 2,728 for places. CLDR also has rules for numbers written short (`2M`), which aren't here.
@@ -375,6 +380,73 @@ it.table("Indirizzo")                     // indirizzi
 
 `-i` is the plural of words in `-o`, `-e`, `-io` and some in `-a`, so `singular` needs to know the word. For one that isn't in the list it guesses from the end, and it's right nine times out of ten.
 
+### German
+
+```binx
+let de = inflect.german()
+
+de.plural("Haus")                         // Häuser
+de.plural("Rechnung")                     // Rechnungen
+de.plural("Schlüssel")                    // Schlüssel
+de.plural("Lehrerin")                     // Lehrerinnen
+de.plural("Museum")                       // Museen
+de.singular("Bücher")                     // Buch
+de.plural("Glas mit Wasser")              // Gläser mit Wasser
+de.plural("PDF")                          // PDFs
+de.ordinal(3)                             // 3.
+de.table("Haus")                          // haeuser
+de.type_name("haeuser")                   // Haus
+```
+
+A German plural can end in five ways, with or without an umlaut, and the word doesn't say which. Usual words are in the list. For a rare one inflect guesses from the end, and about one in six of those is wrong. Only the noun changes: `rotes Auto` gives `rotes Autos`, where German says `rote Autos`. The cases (`den Häusern`) are out.
+
+### Dutch
+
+```binx
+let nl = inflect.dutch()
+
+nl.plural("bestelling")                   // bestellingen
+nl.plural("huis")                         // huizen
+nl.plural("boom")                         // bomen
+nl.plural("foto")                         // foto's
+nl.plural("stad")                         // steden
+nl.plural("museum")                       // musea
+nl.singular("brieven")                    // brief
+nl.plural("PDF")                          // PDF's
+nl.ordinal(3)                             // 3e
+nl.table("Sleutel")                       // sleutels
+```
+
+### Catalan
+
+```binx
+let ca = inflect.catalan()
+
+ca.plural("casa")                         // cases
+ca.plural("camió")                        // camions
+ca.plural("amiga")                        // amigues
+ca.plural("peix")                         // peixos
+ca.plural("targeta de crèdit")            // targetes de crèdit
+ca.singular("cançons")                    // cançó
+ca.ordinal(1)                             // 1r
+ca.ordinal(5)                             // 5è
+ca.feminine().ordinal(1)                  // 1a
+ca.table("Comanda")                       // comandes
+```
+
+### Galician
+
+```binx
+let gl = inflect.galician()
+
+gl.plural("canción")                      // cancións
+gl.plural("animal")                       // animais
+gl.plural("papel")                        // papeis
+gl.plural("luz")                          // luces
+gl.plural("tarxeta de crédito")           // tarxetas de crédito
+gl.table("Pedido")                        // pedidos
+```
+
 ### Norwegian
 
 ```binx
@@ -388,9 +460,11 @@ nb.plural("sykehus")                      // sykehus
 nb.plural("kopp med kaffe")               // kopper med kaffe
 nb.ordinal(3)                             // 3.
 nb.table("Bestilling")                    // bestillinger
+nb.plural("biler")                        // biler
+nb.plural("PDF")                          // PDF-er
 ```
 
-The forms are those without the article: `biler`, not `bilene`. Only the noun changes, so `rød bil` gives `rød biler`, where Norwegian says `røde biler`. Give `plural` a singular: many words in `-er` are people, so `plural("biler")` answers `bilere`.
+The forms are those without the article: `biler`, not `bilene`. Only the noun changes, so `rød bil` gives `rød biler`, where Norwegian says `røde biler`. A plural stays a plural, but give `plural` a singular when you can: many words in `-er` are people, and for one plural in three of the usual words the answer is wrong (`arbeider`, works, is also a worker: `arbeidere`).
 
 ### Turkish
 
@@ -403,9 +477,12 @@ tr.plural("saat")                         // saatler
 tr.plural("kredi kartı")                  // kredi kartları
 tr.count("kitap", 3)                      // 3 kitap
 tr.table("Urun")                          // urunler
+tr.title("istanbul ve izmir")             // İstanbul Ve İzmir
 ```
 
 The last vowel picks `-lar` or `-ler`, and a word after a number stays in the singular. In `kredi kartı` the plural goes before the last vowel. inflect knows some twenty of these; for the others, add yours: `.word("fatura adresi", "fatura adresleri")`.
+
+The capital of `i` is `İ`, and `I` is the capital of `ı`, in plurals, titles, `upper_first`, `upper_words` and `initials`. The names of a program (`snake`, `table`, `constant`...) keep the English `i`.
 
 ### Esperanto
 
@@ -496,7 +573,7 @@ inflect.ascii_with("Київ", inflect.Uk, "")      // Kyiv
 inflect.ascii_with("5 ☕", inflect.En, "?")      // 5 ?
 ```
 
-The third parameter of `ascii_with` takes the place of a character without a spelling. These languages spell some letters their own way: `Bg`, `Da`, `De`, `El`, `Hr`, `Mk`, `Nb`, `Sr`, `Uk`. In slugs, 32 languages have their own word for `&`.
+The third parameter of `ascii_with` takes the place of a character without a spelling. These languages spell some letters their own way: `Bg`, `Da`, `De`, `El`, `Hr`, `Mk`, `Nb`, `Sr`, `Uk`. In slugs, 34 languages have their own word for `&`.
 
 ## Titles and text
 
@@ -521,7 +598,7 @@ inflect.wrap("A latte and a croissant", 10).replace("\n", " / ")    // A latte /
 |---|---|---|---|---|
 | Plural, singular | ✓ | jinzhu/inflection, go-pluralize | Inflector | `plural`, `singular` |
 | For a number, with the number | ✓ | go-pluralize | – | `plural($w, $n, prependCount: true)` |
-| French, Spanish, Portuguese, Italian, Norwegian, Turkish, Esperanto | ✓ | – | – | with a setting (Doctrine) |
+| French, Spanish, Portuguese, Italian, German, Dutch, Catalan, Galician, Norwegian, Turkish, Esperanto | ✓ | – | – | with a setting (Doctrine) |
 | The form for a number, in 226 language codes | ✓ | – | – | `trans_choice` |
 | Your own words, unchanged words, rules | ✓ | ✓ | – | ✓ |
 | A compound's right word (`mothers-in-law`) | ✓ | – | – | – |
@@ -548,7 +625,7 @@ The same nouns given to each package. The answer is right when the word list (AG
 
 Read these numbers with care: inflect's list was corrected with the help of the same word lists, so the first two lines flatter it. The common nouns hold every irregular one and a third of the regular ones; a list of ordinary words would bring all five closer to 100%.
 
-The other languages were checked with dictionaries that aren't in this repository, because their licenses don't fit this one: Lexique for French, and FreeLing's (GNU Affero GPL) for Spanish and Portuguese. "Frequent" are the nouns among the 50,000 words most used in film subtitles. The last column is a type that comes back from its table.
+The other languages were checked with dictionaries that aren't in this repository, because their licenses don't fit this one: Lexique for French, Apertium's (GNU GPL) for Dutch, and FreeLing's (GNU Affero GPL) for the others, except Turkish and Esperanto. "Frequent" are the nouns among the 50,000 words most used in film subtitles. The last column is a type that comes back from its table.
 
 | | Nouns | Plural | Singular | Type and back |
 |---|---|---|---|---|
@@ -560,13 +637,23 @@ The other languages were checked with dictionaries that aren't in this repositor
 | Italian, frequent | 9,497 | 98.7% | 98.1% | 97.5% |
 | Italian, all | 16,791 | 98.0% | 95.7% | 95.4% |
 | Italian, words that aren't in inflect's source | 4,157 | 94.9% | 89.8% | 90.4% |
-| Norwegian, frequent | 11,456 | 96.7% | 97.4% | 92.0% |
-| Norwegian, all | 106,974 | 95.7% | 93.9% | 90.7% |
-| Norwegian, words that aren't in inflect's source | 82,807 | 94.6% | 93.2% | 90.3% |
+| German, frequent | 6,328 | 96.3% | 97.7% | 97.1% |
+| German, all | 13,879 | 94.4% | 96.3% | 96.7% |
+| German, words that aren't in inflect's source | 1,998 | 83.3% | 87.3% | 93.4% |
+| Dutch, frequent | 5,643 | 93.4% | 95.7% | 97.4% |
+| Dutch, all | 10,382 | 92.1% | 94.9% | 97.0% |
+| Dutch, words that aren't in inflect's source | 9,060 | 91.2% | 94.2% | 96.7% |
+| Catalan, frequent | 10,140 | 98.7% | 96.8% | 95.2% |
+| Catalan, all | 42,826 | 99.1% | 96.1% | 95.0% |
+| Galician, frequent | 8,962 | 99.8% | 99.1% | 98.8% |
+| Galician, all | 30,821 | 99.8% | 98.2% | 97.8% |
+| Norwegian, frequent | 11,456 | 96.1% | 97.3% | 90.4% |
+| Norwegian, all | 106,974 | 95.9% | 94.4% | 90.2% |
+| Norwegian, words that aren't in inflect's source | 82,807 | 94.8% | 93.8% | 89.9% |
 | Turkish, frequent | 4,624 | 99.7% | 100.0% | 100.0% |
 | Turkish, all | 18,131 | 98.5% | 100.0% | 100.0% |
 
-Italian and Norwegian words come from Wikidata, and were checked with FreeLing's dictionaries. Their third line is the honest one for a word nobody thought of: `singular` in Italian is wrong for one in ten. Turkish was checked with the dictionary of Zemberek (Apache 2.0), without the 338 plurals it lists as words. Esperanto has no exceptions: 4,211 of Wikidata's 4,212 nouns are right, and the other is a mistake there. On the frequent words, the rules of Doctrine Inflector 2.1, which Laravel uses, give 90.5% of the Italian plurals, 78.0% of the Norwegian and 97.5% of the Turkish ones.
+Italian, German, Dutch and Norwegian words come from Wikidata. Their third line is the honest one for a word nobody thought of: `singular` in Italian is wrong for one in ten, and `plural` in German for one in six. Catalan and Galician are rules and words written by hand. Turkish was checked with the dictionary of Zemberek (Apache 2.0), without the 338 plurals it lists as words. Esperanto has no exceptions: 4,211 of Wikidata's 4,212 nouns are right, and the other is a mistake there. On the frequent words, the rules of Doctrine Inflector 2.1, which Laravel uses, give 90.5% of the Italian plurals, 78.0% of the Norwegian and 97.5% of the Turkish ones.
 
 The same care is needed here: the first lists were written by hand, then corrected after looking at the frequent words that came out different, so the lines of frequent words flatter them. In the other direction, part of what counts as wrong is a mistake of the dictionary (`infieis` for `infiéis`), or another plural that people write (`esprays` for `espráis`).
 
@@ -602,33 +689,38 @@ One pass over a small list of words, on an Apple M1. Each number is the time for
 | `pascal` of 8 names | 0.72 µs | 0.72 µs | 0.56 µs (strcase) | 1.94 µs (heck), 5.52 µs (convert_case), **0.43 µs** (Inflector) |
 | Slug of 4 titles | 0.99 µs | 0.91 µs | 8.73 µs (gosimple/slug) | **0.28 µs** (slug) |
 | The same, with settings (`fr`, 60 characters) | 3.48 µs | 3.33 µs | – | – |
-| Plural of 8 words in French | 1.34 µs | 1.22 µs | – | – |
-| Plural of 8 words in Spanish | 1.72 µs | 1.61 µs | – | – |
-| Plural of 8 words in Portuguese | 2.97 µs | 2.83 µs | – | – |
-| Plural of 8 words in Italian | 1.62 µs | 1.52 µs | – | – |
-| Plural of 8 words in Norwegian | 1.84 µs | 1.76 µs | – | – |
-| Plural of 8 words in Turkish | 4.20 µs | 4.11 µs | – | – |
-| Plural of 8 words in Esperanto | 1.86 µs | 1.78 µs | – | – |
-| The form for 8 numbers in Russian | 0.91 µs | 0.91 µs | – | – |
+| Plural of 8 words in French | 1.33 µs | 1.21 µs | – | – |
+| Plural of 8 words in Spanish | 1.74 µs | 1.63 µs | – | – |
+| Plural of 8 words in Portuguese | 3.05 µs | 2.89 µs | – | – |
+| Plural of 8 words in Italian | 1.65 µs | 1.53 µs | – | – |
+| Plural of 8 words in German | 4.46 µs | 4.33 µs | – | – |
+| Plural of 8 words in Dutch | 2.10 µs | 2.06 µs | – | – |
+| Plural of 8 words in Catalan | 2.94 µs | 2.83 µs | – | – |
+| Plural of 8 words in Galician | 2.04 µs | 1.91 µs | – | – |
+| Plural of 8 words in Norwegian | 1.86 µs | 1.78 µs | – | – |
+| Plural of 8 words in Turkish | 4.24 µs | 4.16 µs | – | – |
+| Plural of 8 words in Esperanto | 1.92 µs | 1.84 µs | – | – |
+| The form for 8 numbers in Russian | 0.92 µs | 0.91 µs | – | – |
 | ASCII of 4 titles | 0.60 µs | 0.53 µs | 0.82 µs (unidecode) | **0.22 µs** (deunicode) |
 
 "inflect" is the default build. `--unchecked` turns off the overflow and index checks of the whole build, which changes little here.
 
-The plurals are far ahead because the irregular words are in a hash table and the rules look at the last letters; the others try one regular expression after another. The slugs, the ASCII and `pascal` are lost to Rust: 3.5, 2.7 and 1.7 times slower. strcase is also faster at `pascal`, and both strcase and Inflector break words with accents, which `snake` and `pascal` don't. A name with an accent, or a setting on names or slugs, takes the longer way through the code: 0.65 µs for `ÉricLine` against 0.07 µs for `OrderLine`, and the slugs of the table's seventh line. The other languages take it for each word with an accent; half of the Portuguese words above have one.
+The plurals are far ahead because the irregular words are in a hash table and the rules look at the last letters; the others try one regular expression after another. The slugs, the ASCII and `pascal` are lost to Rust: 3.5, 2.7 and 1.7 times slower. strcase is also faster at `pascal`, and both strcase and Inflector break words with accents, which `snake` and `pascal` don't. A name with an accent, or a setting on names or slugs, takes the longer way through the code: 0.65 µs for `ÉricLine` against 0.07 µs for `OrderLine`, and the slugs of the table's seventh line. The other languages take it for each word with an accent; half of the Portuguese words above have one. The German ones have capitals, which cost time too.
 
 How it was measured: `binx bench`, `go test -bench .` in `bench/go`, `cargo run --release` in `bench/rust`, three rounds taking turns, the best of each. **The computer was busy with other work** (load average 8 to 40): the best numbers of an earlier series agreed within 5%, but measure again on a quiet one before you rely on small differences. The Go and Rust numbers are from the first version of this package, on the same computer. BinX's numbers include making the list of words (about 0.04 µs each time), which Go and Rust have as constants.
 
 
 ## Limits
 
-- **`language(...)` and `locale(...)` bring the words of every language** into the program, whichever you ask for. On an Apple M1, an empty program is 136 KB, one with `plural` in English 445 KB, with `french()` 479 KB, with `norwegian_bokmal()`, the biggest, 612 KB, and with `language(inflect.Fr)` 903 KB. Each new language makes that last one bigger, and not the others.
+- **`language(...)` and `locale(...)` bring the words of every language** into the program, whichever you ask for. On an Apple M1, an empty program is 136 KB, one with `plural` in English 445 KB, with `french()` 480 KB, with `german()`, the biggest, 645 KB, and with `language(inflect.Fr)` 1,221 KB. `counting(inflect.Ru)`, which has the numbers and no words, is 416 KB. Each new language makes that last one bigger, and not the others.
 - **24 of the 4,699 nouns don't come back from their table.** Some share a plural with another word, or are hardly nouns: `ax`, `basis`, `by`, `dis`, `his`, `sis`, `us`, `taxis`, `aery`, `blintz`, `pickax`, `doggy`, `hanky`, `hippy`. The plural of the others is a word of its own, and keeps its `s`: `acoustic`, `crossroad`, `good`, `mean`, `phonetic`, `saving`, `short`, `shucks`, `datum`, `medium`. For a type with one of these names, add `.word("Saving", "savings")`.
 - **A rare word may be wrong.** No list has them all. Unknown words follow the rules of the language; `word` corrects one.
 - **Compounds without a line of their own**, in French, Spanish and Portuguese, go by their first part (`ouvre-`, `ex-`, `guarda-`), so rare ones can come out wrong. Some words have a plural that depends on their sense (`ciel`, `œil`); the usual one is given.
 - **The rules know nouns, not sentences**: no adjectives' feminine forms, no verbs.
 - **Your own rules are endings and functions, not regular expressions**, which jinzhu/inflection and go-pluralize take. A function can use the `regex` package.
 - **Settings are values, never global.** Laravel, strcase and jinzhu/inflection change their rules for the whole program; here you pass the value.
-- **Turkish `I` and `ı`** follow the English rule in the cases (`I` gives `i`). The `text` package has the Turkish one.
+- **Names of a program follow the English rule for `I`** in Turkish too: `snake` gives `i`, not `ı`. Titles and plurals follow the Turkish one.
+- **`·` in Catalan** stays in a word: `col·lecció` is one word, and `colleccio` in a slug.
 - **Chinese characters are read in Mandarin**, Japanese ones too: `東京` is `dong jing`. Hebrew and Arabic are written without the vowels they don't write. Canadian syllabics are read as in Cree. Emoji have no spelling (deunicode names them). Lao, Khmer, Tibetan and Sinhala have none either: use `slugs().unicode()`.
 - **A slug can't end with the time**, as gosimple/slug's `AppendTimestamp` does: `unique` does that work.
 - **No random or toggled cases** (convert_case has them), and no tests like `is_snake` (compare with the case).
@@ -692,7 +784,6 @@ This makes `languages/pt/pt_br/words.txt`. One line in it wins over the one of `
 
 ### Languages without words yet
 
-- **German, Dutch, Catalan, Galician**: a word has one plural, so they fit. Their lists have to be made.
 - **Russian, Ukrainian, Polish, Czech, Arabic**: a number asks for one of three forms or more. [`Forms`](#more-forms-than-two) does it with the forms you give; the lists don't have them yet.
 - **Cases** (`den Häusern`) are out: inflect gives the form of a dictionary.
 
@@ -727,7 +818,7 @@ python3 -I tools/unicode.py > letters/unicode.bx
 ./test.sh
 ```
 
-128 tests, and every line of the package and of its command runs. `./test.sh` is `binx test --coverage --min 100`.
+155 tests, and every line of the package and of its command runs. `./test.sh` is `binx test --coverage --min 100`.
 
 | File in `tests/` | What it checks |
 |---|---|
@@ -738,7 +829,7 @@ python3 -I tools/unicode.py > letters/unicode.bx
 | `tools/language_test.bx` | The command: a language from nothing, a region, every mistake it explains; that `made/` is up to date |
 | `inflect_test.bx` | Phrases, capitals, numbers, every case of `Locale`, codes, your own words; that a type and its table are the inverse of each other, on four names for each of the 4,699 nouns |
 | `case_test.bx` | 1,500 random names in eight cases, against heck; the settings |
-| `slug_test.bx` | Slugs against gosimple/slug, unique slugs, 32 languages, ASCII |
+| `slug_test.bx` | Slugs against gosimple/slug, unique slugs, 34 languages, ASCII |
 | `same_test.bx` | The usual names take a short way through the code, the others a long one: both answer the same on 9,000 random texts |
 | `hostile_test.bx` | 21 shapes of slow text, 60,000 pieces long, through 30 functions |
 
