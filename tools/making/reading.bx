@@ -17,6 +17,7 @@
 import fs
 import letters.{writer}
 import plurals.{lists}
+import tools.making.counting.{Rule}
 
 // What a file may hold, and what it's for.
 type Topic {
@@ -30,16 +31,17 @@ type Topic {
 // The order in which `new` makes them.
 fn topics() -> List[Topic] {
   [
-    Topic("language.txt", "its name, its aliases, and which numbers take the singular", [
+    Topic("language.txt", "its name, its aliases, and other settings", [
       "name",
       "aliases",
       "codes",
-      "singular for",
+      "after a number",
       "accents",
       "acronyms change",
     ]),
     Topic("endings.txt", "how words end, and what the end becomes in the plural"),
     Topic("words.txt", "the words that don't follow the endings"),
+    Topic("counting.txt", "which form a number asks for, when Unicode CLDR doesn't say it right", counting_names()),
     Topic("phrases.txt", "which words of a phrase take the plural", ["every word", "links", "prefixes"]),
     Topic("ordinals.txt", "what follows a number to say its place: 1st, 2nd", [
       "first",
@@ -54,6 +56,17 @@ fn topics() -> List[Topic] {
     Topic("signs.txt", "how a slug says & and @", ["&", "@"]),
     Topic("letters.txt", "the letters it writes with a to z its own way"),
   ]
+}
+
+// The settings of counting.txt: "few", and "place few" for 2nd and the like.
+let FORMS = ["zero", "one", "two", "few", "many"]
+
+private fn counting_names() -> List[String] {
+  var out = FORMS
+  for form in FORMS {
+    out.push("place " + form)
+  }
+  out
 }
 
 // The functions of a rules.bx that the package calls.
@@ -89,7 +102,19 @@ type Folder {
   words: List[Line] = []
   letters: List[Line] = []
   rules: List[String] = [] // the functions of its rules.bx
+  counts: List[Rule] = []  // which form a number asks for: 1 cat, 2 cats
+  places: List[Rule] = []  // and its place: 1st, 2nd
   problems: List[Problem] = []
+
+  // The file with its name and its codes.
+  fn main_file(self) -> String {
+    self.is_listed() ? self.path : self.path + "/language.txt"
+  }
+
+  // Is it only a line of others.txt?
+  fn is_listed(self) -> Bool {
+    self.path.ends_with(OTHERS)
+  }
 
   // The value of a setting, or "".
   fn setting(self, name: String) -> String {
@@ -176,8 +201,27 @@ private fn is_made_of(s: String, from: Int, to: Int) -> Bool {
 
 // ================================================================ reading
 
+// Unicode CLDR's files: which form a number asks for, in each language.
+let CLDR = "tools/cldr"
+
+// The languages that have a line, and no folder.
+let OTHERS = "others.txt"
+
 // Every language of a folder like languages/, each one before its regions.
 fn every(root: String) -> List[Folder]! {
+  let counts = counting.read("{CLDR}/plurals.xml")?
+  let places = counting.read("{CLDR}/ordinals.xml")?
+  var out: List[Folder] = []
+  for f in written(root)? {
+    out.push(counted(f, out, counts, places)?)
+  }
+
+  // By code, and each language before its regions.
+  out.sort_by(fn(f) => f.parent == "" ? f.code : "{f.parent} {f.code}")
+  out
+}
+
+private fn written(root: String) -> List[Folder]! {
   var out: List[Folder] = []
   for name in fs.list(root)? {
     let path = "{root}/{name}"
@@ -191,7 +235,89 @@ fn every(root: String) -> List[Folder]! {
       }
     }
   }
+  if fs.exists("{root}/{OTHERS}") {
+    for line in fs.lines("{root}/{OTHERS}")? {
+      let codes = parts_of(line.split("#")[0].split(":")[0])
+      if codes.len() > 0 and not has_code(out, codes[0]) {
+        out.push(listed("{root}/{OTHERS}", codes, line.slice(line.split(":")[0].len(), line.len())))
+      }
+    }
+  }
   out
+}
+
+private fn has_code(folders: List[Folder], code: String) -> Bool {
+  for f in folders {
+    if f.code == code {
+      return true
+    }
+  }
+  false
+}
+
+// "he iw: Hebrew" of others.txt.
+private fn listed(path: String, codes: List[String], name: String) -> Folder {
+  var f = Folder(path, codes[0], "")
+  f.settings["name"] = Line(path, 0, parts_of(name.replace(":", "")))
+  if codes.len() > 1 {
+    f.settings["codes"] = Line(path, 0, codes.slice(1, codes.len()))
+  }
+  f
+}
+
+// The folder with its counting rules: CLDR's for its code, or for a region those
+// of its language, with those of its own counting.txt in their place.
+private fn counted(f: Folder, before: List[Folder], counts: Map[String, List[Rule]], places: Map[String, List[Rule]]) -> Folder! {
+  var o = f
+  o.counts = [Rule("one", counting.groups("n = 1")?)]
+  for language in before {
+    if language.code == f.parent {
+      o.counts = language.counts
+      o.places = language.places
+    }
+  }
+  o.counts = counts[f.code] ?? o.counts
+  o.places = places[f.code] ?? o.places
+  for form in FORMS {
+    o = with_rule(o, form, form, false)
+    o = with_rule(o, "place " + form, form, true)
+  }
+  o
+}
+
+// The rule of a setting, in the place of the one it had. Rules are tried in the
+// order of FORMS.
+private fn with_rule(f: Folder, setting: String, form: String, place: Bool) -> Folder {
+  var o = f
+  let line = match f.settings[setting] {
+    some(l) -> l
+    none -> return o
+  }
+  let groups = match counting.groups(line.words.join(" ")) {
+    ok(g) -> g
+    err(e) -> {
+      o.problems.push(Problem(line.file, line.number, e.message))
+      return o
+    }
+  }
+  var rules: List[Rule] = []
+  for name in FORMS {
+    if name == form {
+      rules.push(Rule(form, groups))
+      continue
+    }
+    for r in place ? o.places : o.counts {
+      if r.form == name {
+        rules.push(r)
+      }
+    }
+  }
+  if place {
+    o.places = rules
+  } else {
+    o.counts = rules
+  }
+  o
 }
 
 // The folder of a code. An alias (pt-BR) has its language's, unless it has one of

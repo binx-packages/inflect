@@ -1,0 +1,44 @@
+/*
+  plurals/amount.bx: a number as the counting rules of Unicode CLDR see it. 1.50
+  and 1.5 are the same value, but not the same text, and some languages count
+  them differently.
+
+  The rules look at the last six digits at most, so a longer number is shortened:
+  see SHORT.
+*/
+
+type Amount {
+  i: Int                   // before the point: 1 for 1.50
+  v: Int = 0               // how many digits after it: 2
+  f: Int = 0               // those digits: 50
+  t: Int = 0               // the same without the last zeros: 5
+}
+
+// What's longer keeps its last 9 digits, and this much, so that it isn't zero.
+let SHORT = 1_000_000_000
+
+fn of_int(n: Int) -> Amount {
+  let last = n % SHORT
+  let i = last < 0 ? -last : last
+  Amount(last == n ? i : i + SHORT)
+}
+
+fn of_decimal(d: Decimal) -> Amount {
+  let parts = "{d}".replace("-", "").split(".")
+  let after = parts.len() > 1 ? parts[1] : ""
+  var last = after.len()
+  while last > 0 and after.byte(last - 1) == 48 {
+    last -= 1
+  }
+  Amount(shortened(parts[0]), after.len(), shortened(after), shortened(after.slice(0, last)))
+}
+
+private fn shortened(digits: String) -> Int {
+  let n = digits.len()
+  let end = digits.slice(n > 9 ? n - 9 : 0, n).to_int() ?? 0
+  var more = 0
+  for i in 0..n - 9 {
+    more = more | digits.byte(i) - 48
+  }
+  more > 0 ? end + SHORT : end
+}

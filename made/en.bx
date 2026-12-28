@@ -2,6 +2,7 @@
 // Change that, never this file.
 
 import languages.en.{rules}
+import made.{counting}
 import plurals.{Language, WordList}
 import slugs.{Signs}
 
@@ -26,6 +27,8 @@ fn language() -> Language {
     singular: rules.singular,
     head: rules.head,
     ordinal_end: rules.ordinal_end,
+    counts: counting.counts_de,
+    places: counting.places_en,
     minor: "a an and as at but by for if in nor of off on or per so the to up via yet",
   )
 }

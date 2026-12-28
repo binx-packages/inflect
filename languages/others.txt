@@ -1,0 +1,191 @@
+# The languages that inflect only counts in: it knows which form a number asks for
+# (from Unicode CLDR), and none of their words. A line is a code,
+# its old codes if it has some, and the name of the language.
+#
+# A language with a folder of its own isn't here: `binx run tools/language.bx new`
+# makes the folder, and the line can go.
+
+af: Afrikaans
+ak: Akan
+am: Amharic
+an: Aragonese
+ar: Arabic
+ars: Najdi Arabic
+as: Assamese
+asa: Asu
+ast: Asturian
+az: Azerbaijani
+bal: Baluchi
+be: Belarusian
+bem: Bemba
+bez: Bena
+bho: Bhojpuri
+blo: Anii
+bm: Bambara
+bn: Bangla
+bo: Tibetan
+br: Breton
+brx: Bodo
+bs: Bosnian
+ce: Chechen
+ceb: Cebuano
+cgg: Chiga
+chr: Cherokee
+ckb: Central
+csw: Swampy Cree
+cv: Chuvash
+cy: Welsh
+doi: Dogri
+dsb: Lower Sorbian
+dv: Divehi
+dz: Dzongkha
+ee: Ewe
+eo: Esperanto
+eu: Basque
+fa: Persian
+ff: Fula
+fil tl: Filipino
+fo: Faroese
+fur: Friulian
+fy: Western Frisian
+ga: Irish
+gd: Scottish Gaelic
+gl: Galician
+gsw: Swiss German
+gu: Gujarati
+guw: Gun
+gv: Manx
+ha: Hausa
+haw: Hawaiian
+he iw: Hebrew
+hi: Hindi
+hnj: Hmong Njua
+hsb: Upper Sorbian
+hy: Armenian
+ia: Interlingua
+ie: Interlingue
+ig: Igbo
+ii: Sichuan Yi
+io: Ido
+is: Icelandic
+iu: Inuktitut
+ja: Japanese
+jbo: Lojban
+jgo: Ngomba
+jmc: Machame
+jv jw: Javanese
+ka: Georgian
+kab: Kabyle
+kaj: Jju
+kcg: Tyap
+kde: Makonde
+kea: Kabuverdianu
+kkj: Kako
+kl: Kalaallisut
+km: Khmer
+kn: Kannada
+ko: Korean
+kok: Konkani
+ks: Kashmiri
+ksb: Shambala
+ksh: Colognian
+ku: Kurmanji
+kw: Cornish
+ky: Kyrgyz
+lag: Langi
+lb: Luxembourgish
+lg: Ganda
+lij: Ligurian
+lkt: Lakota
+lld: Ladin
+ln: Lingala
+lo: Lao
+mas: Masai
+mg: Malagasy
+mgo: Metaʼ
+ml: Malayalam
+mn: Mongolian
+mr: Marathi
+ms: Malay
+mt: Maltese
+my: Burmese
+nah: Nahuatl
+naq: Nama
+nd: North Ndebele
+ne: Nepali
+nnh: Ngiemboon
+nqo: N’Ko
+nr: South Ndebele
+nso: Northern Sotho
+ny: Nyanja
+nyn: Nyankole
+om: Oromo
+or: Odia
+os: Ossetic
+osa: Osage
+pa: Punjabi
+pap: Papiamento
+pcm: Nigerian Pidgin
+prg: Prussian
+ps: Pashto
+rm: Romansh
+rof: Rombo
+rwk: Rwa
+sah: Yakut
+saq: Samburu
+sat: Santali
+sc: Sardinian
+scn: Sicilian
+sd: Sindhi
+sdh: Southern
+se: Northern Sami
+seh: Sena
+ses: Koyraboro Senni
+sg: Sango
+sgs: Samogitian
+shi: Tachelhit
+si: Sinhala
+sma: Southern Sami
+smi: Sami
+smj: Lule Sami
+smn: Inari Sami
+sms: Skolt Sami
+sn: Shona
+so: Somali
+sq: Albanian
+ss: Swati
+ssy: Saho
+st: Southern Sotho
+su: Sundanese
+sw: Swahili
+syr: Syriac
+ta: Tamil
+te: Telugu
+teo: Teso
+tg: Tajik
+th: Thai
+ti: Tigrinya
+tig: Tigre
+tk: Turkmen
+tn: Tswana
+to: Tongan
+tpi: Tok Pisin
+ts: Tsonga
+tzm: Central Atlas Tamazight
+ug: Uyghur
+ur: Urdu
+uz: Uzbek
+ve: Venda
+vec: Venetian
+vo: Volapük
+vun: Vunjo
+wa: Walloon
+wae: Walser
+wo: Wolof
+xh: Xhosa
+xog: Soga
+yi ji: Yiddish
+yo: Yoruba
+yue: Cantonese
+zh: Chinese
+zu: Zulu

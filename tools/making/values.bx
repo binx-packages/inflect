@@ -6,8 +6,10 @@
 
 import inflect
 import letters.{chars}
-import plurals.{Language, WordList, forms}
+import plurals.{Amount, Language, WordList, forms}
+import plurals.form.{Form}
 import slugs.{Signs}
+import tools.making.counting.{Rule}
 import tools.making.reading.{Folder, Line}
 import tools.making.tables.{Rules, Tables}
 
@@ -70,7 +72,9 @@ private fn language(f: Folder, t: Tables, words: WordList, region: WordList) -> 
   l.every_word = f.setting("every word") == "yes"
   l.links = f.setting("links")
   l.prefixes = f.setting("prefixes")
-  l.singular_for = f.setting("singular for") ?: "1"
+  l.counts = counter(f.counts)
+  l.places = counter(f.places)
+  l.one_after_number = f.setting("after a number") == "singular"
   l.ordinals = ordinals(f)
   l.reads_first = f.setting("read first")
   l.reads_second = f.setting("read second")
@@ -90,6 +94,11 @@ private fn language(f: Folder, t: Tables, words: WordList, region: WordList) -> 
   l
 }
 
+// CLDR's rules as a function.
+private fn counter(rules: List[Rule]) -> fn(Amount) -> Form {
+  fn(a: Amount) => form.named(counting.form_of(rules, a))
+}
+
 // What follows 1, 1 feminine, another number, another number feminine.
 private fn ordinals(f: Folder) -> String {
   let first = f.setting("first") ?: "."
@@ -100,8 +109,8 @@ private fn ordinals(f: Folder) -> String {
 fn signs(f: Folder) -> Signs {
   let letters = f.letters
   Signs(
-    f.setting("&") ?: "and",
-    f.setting("@") ?: "at",
+    f.setting("&") ?: (f.is_listed() ? "" : "and"),
+    f.setting("@") ?: (f.is_listed() ? "" : "at"),
     letters.len() == 0 ? none : fn(c: Int, first: Bool) => letter(letters, c, first),
   )
 }

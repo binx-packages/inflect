@@ -115,7 +115,7 @@ let ITS_NAME = "Its name in English"
 private fn wordless(code: String, folders: List[Folder]) -> Bool {
   for f in folders {
     if f.code == code {
-      return not f.has_words() and f.setting("name") != "" and not f.settings.has("singular for")
+      return not f.has_words() and f.setting("name") != "" and not f.settings.has("acronyms change")
     }
   }
   false
@@ -132,7 +132,9 @@ private fn next_steps(code: String) -> String {
 private fn files_of(only: List[String]) -> List[String]! {
   var out: List[String] = []
   for t in reading.topics() {
-    if only.len() == 0 or only.contains(t.file.replace(".txt", "")) {
+    // Unicode CLDR knows how a language counts: only who asks for it gets this one.
+    let wanted = only.len() == 0 and t.file != "counting.txt"
+    if wanted or only.contains(t.file.replace(".txt", "")) {
       out.push(t.file)
     }
   }
@@ -158,6 +160,7 @@ fn topics_text() -> String {
 private fn of_language(file: String, name: String) -> String {
   let text = match file {
     "language.txt" -> LANGUAGE + "\n\n" + COUNTING
+    "counting.txt" -> COUNTS
     "endings.txt" -> ENDINGS
     "words.txt" -> WORDS
     "phrases.txt" -> PHRASES
@@ -184,8 +187,9 @@ let COUNTING = """
   # code in the editor: pt-BR in Portuguese. Take the line out if there are none.
   aliases: xx-XX  # example
 
-  # The numbers that take the singular. In French, 0 does too: 0 1
-  singular for: 1
+  # Which numbers take the singular comes from Unicode CLDR. This is for a language
+  # that has the singular after every number, 3 kitap in Turkish: singular
+  after a number: plural
 
   # Has it accents? 'names': only the name of a type has none (Proces for procès).
   # 'optional': people may leave them out in a text too. Take the line out if not.
@@ -193,6 +197,25 @@ let COUNTING = """
 
   # Do abbreviations take a plural? In Spanish they don't: las ONG.
   acronyms change: yes
+  """
+
+let COUNTS = """
+  # LANGUAGE: which form a number asks for. The rules of Unicode CLDR are there
+  # already: a line here is used in the place of theirs. `try` shows the answer.
+  #
+  # The forms are zero, one, two, few and many. What fits none of them is other. A
+  # rule is made of tests, with 'and' and 'or': n is the number, i is what's before
+  # the point, v is how many digits come after it, and % is what's left of a
+  # division. These examples are Russian.
+
+  # 1 file, 21 files: 1 at the end, and not 11.
+  one: v = 0 and i % 10 = 1 and i % 100 != 11  # example
+
+  # 2, 3, 4, 22, 23...
+  few: v = 0 and i % 10 = 2..4 and i % 100 != 12..14  # example
+
+  # The same for a place in a row, 1st, 2nd and 3rd: 'place one', 'place two'.
+  place one: n = 1  # example
   """
 
 let ENDINGS = """

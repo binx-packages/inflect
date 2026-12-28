@@ -1,3 +1,0 @@
-# Portugal: zero takes the plural, 0 cafés.
-
-singular for: 1

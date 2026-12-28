@@ -34,6 +34,7 @@
 */
 
 export made.locale.{Locale}
+export plurals.form.{Form, Forms}
 
 // One function for each language with words. `binx run tools/language.bx make`
 // writes this line, and only this one.
@@ -44,7 +45,7 @@ import cases.{rewriting, splitting, titles}
 import made.{locales}
 import names.{names}
 import plurals.english as quick
-import plurals.{Language, codes, forms, numbers}
+import plurals.{Language, amount, codes, forms, numbers}
 import slugs.{Signs, ascii, making}
 import text.{excerpts}
 
@@ -76,6 +77,12 @@ fn is_plural(word: String) -> Bool {
 
 fn is_singular(word: String) -> Bool {
   Inflector().is_singular(word)
+}
+
+// The form for that many: choose(n, inflect.Forms(one: "is one order", other:
+// "are {n} orders")). `zero`, when you give it, is for 0.
+fn choose(n: Int, forms: Forms) -> String {
+  Inflector().choose(n, forms)
 }
 
 // ordinal(3) is "3rd".
@@ -543,6 +550,49 @@ type Inflector {
     "{numbers.grouped(n, self.grouping)} {self.plural_for(word, n)}"
   }
 
+  /*
+    Which form a number asks for: Few for 2 in Russian. English has two forms,
+    Russian and Polish three, Arabic six, by the rules of Unicode CLDR.
+  */
+  fn form(self, n: Int) -> Form {
+    numbers.form_of(numbers.rule_of(self, false), amount.of_int(n))
+  }
+
+  // The same for a number with decimals: 1.5 is One in French, and Other in
+  // English. 1.0 isn't always 1: the zeros count.
+  fn decimal_form(self, n: Decimal) -> Form {
+    numbers.form_of(numbers.rule_of(self, false), amount.of_decimal(n))
+  }
+
+  // And for a place in a row: Two for 2nd, Few for 3rd.
+  fn place_form(self, n: Int) -> Form {
+    numbers.form_of(numbers.rule_of(self, true), amount.of_int(n))
+  }
+
+  /*
+    The form for that many, of a word or of a sentence:
+
+      let cats = inflect.Forms(one: "кот", few: "кота", many: "котов")
+      ru.choose(5, cats)                                    // котов
+  */
+  fn choose(self, n: Int, forms: Forms) -> String {
+    n == 0 ? forms.zero ?: forms.pick(self.form(n)) : forms.pick(self.form(n))
+  }
+
+  fn choose_decimal(self, n: Decimal, forms: Forms) -> String {
+    forms.pick(self.decimal_form(n))
+  }
+
+  // The form for a place: Forms(one: "st", two: "nd", few: "rd", other: "th").
+  fn choose_place(self, n: Int, forms: Forms) -> String {
+    forms.pick(self.place_form(n))
+  }
+
+  // The number and the form for it: 5 котов.
+  fn count_forms(self, n: Int, forms: Forms) -> String {
+    "{numbers.grouped(n, self.grouping)} {self.choose(n, forms)}"
+  }
+
   // The place in a row: 1st, 2nd, 3rd; 1er, 2e in French; 1.º in Spanish.
   fn ordinal(self, n: Int) -> String {
     numbers.ordinal(self, n)
@@ -626,7 +676,7 @@ fn language(l: Locale) -> Inflector {
 fn locale(code: String) -> Inflector! {
   let l = Locale.from(code)
   if not l.has_words() {
-    return Invalid("inflect knows the letters of '{code}', and not its words: it has {codes.codes_of(locales())}")
+    return Invalid("inflect knows how '{code}' counts, and not its words: it has {codes.codes_of(locales())}. For its forms alone: inflect.language(inflect.Locale.from(\"{code}\")?)")
   }
   language(l)
 }

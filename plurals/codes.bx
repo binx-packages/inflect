@@ -29,7 +29,7 @@ fn find(text: String, by_code: fn(String) -> Locale?) -> Locale! {
     }
     code = code.slice(0, to)
   }
-  Invalid("inflect has no language {shown(text)}: it knows {codes_of(Locale.all())}")
+  Invalid("inflect has no language {shown(text)}: it knows {Locale.all().len()} codes, like fr and fr-CA. inflect.Locale has them all")
 }
 
 // A code in a message.

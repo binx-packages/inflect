@@ -1,6 +1,7 @@
 // Made by `binx run tools/language.bx make` from languages/es/.
 // Change that, never this file.
 
+import made.{counting}
 import plurals.{Language, WordList}
 import slugs.{Signs}
 
@@ -21,6 +22,8 @@ fn language() -> Language {
   Language(
     words: WordList(MANY_SLOTS, MANY_POOL, ONE_SLOTS, ONE_POOL),
     shortest: SHORTEST,
+    counts: counting.counts_es,
+    places: counting.places_es,
     same_acronyms: true,
     every_word: true,
     links: "de del la el los las lo al a en con sin por para y e o u que sobre entre ante contra desde hasta según",

@@ -1,0 +1,793 @@
+// Made by `binx run tools/language.bx make` from tools/cldr/, the counting rules of
+// Unicode CLDR, and from counting.txt where a language has one.
+
+import plurals.{Amount}
+import plurals.form.{Form}
+
+// af an asa az bal bem bez bg brx ce cgg chr ckb dv ee el eo eu fo fur gsw ha haw hu jgo jmc ka kaj kcg kk kkj kl ks ksb ku ky lb lg mas mgo ml mn mr nah nb nd ne nnh nr ny nyn om or os pap ps rm rof rwk saq sd sdh seh sn so sq ss ssy st syr ta te teo tig tk tn tr ts ug uz ve vo vun wae xh xog
+fn counts_bg(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  form.Other
+}
+
+// bg
+fn places_bg(a: Amount) -> Form {
+  if a.i % 10 == 1 and a.i % 100 != 11 {
+    return form.One
+  }
+  if a.i % 10 == 2 and a.i % 100 != 12 {
+    return form.Two
+  }
+  if (a.i % 10 == 3 or a.i % 10 == 4) and not (a.i % 100 == 13 or a.i % 100 == 14) {
+    return form.Few
+  }
+  form.Other
+}
+
+// ca gl it lld pt-PT scn vec
+fn counts_ca(a: Amount) -> Form {
+  if a.i == 1 and a.v == 0 {
+    return form.One
+  }
+  if a.i != 0 and a.i % 1000000 == 0 and a.v == 0 {
+    return form.Many
+  }
+  form.Other
+}
+
+// ca
+fn places_ca(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 1 or a.i == 3) {
+    return form.One
+  }
+  if a.t == 0 and a.i == 2 {
+    return form.Two
+  }
+  if a.t == 0 and a.i == 4 {
+    return form.Few
+  }
+  form.Other
+}
+
+// cs sk
+fn counts_cs(a: Amount) -> Form {
+  if a.i == 1 and a.v == 0 {
+    return form.One
+  }
+  if a.i >= 2 and a.i <= 4 and a.v == 0 {
+    return form.Few
+  }
+  if a.v != 0 {
+    return form.Many
+  }
+  form.Other
+}
+
+// ak am an ar ars asa ast bem bez bho bm bo br brx bs ce ceb cgg chr ckb cs csw cv da de doi dsb dv dz ee el eo et eu fa ff fi fo fur fy gl gsw guw gv ha haw he hnj hr hsb ia id ie ig ii io is iu ja jbo jgo jmc jv kab kaj kcg kde kea kkj kl km kn ko ks ksb ksh ku ky lag lb lg lkt ln lt lv mas mg mgo ml mn mt my nah naq nb nd nl nnh nqo nr nso ny nyn om os osa pa pap pcm pl prg ps pt pt-PT rm rof ru rwk sah saq sat sd sdh se seh ses sg sgs shi si sk sl sma smi smj smn sms sn so sr ss ssy st su sw syr ta te teo tg th ti tig tn to tpi tr ts tzm ug ur uz ve vo vun wa wae wo xh xog yi yo yue zh zu
+fn places_cs(_a: Amount) -> Form {
+  form.Other
+}
+
+// da
+fn counts_da(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 or a.t != 0 and (a.i == 0 or a.i == 1) {
+    return form.One
+  }
+  form.Other
+}
+
+// ast de en et fi fy ia ie io lij nl sc sv sw ur yi
+fn counts_de(a: Amount) -> Form {
+  if a.i == 1 and a.v == 0 {
+    return form.One
+  }
+  form.Other
+}
+
+// en
+fn places_en(a: Amount) -> Form {
+  if a.t == 0 and a.i % 10 == 1 and not (a.t == 0 and a.i % 100 == 11) {
+    return form.One
+  }
+  if a.t == 0 and a.i % 10 == 2 and not (a.t == 0 and a.i % 100 == 12) {
+    return form.Two
+  }
+  if a.t == 0 and a.i % 10 == 3 and not (a.t == 0 and a.i % 100 == 13) {
+    return form.Few
+  }
+  form.Other
+}
+
+// es
+fn counts_es(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.i != 0 and a.i % 1000000 == 0 and a.v == 0 {
+    return form.Many
+  }
+  form.Other
+}
+
+// es
+fn places_es(a: Amount) -> Form {
+  if a.t == 0 and (a.i % 10 == 1 or a.i % 10 == 3) and not (a.t == 0 and a.i % 100 == 11) {
+    return form.One
+  }
+  form.Other
+}
+
+// fr fr-CA pt
+fn counts_fr(a: Amount) -> Form {
+  if a.i <= 1 {
+    return form.One
+  }
+  if a.i != 0 and a.i % 1000000 == 0 and a.v == 0 {
+    return form.Many
+  }
+  form.Other
+}
+
+// bal fil fr fr-CA ga hy lo ms ro vi
+fn places_fr(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  form.Other
+}
+
+// bs hr sr
+fn counts_hr(a: Amount) -> Form {
+  if a.v == 0 and a.i % 10 == 1 and a.i % 100 != 11 or a.f % 10 == 1 and a.f % 100 != 11 {
+    return form.One
+  }
+  if a.v == 0 and a.i % 10 >= 2 and a.i % 10 <= 4 and not (a.i % 100 >= 12 and a.i % 100 <= 14) or a.f % 10 >= 2 and a.f % 10 <= 4 and not (a.f % 100 >= 12 and a.f % 100 <= 14) {
+    return form.Few
+  }
+  form.Other
+}
+
+// hu
+fn places_hu(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 1 or a.i == 5) {
+    return form.One
+  }
+  form.Other
+}
+
+// bm bo dz hnj id ig ii ja jbo jv kde kea km ko lkt lo ms my nqo osa sah ses sg su th to tpi wo yo yue zh
+fn counts_id(_a: Amount) -> Form {
+  form.Other
+}
+
+// it lld sc vec
+fn places_it(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 11 or a.i == 8 or a.i == 80 or a.i == 800) {
+    return form.Many
+  }
+  form.Other
+}
+
+// kk
+fn places_kk(a: Amount) -> Form {
+  if a.t == 0 and a.i % 10 == 6 or a.t == 0 and a.i % 10 == 9 or a.t == 0 and a.i % 10 == 0 and not (a.t == 0 and a.i == 0) {
+    return form.Many
+  }
+  form.Other
+}
+
+// lt
+fn counts_lt(a: Amount) -> Form {
+  if a.t == 0 and a.i % 10 == 1 and not (a.t == 0 and a.i % 100 >= 11 and a.i % 100 <= 19) {
+    return form.One
+  }
+  if a.t == 0 and a.i % 10 >= 2 and a.i % 10 <= 9 and not (a.t == 0 and a.i % 100 >= 11 and a.i % 100 <= 19) {
+    return form.Few
+  }
+  if a.f != 0 {
+    return form.Many
+  }
+  form.Other
+}
+
+// lv prg
+fn counts_lv(a: Amount) -> Form {
+  if a.t == 0 and a.i % 10 == 0 or a.t == 0 and a.i % 100 >= 11 and a.i % 100 <= 19 or a.v == 2 and a.f % 100 >= 11 and a.f % 100 <= 19 {
+    return form.Zero
+  }
+  if a.t == 0 and a.i % 10 == 1 and not (a.t == 0 and a.i % 100 == 11) or a.v == 2 and a.f % 10 == 1 and a.f % 100 != 11 or a.v != 2 and a.f % 10 == 1 {
+    return form.One
+  }
+  form.Other
+}
+
+// mk
+fn counts_mk(a: Amount) -> Form {
+  if a.v == 0 and a.i % 10 == 1 and a.i % 100 != 11 or a.f % 10 == 1 and a.f % 100 != 11 {
+    return form.One
+  }
+  form.Other
+}
+
+// mk
+fn places_mk(a: Amount) -> Form {
+  if a.i % 10 == 1 and a.i % 100 != 11 {
+    return form.One
+  }
+  if a.i % 10 == 2 and a.i % 100 != 12 {
+    return form.Two
+  }
+  if (a.i % 10 == 7 or a.i % 10 == 8) and not (a.i % 100 == 17 or a.i % 100 == 18) {
+    return form.Many
+  }
+  form.Other
+}
+
+// pl
+fn counts_pl(a: Amount) -> Form {
+  if a.i == 1 and a.v == 0 {
+    return form.One
+  }
+  if a.v == 0 and a.i % 10 >= 2 and a.i % 10 <= 4 and not (a.i % 100 >= 12 and a.i % 100 <= 14) {
+    return form.Few
+  }
+  if a.v == 0 and a.i != 1 and a.i % 10 <= 1 or a.v == 0 and a.i % 10 >= 5 and a.i % 10 <= 9 or a.v == 0 and a.i % 100 >= 12 and a.i % 100 <= 14 {
+    return form.Many
+  }
+  form.Other
+}
+
+// ro
+fn counts_ro(a: Amount) -> Form {
+  if a.i == 1 and a.v == 0 {
+    return form.One
+  }
+  if a.v != 0 or a.t == 0 and a.i == 0 or not (a.t == 0 and a.i == 1) and a.t == 0 and a.i % 100 >= 1 and a.i % 100 <= 19 {
+    return form.Few
+  }
+  form.Other
+}
+
+// ru uk
+fn counts_ru(a: Amount) -> Form {
+  if a.v == 0 and a.i % 10 == 1 and a.i % 100 != 11 {
+    return form.One
+  }
+  if a.v == 0 and a.i % 10 >= 2 and a.i % 10 <= 4 and not (a.i % 100 >= 12 and a.i % 100 <= 14) {
+    return form.Few
+  }
+  if a.v == 0 and a.i % 10 == 0 or a.v == 0 and a.i % 10 >= 5 and a.i % 10 <= 9 or a.v == 0 and a.i % 100 >= 11 and a.i % 100 <= 14 {
+    return form.Many
+  }
+  form.Other
+}
+
+// sl
+fn counts_sl(a: Amount) -> Form {
+  if a.v == 0 and a.i % 100 == 1 {
+    return form.One
+  }
+  if a.v == 0 and a.i % 100 == 2 {
+    return form.Two
+  }
+  if a.v == 0 and a.i % 100 >= 3 and a.i % 100 <= 4 or a.v != 0 {
+    return form.Few
+  }
+  form.Other
+}
+
+// sv
+fn places_sv(a: Amount) -> Form {
+  if a.t == 0 and (a.i % 10 == 1 or a.i % 10 == 2) and not (a.t == 0 and (a.i % 100 == 11 or a.i % 100 == 12)) {
+    return form.One
+  }
+  form.Other
+}
+
+// uk
+fn places_uk(a: Amount) -> Form {
+  if a.t == 0 and a.i % 10 == 3 and not (a.t == 0 and a.i % 100 == 13) {
+    return form.Few
+  }
+  form.Other
+}
+
+// am as bn doi fa gu hi kn kok pcm tg vi zu
+fn counts_vi(a: Amount) -> Form {
+  if a.i == 0 or a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  form.Other
+}
+
+// af
+fn places_af(a: Amount) -> Form {
+  if a.i % 100 >= 2 and a.i % 100 <= 19 {
+    return form.Few
+  }
+  form.Other
+}
+
+// ak bho csw guw ln mg nso pa ti wa
+fn counts_ak(a: Amount) -> Form {
+  if a.t == 0 and a.i <= 1 {
+    return form.One
+  }
+  form.Other
+}
+
+// ar ars
+fn counts_ar(a: Amount) -> Form {
+  if a.t == 0 and a.i == 0 {
+    return form.Zero
+  }
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and a.i == 2 {
+    return form.Two
+  }
+  if a.t == 0 and a.i % 100 >= 3 and a.i % 100 <= 10 {
+    return form.Few
+  }
+  if a.t == 0 and a.i % 100 >= 11 and a.i % 100 <= 99 {
+    return form.Many
+  }
+  form.Other
+}
+
+// as bn
+fn places_as(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 1 or a.i == 5 or a.i == 7 or a.i == 8 or a.i == 9 or a.i == 10) {
+    return form.One
+  }
+  if a.t == 0 and (a.i == 2 or a.i == 3) {
+    return form.Two
+  }
+  if a.t == 0 and a.i == 4 {
+    return form.Few
+  }
+  if a.t == 0 and a.i == 6 {
+    return form.Many
+  }
+  form.Other
+}
+
+// az
+fn places_az(a: Amount) -> Form {
+  if (a.i % 10 == 1 or a.i % 10 == 2 or a.i % 10 == 5 or a.i % 10 == 7 or a.i % 10 == 8) or (a.i % 100 == 20 or a.i % 100 == 50 or a.i % 100 == 70 or a.i % 100 == 80) {
+    return form.One
+  }
+  if (a.i % 10 == 3 or a.i % 10 == 4) or (a.i % 1000 == 100 or a.i % 1000 == 200 or a.i % 1000 == 300 or a.i % 1000 == 400 or a.i % 1000 == 500 or a.i % 1000 == 600 or a.i % 1000 == 700 or a.i % 1000 == 800 or a.i % 1000 == 900) {
+    return form.Few
+  }
+  if a.i == 0 or a.i % 10 == 6 or (a.i % 100 == 40 or a.i % 100 == 60 or a.i % 100 == 90) {
+    return form.Many
+  }
+  form.Other
+}
+
+// be
+fn counts_be(a: Amount) -> Form {
+  if a.t == 0 and a.i % 10 == 1 and not (a.t == 0 and a.i % 100 == 11) {
+    return form.One
+  }
+  if a.t == 0 and a.i % 10 >= 2 and a.i % 10 <= 4 and not (a.t == 0 and a.i % 100 >= 12 and a.i % 100 <= 14) {
+    return form.Few
+  }
+  if a.t == 0 and a.i % 10 == 0 or a.t == 0 and a.i % 10 >= 5 and a.i % 10 <= 9 or a.t == 0 and a.i % 100 >= 11 and a.i % 100 <= 14 {
+    return form.Many
+  }
+  form.Other
+}
+
+// be
+fn places_be(a: Amount) -> Form {
+  if a.t == 0 and (a.i % 10 == 2 or a.i % 10 == 3) and not (a.t == 0 and (a.i % 100 == 12 or a.i % 100 == 13)) {
+    return form.Few
+  }
+  form.Other
+}
+
+// blo cv ksh
+fn counts_blo(a: Amount) -> Form {
+  if a.t == 0 and a.i == 0 {
+    return form.Zero
+  }
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  form.Other
+}
+
+// blo
+fn places_blo(a: Amount) -> Form {
+  if a.i == 0 {
+    return form.Zero
+  }
+  if a.i == 1 {
+    return form.One
+  }
+  if (a.i == 2 or a.i == 3 or a.i == 4 or a.i == 5 or a.i == 6) {
+    return form.Few
+  }
+  form.Other
+}
+
+// br
+fn counts_br(a: Amount) -> Form {
+  if a.t == 0 and a.i % 10 == 1 and not (a.t == 0 and (a.i % 100 == 11 or a.i % 100 == 71 or a.i % 100 == 91)) {
+    return form.One
+  }
+  if a.t == 0 and a.i % 10 == 2 and not (a.t == 0 and (a.i % 100 == 12 or a.i % 100 == 72 or a.i % 100 == 92)) {
+    return form.Two
+  }
+  if a.t == 0 and (a.i % 10 >= 3 and a.i % 10 <= 4 or a.i % 10 == 9) and not (a.t == 0 and (a.i % 100 >= 10 and a.i % 100 <= 19 or a.i % 100 >= 70 and a.i % 100 <= 79 or a.i % 100 >= 90 and a.i % 100 <= 99)) {
+    return form.Few
+  }
+  if not (a.t == 0 and a.i == 0) and a.t == 0 and a.i % 1000000 == 0 {
+    return form.Many
+  }
+  form.Other
+}
+
+// ceb fil
+fn counts_ceb(a: Amount) -> Form {
+  if a.v == 0 and (a.i == 1 or a.i == 2 or a.i == 3) or a.v == 0 and not (a.i % 10 == 4 or a.i % 10 == 6 or a.i % 10 == 9) or a.v != 0 and not (a.f % 10 == 4 or a.f % 10 == 6 or a.f % 10 == 9) {
+    return form.One
+  }
+  form.Other
+}
+
+// cy
+fn counts_cy(a: Amount) -> Form {
+  if a.t == 0 and a.i == 0 {
+    return form.Zero
+  }
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and a.i == 2 {
+    return form.Two
+  }
+  if a.t == 0 and a.i == 3 {
+    return form.Few
+  }
+  if a.t == 0 and a.i == 6 {
+    return form.Many
+  }
+  form.Other
+}
+
+// cy
+fn places_cy(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 0 or a.i == 7 or a.i == 8 or a.i == 9) {
+    return form.Zero
+  }
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and a.i == 2 {
+    return form.Two
+  }
+  if a.t == 0 and (a.i == 3 or a.i == 4) {
+    return form.Few
+  }
+  if a.t == 0 and (a.i == 5 or a.i == 6) {
+    return form.Many
+  }
+  form.Other
+}
+
+// dsb hsb
+fn counts_dsb(a: Amount) -> Form {
+  if a.v == 0 and a.i % 100 == 1 or a.f % 100 == 1 {
+    return form.One
+  }
+  if a.v == 0 and a.i % 100 == 2 or a.f % 100 == 2 {
+    return form.Two
+  }
+  if a.v == 0 and a.i % 100 >= 3 and a.i % 100 <= 4 or a.f % 100 >= 3 and a.f % 100 <= 4 {
+    return form.Few
+  }
+  form.Other
+}
+
+// ff hy kab
+fn counts_ff(a: Amount) -> Form {
+  if (a.i == 0 or a.i == 1) {
+    return form.One
+  }
+  form.Other
+}
+
+// ga
+fn counts_ga(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and a.i == 2 {
+    return form.Two
+  }
+  if a.t == 0 and a.i >= 3 and a.i <= 6 {
+    return form.Few
+  }
+  if a.t == 0 and a.i >= 7 and a.i <= 10 {
+    return form.Many
+  }
+  form.Other
+}
+
+// gd
+fn counts_gd(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 1 or a.i == 11) {
+    return form.One
+  }
+  if a.t == 0 and (a.i == 2 or a.i == 12) {
+    return form.Two
+  }
+  if a.t == 0 and (a.i >= 3 and a.i <= 10 or a.i >= 13 and a.i <= 19) {
+    return form.Few
+  }
+  form.Other
+}
+
+// gd
+fn places_gd(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 1 or a.i == 11) {
+    return form.One
+  }
+  if a.t == 0 and (a.i == 2 or a.i == 12) {
+    return form.Two
+  }
+  if a.t == 0 and (a.i == 3 or a.i == 13) {
+    return form.Few
+  }
+  form.Other
+}
+
+// gu hi
+fn places_gu(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and (a.i == 2 or a.i == 3) {
+    return form.Two
+  }
+  if a.t == 0 and a.i == 4 {
+    return form.Few
+  }
+  if a.t == 0 and a.i == 6 {
+    return form.Many
+  }
+  form.Other
+}
+
+// gv
+fn counts_gv(a: Amount) -> Form {
+  if a.v == 0 and a.i % 10 == 1 {
+    return form.One
+  }
+  if a.v == 0 and a.i % 10 == 2 {
+    return form.Two
+  }
+  if a.v == 0 and (a.i % 100 == 0 or a.i % 100 == 20 or a.i % 100 == 40 or a.i % 100 == 60 or a.i % 100 == 80) {
+    return form.Few
+  }
+  if a.v != 0 {
+    return form.Many
+  }
+  form.Other
+}
+
+// he
+fn counts_he(a: Amount) -> Form {
+  if a.i == 1 and a.v == 0 or a.i == 0 and a.v != 0 {
+    return form.One
+  }
+  if a.i == 2 and a.v == 0 {
+    return form.Two
+  }
+  form.Other
+}
+
+// is
+fn counts_is(a: Amount) -> Form {
+  if a.t == 0 and a.i % 10 == 1 and a.i % 100 != 11 or a.t % 10 == 1 and a.t % 100 != 11 {
+    return form.One
+  }
+  form.Other
+}
+
+// iu naq sat se sma smi smj smn sms
+fn counts_iu(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and a.i == 2 {
+    return form.Two
+  }
+  form.Other
+}
+
+// ka
+fn places_ka(a: Amount) -> Form {
+  if a.i == 1 {
+    return form.One
+  }
+  if a.i == 0 or (a.i % 100 >= 2 and a.i % 100 <= 20 or a.i % 100 == 40 or a.i % 100 == 60 or a.i % 100 == 80) {
+    return form.Many
+  }
+  form.Other
+}
+
+// kok mr
+fn places_kok(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and (a.i == 2 or a.i == 3) {
+    return form.Two
+  }
+  if a.t == 0 and a.i == 4 {
+    return form.Few
+  }
+  form.Other
+}
+
+// kw
+fn counts_kw(a: Amount) -> Form {
+  if a.t == 0 and a.i == 0 {
+    return form.Zero
+  }
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and (a.i % 100 == 2 or a.i % 100 == 22 or a.i % 100 == 42 or a.i % 100 == 62 or a.i % 100 == 82) or a.t == 0 and a.i % 1000 == 0 and a.t == 0 and (a.i % 100000 >= 1000 and a.i % 100000 <= 20000 or a.i % 100000 == 40000 or a.i % 100000 == 60000 or a.i % 100000 == 80000) or not (a.t == 0 and a.i == 0) and a.t == 0 and a.i % 1000000 == 100000 {
+    return form.Two
+  }
+  if a.t == 0 and (a.i % 100 == 3 or a.i % 100 == 23 or a.i % 100 == 43 or a.i % 100 == 63 or a.i % 100 == 83) {
+    return form.Few
+  }
+  if not (a.t == 0 and a.i == 1) and a.t == 0 and (a.i % 100 == 1 or a.i % 100 == 21 or a.i % 100 == 41 or a.i % 100 == 61 or a.i % 100 == 81) {
+    return form.Many
+  }
+  form.Other
+}
+
+// kw
+fn places_kw(a: Amount) -> Form {
+  if a.t == 0 and a.i >= 1 and a.i <= 4 or a.t == 0 and (a.i % 100 >= 1 and a.i % 100 <= 4 or a.i % 100 >= 21 and a.i % 100 <= 24 or a.i % 100 >= 41 and a.i % 100 <= 44 or a.i % 100 >= 61 and a.i % 100 <= 64 or a.i % 100 >= 81 and a.i % 100 <= 84) {
+    return form.One
+  }
+  if a.t == 0 and a.i == 5 or a.t == 0 and a.i % 100 == 5 {
+    return form.Many
+  }
+  form.Other
+}
+
+// lag
+fn counts_lag(a: Amount) -> Form {
+  if a.t == 0 and a.i == 0 {
+    return form.Zero
+  }
+  if (a.i == 0 or a.i == 1) and not (a.t == 0 and a.i == 0) {
+    return form.One
+  }
+  form.Other
+}
+
+// lij scn
+fn places_lij(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 11 or a.i == 8 or a.i >= 80 and a.i <= 89 or a.i >= 800 and a.i <= 899) {
+    return form.Many
+  }
+  form.Other
+}
+
+// mt
+fn counts_mt(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and a.i == 2 {
+    return form.Two
+  }
+  if a.t == 0 and a.i == 0 or a.t == 0 and a.i % 100 >= 3 and a.i % 100 <= 10 {
+    return form.Few
+  }
+  if a.t == 0 and a.i % 100 >= 11 and a.i % 100 <= 19 {
+    return form.Many
+  }
+  form.Other
+}
+
+// ne
+fn places_ne(a: Amount) -> Form {
+  if a.t == 0 and a.i >= 1 and a.i <= 4 {
+    return form.One
+  }
+  form.Other
+}
+
+// or
+fn places_or(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 1 or a.i == 5 or a.i >= 7 and a.i <= 9) {
+    return form.One
+  }
+  if a.t == 0 and (a.i == 2 or a.i == 3) {
+    return form.Two
+  }
+  if a.t == 0 and a.i == 4 {
+    return form.Few
+  }
+  if a.t == 0 and a.i == 6 {
+    return form.Many
+  }
+  form.Other
+}
+
+// sgs
+fn counts_sgs(a: Amount) -> Form {
+  if a.t == 0 and a.i % 10 == 1 and not (a.t == 0 and a.i % 100 == 11) {
+    return form.One
+  }
+  if a.t == 0 and a.i == 2 {
+    return form.Two
+  }
+  if not (a.t == 0 and a.i == 2) and a.t == 0 and a.i % 10 >= 2 and a.i % 10 <= 9 and not (a.t == 0 and a.i % 100 >= 11 and a.i % 100 <= 19) {
+    return form.Few
+  }
+  if a.f != 0 {
+    return form.Many
+  }
+  form.Other
+}
+
+// shi
+fn counts_shi(a: Amount) -> Form {
+  if a.i == 0 or a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and a.i >= 2 and a.i <= 10 {
+    return form.Few
+  }
+  form.Other
+}
+
+// si
+fn counts_si(a: Amount) -> Form {
+  if a.t == 0 and (a.i == 0 or a.i == 1) or a.i == 0 and a.f == 1 {
+    return form.One
+  }
+  form.Other
+}
+
+// sq
+fn places_sq(a: Amount) -> Form {
+  if a.t == 0 and a.i == 1 {
+    return form.One
+  }
+  if a.t == 0 and a.i % 10 == 4 and not (a.t == 0 and a.i % 100 == 14) {
+    return form.Many
+  }
+  form.Other
+}
+
+// tk
+fn places_tk(a: Amount) -> Form {
+  if a.t == 0 and (a.i % 10 == 6 or a.i % 10 == 9) or a.t == 0 and a.i == 10 {
+    return form.Few
+  }
+  form.Other
+}
+
+// tzm
+fn counts_tzm(a: Amount) -> Form {
+  if a.t == 0 and a.i <= 1 or a.t == 0 and a.i >= 11 and a.i <= 99 {
+    return form.One
+  }
+  form.Other
+}

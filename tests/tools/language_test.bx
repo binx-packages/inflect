@@ -6,7 +6,8 @@
 import fs
 import inflect
 import tools.making.arguments.{Places}
-import tools.making.{making, reading, values}
+import plurals.amount.{Amount}
+import tools.making.{counting, making, reading, values}
 
 // ================================================================ what's committed
 
@@ -149,7 +150,7 @@ fn test_words_for_a_language_with_letters() -> ! {
   check_says(made, "There already, and not touched:\n\n  {p.languages}/it/signs.txt")
   let text = fs.read("{p.languages}/it/language.txt")?
   assert(text.starts_with("name: Italian\ncodes: ita\n\n# Regions that speak it"), text)
-  check_says(text, "\nsingular for: 1\n")
+  check_says(text, "\nafter a number: plural\n")
 
   // Only once.
   let _ = says(["new", "it", "Italian"], p)
@@ -230,7 +231,8 @@ fn test_a_new_region() -> ! {
   // One word, one sign and one number of its own; the rest is Portuguese.
   put(p, "pt/pt_ao/words.txt", "pão pãos pães\n")?
   put(p, "pt/pt_ao/signs.txt", "@: at\n")?
-  put(p, "pt/pt_ao/language.txt", "name: Angola\nsingular for: 1\n")?
+  put(p, "pt/pt_ao/language.txt", "name: Angola\n")?
+  put(p, "pt/pt_ao/counting.txt", "one: i = 1 and v = 0\nplace few: n = 3\n")?
   check_says(says(["check", "pt-AO"], p), "pt-AO is right")
   let there = says(["try", "pt-AO", "pão", "mão"], p)
   check_says(there, "Portuguese, Angola\n")
@@ -242,11 +244,11 @@ fn test_a_new_region() -> ! {
   assert(says(["make"], p).starts_with("Made:"))
   let file = fs.read("{p.made}/pt_ao.bx")?
   check_says(file, "  var l = pt.language()\n  l.region = WordList(MANY_SLOTS, MANY_POOL, ONE_SLOTS, ONE_POOL)\n")
-  check_says(file, "l.singular_for = \"1\"")
+  check_says(file, "l.counts = counting.counts_pt_ao\n  l.places = counting.places_pt_ao\n")
   check_says(file, "Signs(\"e\", \"at\")")
   assert(not file.contains("mão"), file)
   let list = fs.read("{p.made}/locale.bx")?
-  check_says(list, "  // Portuguese, Angola: its own settings, signs and words\n  PtAO = \"pt-AO\"")
+  check_says(list, "  // Portuguese, Angola: its own counting, settings, signs and words\n  PtAO = \"pt-AO\"")
   check_says(list, "  // Portuguese. pt-BR: the same\n  Pt = \"pt\"\n  PtBR = \"pt-BR\"")
 
   // An alias that gets a folder of its own: the folder is used.
@@ -264,6 +266,7 @@ fn test_a_new_region() -> ! {
   assert_eq(making.stale(p.languages, p.made, p.door)?, [
     "{p.made}/locale.bx",
     "{p.made}/locales.bx",
+    "{p.made}/counting.bx",
     "{p.made}/mine.bx",
     "{p.made}/pt_ao.bx",
   ])
@@ -273,7 +276,7 @@ fn test_a_new_region() -> ! {
 
 // A small Portuguese, with an ending and a word that a region can change.
 fn portuguese(p: Places) -> ! {
-  put(p, "pt/language.txt", "name: Portuguese\naliases: pt-BR\ncodes: por\nsingular for: 0 1\naccents: optional\n")?
+  put(p, "pt/language.txt", "name: Portuguese\naliases: pt-BR\ncodes: por\naccents: optional\n")?
   put(p, "pt/endings.txt", "- -s\n-ão -ões\n")?
   put(p, "pt/words.txt", "pão pães\nmão mãos\nlápis\n")?
   put(p, "pt/ordinals.txt", "first: º\nothers: º\n")?
@@ -319,7 +322,7 @@ fn test_a_language_with_rules() -> ! {
   assert_eq(says(["check", "pt"], p), "pt is right: nothing is missing, and nothing contradicts itself.")
   let _ = says(["make"], p)
   let file = fs.read("{p.made}/pt.bx")?
-  check_says(file, "import languages.pt.\{rules\}\nimport plurals.")
+  check_says(file, "import languages.pt.\{rules\}\nimport made.\{counting\}\nimport plurals.")
   check_says(file, "    plural: rules.plural,\n    ordinal_end: rules.ordinal_end,\n")
   check_says(fs.read("{p.made}/zz.bx")?, "    head: rules.head,\n")
 }
@@ -337,6 +340,65 @@ fn test_the_line_of_the_door() -> ! {
   check_says(says(["make"], p), "inflect.bx: the line of its functions")
   fs.write(p.door, "fn main() \{\n\}\n")?
   check_says(says(["make"], p), "has no line that starts with 'export made.speaking.\{'")
+}
+
+// ================================================================ which form a number asks for
+
+// A rule of CLDR, and one of counting.txt in its place.
+fn test_a_language_counts_its_own_way() -> ! {
+  let p = places("counting")?
+  put(p, "xx/language.txt", "name: Example\nafter a number: singular\n")?
+  put(p, "xx/signs.txt", "&: e\n@: a\n")?
+  put(p, "xx/words.txt", "a b\n")?
+  let file = "one: n = 1 or t = 5,7..9\ntwo: n % 10 != 2,3 and v = 0 and f != 1\nfew: i != 2..4\nplace many: e = 0 and n = 0..2 or e != 0..5\n"
+  put(p, "xx/counting.txt", file)?
+  let _ = says(["make"], p)
+  let made = fs.read("{p.made}/counting.bx")?
+  check_says(made, "if a.t == 0 and a.i == 1 or (a.t == 5 or a.t >= 7 and a.t <= 9) \{\n    return form.One")
+  check_says(made, "if not (a.t == 0 and (a.i % 10 == 2 or a.i % 10 == 3)) and a.v == 0 and a.f != 1 \{\n    return form.Two")
+  check_says(made, "if not (a.i >= 2 and a.i <= 4) \{\n    return form.Few")
+  check_says(made, "if a.t == 0 and a.i <= 2 \{\n    return form.Many")
+
+  check_says(fs.read("{p.made}/xx.bx")?, "one_after_number: true,")
+
+  // `try` works it out in the same way.
+  let rules = counting.read("tools/cldr/plurals.xml")?["ru"] ?? []
+  var forms: List[String] = []
+  for n in [1, 3, 11, 12, 21, 100] {
+    forms.push(counting.form_of(rules, Amount(n)))
+  }
+  assert_eq(forms, ["one", "few", "many", "many", "one", "many"])
+  assert_eq(counting.form_of(rules, Amount(1, 1, 5, 5)), "other")
+  let own = counting.groups("n = 1 or f = 5 and t = 5 and v = 1")?
+  assert_eq(counting.form_of([counting.Rule("one", own)], Amount(3, 1, 5, 5)), "one")
+  assert_eq(counting.form_of([counting.Rule("one", own)], Amount(1, 1, 7, 7)), "other")
+
+  // A rule that can't be read.
+  put(p, "xx/counting.txt", "one: n is 1\ntwo: x = 1\nfew: n % 0 = 1\nmany: n = 3..1\nzero: n = 1..2..3\nplace one: n % 2 % 3 = 1\n")?
+  let all = says(["check", "xx"], p)
+  for n in 1..7 {
+    check_says(all, "counting.txt:{n}\n    '")
+  }
+  check_says(all, "'n is 1' isn't a test like 'n % 10 = 2..4'")
+}
+
+// A line of others.txt: a language that only counts.
+fn test_languages_without_a_folder() -> ! {
+  let p = places("others")?
+  put(p, "pt/language.txt", "name: Portuguese\ncodes: por\n")?
+  put(p, "others.txt", "# a comment\n\nhe iw: Hebrew\nks: Kashmiri\npt: Portuguese\n")?
+  let _ = says(["make"], p)
+  let list = fs.read("{p.made}/locale.bx")?
+  check_says(list, "// Hebrew: which form a number asks for, and no words\n  He = \"he\"")
+  check_says(list, "\"he\" -> He\n    \"iw\" -> He\n")
+  check_says(fs.read("{p.made}/locales.bx")?, "    He -> counting.counts_he\n")
+  check_says(says(["check", "iw"], p), "he has a line in {p.languages}/others.txt, and nothing else")
+  assert(not says(["check"], p).contains("Hebrew"))
+  check_says(says(["new", "ks"], p), "new ks Kashmiri")
+  check_says(says(["new", "ks", "Kashmiri", "--only", "counting"], p), "ks/counting.txt")
+  put(p, "pt/language.txt", "name: Portuguese\naliases: ks\ncodes: iw\n")?
+  let text = says(["check"], p)
+  check_says(text, "'iw' is also in {p.languages}/others.txt")
 }
 
 // ================================================================ what's wrong

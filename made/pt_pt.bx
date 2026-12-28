@@ -1,7 +1,7 @@
 // Made by `binx run tools/language.bx make` from languages/pt/pt_pt/.
 // Change that, never this file.
 
-import made.{pt}
+import made.{counting, pt}
 import plurals.{Language, WordList}
 import slugs.{Signs}
 
@@ -22,7 +22,7 @@ fn language() -> Language {
   var l = pt.language()
   l.region = WordList(MANY_SLOTS, MANY_POOL, ONE_SLOTS, ONE_POOL)
   l.shortest = SHORTEST
-  l.singular_for = "1"
+  l.counts = counting.counts_ca
   l.ordinals = ".º .ª .º .ª"
   l.reads_first = "º ª .o .a o a"
   l.reads = "º ª .o .a o a"

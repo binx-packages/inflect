@@ -1,0 +1,49 @@
+/*
+  plurals/form.bx: the forms that numbers ask for, as Unicode CLDR names them.
+  English has two, Russian three, Arabic six.
+*/
+
+// The names say little: Few is 2, 3, 4, 22, 23... in Russian, and 3 to 10 in
+// Arabic.
+enum Form {
+  Zero = "zero"
+  One = "one"
+  Two = "two"
+  Few = "few"
+  Many = "many"
+  Other = "other"
+}
+
+// The form of a name: "few" is Few, and what isn't one is Other.
+fn named(name: String) -> Form {
+  Form.from(name) catch _e {
+    Other
+  }
+}
+
+/*
+  A word, or a sentence, in each of its forms. Give those your language has:
+
+    inflect.Forms(one: "кот", few: "кота", many: "котов")
+*/
+type Forms {
+  zero: String = ""        // for 0, in every language
+  one: String = ""
+  two: String = ""
+  few: String = ""
+  many: String = ""
+  other: String = ""
+
+  // The form asked for, or the nearest one that was given.
+  fn pick(self, form: Form) -> String {
+    let asked = match form {
+      Zero -> self.zero
+      One -> self.one
+      Two -> self.two
+      Few -> self.few
+      Many -> self.many
+      Other -> ""
+    }
+    asked ?: self.other ?: self.few ?: self.many ?: self.one ?: self.two ?: self.zero
+  }
+}

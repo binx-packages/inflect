@@ -5,18 +5,27 @@
 import inflect
 import languages.en.{rules}
 import letters.{chars, writer}
-import plurals.{Language, forms}
+import plurals.{Amount, Language, forms}
+import plurals.form.{Form}
 
-// Does this number take the singular?
+// Does a word take the singular after this number?
 fn is_one(set: inflect.Inflector, n: Int) -> Bool {
   match set.one_when {
-    some(rule) -> rule(n)
-    none -> {
-      match set.language {
-        some(l) -> chars.in_list(l.singular_for, "{n < 0 ? -n : n}")
-        none -> n == 1 or n == -1
-      }
-    }
+    some(rule) -> return rule(n)
+    none -> {}
+  }
+  match set.language {
+    some(l) -> l.one_after_number or form_of(l.counts, amount.of_int(n)) == form.One
+    none -> n == 1 or n == -1
+  }
+}
+
+// The form that a number asks for, by the rule of a language. Without a rule, One
+// for 1 and Other for the rest.
+fn form_of(rule: (fn(Amount) -> Form)?, a: Amount) -> Form {
+  match rule {
+    some(f) -> f(a)
+    none -> a.i == 1 and a.t == 0 ? form.One : form.Other
   }
 }
 
@@ -98,4 +107,10 @@ fn may_follow(l: Language, n: Int, rest: String) -> Bool {
     return chars.in_list(l.reads_first, rest)
   }
   n == 2 and chars.in_list(l.reads_second, rest) or chars.in_list(l.reads, rest)
+}
+
+// The rule of the settings' language, for counts or for places.
+fn rule_of(set: inflect.Inflector, places: Bool) -> (fn(Amount) -> Form)? {
+  let l = forms.language_of(set)
+  places ? l.places : l.counts
 }

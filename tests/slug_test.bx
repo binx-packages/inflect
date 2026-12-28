@@ -100,7 +100,6 @@ fn test_the_words_of_every_language() -> ! {
     "no": "og",
     "pol": "i",
     "por": "e",
-    "br": "e",
     "ron": "si",
     "rus": "i",
     "slk": "a",
@@ -127,6 +126,11 @@ fn test_the_words_of_every_language() -> ! {
   for tag in ats.keys() {
     assert_eq(inflect.slugs().language(inflect.Locale.from(tag)?).make("@"), ats[tag] ?? "")
   }
+}
+
+// Breton only counts: its word for & isn't known, and a slug has none.
+fn test_a_language_without_signs() {
+  assert_eq(inflect.slugs().language(inflect.Br).make("Kafe & krampouezh @ Montréal"), "kafe-krampouezh-montreal")
 }
 
 fn test_a_maximum_length() {

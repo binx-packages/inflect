@@ -3,4 +3,4 @@
 name: Indonesian
 
 # How else programs write the language.
-codes: ind
+codes: ind in

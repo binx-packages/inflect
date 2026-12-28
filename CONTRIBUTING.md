@@ -26,7 +26,7 @@ The tests check every line of the lists by themselves. When a word has two plura
 
 A language comes in when it's right: its endings, its irregular words, its compounds and its ordinals, written by someone who speaks it. `binx run tools/language.bx new it Italian` makes the files, and the README's [A new language in the package](README.md#a-new-language-in-the-package) goes through the rest, regions included. Add its tests too, in `tests/languages/`: `es_test.bx` is a good start.
 
-Never edit `made/`. When a merge conflicts there, take either side (`git checkout --theirs made`) and run `binx run tools/language.bx make`.
+Never edit `made/`, nor the line of `inflect.bx` that starts with `export made.speaking`: `make` writes both. When a merge conflicts there, take either side (`git checkout --theirs made`) and run `binx run tools/language.bx make`.
 
 For anything bigger than a fix, open an issue first. One pull request per change.
 

@@ -7,10 +7,7 @@ name: Portuguese
 aliases: pt-BR
 
 # How else programs write the language.
-codes: por br
-
-# The numbers that take the singular: 0 café, 1 café, 2 cafés.
-singular for: 0 1
+codes: por
 
 # A type has no accents (Situacao), and in a text people may leave them out.
 accents: optional

@@ -3,4 +3,4 @@
 name: Romanian
 
 # How else programs write the language.
-codes: ron
+codes: ron mo

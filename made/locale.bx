@@ -8,22 +8,127 @@ import plurals.{codes}
   what inflect knows about each.
 */
 enum Locale {
-  // Bulgarian: letters and signs, no plurals yet
+  // Afrikaans: which form a number asks for, and no words
+  Af = "af"
+
+  // Akan: which form a number asks for, and no words
+  Ak = "ak"
+
+  // Amharic: which form a number asks for, and no words
+  Am = "am"
+
+  // Aragonese: which form a number asks for, and no words
+  An = "an"
+
+  // Arabic: which form a number asks for, and no words
+  Ar = "ar"
+
+  // Najdi Arabic: which form a number asks for, and no words
+  Ars = "ars"
+
+  // Assamese: which form a number asks for, and no words
+  As = "as"
+
+  // Asu: which form a number asks for, and no words
+  Asa = "asa"
+
+  // Asturian: which form a number asks for, and no words
+  Ast = "ast"
+
+  // Azerbaijani: which form a number asks for, and no words
+  Az = "az"
+
+  // Baluchi: which form a number asks for, and no words
+  Bal = "bal"
+
+  // Belarusian: which form a number asks for, and no words
+  Be = "be"
+
+  // Bemba: which form a number asks for, and no words
+  Bem = "bem"
+
+  // Bena: which form a number asks for, and no words
+  Bez = "bez"
+
+  // Bulgarian: letters, signs and which form a number asks for, no plurals yet
   Bg = "bg"
 
-  // Catalan: letters and signs, no plurals yet
+  // Bhojpuri: which form a number asks for, and no words
+  Bho = "bho"
+
+  // Anii: which form a number asks for, and no words
+  Blo = "blo"
+
+  // Bambara: which form a number asks for, and no words
+  Bm = "bm"
+
+  // Bangla: which form a number asks for, and no words
+  Bn = "bn"
+
+  // Tibetan: which form a number asks for, and no words
+  Bo = "bo"
+
+  // Breton: which form a number asks for, and no words
+  Br = "br"
+
+  // Bodo: which form a number asks for, and no words
+  Brx = "brx"
+
+  // Bosnian: which form a number asks for, and no words
+  Bs = "bs"
+
+  // Catalan: letters, signs and which form a number asks for, no plurals yet
   Ca = "ca"
 
-  // Czech: letters and signs, no plurals yet
+  // Chechen: which form a number asks for, and no words
+  Ce = "ce"
+
+  // Cebuano: which form a number asks for, and no words
+  Ceb = "ceb"
+
+  // Chiga: which form a number asks for, and no words
+  Cgg = "cgg"
+
+  // Cherokee: which form a number asks for, and no words
+  Chr = "chr"
+
+  // Central: which form a number asks for, and no words
+  Ckb = "ckb"
+
+  // Czech: letters, signs and which form a number asks for, no plurals yet
   Cs = "cs"
 
-  // Danish: letters and signs, no plurals yet
+  // Swampy Cree: which form a number asks for, and no words
+  Csw = "csw"
+
+  // Chuvash: which form a number asks for, and no words
+  Cv = "cv"
+
+  // Welsh: which form a number asks for, and no words
+  Cy = "cy"
+
+  // Danish: letters, signs and which form a number asks for, no plurals yet
   Da = "da"
 
-  // German: letters and signs, no plurals yet
+  // German: letters, signs and which form a number asks for, no plurals yet
   De = "de"
 
-  // Greek: letters and signs, no plurals yet
+  // Dogri: which form a number asks for, and no words
+  Doi = "doi"
+
+  // Lower Sorbian: which form a number asks for, and no words
+  Dsb = "dsb"
+
+  // Divehi: which form a number asks for, and no words
+  Dv = "dv"
+
+  // Dzongkha: which form a number asks for, and no words
+  Dz = "dz"
+
+  // Ewe: which form a number asks for, and no words
+  Ee = "ee"
+
+  // Greek: letters, signs and which form a number asks for, no plurals yet
   El = "el"
 
   // English. en-US, en-CA, en-GB, en-AU: the same
@@ -33,6 +138,9 @@ enum Locale {
   EnGB = "en-GB"
   EnAU = "en-AU"
 
+  // Esperanto: which form a number asks for, and no words
+  Eo = "eo"
+
   // Spanish. es-ES, es-MX, es-AR, es-CO, es-419: the same
   Es = "es"
   EsES = "es-ES"
@@ -41,11 +149,26 @@ enum Locale {
   EsCO = "es-CO"
   Es419 = "es-419"
 
-  // Estonian: letters and signs, no plurals yet
+  // Estonian: letters, signs and which form a number asks for, no plurals yet
   Et = "et"
 
-  // Finnish: letters and signs, no plurals yet
+  // Basque: which form a number asks for, and no words
+  Eu = "eu"
+
+  // Persian: which form a number asks for, and no words
+  Fa = "fa"
+
+  // Fula: which form a number asks for, and no words
+  Ff = "ff"
+
+  // Finnish: letters, signs and which form a number asks for, no plurals yet
   Fi = "fi"
+
+  // Filipino: which form a number asks for, and no words
+  Fil = "fil"
+
+  // Faroese: which form a number asks for, and no words
+  Fo = "fo"
 
   // French. fr-FR, fr-BE, fr-CH: the same
   Fr = "fr"
@@ -56,72 +179,501 @@ enum Locale {
   // French, fr-CA: its own signs
   FrCA = "fr-CA"
 
-  // Croatian: letters and signs, no plurals yet
+  // Friulian: which form a number asks for, and no words
+  Fur = "fur"
+
+  // Western Frisian: which form a number asks for, and no words
+  Fy = "fy"
+
+  // Irish: which form a number asks for, and no words
+  Ga = "ga"
+
+  // Scottish Gaelic: which form a number asks for, and no words
+  Gd = "gd"
+
+  // Galician: which form a number asks for, and no words
+  Gl = "gl"
+
+  // Swiss German: which form a number asks for, and no words
+  Gsw = "gsw"
+
+  // Gujarati: which form a number asks for, and no words
+  Gu = "gu"
+
+  // Gun: which form a number asks for, and no words
+  Guw = "guw"
+
+  // Manx: which form a number asks for, and no words
+  Gv = "gv"
+
+  // Hausa: which form a number asks for, and no words
+  Ha = "ha"
+
+  // Hawaiian: which form a number asks for, and no words
+  Haw = "haw"
+
+  // Hebrew: which form a number asks for, and no words
+  He = "he"
+
+  // Hindi: which form a number asks for, and no words
+  Hi = "hi"
+
+  // Hmong Njua: which form a number asks for, and no words
+  Hnj = "hnj"
+
+  // Croatian: letters, signs and which form a number asks for, no plurals yet
   Hr = "hr"
 
-  // Hungarian: letters and signs, no plurals yet
+  // Upper Sorbian: which form a number asks for, and no words
+  Hsb = "hsb"
+
+  // Hungarian: letters, signs and which form a number asks for, no plurals yet
   Hu = "hu"
 
-  // Indonesian: letters and signs, no plurals yet
+  // Armenian: which form a number asks for, and no words
+  Hy = "hy"
+
+  // Interlingua: which form a number asks for, and no words
+  Ia = "ia"
+
+  // Indonesian: letters, signs and which form a number asks for, no plurals yet
   Id = "id"
 
-  // Italian: letters and signs, no plurals yet
+  // Interlingue: which form a number asks for, and no words
+  Ie = "ie"
+
+  // Igbo: which form a number asks for, and no words
+  Ig = "ig"
+
+  // Sichuan Yi: which form a number asks for, and no words
+  Ii = "ii"
+
+  // Ido: which form a number asks for, and no words
+  Io = "io"
+
+  // Icelandic: which form a number asks for, and no words
+  Is = "is"
+
+  // Italian: letters, signs and which form a number asks for, no plurals yet
   It = "it"
 
-  // Kazakh: letters and signs, no plurals yet
+  // Inuktitut: which form a number asks for, and no words
+  Iu = "iu"
+
+  // Japanese: which form a number asks for, and no words
+  Ja = "ja"
+
+  // Lojban: which form a number asks for, and no words
+  Jbo = "jbo"
+
+  // Ngomba: which form a number asks for, and no words
+  Jgo = "jgo"
+
+  // Machame: which form a number asks for, and no words
+  Jmc = "jmc"
+
+  // Javanese: which form a number asks for, and no words
+  Jv = "jv"
+
+  // Georgian: which form a number asks for, and no words
+  Ka = "ka"
+
+  // Kabyle: which form a number asks for, and no words
+  Kab = "kab"
+
+  // Jju: which form a number asks for, and no words
+  Kaj = "kaj"
+
+  // Tyap: which form a number asks for, and no words
+  Kcg = "kcg"
+
+  // Makonde: which form a number asks for, and no words
+  Kde = "kde"
+
+  // Kabuverdianu: which form a number asks for, and no words
+  Kea = "kea"
+
+  // Kazakh: letters, signs and which form a number asks for, no plurals yet
   Kk = "kk"
 
-  // Lithuanian: letters and signs, no plurals yet
+  // Kako: which form a number asks for, and no words
+  Kkj = "kkj"
+
+  // Kalaallisut: which form a number asks for, and no words
+  Kl = "kl"
+
+  // Khmer: which form a number asks for, and no words
+  Km = "km"
+
+  // Kannada: which form a number asks for, and no words
+  Kn = "kn"
+
+  // Korean: which form a number asks for, and no words
+  Ko = "ko"
+
+  // Konkani: which form a number asks for, and no words
+  Kok = "kok"
+
+  // Kashmiri: which form a number asks for, and no words
+  Ks = "ks"
+
+  // Shambala: which form a number asks for, and no words
+  Ksb = "ksb"
+
+  // Colognian: which form a number asks for, and no words
+  Ksh = "ksh"
+
+  // Kurmanji: which form a number asks for, and no words
+  Ku = "ku"
+
+  // Cornish: which form a number asks for, and no words
+  Kw = "kw"
+
+  // Kyrgyz: which form a number asks for, and no words
+  Ky = "ky"
+
+  // Langi: which form a number asks for, and no words
+  Lag = "lag"
+
+  // Luxembourgish: which form a number asks for, and no words
+  Lb = "lb"
+
+  // Ganda: which form a number asks for, and no words
+  Lg = "lg"
+
+  // Ligurian: which form a number asks for, and no words
+  Lij = "lij"
+
+  // Lakota: which form a number asks for, and no words
+  Lkt = "lkt"
+
+  // Ladin: which form a number asks for, and no words
+  Lld = "lld"
+
+  // Lingala: which form a number asks for, and no words
+  Ln = "ln"
+
+  // Lao: which form a number asks for, and no words
+  Lo = "lo"
+
+  // Lithuanian: letters, signs and which form a number asks for, no plurals yet
   Lt = "lt"
 
-  // Latvian: letters and signs, no plurals yet
+  // Latvian: letters, signs and which form a number asks for, no plurals yet
   Lv = "lv"
 
-  // Macedonian: letters and signs, no plurals yet
+  // Masai: which form a number asks for, and no words
+  Mas = "mas"
+
+  // Malagasy: which form a number asks for, and no words
+  Mg = "mg"
+
+  // Metaʼ: which form a number asks for, and no words
+  Mgo = "mgo"
+
+  // Macedonian: letters, signs and which form a number asks for, no plurals yet
   Mk = "mk"
 
-  // Norwegian Bokmål: letters and signs, no plurals yet
+  // Malayalam: which form a number asks for, and no words
+  Ml = "ml"
+
+  // Mongolian: which form a number asks for, and no words
+  Mn = "mn"
+
+  // Marathi: which form a number asks for, and no words
+  Mr = "mr"
+
+  // Malay: which form a number asks for, and no words
+  Ms = "ms"
+
+  // Maltese: which form a number asks for, and no words
+  Mt = "mt"
+
+  // Burmese: which form a number asks for, and no words
+  My = "my"
+
+  // Nahuatl: which form a number asks for, and no words
+  Nah = "nah"
+
+  // Nama: which form a number asks for, and no words
+  Naq = "naq"
+
+  // Norwegian Bokmål: letters, signs and which form a number asks for, no plurals yet
   Nb = "nb"
 
-  // Dutch: letters and signs, no plurals yet
+  // North Ndebele: which form a number asks for, and no words
+  Nd = "nd"
+
+  // Nepali: which form a number asks for, and no words
+  Ne = "ne"
+
+  // Dutch: letters, signs and which form a number asks for, no plurals yet
   Nl = "nl"
 
-  // Polish: letters and signs, no plurals yet
+  // Ngiemboon: which form a number asks for, and no words
+  Nnh = "nnh"
+
+  // N’Ko: which form a number asks for, and no words
+  Nqo = "nqo"
+
+  // South Ndebele: which form a number asks for, and no words
+  Nr = "nr"
+
+  // Northern Sotho: which form a number asks for, and no words
+  Nso = "nso"
+
+  // Nyanja: which form a number asks for, and no words
+  Ny = "ny"
+
+  // Nyankole: which form a number asks for, and no words
+  Nyn = "nyn"
+
+  // Oromo: which form a number asks for, and no words
+  Om = "om"
+
+  // Odia: which form a number asks for, and no words
+  Or = "or"
+
+  // Ossetic: which form a number asks for, and no words
+  Os = "os"
+
+  // Osage: which form a number asks for, and no words
+  Osa = "osa"
+
+  // Punjabi: which form a number asks for, and no words
+  Pa = "pa"
+
+  // Papiamento: which form a number asks for, and no words
+  Pap = "pap"
+
+  // Nigerian Pidgin: which form a number asks for, and no words
+  Pcm = "pcm"
+
+  // Polish: letters, signs and which form a number asks for, no plurals yet
   Pl = "pl"
+
+  // Prussian: which form a number asks for, and no words
+  Prg = "prg"
+
+  // Pashto: which form a number asks for, and no words
+  Ps = "ps"
 
   // Portuguese. pt-BR: the same
   Pt = "pt"
   PtBR = "pt-BR"
 
-  // Portuguese, pt-PT: its own settings, ordinals and words
+  // Portuguese, pt-PT: its own ordinals and words
   PtPT = "pt-PT"
 
-  // Romanian: letters and signs, no plurals yet
+  // Romansh: which form a number asks for, and no words
+  Rm = "rm"
+
+  // Romanian: letters, signs and which form a number asks for, no plurals yet
   Ro = "ro"
 
-  // Russian: letters and signs, no plurals yet
+  // Rombo: which form a number asks for, and no words
+  Rof = "rof"
+
+  // Russian: letters, signs and which form a number asks for, no plurals yet
   Ru = "ru"
 
-  // Slovak: letters and signs, no plurals yet
+  // Rwa: which form a number asks for, and no words
+  Rwk = "rwk"
+
+  // Yakut: which form a number asks for, and no words
+  Sah = "sah"
+
+  // Samburu: which form a number asks for, and no words
+  Saq = "saq"
+
+  // Santali: which form a number asks for, and no words
+  Sat = "sat"
+
+  // Sardinian: which form a number asks for, and no words
+  Sc = "sc"
+
+  // Sicilian: which form a number asks for, and no words
+  Scn = "scn"
+
+  // Sindhi: which form a number asks for, and no words
+  Sd = "sd"
+
+  // Southern: which form a number asks for, and no words
+  Sdh = "sdh"
+
+  // Northern Sami: which form a number asks for, and no words
+  Se = "se"
+
+  // Sena: which form a number asks for, and no words
+  Seh = "seh"
+
+  // Koyraboro Senni: which form a number asks for, and no words
+  Ses = "ses"
+
+  // Sango: which form a number asks for, and no words
+  Sg = "sg"
+
+  // Samogitian: which form a number asks for, and no words
+  Sgs = "sgs"
+
+  // Tachelhit: which form a number asks for, and no words
+  Shi = "shi"
+
+  // Sinhala: which form a number asks for, and no words
+  Si = "si"
+
+  // Slovak: letters, signs and which form a number asks for, no plurals yet
   Sk = "sk"
 
-  // Slovenian: letters and signs, no plurals yet
+  // Slovenian: letters, signs and which form a number asks for, no plurals yet
   Sl = "sl"
 
-  // Serbian: letters and signs, no plurals yet
+  // Southern Sami: which form a number asks for, and no words
+  Sma = "sma"
+
+  // Sami: which form a number asks for, and no words
+  Smi = "smi"
+
+  // Lule Sami: which form a number asks for, and no words
+  Smj = "smj"
+
+  // Inari Sami: which form a number asks for, and no words
+  Smn = "smn"
+
+  // Skolt Sami: which form a number asks for, and no words
+  Sms = "sms"
+
+  // Shona: which form a number asks for, and no words
+  Sn = "sn"
+
+  // Somali: which form a number asks for, and no words
+  So = "so"
+
+  // Albanian: which form a number asks for, and no words
+  Sq = "sq"
+
+  // Serbian: letters, signs and which form a number asks for, no plurals yet
   Sr = "sr"
 
-  // Swedish: letters and signs, no plurals yet
+  // Swati: which form a number asks for, and no words
+  Ss = "ss"
+
+  // Saho: which form a number asks for, and no words
+  Ssy = "ssy"
+
+  // Southern Sotho: which form a number asks for, and no words
+  St = "st"
+
+  // Sundanese: which form a number asks for, and no words
+  Su = "su"
+
+  // Swedish: letters, signs and which form a number asks for, no plurals yet
   Sv = "sv"
 
-  // Turkish: letters and signs, no plurals yet
+  // Swahili: which form a number asks for, and no words
+  Sw = "sw"
+
+  // Syriac: which form a number asks for, and no words
+  Syr = "syr"
+
+  // Tamil: which form a number asks for, and no words
+  Ta = "ta"
+
+  // Telugu: which form a number asks for, and no words
+  Te = "te"
+
+  // Teso: which form a number asks for, and no words
+  Teo = "teo"
+
+  // Tajik: which form a number asks for, and no words
+  Tg = "tg"
+
+  // Thai: which form a number asks for, and no words
+  Th = "th"
+
+  // Tigrinya: which form a number asks for, and no words
+  Ti = "ti"
+
+  // Tigre: which form a number asks for, and no words
+  Tig = "tig"
+
+  // Turkmen: which form a number asks for, and no words
+  Tk = "tk"
+
+  // Tswana: which form a number asks for, and no words
+  Tn = "tn"
+
+  // Tongan: which form a number asks for, and no words
+  To = "to"
+
+  // Tok Pisin: which form a number asks for, and no words
+  Tpi = "tpi"
+
+  // Turkish: letters, signs and which form a number asks for, no plurals yet
   Tr = "tr"
 
-  // Ukrainian: letters and signs, no plurals yet
+  // Tsonga: which form a number asks for, and no words
+  Ts = "ts"
+
+  // Central Atlas Tamazight: which form a number asks for, and no words
+  Tzm = "tzm"
+
+  // Uyghur: which form a number asks for, and no words
+  Ug = "ug"
+
+  // Ukrainian: letters, signs and which form a number asks for, no plurals yet
   Uk = "uk"
 
-  // Vietnamese: letters and signs, no plurals yet
+  // Urdu: which form a number asks for, and no words
+  Ur = "ur"
+
+  // Uzbek: which form a number asks for, and no words
+  Uz = "uz"
+
+  // Venda: which form a number asks for, and no words
+  Ve = "ve"
+
+  // Venetian: which form a number asks for, and no words
+  Vec = "vec"
+
+  // Vietnamese: letters, signs and which form a number asks for, no plurals yet
   Vi = "vi"
+
+  // Volapük: which form a number asks for, and no words
+  Vo = "vo"
+
+  // Vunjo: which form a number asks for, and no words
+  Vun = "vun"
+
+  // Walloon: which form a number asks for, and no words
+  Wa = "wa"
+
+  // Walser: which form a number asks for, and no words
+  Wae = "wae"
+
+  // Wolof: which form a number asks for, and no words
+  Wo = "wo"
+
+  // Xhosa: which form a number asks for, and no words
+  Xh = "xh"
+
+  // Soga: which form a number asks for, and no words
+  Xog = "xog"
+
+  // Yiddish: which form a number asks for, and no words
+  Yi = "yi"
+
+  // Yoruba: which form a number asks for, and no words
+  Yo = "yo"
+
+  // Cantonese: which form a number asks for, and no words
+  Yue = "yue"
+
+  // Chinese: which form a number asks for, and no words
+  Zh = "zh"
+
+  // Zulu: which form a number asks for, and no words
+  Zu = "zu"
 
   // The locale of a text that comes from a browser or a setting: fr-CA, fr_CA,
   // fr-ca and fra-CA are the same. A region without changes of its own has its
@@ -130,7 +682,8 @@ enum Locale {
     codes.find(text, by_code)
   }
 
-  // Does inflect know its plurals? If not, only its letters and signs.
+  // Does inflect know its plurals? If not, only which form a
+  // number asks for, and for some its letters and signs.
   fn has_words(self) -> Bool {
     match self {
       En, EnUS, EnCA, EnGB, EnAU, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, Pt, PtBR, PtPT -> true
@@ -142,16 +695,51 @@ enum Locale {
 // The locale of a code in small letters, exactly.
 fn by_code(code: String) -> Locale? {
   match code {
+    "af" -> Af
+    "ak" -> Ak
+    "am" -> Am
+    "an" -> An
+    "ar" -> Ar
+    "ars" -> Ars
+    "as" -> As
+    "asa" -> Asa
+    "ast" -> Ast
+    "az" -> Az
+    "bal" -> Bal
+    "be" -> Be
+    "bem" -> Bem
+    "bez" -> Bez
     "bg" -> Bg
     "bul" -> Bg
+    "bho" -> Bho
+    "blo" -> Blo
+    "bm" -> Bm
+    "bn" -> Bn
+    "bo" -> Bo
+    "br" -> Br
+    "brx" -> Brx
+    "bs" -> Bs
     "ca" -> Ca
     "cat" -> Ca
+    "ce" -> Ce
+    "ceb" -> Ceb
+    "cgg" -> Cgg
+    "chr" -> Chr
+    "ckb" -> Ckb
     "cs" -> Cs
     "ces" -> Cs
+    "csw" -> Csw
+    "cv" -> Cv
+    "cy" -> Cy
     "da" -> Da
     "dan" -> Da
     "de" -> De
     "deu" -> De
+    "doi" -> Doi
+    "dsb" -> Dsb
+    "dv" -> Dv
+    "dz" -> Dz
+    "ee" -> Ee
     "el" -> El
     "ell", "gr" -> El
     "en" -> En
@@ -160,6 +748,7 @@ fn by_code(code: String) -> Locale? {
     "en-gb" -> EnGB
     "en-au" -> EnAU
     "eng" -> En
+    "eo" -> Eo
     "es" -> Es
     "es-es" -> EsES
     "es-mx" -> EsMX
@@ -169,58 +758,210 @@ fn by_code(code: String) -> Locale? {
     "spa" -> Es
     "et" -> Et
     "est" -> Et
+    "eu" -> Eu
+    "fa" -> Fa
+    "ff" -> Ff
     "fi" -> Fi
     "fin" -> Fi
+    "fil" -> Fil
+    "tl" -> Fil
+    "fo" -> Fo
     "fr" -> Fr
     "fr-fr" -> FrFR
     "fr-be" -> FrBE
     "fr-ch" -> FrCH
     "fra", "fre" -> Fr
     "fr-ca" -> FrCA
+    "fur" -> Fur
+    "fy" -> Fy
+    "ga" -> Ga
+    "gd" -> Gd
+    "gl" -> Gl
+    "gsw" -> Gsw
+    "gu" -> Gu
+    "guw" -> Guw
+    "gv" -> Gv
+    "ha" -> Ha
+    "haw" -> Haw
+    "he" -> He
+    "iw" -> He
+    "hi" -> Hi
+    "hnj" -> Hnj
     "hr" -> Hr
     "hrv" -> Hr
+    "hsb" -> Hsb
     "hu" -> Hu
     "hun" -> Hu
+    "hy" -> Hy
+    "ia" -> Ia
     "id" -> Id
-    "ind" -> Id
+    "ind", "in" -> Id
+    "ie" -> Ie
+    "ig" -> Ig
+    "ii" -> Ii
+    "io" -> Io
+    "is" -> Is
     "it" -> It
     "ita" -> It
+    "iu" -> Iu
+    "ja" -> Ja
+    "jbo" -> Jbo
+    "jgo" -> Jgo
+    "jmc" -> Jmc
+    "jv" -> Jv
+    "jw" -> Jv
+    "ka" -> Ka
+    "kab" -> Kab
+    "kaj" -> Kaj
+    "kcg" -> Kcg
+    "kde" -> Kde
+    "kea" -> Kea
     "kk" -> Kk
     "kaz", "kz" -> Kk
+    "kkj" -> Kkj
+    "kl" -> Kl
+    "km" -> Km
+    "kn" -> Kn
+    "ko" -> Ko
+    "kok" -> Kok
+    "ks" -> Ks
+    "ksb" -> Ksb
+    "ksh" -> Ksh
+    "ku" -> Ku
+    "kw" -> Kw
+    "ky" -> Ky
+    "lag" -> Lag
+    "lb" -> Lb
+    "lg" -> Lg
+    "lij" -> Lij
+    "lkt" -> Lkt
+    "lld" -> Lld
+    "ln" -> Ln
+    "lo" -> Lo
     "lt" -> Lt
     "lit" -> Lt
     "lv" -> Lv
     "lav" -> Lv
+    "mas" -> Mas
+    "mg" -> Mg
+    "mgo" -> Mgo
     "mk" -> Mk
     "mkd" -> Mk
+    "ml" -> Ml
+    "mn" -> Mn
+    "mr" -> Mr
+    "ms" -> Ms
+    "mt" -> Mt
+    "my" -> My
+    "nah" -> Nah
+    "naq" -> Naq
     "nb" -> Nb
     "nob", "nno", "nn", "no" -> Nb
+    "nd" -> Nd
+    "ne" -> Ne
     "nl" -> Nl
     "nld" -> Nl
+    "nnh" -> Nnh
+    "nqo" -> Nqo
+    "nr" -> Nr
+    "nso" -> Nso
+    "ny" -> Ny
+    "nyn" -> Nyn
+    "om" -> Om
+    "or" -> Or
+    "os" -> Os
+    "osa" -> Osa
+    "pa" -> Pa
+    "pap" -> Pap
+    "pcm" -> Pcm
     "pl" -> Pl
     "pol" -> Pl
+    "prg" -> Prg
+    "ps" -> Ps
     "pt" -> Pt
     "pt-br" -> PtBR
-    "por", "br" -> Pt
+    "por" -> Pt
     "pt-pt" -> PtPT
+    "rm" -> Rm
     "ro" -> Ro
-    "ron" -> Ro
+    "ron", "mo" -> Ro
+    "rof" -> Rof
     "ru" -> Ru
     "rus" -> Ru
+    "rwk" -> Rwk
+    "sah" -> Sah
+    "saq" -> Saq
+    "sat" -> Sat
+    "sc" -> Sc
+    "scn" -> Scn
+    "sd" -> Sd
+    "sdh" -> Sdh
+    "se" -> Se
+    "seh" -> Seh
+    "ses" -> Ses
+    "sg" -> Sg
+    "sgs" -> Sgs
+    "shi" -> Shi
+    "si" -> Si
     "sk" -> Sk
     "slk" -> Sk
     "sl" -> Sl
     "slv" -> Sl
+    "sma" -> Sma
+    "smi" -> Smi
+    "smj" -> Smj
+    "smn" -> Smn
+    "sms" -> Sms
+    "sn" -> Sn
+    "so" -> So
+    "sq" -> Sq
     "sr" -> Sr
-    "srp" -> Sr
+    "srp", "sh" -> Sr
+    "ss" -> Ss
+    "ssy" -> Ssy
+    "st" -> St
+    "su" -> Su
     "sv" -> Sv
     "swe" -> Sv
+    "sw" -> Sw
+    "syr" -> Syr
+    "ta" -> Ta
+    "te" -> Te
+    "teo" -> Teo
+    "tg" -> Tg
+    "th" -> Th
+    "ti" -> Ti
+    "tig" -> Tig
+    "tk" -> Tk
+    "tn" -> Tn
+    "to" -> To
+    "tpi" -> Tpi
     "tr" -> Tr
     "tur" -> Tr
+    "ts" -> Ts
+    "tzm" -> Tzm
+    "ug" -> Ug
     "uk" -> Uk
     "ukr" -> Uk
+    "ur" -> Ur
+    "uz" -> Uz
+    "ve" -> Ve
+    "vec" -> Vec
     "vi" -> Vi
     "vie" -> Vi
+    "vo" -> Vo
+    "vun" -> Vun
+    "wa" -> Wa
+    "wae" -> Wae
+    "wo" -> Wo
+    "xh" -> Xh
+    "xog" -> Xog
+    "yi" -> Yi
+    "ji" -> Yi
+    "yo" -> Yo
+    "yue" -> Yue
+    "zh" -> Zh
+    "zu" -> Zu
     _ -> none
   }
 }

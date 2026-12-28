@@ -3,7 +3,8 @@
   values are in made/, which tools/language.bx writes from languages/.
 */
 
-import plurals.{WordList}
+import plurals.{Amount, WordList}
+import plurals.form.{Form}
 
 // The defaults are those of a language that knows nothing: a word doesn't
 // change, only 1 takes the singular, and 2 is written "2.". Several words in
@@ -42,8 +43,15 @@ type Language {
 
   // ---------------------------------------------------------------- numbers
 
-  // The numbers that take the singular: "0 1" in French.
-  singular_for: String = "1"
+  // Which form a number asks for: 1 cat, 2 cats. none: One for 1, Other for the
+  // others. It takes a number as Unicode CLDR sees it.
+  counts: (fn(Amount) -> Form)? = none
+
+  // The same for a place in a row: 1st, 2nd. none: Other for all of them.
+  places: (fn(Amount) -> Form)? = none
+
+  // A word after a number is in the singular: 3 kitap in Turkish.
+  one_after_number: Bool = false
 
   // What follows 1, 1 feminine, another number, another number feminine.
   ordinals: String = ". . . ."

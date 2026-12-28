@@ -67,9 +67,32 @@ private fn about(set: inflect.Inflector, slugs: inflect.Slugs) -> String {
     "  For every word",
     line("places", ordinals.join(" ")),
     line("feminine", feminine.join(" ")),
+    line("forms", forms_of(set)),
     line("a & b", slugs.make("a & b")),
     line("a @ b", slugs.make("a @ b")),
   ].join("\n")
+}
+
+// The numbers of each form: "one 1 21 31, few 2 3 4, many 0 5 6".
+private fn forms_of(set: inflect.Inflector) -> String {
+  var numbers: Map[String, String] = {}
+  for form in [inflect.Zero, inflect.One, inflect.Two, inflect.Few, inflect.Many, inflect.Other] {
+    numbers["{form}"] = ""
+  }
+  for n in 0..200 {
+    let form = "{set.form(n)}"
+    let before = numbers[form] ?? ""
+    if before.split(" ").len() < 6 {
+      numbers[form] = "{before} {n}"
+    }
+  }
+  var out: List[String] = []
+  for form in numbers.keys() {
+    if (numbers[form] ?? "") != "" {
+      out.push("{form}{numbers[form] ?? ""}")
+    }
+  }
+  out.join(", ")
 }
 
 private fn line(name: String, says: String) -> String {

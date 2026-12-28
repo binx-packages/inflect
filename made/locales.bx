@@ -2,8 +2,9 @@
 // Change that, never this file.
 
 import made.locale.{Locale}
-import made.{bg, ca, cs, da, de, el, en, es, et, fi, fr, fr_ca, hr, hu, id, it, kk, lt, lv, mk, nb, nl, pl, pt, pt_pt, ro, ru, sk, sl, sr, sv, tr, uk, vi}
-import plurals.{Language}
+import made.{bg, ca, counting, cs, da, de, el, en, es, et, fi, fr, fr_ca, hr, hu, id, it, kk, lt, lv, mk, nb, nl, pl, pt, pt_pt, ro, ru, sk, sl, sr, sv, tr, uk, vi}
+import plurals.{Amount, Language}
+import plurals.form.{Form}
 import slugs.{Signs}
 
 // The languages and regions that have words, without their aliases.
@@ -28,7 +29,86 @@ fn words_of(l: Locale) -> Language? {
     FrCA -> fr_ca.language()
     Pt, PtBR -> pt.language()
     PtPT -> pt_pt.language()
-    _ -> Language()
+    _ -> Language(counts: counts_of(l), places: places_of(l))
+  }
+}
+
+// Which form a number asks for.
+fn counts_of(l: Locale) -> fn(Amount) -> Form {
+  match l {
+    Af, An, Asa, Az, Bal, Bem, Bez, Bg, Brx, Ce, Cgg, Chr, Ckb, Dv, Ee, El, Eo, Eu, Fo, Fur, Gsw, Ha, Haw, Hu, Jgo, Jmc, Ka, Kaj, Kcg, Kk, Kkj, Kl, Ks, Ksb, Ku, Ky, Lb, Lg, Mas, Mgo, Ml, Mn, Mr, Nah, Nb, Nd, Ne, Nnh, Nr, Ny, Nyn, Om, Or, Os, Pap, Ps, Rm, Rof, Rwk, Saq, Sd, Sdh, Seh, Sn, So, Sq, Ss, Ssy, St, Syr, Ta, Te, Teo, Tig, Tk, Tn, Tr, Ts, Ug, Uz, Ve, Vo, Vun, Wae, Xh, Xog -> counting.counts_bg
+    Ak, Bho, Csw, Guw, Ln, Mg, Nso, Pa, Ti, Wa -> counting.counts_ak
+    Am, As, Bn, Doi, Fa, Gu, Hi, Kn, Kok, Pcm, Tg, Vi, Zu -> counting.counts_vi
+    Ar, Ars -> counting.counts_ar
+    Ast, De, En, EnUS, EnCA, EnGB, EnAU, Et, Fi, Fy, Ia, Ie, Io, Lij, Nl, Sc, Sv, Sw, Ur, Yi -> counting.counts_de
+    Be -> counting.counts_be
+    Blo, Cv, Ksh -> counting.counts_blo
+    Bm, Bo, Dz, Hnj, Id, Ig, Ii, Ja, Jbo, Jv, Kde, Kea, Km, Ko, Lkt, Lo, Ms, My, Nqo, Osa, Sah, Ses, Sg, Su, Th, To, Tpi, Wo, Yo, Yue, Zh -> counting.counts_id
+    Br -> counting.counts_br
+    Bs, Hr, Sr -> counting.counts_hr
+    Ca, Gl, It, Lld, PtPT, Scn, Vec -> counting.counts_ca
+    Ceb, Fil -> counting.counts_ceb
+    Cs, Sk -> counting.counts_cs
+    Cy -> counting.counts_cy
+    Da -> counting.counts_da
+    Dsb, Hsb -> counting.counts_dsb
+    Es, EsES, EsMX, EsAR, EsCO, Es419 -> counting.counts_es
+    Ff, Hy, Kab -> counting.counts_ff
+    Fr, FrFR, FrBE, FrCH, FrCA, Pt, PtBR -> counting.counts_fr
+    Ga -> counting.counts_ga
+    Gd -> counting.counts_gd
+    Gv -> counting.counts_gv
+    He -> counting.counts_he
+    Is -> counting.counts_is
+    Iu, Naq, Sat, Se, Sma, Smi, Smj, Smn, Sms -> counting.counts_iu
+    Kw -> counting.counts_kw
+    Lag -> counting.counts_lag
+    Lt -> counting.counts_lt
+    Lv, Prg -> counting.counts_lv
+    Mk -> counting.counts_mk
+    Mt -> counting.counts_mt
+    Pl -> counting.counts_pl
+    Ro -> counting.counts_ro
+    Ru, Uk -> counting.counts_ru
+    Sgs -> counting.counts_sgs
+    Shi -> counting.counts_shi
+    Si -> counting.counts_si
+    Sl -> counting.counts_sl
+    Tzm -> counting.counts_tzm
+  }
+}
+
+// And a place in a row.
+fn places_of(l: Locale) -> fn(Amount) -> Form {
+  match l {
+    Af -> counting.places_af
+    Ak, Am, An, Ar, Ars, Asa, Ast, Bem, Bez, Bho, Bm, Bo, Br, Brx, Bs, Ce, Ceb, Cgg, Chr, Ckb, Cs, Csw, Cv, Da, De, Doi, Dsb, Dv, Dz, Ee, El, Eo, Et, Eu, Fa, Ff, Fi, Fo, Fur, Fy, Gl, Gsw, Guw, Gv, Ha, Haw, He, Hnj, Hr, Hsb, Ia, Id, Ie, Ig, Ii, Io, Is, Iu, Ja, Jbo, Jgo, Jmc, Jv, Kab, Kaj, Kcg, Kde, Kea, Kkj, Kl, Km, Kn, Ko, Ks, Ksb, Ksh, Ku, Ky, Lag, Lb, Lg, Lkt, Ln, Lt, Lv, Mas, Mg, Mgo, Ml, Mn, Mt, My, Nah, Naq, Nb, Nd, Nl, Nnh, Nqo, Nr, Nso, Ny, Nyn, Om, Os, Osa, Pa, Pap, Pcm, Pl, Prg, Ps, Pt, PtBR, PtPT, Rm, Rof, Ru, Rwk, Sah, Saq, Sat, Sd, Sdh, Se, Seh, Ses, Sg, Sgs, Shi, Si, Sk, Sl, Sma, Smi, Smj, Smn, Sms, Sn, So, Sr, Ss, Ssy, St, Su, Sw, Syr, Ta, Te, Teo, Tg, Th, Ti, Tig, Tn, To, Tpi, Tr, Ts, Tzm, Ug, Ur, Uz, Ve, Vo, Vun, Wa, Wae, Wo, Xh, Xog, Yi, Yo, Yue, Zh, Zu -> counting.places_cs
+    As, Bn -> counting.places_as
+    Az -> counting.places_az
+    Bal, Fil, Fr, FrFR, FrBE, FrCH, FrCA, Ga, Hy, Lo, Ms, Ro, Vi -> counting.places_fr
+    Be -> counting.places_be
+    Bg -> counting.places_bg
+    Blo -> counting.places_blo
+    Ca -> counting.places_ca
+    Cy -> counting.places_cy
+    En, EnUS, EnCA, EnGB, EnAU -> counting.places_en
+    Es, EsES, EsMX, EsAR, EsCO, Es419 -> counting.places_es
+    Gd -> counting.places_gd
+    Gu, Hi -> counting.places_gu
+    Hu -> counting.places_hu
+    It, Lld, Sc, Vec -> counting.places_it
+    Ka -> counting.places_ka
+    Kk -> counting.places_kk
+    Kok, Mr -> counting.places_kok
+    Kw -> counting.places_kw
+    Lij, Scn -> counting.places_lij
+    Mk -> counting.places_mk
+    Ne -> counting.places_ne
+    Or -> counting.places_or
+    Sq -> counting.places_sq
+    Sv -> counting.places_sv
+    Tk -> counting.places_tk
+    Uk -> counting.places_uk
   }
 }
 
@@ -69,5 +149,8 @@ fn signs_of(l: Locale) -> Signs {
     Tr -> tr.signs()
     Uk -> uk.signs()
     Vi -> vi.signs()
+
+    // Nobody told how these say & and @: a slug leaves them out.
+    _ -> Signs("", "")
   }
 }

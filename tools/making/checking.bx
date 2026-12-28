@@ -28,6 +28,13 @@ fn check(root: String, code: String) -> String! {
     if asked != "" and s.folder.code != asked and s.folder.parent != asked {
       continue
     }
+    if s.folder.is_listed() {
+      if asked != "" {
+        return "{asked} has a line in {s.folder.path}, and nothing else: inflect knows which form a number asks for, and no words. To add them: {starting.COMMAND} new {asked}"
+      }
+      continue
+    }
+
     // In a list of them all, those without words have one line together.
     let letters_only = code == "" and not s.folder.has_words()
     if letters_only {
@@ -99,10 +106,10 @@ private fn clashes(f: Folder, folders: List[Folder]) -> List[Problem] {
           for other in folders {
             let theirs = other.code != f.code and (other.setting("aliases") + " " + other.setting("codes")).split(" ").contains(code)
             if theirs {
-              out.push(Problem(line.file, line.number, "'{code}' is also in {other.path}/language.txt"))
+              out.push(Problem(line.file, line.number, "'{code}' is also in {other.main_file()}"))
             }
             if other.code == code and other.parent != f.code {
-              out.push(Problem(line.file, line.number, "'{code}' is a language of its own, in {other.path}/: take it out of this line"))
+              out.push(Problem(line.file, line.number, "'{code}' is a language of its own, in {other.is_listed() ? other.path : other.path + "/"}: take it out of this line"))
             }
           }
         }

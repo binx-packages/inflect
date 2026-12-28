@@ -1,0 +1,194 @@
+/*
+  tools/making/counting.bx: the counting rules of Unicode CLDR: which form a
+  number asks for, in more than 200 languages. They're in tools/cldr/, as CLDR
+  publishes them:
+
+    <pluralRules locales="ru uk ...">
+      <pluralRule count="one">v = 0 and i % 10 = 1 and i % 100 != 11 @integer 1, 21...
+
+  A rule is some tests with `and`, and groups of them with `or`. A language can
+  replace one in its counting.txt.
+*/
+
+import fs
+import plurals.amount.{Amount}
+
+// "i % 100 != 12..14": the letter, 100, true, and 12 to 14.
+type Test {
+  letter: String
+  mod: Int                 // 0: none
+  denied: Bool             // != in place of =
+  from: List[Int]
+  to: List[Int]
+}
+
+// `form` when all the tests of one of the groups hold.
+type Rule {
+  form: String             // one, few...
+  groups: List[List[Test]]
+}
+
+// The rules of every language of a file, by its code (pt, pt-PT).
+fn read(file: String) -> Map[String, List[Rule]]! {
+  var out: Map[String, List[Rule]] = {}
+  let blocks = fs.read(file)?.split("<pluralRules locales=\"")
+  for block in blocks.slice(1, blocks.len()) {
+    var rules: List[Rule] = []
+    let parts = block.split("<pluralRule count=\"")
+    for part in parts.slice(1, parts.len()) {
+      let form = part.split("\"")[0]
+      let text = between(part, ">", "<").split("@")[0].trim()
+      if text != "" {
+        rules.push(Rule(form, groups(text)?))
+      }
+    }
+    for code in block.split("\"")[0].split(" ") {
+      out[code.replace("_", "-")] = rules
+    }
+  }
+  out
+}
+
+fn between(text: String, from: String, to: String) -> String {
+  let start = text.split(from)
+  start.slice(1, start.len()).join(from).split(to)[0]
+}
+
+// ================================================================ a rule as a text
+
+fn groups(text: String) -> List[List[Test]]! {
+  var out: List[List[Test]] = []
+  for group in text.split(" or ") {
+    var tests: List[Test] = []
+    var possible = true
+    for part in group.split(" and ") {
+      let t = test(part.trim())?
+
+      // `e` is for numbers written short, "2M": always 0 here.
+      if t.letter == "e" {
+        possible = possible and holds(t, Amount(0))
+      } else {
+        tests.push(t)
+      }
+    }
+    if possible {
+      out.push(tests)
+    }
+  }
+  out
+}
+
+private fn test(text: String) -> Test! {
+  let bad = "'{text}' isn't a test like 'n % 10 = 2..4' or 'i != 1,3'"
+  let denied = text.contains("!=")
+  let sides = text.split(denied ? "!=" : "=")
+  if sides.len() != 2 {
+    return Invalid(bad)
+  }
+  let left = sides[0].split("%")
+  let letter = left[0].trim()
+  if not ["n", "i", "v", "f", "t", "e"].contains(letter) or left.len() > 2 {
+    return Invalid("{bad}: it starts with n (the number), i (what's before the point), v, f or t (what's after it)")
+  }
+  var out = Test(letter, 0, denied, [], [])
+  if left.len() == 2 {
+    out.mod = left[1].trim().to_int() ?? 0
+    if out.mod < 1 {
+      return Invalid(bad)
+    }
+  }
+  for range in sides[1].split(",") {
+    let ends = range.trim().split("..")
+    let from = ends[0].to_int() ?? -1
+    let to = (ends.last() ?? "").to_int() ?? -1
+    if from < 0 or to < from or ends.len() > 2 {
+      return Invalid(bad)
+    }
+    out.from.push(from)
+    out.to.push(to)
+  }
+  out
+}
+
+// ================================================================ a rule at work
+
+// The form of a number: what `try` and `check` use. Programs have the same rules
+// as BinX: see code().
+fn form_of(rules: List[Rule], a: Amount) -> String {
+  for r in rules {
+    for group in r.groups {
+      var all = true
+      for t in group {
+        all = all and holds(t, a)
+      }
+      if all {
+        return r.form
+      }
+    }
+  }
+  "other"
+}
+
+private fn holds(t: Test, a: Amount) -> Bool {
+  let n = match t.letter {
+    "v" -> a.v
+    "f" -> a.f
+    "t" -> a.t
+    "e" -> 0
+    _ -> a.i
+  }
+  let left = t.mod > 0 ? n % t.mod : n
+  var inside = false
+  for k in 0..t.from.len() {
+    inside = inside or left >= t.from[k] and left <= t.to[k]
+  }
+
+  // n is the whole number: 1.5 isn't 1, and isn't between 1 and 2.
+  if t.letter == "n" and a.t != 0 {
+    inside = false
+  }
+  inside != t.denied
+}
+
+// ================================================================ a rule as BinX
+
+// The body of fn(a: Amount) -> Form.
+fn code(rules: List[Rule]) -> String {
+  var out: List[String] = []
+  for r in rules {
+    var groups: List[String] = []
+    for group in r.groups {
+      var tests: List[String] = []
+      for t in group {
+        tests.push(test_code(t))
+      }
+      groups.push(tests.join(" and "))
+    }
+    out.push("  if {groups.join(" or ")} \{\n    return form.{r.form.slice(0, 1).upper()}{r.form.slice(1, r.form.len())}\n  \}")
+  }
+  out.push("  form.Other")
+  out.join("\n")
+}
+
+private fn test_code(t: Test) -> String {
+  let field = t.letter == "n" ? "a.i" : "a.{t.letter}"
+  let left = t.mod > 0 ? "{field} % {t.mod}" : field
+  var any: List[String] = []
+  for k in 0..t.from.len() {
+    if t.from[k] == t.to[k] {
+      any.push("{left} == {t.from[k]}")
+    } else if t.from[k] == 0 {
+      any.push("{left} <= {t.to[k]}")
+    } else {
+      any.push("{left} >= {t.from[k]} and {left} <= {t.to[k]}")
+    }
+  }
+  var says = any.join(" or ")
+  if t.letter == "n" {
+    says = "a.t == 0 and {any.len() > 1 ? "({says})" : says}"
+  }
+  if t.denied {
+    return any.len() == 1 and t.letter != "n" and t.from[0] == t.to[0] ? "{left} != {t.from[0]}" : "not ({says})"
+  }
+  any.len() > 1 and t.letter != "n" ? "({says})" : says
+}

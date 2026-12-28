@@ -3,4 +3,4 @@
 name: Serbian
 
 # How else programs write the language.
-codes: srp
+codes: srp sh

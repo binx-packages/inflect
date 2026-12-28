@@ -29,14 +29,18 @@ the Go package gosimple/slug 1.15 answer for made-up names and texts. No code
 of theirs is in this product.
 
 letters/unicode.bx is made from UnicodeData.txt and Unihan_Readings.txt of the
-Unicode Character Database (Unicode 18.0.0), distributed under the Unicode
-License V3:
+Unicode Character Database (Unicode 18.0.0). tools/cldr/plurals.xml and
+tools/cldr/ordinals.xml are files of the Unicode Common Locale Data Repository
+(CLDR 49.1), and made/counting.bx is made from them; the names of the languages in
+languages/others.txt are CLDR's English ones. Both are distributed under the
+Unicode License V3:
 
   UNICODE LICENSE V3
 
   COPYRIGHT AND PERMISSION NOTICE
 
   Copyright © 1991-2026 Unicode, Inc.
+  Copyright © 2001-2026 Unicode, Inc. (CLDR)
 
   NOTICE TO USER: Carefully read the following legal agreement. BY
   DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR

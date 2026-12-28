@@ -1,0 +1,159 @@
+/*
+  counting_test.bx: which form a number asks for: Unicode CLDR's own examples, for
+  every language it has, and the functions that use the answer.
+*/
+
+import fs
+import inflect.{Forms}
+import made.{locales}
+import plurals.amount
+import plurals.form
+
+// ================================================================ CLDR's examples
+
+// A rule of CLDR's files ends with numbers that take its form:
+//   <pluralRule count="few">... @integer 2~4, 22~24, 102, 1002, … @decimal ...
+fn test_every_example_of_cldr() -> ! {
+  let counts = checked("tools/cldr/plurals.xml", false)?
+  let places = checked("tools/cldr/ordinals.xml", true)?
+
+  // So many were compared: languages and numbers.
+  assert_eq(counts, [226, 12_303])
+  assert_eq(places, [109, 2_728])
+}
+
+// The list of rules by locale, and the settings of each language, say the same.
+fn test_the_two_lists_of_rules() {
+  for l in inflect.Locale.all() {
+    let set = inflect.language(l)
+    let counts = locales.counts_of(l)
+    let places = locales.places_of(l)
+    for n in 0..30 {
+      assert_eq("{l} {set.form(n)}", "{l} {counts(amount.of_int(n))}")
+      assert_eq("{l} {set.place_form(n)}", "{l} {places(amount.of_int(n))}")
+    }
+  }
+}
+
+private fn checked(file: String, places: Bool) -> List[Int]! {
+  var languages = 0
+  var numbers = 0
+  let blocks = fs.read(file)?.split("<pluralRules locales=\"")
+  for block in blocks.slice(1, blocks.len()) {
+    for code in block.split("\"")[0].split(" ") {
+      // The start of every language, a language written in Latin letters, and
+      // none that a program can ask for.
+      if ["root", "kok_Latn"].contains(code) {
+        continue
+      }
+      languages += 1
+      let set = inflect.language(inflect.Locale.from(code)?)
+      let rules = block.split("<pluralRule count=\"")
+      for rule in rules.slice(1, rules.len()) {
+        let expected = rule.split("\"")[0]
+        for text in examples(rule.split("<")[0]) {
+          let answer = if places {
+            set.place_form(text.to_int() ?? -7)
+          } else if text.contains(".") {
+            set.decimal_form(text.to_decimal() ?? -7)
+          } else {
+            set.form(text.to_int() ?? -7)
+          }
+          assert_eq("{code} {text} {answer}", "{code} {text} {expected}")
+          numbers += 1
+        }
+      }
+    }
+  }
+  [languages, numbers]
+}
+
+// "@integer 0, 2~4, 100, 1c6, …": 0, 2, 3, 4 and 100. 1c6 is a number written
+// short, "1M", which inflect doesn't have.
+private fn examples(rule: String) -> List[String] {
+  var out: List[String] = []
+  let start = rule.split("@")
+  let lists = start.slice(1, start.len()).join(",").replace("integer", "").replace("decimal", "")
+  for part in lists.split(",") {
+    let ends = part.trim().split("~")
+    if ends[0] == "" or ends[0] == "…" or ends[0].contains("c") {
+      continue
+    }
+    if ends.len() == 1 {
+      out.push(ends[0])
+      continue
+    }
+
+    // 0.0~1.5: with as many decimals.
+    let after = ends[0].contains(".") ? ends[0].split(".")[1].len() : 0
+    let from = ends[0].replace(".", "").to_int() ?? -7
+    for n in from..(ends[1].replace(".", "").to_int() ?? -7) + 1 {
+      let digits = "{n}".pad_left(after + 1, "0")
+      let at = digits.len() - after
+      out.push(after == 0 ? digits : "{digits.slice(0, at)}.{digits.slice(at, digits.len())}")
+    }
+  }
+  out
+}
+
+// ================================================================ a word in all its forms
+
+fn test_choose() -> ! {
+  let ru = inflect.language(inflect.Ru)
+  let cats = Forms(one: "кот", few: "кота", many: "котов")
+  assert_eq(ru.count_forms(1, cats), "1 кот")
+  assert_eq(ru.count_forms(3, cats), "3 кота")
+  assert_eq(ru.count_forms(5, cats), "5 котов")
+  assert_eq(ru.count_forms(11, cats), "11 котов")
+  assert_eq(ru.count_forms(-21, cats), "-21 кот")
+  assert_eq(ru.thousands(" ").count_forms(1_000_002, cats), "1 000 002 кота")
+
+  // 1.5 takes Other, which nobody gave: the nearest one is few, полтора кота.
+  assert_eq(ru.choose_decimal(1.5, cats), "кота")
+  assert_eq(ru.form(5), inflect.Many)
+
+  let pl = inflect.language(inflect.Pl)
+  let files = Forms(one: "plik", few: "pliki", many: "plików", other: "pliku")
+  assert_eq([pl.choose(1, files), pl.choose(22, files), pl.choose(12, files), pl.choose_decimal(0.5, files)], ["plik", "pliki", "plików", "pliku"])
+
+  let ar = inflect.language(inflect.Ar)
+  let books = Forms(zero: "لا كتب", one: "كتاب", two: "كتابان", few: "كتب", many: "كتابًا", other: "كتاب")
+  assert_eq([ar.choose(0, books), ar.choose(2, books), ar.choose(3, books), ar.choose(11, books)], ["لا كتب", "كتابان", "كتب", "كتابًا"])
+
+  // English: a sentence, with words of its own for none at all.
+  let orders = Forms(zero: "no orders", one: "one order", other: "many orders")
+  assert_eq([inflect.choose(0, orders), inflect.choose(1, orders), inflect.choose(2, orders)], ["no orders", "one order", "many orders"])
+  assert_eq(inflect.choose(0, Forms(one: "order", other: "orders")), "orders")
+
+  let ends = Forms(one: "st", two: "nd", few: "rd", other: "th")
+  assert_eq([inflect.english().choose_place(22, ends), inflect.english().choose_place(13, ends)], ["nd", "th"])
+}
+
+// A form that nobody gave: the nearest one.
+fn test_forms_that_are_missing() {
+  for f in [Forms(zero: "a"), Forms(one: "a"), Forms(two: "a"), Forms(few: "a"), Forms(many: "a"), Forms(other: "a")] {
+    for asked in [inflect.Zero, inflect.One, inflect.Two, inflect.Few, inflect.Many, inflect.Other] {
+      assert_eq(f.pick(asked), "a")
+    }
+  }
+  assert_eq(Forms().pick(inflect.One), "")
+  assert_eq([form.named("few"), form.named("dual")], [inflect.Few, inflect.Other])
+}
+
+// Numbers as long as they get, and what comes after the point.
+fn test_long_numbers() -> ! {
+  let ru = inflect.language(inflect.Ru)
+  assert_eq(ru.form(9_223_372_036_854_775_801), inflect.One)
+  assert_eq(ru.form(-9_223_372_036_854_775_807 - 1), inflect.Many)
+  assert_eq(ru.decimal_form("12345678901234567890123456789012345671".to_decimal() ?? -7), inflect.One)
+
+  // French has a form for whole millions: 2 millions de cafés.
+  let fr = inflect.french()
+  assert_eq([fr.form(3_000_000_000), fr.form(3_000_000_001), fr.form(0)], [inflect.Many, inflect.Other, inflect.One])
+  assert_eq(fr.decimal_form("1.00000000000000000000000000000000001".to_decimal() ?? -7), inflect.One)
+
+  // Danish looks at what comes after the point, however far it is.
+  let da = inflect.language(inflect.Da)
+  assert_eq(da.decimal_form("0.00000000000000000000000000000000001".to_decimal() ?? -7), inflect.One)
+  assert_eq([da.decimal_form(0.0), da.decimal_form(1.00), da.decimal_form(-1.5)], [inflect.Other, inflect.One, inflect.One])
+}
