@@ -13,10 +13,13 @@ fn main() {
   print(inflect.table("OrderLine"))          // order_lines
   print(inflect.slug("Café de Montréal"))    // cafe-de-montreal
   print(inflect.ordinal(3))                  // 3rd
+
+  print(inflect.language("fr").plural("journal"))      // journaux
+  print(inflect.french().plural("journal"))            // journaux: the same
 }
 ```
 
-- **English, French, Spanish and Portuguese**, by a name the compiler checks (`inflect.PtBR`) or by a code (`"pt-BR"`), and a command that starts a new language. English is the default.
+- **16 languages**: `language("pt-BR")`, a code that the editor completes and the compiler checks, or the shortcut `portuguese()`. `locale(code)` takes a code that arrives while the program runs. English is the default, and a command starts a new language.
 - **A type and its table are the inverse of each other**: `OrderLine` gives `order_lines`, which gives `OrderLine` back. Tested on 4,699 nouns, alone and in longer names; the 24 that don't come back are [listed](#limits).
 - **More than A to Z**: `Éric`, `straße`, `İstanbul`, `ΟΔΟΣ` in the cases; 2,793 spellings to ASCII, Chinese, Japanese and Korean among them.
 - **Straight-line time**: hostile text can't make a function slow. It asks for no permission.
@@ -34,7 +37,7 @@ binx add github.com/binx-packages/inflect
 - [Names, written another way](#names-written-another-way)
 - [Names for a framework](#names-for-a-framework)
 - [Your own words and settings](#your-own-words-and-settings)
-- [Languages](#languages): [French](#french), [Spanish](#spanish), [Portuguese](#portuguese)
+- [Languages](#languages): [French](#french), [Spanish](#spanish), [Portuguese](#portuguese) and [the others](#italian)
 - [A language of your own](#a-language-of-your-own)
 - [Slugs](#slugs)
 - [ASCII](#ascii)
@@ -191,67 +194,87 @@ names.type_name("oauth_tokens")           // OAuthToken
 | `thousands(",")` | What `count` puts between thousands |
 | `singular_when(f)` | Which numbers take the singular, `fn(Int) -> Bool` |
 | `ordinals_by(f)` | How to write an ordinal, `fn(Int) -> String` |
+| `with_forms(forms)` | A word and what it is after each number: [more forms than two](#more-forms-than-two) |
 | `feminine()` | Feminine ordinals: `1re` |
 | `minor_words(list)` | The words `apa` writes small |
 
 ## Languages
 
 ```binx
-inflect.language(inflect.PtBR).plural("animal")     // animais
-inflect.language(inflect.FrCA).plural("journal")    // journaux
-inflect.french().plural("journal")                  // journaux
-inflect.locale("pt-BR")?.plural("animal")           // animais
+inflect.language("fr").plural("journal")      // journaux
+inflect.french().plural("journal")            // journaux
+inflect.language("pt-BR").plural("animal")    // animais
+inflect.locale("pt-BR")?.plural("animal")     // animais
 ```
 
-- **`language(inflect.PtBR)`** when you write the program. `inflect.Locale` is an enum with every language, region and alias: the editor completes them, and a wrong name is an error before the program runs.
-- **`locale(code)`** when the code comes from a browser or a setting. `fr-CA`, `fr_CA`, `fr-ca` and `fra-CA` are the same, and a region without changes of its own speaks its language: `fr-SN` gives `fr`. A language that isn't there is an error.
-- **`french()`, `turkish()`** and the like, one for each language with plurals, are the same as `language(inflect.Fr)` and so on, and [make a smaller program](#limits).
+- **`language("fr")`** when you write the program. The editor completes the code, and a wrong one is an error before the program runs.
+- **`french()`, `turkish()`** and the like are shortcuts, one for each language with plurals.
+- **`locale(code)`** when the code arrives while the program runs, from a browser or a setting. `fr-CA`, `fr_CA`, `fr-ca` and `fra-CA` are the same, and a region without changes of its own speaks its language: `fr-SN` gives `fr`. A language that isn't there is an error.
 
-| Cases of `Locale` | What they are |
+The codes are the cases of an enum, `inflect.Locale`: `"pt-BR"` and `inflect.PtBR` are the same value. The name is for where no function asks for a language, such as a variable or a list.
+
+| Codes | What they are |
 |---|---|
-| `En`, `EnUS`, `EnCA`, `EnGB`, `EnAU` | English |
-| `Es`, `EsES`, `EsMX`, `EsAR`, `EsCO`, `Es419` | Spanish |
-| `Fr`, `FrFR`, `FrBE`, `FrCH` | French |
-| `FrCA` | French in Canada: `@` in a slug is `arobas`, and `arobase` in `Fr` |
-| `Pt`, `PtBR` | Portuguese, as Brazil writes it |
-| `PtPT` | Portuguese in Portugal: zero takes the plural (`0 cafés`), an ordinal has a dot (`1.º`), and a few words have another plural (`hífenes`) |
-| `It`, `ItIT`, `ItCH` | Italian |
-| `De`, `DeDE`, `DeAT`, `DeCH` | German |
-| `Nl`, `NlNL`, `NlBE` | Dutch |
-| `Ca`, `CaES`, `CaAD` | Catalan |
-| `Gl`, `GlES` | Galician |
-| `Nb`, `NbNO` | Norwegian Bokmål. The codes `no` and `nn` give it too |
-| `Tr`, `TrTR` | Turkish |
-| `Eo` | Esperanto |
-| `Bg` `Cs` `Da` `El` `Et` `Fi` `Hr` `Hu` `Id` `Kk` `Lt` `Lv` `Mk` `Pl` `Ro` `Ru` `Sk` `Sl` `Sr` `Sv` `Uk` `Vi` | Letters and signs, for [slugs](#slugs) and [ASCII](#ascii), and [which form a number asks for](#more-forms-than-two). Their plurals aren't here yet |
-| `Ar`, `Cy`, `Ga`, `He`, `Hi`, `Ja`, `Zh` and 175 more | Only which form a number asks for |
+| `en`, `en-US`, `en-CA`, `en-GB`, `en-AU` | English |
+| `es`, `es-ES`, `es-MX`, `es-AR`, `es-CO`, `es-419` | Spanish |
+| `fr`, `fr-FR`, `fr-BE`, `fr-CH` | French |
+| `fr-CA` | French in Canada: `@` in a slug is `arobas`, and `arobase` in `fr` |
+| `pt`, `pt-BR` | Portuguese, as Brazil writes it |
+| `pt-PT` | Portuguese in Portugal: zero takes the plural (`0 cafés`), an ordinal has a dot (`1.º`), and a few words have another plural (`hífenes`) |
+| `it`, `it-IT`, `it-CH` | Italian |
+| `de`, `de-DE`, `de-AT`, `de-CH` | German |
+| `nl`, `nl-NL`, `nl-BE` | Dutch |
+| `ca`, `ca-ES`, `ca-AD` | Catalan |
+| `gl`, `gl-ES` | Galician |
+| `nb`, `nb-NO` | Norwegian Bokmål. `locale` reads `no` and `nn` as it too |
+| `ru`, `ru-RU`, `ru-BY`, `ru-KZ` | Russian |
+| `uk`, `uk-UA` | Ukrainian |
+| `pl`, `pl-PL` | Polish |
+| `cs`, `cs-CZ` | Czech |
+| `tr`, `tr-TR` | Turkish |
+| `eo` | Esperanto |
+| `bg` `da` `el` `et` `fi` `hr` `hu` `id` `kk` `lt` `lv` `mk` `ro` `sk` `sl` `sr` `sv` `vi` | Letters and signs, for [slugs](#slugs) and [ASCII](#ascii), and [which form a number asks for](#more-forms-than-two). Their plurals aren't here yet |
+| `ar`, `cy`, `ga`, `he`, `hi`, `ja`, `zh` and 175 more | Only which form a number asks for |
 
 A language without plurals leaves every word as it is, `has_words()` says which ones, and `locale` refuses them, so that you can choose another:
 
 ```binx
-inflect.Sv.has_words()                         // false
-inflect.language(inflect.Sv).plural("bok")     // bok
-inflect.Locale.from("fr_ca")?                  // fr-CA
-inflect.Locale.all().len()                     // 243
+inflect.Sv.has_words()                  // false
+inflect.language("sv").plural("bok")    // bok
+inflect.Locale.from("fr_ca")?           // fr-CA
+inflect.Locale.all().len()              // 249
 ```
 
 `Locale` is an enum with a text, so it can be a field of your own types: it's written `pt-BR` in JSON, in a form and in a database.
 
-Every word of a phrase takes the plural in French, Spanish, Portuguese, Italian, Catalan, Galician and Esperanto, up to the first small word (`de`, `à`, `con`...). A type's name has no accents in BinX, and neither has its table: `Cancion` gives `canciones`, which gives `Cancion` back.
+Every word of a phrase takes the plural in French, Spanish, Portuguese, Italian, Catalan, Galician and Esperanto, up to the first small word (`de`, `à`, `con`...). In Russian, Ukrainian, Polish and Czech it's the first noun and the adjectives beside it: `новый заказ клиента` gives `новые заказы клиента`. A type's name has no accents in BinX, and neither has its table: `Cancion` gives `canciones`, which gives `Cancion` back.
 
 ### More forms than two
 
-English has a word for one and a word for many. Russian has three, and the end of the number picks one: 21 кот, 22 кота, 25 котов. You give the forms of a word, or of a sentence, and the language picks:
+English has a word for one and a word for many. Russian has three, and the end of the number picks one: 21 кот, 22 кота, 25 котов. In Russian, Ukrainian, Polish and Czech, `count` knows them:
 
 ```binx
-let ru = inflect.language(inflect.Ru)
-let cats = inflect.Forms(one: "кот", few: "кота", many: "котов")
+let ru = inflect.language("ru")
 
-ru.choose(1, cats)                             // кот
-ru.choose(3, cats)                             // кота
-ru.count_forms(25, cats)                       // 25 котов
-ru.choose_decimal(1.5, cats)                   // кота
-ru.form(25)                                    // many
+ru.count("кот", 21)             // 21 кот
+ru.count("кот", 22)             // 22 кота
+ru.count("кот", 25)             // 25 котов
+ru.count("новый заказ", 5)      // 5 новых заказов
+ru.plural_for("страница", 5)    // страниц
+```
+
+For a word that it doesn't know, or has wrong, `with_forms` gives them. For a whole sentence, or in any other language, you give the forms and the language picks:
+
+```binx
+let cats = inflect.Forms(one: "кот", few: "кота", many: "котов")
+let ru = inflect.language("ru").with_forms(cats)
+
+ru.count("кот", 3)              // 3 кота
+ru.choose(1, cats)              // кот
+ru.choose(3, cats)              // кота
+ru.count_forms(25, cats)        // 25 котов
+ru.choose_decimal(1.5, cats)    // кота
+ru.form(25)                     // many
 ```
 
 This is what `trans_choice` does in Laravel, with names in the place of `|`:
@@ -267,7 +290,7 @@ inflect.choose(3, orders)                      // Many orders
 - **The names are those of Unicode CLDR**, which translators use too: `zero`, `one`, `two`, `few`, `many`, `other`. They say little by themselves: `few` is 2, 3, 4, 22, 23... in Russian, and 3 to 10 in Arabic. `binx run tools/language.bx try ru` shows the numbers of each.
 - **Give the forms your language has.** When the one a number asks for is missing, the nearest one is used, never an empty text.
 - **`zero` is for 0 in every language**, when you give it.
-- **For the forms alone** there's `counting`. It has no words, so it makes a [smaller program](#limits): `inflect.counting(inflect.Ru).choose(3, cats)`.
+- **For the forms alone** there's `counting`. It has the numbers of every language and the words of none: `inflect.counting("ru").choose(3, cats)`.
 - **For a place in a row** there's `choose_place` and `place_form`: `Forms(one: "st", two: "nd", few: "rd", other: "th")` in English.
 
 The rules are those of CLDR 49.1, for its 226 language codes. The tests compare them with every example number that CLDR gives: 12,303 of them for counts, and 2,728 for places. CLDR also has rules for numbers written short (`2M`), which aren't here.
@@ -349,14 +372,14 @@ pt.plural("pais")                         // pais
 
 `pt` is Portuguese as Brazil writes it. The last two lines aren't a mistake: a type `Pais` can only be a country (`país`), and `pais` in a text is already the plural of `pai`. A word with three right plurals (`vilões`, `vilãos`) writes the most usual one and reads the others.
 
-Portugal is `inflect.language(inflect.PtPT)`. The words it spells its own way (`bebé`, `ténis`, `sénior`) are known in both.
+Portugal is `inflect.language("pt-PT")`. The words it spells its own way (`bebé`, `ténis`, `sénior`) are known in both.
 
 ```binx
-let portugal = inflect.language(inflect.PtPT)
+let portugal = inflect.language("pt-PT")
 
-portugal.count("café", 0)                 // 0 cafés
-portugal.ordinal(1)                       // 1.º
-portugal.plural("hífen")                  // hífenes
+portugal.count("café", 0)    // 0 cafés
+portugal.ordinal(1)          // 1.º
+portugal.plural("hífen")     // hífenes
 ```
 
 ### Italian
@@ -466,6 +489,70 @@ nb.plural("PDF")                          // PDF-er
 
 The forms are those without the article: `biler`, not `bilene`. Only the noun changes, so `rød bil` gives `rød biler`, where Norwegian says `røde biler`. A plural stays a plural, but give `plural` a singular when you can: many words in `-er` are people, and for one plural in three of the usual words the answer is wrong (`arbeider`, works, is also a worker: `arbeidere`).
 
+### Russian
+
+```binx
+let ru = inflect.russian()
+
+ru.plural("заказ")                        // заказы
+ru.plural("город")                        // города
+ru.plural("человек")                      // люди
+ru.singular("дети")                       // ребёнок
+ru.plural("новый заказ клиента")          // новые заказы клиента
+ru.count("рубль", 2)                      // 2 рубля
+ru.count("год", 5)                        // 5 лет
+ru.plural("ООО")                          // ООО
+ru.ordinal(3)                             // 3-й
+ru.table("Заказ")                         // заказы
+```
+
+### Ukrainian
+
+```binx
+let uk = inflect.ukrainian()
+
+uk.plural("рік")                          // роки
+uk.plural("ім'я")                         // імена
+uk.plural("нова книга")                   // нові книги
+uk.count("замовлення", 5)                 // 5 замовлень
+uk.count("сторінка", 5)                   // 5 сторінок
+```
+
+### Polish
+
+```binx
+let pl = inflect.polish()
+
+pl.plural("zamówienie")                   // zamówienia
+pl.plural("użytkownik")                   // użytkownicy
+pl.plural("karta kredytowa")              // karty kredytowe
+pl.count("plik", 3)                       // 3 pliki
+pl.count("plik", 5)                       // 5 plików
+pl.count("osoba", 21)                     // 21 osób
+pl.table("Zamowienie")                    // zamowienia
+```
+
+### Czech
+
+```binx
+let cs = inflect.czech()
+
+cs.plural("objednávka")                   // objednávky
+cs.plural("zákazník")                     // zákazníci
+cs.plural("nové auto")                    // nová auta
+cs.count("kniha", 3)                      // 3 knihy
+cs.count("kniha", 5)                      // 5 knih
+cs.table("Objednavka")                    // objednavky
+```
+
+What to know about these four:
+
+- **Words after a number are the surest part.** For a plural back to its singular, a word that isn't in the list is wrong [about one time in five](#how-many-words-are-right), and more often in Russian: `заказы` is of `заказ`, and `базы` of `база`. Give `count` the singular when you have it.
+- **A type with a rare name may not come back from its table**, for the same reason. A framework should keep the table's name beside the type, or add the word with `word`.
+- **A Russian or Ukrainian type in Latin letters stays as it is**: `Zakaz` has the table `zakaz`. The rules read Cyrillic, so `Заказ` has `заказы`.
+- **Words in Latin letters don't change** in Russian and Ukrainian: `5 email`. Neither do abbreviations.
+- **Only the first form of a dictionary is here**, and the one a number asks for. The other cases are out: `без заказа`, `с заказами`.
+
 ### Turkish
 
 ```binx
@@ -526,8 +613,8 @@ inflect.slug("L'été à Québec: où manger?")                      // l-ete-a-
 inflect.slug("Opening hours & directions")                      // opening-hours-and-directions
 inflect.slug("Don't stop")                                      // dont-stop
 inflect.is_slug("cafe-de-montreal")                             // true
-inflect.slugs().language(inflect.De).make("Über uns")           // ueber-uns
-inflect.slugs().language(inflect.Fr).make("Thé & café")         // the-et-cafe
+inflect.slugs().language("de").make("Über uns")                 // ueber-uns
+inflect.slugs().language("fr").make("Thé & café")               // the-et-cafe
 inflect.slugs().max(12).make("Café de Montréal")                // cafe-de
 inflect.slugs().replace("C++", "cpp").make("C++ à Montréal")    // cpp-a-montreal
 inflect.slugs().unicode().make("Café de 北京")                    // café-de-北京
@@ -536,7 +623,7 @@ inflect.slugs().unicode().make("Café de 北京")                    // café-de
 | Setting | What it does |
 |---|---|
 | `separator("_")` | What goes between words. `-` by default |
-| `language(inflect.De)` | How letters, `&` and `@` are spelled. For a code from outside: `language(inflect.Locale.from(code)?)`, which reads `de`, `de-AT` and `deu` |
+| `language("de")` | How letters, `&` and `@` are spelled. For a code from outside: `language(inflect.Locale.from(code)?)`, which reads `de`, `de-AT` and `deu` |
 | `max(60)` | At most this many characters, without cutting a word. No limit by default. A first word that is too long by itself is cut |
 | `cut_words()` | `max` may cut a word |
 | `keep_case()` | Capitals stay |
@@ -568,9 +655,9 @@ inflect.ascii("Œuvre à Montréal")               // Oeuvre a Montreal
 inflect.ascii("Москва")                         // Moskva
 inflect.ascii("北京")                             // bei jing
 inflect.ascii("서울")                             // seoul
-inflect.ascii_with("Müller", inflect.De, "")    // Mueller
-inflect.ascii_with("Київ", inflect.Uk, "")      // Kyiv
-inflect.ascii_with("5 ☕", inflect.En, "?")      // 5 ?
+inflect.ascii_with("Müller", "de", "")    // Mueller
+inflect.ascii_with("Київ", "uk", "")      // Kyiv
+inflect.ascii_with("5 ☕", "en", "?")      // 5 ?
 ```
 
 The third parameter of `ascii_with` takes the place of a character without a spelling. These languages spell some letters their own way: `Bg`, `Da`, `De`, `El`, `Hr`, `Mk`, `Nb`, `Sr`, `Uk`. In slugs, 34 languages have their own word for `&`.
@@ -598,8 +685,9 @@ inflect.wrap("A latte and a croissant", 10).replace("\n", " / ")    // A latte /
 |---|---|---|---|---|
 | Plural, singular | ✓ | jinzhu/inflection, go-pluralize | Inflector | `plural`, `singular` |
 | For a number, with the number | ✓ | go-pluralize | – | `plural($w, $n, prependCount: true)` |
-| French, Spanish, Portuguese, Italian, German, Dutch, Catalan, Galician, Norwegian, Turkish, Esperanto | ✓ | – | – | with a setting (Doctrine) |
+| French, Spanish, Portuguese, Italian, German, Dutch, Catalan, Galician, Norwegian, Russian, Ukrainian, Polish, Czech, Turkish, Esperanto | ✓ | – | – | with a setting (Doctrine) |
 | The form for a number, in 226 language codes | ✓ | – | – | `trans_choice` |
+| The word itself after a number: `5 заказов` | Russian, Ukrainian, Polish, Czech | – | – | – |
 | Your own words, unchanged words, rules | ✓ | ✓ | – | ✓ |
 | A compound's right word (`mothers-in-law`) | ✓ | – | – | – |
 | Is it a plural, a singular | ✓ | go-pluralize | – | – |
@@ -655,6 +743,26 @@ The other languages were checked with dictionaries that aren't in this repositor
 
 Italian, German, Dutch and Norwegian words come from Wikidata. Their third line is the honest one for a word nobody thought of: `singular` in Italian is wrong for one in ten, and `plural` in German for one in six. Catalan and Galician are rules and words written by hand. Turkish was checked with the dictionary of Zemberek (Apache 2.0), without the 338 plurals it lists as words. Esperanto has no exceptions: 4,211 of Wikidata's 4,212 nouns are right, and the other is a mistake there. On the frequent words, the rules of Doctrine Inflector 2.1, which Laravel uses, give 90.5% of the Italian plurals, 78.0% of the Norwegian and 97.5% of the Turkish ones.
 
+Russian, Ukrainian, Polish and Czech were checked with Apertium's dictionaries (GNU GPL), and Russian with FreeLing's too. "After 2" is the word after 2, 3 and 4, when it isn't the plural; "after 5" is `5 заказов`.
+
+| | Nouns | Plural | Singular | Type and back | After 2 | After 5 |
+|---|---|---|---|---|---|---|
+| Russian, frequent | 6,365 | 98.6% | 92.3% | 89.6% | 97.8% | 97.1% |
+| Russian, all | 51,726 | 99.0% | 91.2% | 89.7% | 98.3% | 97.5% |
+| Russian, words that aren't in inflect's source | 6,284 | 94.5% | 80.0% | 78.0% | 95.1% | 90.7% |
+| The same, in FreeLing's dictionary | 13,388 | 93.1% | 70.8% | 66.1% | 91.9% | 87.9% |
+| Ukrainian, frequent | 2,713 | 98.0% | 82.7% | 81.8% | – | 95.8% |
+| Ukrainian, all | 6,132 | 97.6% | 82.1% | 81.4% | – | 96.3% |
+| Ukrainian, words that aren't in inflect's source | 5,409 | 97.4% | 80.0% | 79.2% | – | 96.3% |
+| Polish, frequent | 4,080 | 94.3% | 80.2% | 78.5% | – | 95.8% |
+| Polish, all | 14,930 | 96.0% | 85.4% | 83.7% | – | 97.5% |
+| Polish, words that aren't in inflect's source | 13,395 | 95.6% | 84.3% | 82.8% | – | 97.6% |
+| Czech, frequent | 4,464 | 92.7% | 88.2% | 87.0% | – | 97.8% |
+| Czech, all | 13,098 | 91.4% | 85.0% | 83.7% | – | 97.6% |
+| Czech, words that aren't in inflect's source | 9,786 | 89.0% | 81.9% | 80.6% | – | 97.4% |
+
+The words of Russian and Czech, and part of the Polish ones, come from Wikidata, with their forms after a number. Ukrainian is rules and words written by hand: Wikidata has 49 of its nouns. The endings of all four were corrected after looking at what came out different in these dictionaries, so the lines of new words flatter them too. For Ukrainian we kept the numbers from before that: 88.6% of the plurals and 94.1% after 5.
+
 The same care is needed here: the first lists were written by hand, then corrected after looking at the frequent words that came out different, so the lines of frequent words flatter them. In the other direction, part of what counts as wrong is a mistake of the dictionary (`infieis` for `infiéis`), or another plural that people write (`esprays` for `espráis`).
 
 The eight cases that heck also has gave the same answer as heck on 3,664 random names; 1,500 of them are in the tests.
@@ -698,6 +806,11 @@ One pass over a small list of words, on an Apple M1. Each number is the time for
 | Plural of 8 words in Catalan | 2.94 µs | 2.83 µs | – | – |
 | Plural of 8 words in Galician | 2.04 µs | 1.91 µs | – | – |
 | Plural of 8 words in Norwegian | 1.86 µs | 1.78 µs | – | – |
+| Plural of 8 words in Russian | 7.55 µs | 7.25 µs | – | – |
+| The word after 7, 8 words in Russian | 15.6 µs | 15.2 µs | – | – |
+| Plural of 8 words in Ukrainian | 7.91 µs | 7.51 µs | – | – |
+| Plural of 8 words in Polish | 2.91 µs | 2.80 µs | – | – |
+| Plural of 8 words in Czech | 3.99 µs | 3.91 µs | – | – |
 | Plural of 8 words in Turkish | 4.24 µs | 4.16 µs | – | – |
 | Plural of 8 words in Esperanto | 1.92 µs | 1.84 µs | – | – |
 | The form for 8 numbers in Russian | 0.92 µs | 0.91 µs | – | – |
@@ -712,7 +825,7 @@ How it was measured: `binx bench`, `go test -bench .` in `bench/go`, `cargo run 
 
 ## Limits
 
-- **`language(...)` and `locale(...)` bring the words of every language** into the program, whichever you ask for. On an Apple M1, an empty program is 136 KB, one with `plural` in English 445 KB, with `french()` 480 KB, with `german()`, the biggest, 645 KB, and with `language(inflect.Fr)` 1,221 KB. `counting(inflect.Ru)`, which has the numbers and no words, is 416 KB. Each new language makes that last one bigger, and not the others.
+- **`locale(code)` brings the words of every language** into the program, because the code can be any of them. When you know the language, write it: `language("fr")`.
 - **24 of the 4,699 nouns don't come back from their table.** Some share a plural with another word, or are hardly nouns: `ax`, `basis`, `by`, `dis`, `his`, `sis`, `us`, `taxis`, `aery`, `blintz`, `pickax`, `doggy`, `hanky`, `hippy`. The plural of the others is a word of its own, and keeps its `s`: `acoustic`, `crossroad`, `good`, `mean`, `phonetic`, `saving`, `short`, `shucks`, `datum`, `medium`. For a type with one of these names, add `.word("Saving", "savings")`.
 - **A rare word may be wrong.** No list has them all. Unknown words follow the rules of the language; `word` corrects one.
 - **Compounds without a line of their own**, in French, Spanish and Portuguese, go by their first part (`ouvre-`, `ex-`, `guarda-`), so rare ones can come out wrong. Some words have a plural that depends on their sense (`ciel`, `œil`); the usual one is given.
@@ -744,6 +857,8 @@ languages/ro/titles.txt       the words a title writes small
 languages/ro/signs.txt        how a slug says & and @
 ```
 
+In a language where 2 or 5 ask for a form that isn't the plural, `--only few,many,other` makes a file for each such form. A line is a word, or how it ends, and what it becomes: `день дней` in `languages/ru/many.txt`. A word without a line takes its plural.
+
 Replace the examples with yours, and look at what comes out. These two read the files as they are:
 
 ```sh
@@ -758,7 +873,7 @@ binx run tools/language.bx make
 ./test.sh
 ```
 
-`make` writes `made/`, which programs use, and `inflect.Ro` knows its plurals, with `inflect.romanian()` beside `french()`. The tests check every line of your files. Write the words yourself: never copy a list whose license doesn't allow it.
+`make` writes `made/`, which programs use, and `language("ro")` knows its plurals, with the shortcut `romanian()`. The tests check every line of your files. Write the words yourself: never copy a list whose license doesn't allow it.
 
 **A region** holds only what differs from its language, one word if that's all:
 
@@ -768,13 +883,13 @@ binx run tools/language.bx new pt-AO Angola --only words,signs
 
 This makes `languages/pt/pt_ao/words.txt` and `signs.txt`. A line in them wins over the same line of `languages/pt/`; everything else is Portuguese. All of French in Canada is one line, `@: arobas`.
 
-**An alias** is a word in `language.txt`: `aliases: pt-BR` makes `inflect.PtBR`. When it needs a rule of its own, it becomes a region, and `inflect.PtBR` stays:
+**An alias** is a word in `language.txt`: `aliases: pt-BR` makes `language("pt-BR")` work. When it needs a rule of its own, it becomes a region, and programs stay the same:
 
 ```sh
 binx run tools/language.bx new pt-BR Brazil --only words
 ```
 
-This makes `languages/pt/pt_br/words.txt`. One line in it wins over the one of `languages/pt/`, for `PtBR` only.
+This makes `languages/pt/pt_br/words.txt`. One line in it wins over the one of `languages/pt/`, for `pt-BR` only.
 
 **How it counts** comes from Unicode CLDR, for each language that CLDR has. `new xx --only counting` makes the file for one that it doesn't have, or has wrong.
 
@@ -784,7 +899,7 @@ This makes `languages/pt/pt_br/words.txt`. One line in it wins over the one of `
 
 ### Languages without words yet
 
-- **Russian, Ukrainian, Polish, Czech, Arabic**: a number asks for one of three forms or more. [`Forms`](#more-forms-than-two) does it with the forms you give; the lists don't have them yet.
+- **Arabic** counts, and has no plurals. A usual plural changes the inside of the word (`كتاب` is `كتب`), so its end doesn't say it, and the free list we found writes vowels that texts leave out. [`Forms`](#more-forms-than-two) does it with the forms you give, all six of them.
 - **Cases** (`den Häusern`) are out: inflect gives the form of a dictionary.
 
 ## The folders
@@ -818,7 +933,7 @@ python3 -I tools/unicode.py > letters/unicode.bx
 ./test.sh
 ```
 
-155 tests, and every line of the package and of its command runs. `./test.sh` is `binx test --coverage --min 100`.
+180 tests, and every line of the package and of its command runs. `./test.sh` is `binx test --coverage --min 100`.
 
 | File in `tests/` | What it checks |
 |---|---|
@@ -841,13 +956,12 @@ What to change in a program that uses 0.2:
 
 | 0.2 | Now |
 |---|---|
-| `inflect.language()`, a language of your own | `inflect.own_language()` |
-| `slugs().language("de")` | `slugs().language(inflect.De)`, or `language(inflect.Locale.from(code)?)` for a code from outside |
-| `ascii_with(text, "de", "")` | `ascii_with(text, inflect.De, "")` |
+| `inflect.language()`, a language of your own | `inflect.own_language()`. `language("fr")` is French |
+| `slugs().language(code)`, `ascii_with(text, code, "")`, with a code in a variable | `slugs().language(inflect.Locale.from(code)?)`. A code in quotes, `language("de")`, works as before |
 | `locales()` gave texts | It gives `inflect.Locale`, which prints the same |
 | A slug in an unknown language used English | `Locale.from` fails |
 | `br` was another name for `pt` | It's Breton. `pt-BR` is Portuguese |
 
 ## License
 
-Apache-2.0: see [LICENSE](LICENSE). The nouns in `tests/data/` come from AGID and SCOWL, by Kevin Atkinson, the letters and the counting rules from Unicode, and part of the Italian and Norwegian words from Wikidata (public domain): see [NOTICE](NOTICE).
+Apache-2.0: see [LICENSE](LICENSE). The nouns in `tests/data/` come from AGID and SCOWL, by Kevin Atkinson, the letters and the counting rules from Unicode, and part of the Italian, Norwegian, Dutch, German, Russian, Czech and Polish words from Wikidata (public domain): see [NOTICE](NOTICE).
