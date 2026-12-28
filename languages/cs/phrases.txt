@@ -1,0 +1,7 @@
+# Czech: which words of a phrase take the plural.
+
+# The first noun, and the adjectives that touch it: nové objednávky zákazníka. A noun
+# has no small word after it to stop the plural, so the end of a word says whether
+# it's an adjective.
+adjectives: -ý -á -é -ší -cí
+  -bní -ční -dní -hní -lní -mní -rní -tní -vní -zní

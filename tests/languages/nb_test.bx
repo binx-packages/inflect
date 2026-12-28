@@ -106,5 +106,5 @@ fn test_norwegian_tables() {
 
 fn test_norwegian_texts() {
   assert_eq(inflect.norwegian_bokmal().apa("en kveld på den gamle havna"), "En Kveld på den Gamle Havna")
-  assert_eq(inflect.slugs().language(inflect.Nb).make("Rød & blå"), "roed-og-blaa")
+  assert_eq(inflect.slugs().language("nb").make("Rød & blå"), "roed-og-blaa")
 }

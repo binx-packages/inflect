@@ -16,13 +16,13 @@
     let fr = inflect.french()
     fr.plural("journal")                                     // journaux
 
-    let quebec = inflect.language(inflect.FrCA)              // a case of inflect.Locale
-    let theirs = inflect.locale("fr-CA")?                    // a text from a browser
+    let quebec = inflect.language("fr-CA")                   // a code you write
+    let theirs = inflect.locale(code)?                       // one that arrives later
 
     let names = inflect.english().acronyms(["ID", "API"])
     names.pascal("api_key_id")                               // APIKeyID
 
-    inflect.slugs().language(inflect.De).max(40).make("Über uns")   // ueber-uns
+    inflect.slugs().language("de").max(40).make("Über uns")   // ueber-uns
 
   Every function reads its text from left to right a fixed number of times,
   so the time it takes grows in a straight line with the text.
@@ -38,7 +38,7 @@ export plurals.form.{Form, Forms}
 
 // One function for each language with words. `binx run tools/language.bx make`
 // writes this line, and only this one.
-export made.speaking.{catalan, dutch, english, esperanto, french, galician, german, italian, norwegian_bokmal, portuguese, spanish, turkish}
+export made.speaking.{catalan, czech, dutch, english, esperanto, french, galician, german, italian, norwegian_bokmal, polish, portuguese, russian, spanish, turkish, ukrainian}
 
 import letters.{writer}
 import cases.{rewriting, splitting, titles}
@@ -262,7 +262,7 @@ private type Ending {
 
 /*
   Everything the functions about words and names need to know. Start from
-  inflect.english() or inflect.language(inflect.Fr), and add your settings; each
+  inflect.english() or inflect.language("fr"), and add your settings; each
   one gives a new value:
 
     let names = inflect.english()
@@ -274,6 +274,7 @@ type Inflector {
   language: Language? = none   // English
   to_many: Map[String, String] = {}
   to_one: Map[String, String] = {}
+  counted: Map[String, Forms] = {}
   endings: List[Ending] = []
   many_by: (fn(String) -> String?)? = none
   one_by: (fn(String) -> String?)? = none
@@ -383,6 +384,14 @@ type Inflector {
   fn feminine(self) -> Inflector {
     var o = self
     o.is_feminine = true
+    o
+  }
+
+  // A word of your own with the forms that numbers ask for, in a language with more
+  // than two: .with_forms(Forms(one: "кот", few: "кота", many: "котов")).
+  fn with_forms(self, forms: Forms) -> Inflector {
+    var o = self
+    o.counted[self.small(forms.one)] = forms
     o
   }
 
@@ -547,7 +556,7 @@ type Inflector {
 
   // The word for that many of it.
   fn plural_for(self, word: String, n: Int) -> String {
-    numbers.is_one(self, n) ? self.singular(word) : self.plural(word)
+    numbers.word_for(self, word, n)
   }
 
   // The number and the word for it.
@@ -681,18 +690,17 @@ type Inflector {
 }
 
 /*
-  Any language, by its name: language(inflect.PtBR). inflect.Locale has them all.
-  A language that has letters and signs only (has_words() says so) leaves words as
-  they are. A program that speaks one language is smaller with its own function,
-  inflect.portuguese(): this one brings them all.
+  Any language, by its code: language("pt-BR"), which is inflect.PtBR of the enum
+  Locale. A language that has letters and signs only (has_words() says so) leaves
+  words as they are.
 */
 fn language(l: Locale) -> Inflector {
   Inflector(language: locales.words_of(l))
 }
 
 /*
-  A language that only counts: counting(inflect.Ru).choose(5, cats). It has the
-  numbers of every language and the words of none, so the program stays small.
+  A language that only counts: counting("ru").choose(5, cats). It has the
+  numbers of every language and the words of none.
 */
 fn counting(l: Locale) -> Inflector {
   Inflector(language: Language(counts: locales.counts_of(l), places: locales.places_of(l)))
@@ -774,7 +782,7 @@ fn ascii(text: String) -> String {
 }
 
 // The same as one language writes it: ascii_with("Müller",
-// inflect.De, "") is "Mueller". `unknown` takes the place of what has no spelling.
+// "de", "") is "Mueller". `unknown` takes the place of what has no spelling.
 fn ascii_with(text: String, l: Locale, unknown: String) -> String {
   ascii.ascii_with(text, locales.signs_of(l), unknown)
 }
@@ -785,7 +793,7 @@ fn ascii_with(text: String, l: Locale, unknown: String) -> String {
   How slugs are written. Start from inflect.slugs() and add your settings; each
   one gives a new value:
 
-    let slugs = inflect.slugs().language(inflect.Fr).max(60)
+    let slugs = inflect.slugs().language("fr").max(60)
     slugs.make("L'été à Montréal")            // l-ete-a-montreal
 */
 type Slugs {
@@ -811,7 +819,7 @@ type Slugs {
     o
   }
 
-  // How letters are spelled, and the words for & and @: .language(inflect.De).
+  // How letters are spelled, and the words for & and @: .language("de").
   fn language(self, l: Locale) -> Slugs {
     var o = self
     o.signs = locales.signs_of(l)

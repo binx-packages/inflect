@@ -18,10 +18,12 @@ import slugs.{ascii}
 import tools.making.{values}
 import tools.making.reading.{Folder, Line}
 
-// One word to its plural, and a plural to its one word.
+// One word to its plural, and a plural to its one word. `after`: one word to what
+// few.txt and the like say, by form.
 type Tables {
   many: Map[String, String] = {}
   one: Map[String, String] = {}
+  after: Map[String, Map[String, String]] = {}
 }
 
 // What a word becomes when no line knows it: a rules.bx, or the word itself.
@@ -39,7 +41,22 @@ fn no_rules() -> Rules {
 fn of_language(f: Folder, rules: Rules) -> Tables {
   let all = every_line(f)
   let shortest = shortest_ending(all)
-  Tables(needed(all.many, rules.plural, shortest), needed(all.one, rules.singular, shortest))
+  Tables(needed(all.many, rules.plural, shortest), needed(all.one, rules.singular, shortest), after_numbers(f))
+}
+
+// The lines of few.txt and the like, without the words that their endings give.
+private fn after_numbers(f: Folder) -> Map[String, Map[String, String]] {
+  var out: Map[String, Map[String, String]] = {}
+  for form in f.after.keys() {
+    var table: Map[String, String] = {}
+    for l in f.after[form] ?? [] {
+      if not table.has(l.words[0]) {
+        table[l.words[0]] = l.words[1]
+      }
+    }
+    out[form] = needed(table, fn(_w) => "", 1)
+  }
+  out
 }
 
 /*
@@ -321,6 +338,15 @@ fn word_list(t: Tables) -> WordList {
   let many = packed(t.many)
   let one = packed(t.one)
   WordList(many[0], many[1], one[0], one[1])
+}
+
+// The same for a list that goes one way, from the one word.
+fn one_way(table: Map[String, String]) -> WordList {
+  if table.len() == 0 {
+    return WordList()
+  }
+  let texts = packed(table)
+  WordList(texts[0], texts[1])
 }
 
 // The slots and the pool of a table.

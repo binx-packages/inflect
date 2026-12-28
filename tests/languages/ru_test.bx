@@ -1,0 +1,105 @@
+/*
+  ru_test.bx: Russian, where 2 to 4 and 5 and more each ask for a form of their own.
+*/
+
+import inflect
+
+fn test_russian_words() {
+  let ru = inflect.russian()
+  let pairs = {
+    "заказ": "заказы",
+    "клиент": "клиенты",
+    "пользователь": "пользователи",
+    "товар": "товары",
+    "книга": "книги",
+    "категория": "категории",
+    "машина": "машины",
+    "новость": "новости",
+    "счёт": "счета",
+    "город": "города",
+    "адрес": "адреса",
+    "письмо": "письма",
+    "окно": "окна",
+    "поле": "поля",
+    "здание": "здания",
+    "время": "времена",
+    "имя": "имена",
+    "человек": "люди",
+    "ребёнок": "дети",
+    "день": "дни",
+    "отец": "отцы",
+    "брат": "братья",
+    "рабочий": "рабочие",
+    "яблоко": "яблоки",
+    "меню": "меню",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(ru.plural(one), many)
+    assert_eq(ru.plural(many), many)
+    assert_eq(ru.singular(one), one)
+    assert_eq(ru.singular(many), one)
+  }
+
+  // Letters of an abbreviation, and words in Latin letters, stay.
+  assert_eq([ru.plural("ООО"), ru.plural("PDF"), ru.plural("email")], ["ООО", "PDF", "email"])
+}
+
+// 1 кот, 2 кота, 5 котов, and 21 кот: the word may be given in the singular or the
+// plural.
+fn test_russian_counts() {
+  let ru = inflect.russian()
+  let cats = [ru.count("кот", 1), ru.count("кот", 2), ru.count("кот", 5), ru.count("кот", 21), ru.count("кот", 12)]
+  assert_eq(cats, ["1 кот", "2 кота", "5 котов", "21 кот", "12 котов"])
+  assert_eq([ru.count("коты", 1), ru.count("коты", 3), ru.count("коты", 0)], ["1 кот", "3 кота", "0 котов"])
+  let forms = {
+    "заказ": ["заказа", "заказов"],
+    "Клиент": ["Клиента", "Клиентов"],
+    "пользователь": ["пользователя", "пользователей"],
+    "книга": ["книги", "книг"],
+    "категория": ["категории", "категорий"],
+    "новость": ["новости", "новостей"],
+    "письмо": ["письма", "писем"],
+    "окно": ["окна", "окон"],
+    "здание": ["здания", "зданий"],
+    "человек": ["человека", "человек"],
+    "ребёнок": ["ребёнка", "детей"],
+    "год": ["года", "лет"],
+    "день": ["дня", "дней"],
+    "рубль": ["рубля", "рублей"],
+    "рабочий": ["рабочих", "рабочих"],
+    "ООО": ["ООО", "ООО"],
+  }
+  for one in forms.keys() {
+    let after = forms[one] ?? []
+    assert_eq([ru.count(one, 2), ru.count(one, 5)], ["2 {after[0]}", "5 {after[1]}"])
+  }
+}
+
+// A form given by the program wins over the lists.
+fn test_russian_own_forms() {
+  let ru = inflect.russian().with_forms(inflect.Forms(one: "кофе", few: "чашки кофе", many: "чашек кофе"))
+  assert_eq([ru.count("кофе", 1), ru.count("кофе", 3), ru.count("кофе", 5)], ["1 кофе", "3 чашки кофе", "5 чашек кофе"])
+}
+
+// The first noun, and the adjectives that touch it.
+fn test_russian_phrases() {
+  let ru = inflect.russian()
+  let pairs = {
+    "новый заказ": "новые заказы",
+    "новая книга": "новые книги",
+    "заказ клиента": "заказы клиента",
+    "новый заказ клиента": "новые заказы клиента",
+  }
+  for one in pairs.keys() {
+    assert_eq(ru.plural(one), pairs[one] ?? "")
+  }
+  assert_eq([ru.count("новый заказ", 2), ru.count("новый заказ", 5)], ["2 новых заказа", "5 новых заказов"])
+}
+
+fn test_russian_texts() {
+  let ru = inflect.russian()
+  assert_eq([ru.ordinal(1), ru.ordinal(3), ru.feminine().ordinal(2)], ["1-й", "3-й", "2-я"])
+  assert_eq(ru.from_ordinal("21-го") ?? 0, 21)
+  assert_eq(ru.apa("поездка в город"), "Поездка в Город")
+}

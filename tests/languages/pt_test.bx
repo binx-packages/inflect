@@ -135,12 +135,12 @@ fn test_portuguese_tables() {
 
 fn test_portuguese_texts() {
   assert_eq(inflect.portuguese().apa("uma noite no porto velho"), "Uma Noite no Porto Velho")
-  assert_eq(inflect.slugs().language(inflect.PtBR).make("Pão & café @ Montréal"), "pao-e-cafe-arroba-montreal")
+  assert_eq(inflect.slugs().language("pt-BR").make("Pão & café @ Montréal"), "pao-e-cafe-arroba-montreal")
 }
 
 // Zero, ordinals, and a few words of its own; the rest is the same.
 fn test_portuguese_in_portugal() -> ! {
-  let pt = inflect.language(inflect.PtPT)
+  let pt = inflect.language("pt-PT")
   assert_eq(pt.count("café", 0), "0 cafés")
   assert_eq(pt.count("café", 1), "1 café")
   assert_eq(pt.ordinal(1), "1.º")

@@ -2,11 +2,16 @@
 // Change that, never this file.
 
 import inflect.{Inflector}
-import made.{ca, de, eo, es, fr, gl, it, nb, nl, pt, tr}
+import made.{ca, cs, de, eo, es, fr, gl, it, nb, nl, pl, pt, ru, tr, uk}
 
 // Catalan.
 fn catalan() -> Inflector {
   Inflector(language: ca.language())
+}
+
+// Czech.
+fn czech() -> Inflector {
+  Inflector(language: cs.language())
 }
 
 // German.
@@ -54,12 +59,27 @@ fn dutch() -> Inflector {
   Inflector(language: nl.language())
 }
 
+// Polish.
+fn polish() -> Inflector {
+  Inflector(language: pl.language())
+}
+
 // Portuguese.
 fn portuguese() -> Inflector {
   Inflector(language: pt.language())
 }
 
+// Russian.
+fn russian() -> Inflector {
+  Inflector(language: ru.language())
+}
+
 // Turkish.
 fn turkish() -> Inflector {
   Inflector(language: tr.language())
+}
+
+// Ukrainian.
+fn ukrainian() -> Inflector {
+  Inflector(language: uk.language())
 }

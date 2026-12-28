@@ -279,13 +279,13 @@ fn test_counts() {
 // ================================================================ languages by code
 
 fn test_a_language_by_its_name() {
-  assert_eq(inflect.language(inflect.Fr).plural("journal"), "journaux")
-  assert_eq(inflect.language(inflect.PtBR).plural("animal"), "animais")
-  assert_eq(inflect.language(inflect.EnCA).plural("city"), "cities")
+  assert_eq(inflect.language("fr").plural("journal"), "journaux")
+  assert_eq(inflect.language("pt-BR").plural("animal"), "animais")
+  assert_eq(inflect.language("en-CA").plural("city"), "cities")
 
   // An alias is its language, and a region isn't.
-  assert_eq(inflect.language(inflect.PtBR).ordinal(1), inflect.portuguese().ordinal(1))
-  assert_eq(inflect.language(inflect.PtPT).ordinal(1), "1.º")
+  assert_eq(inflect.language("pt-BR").ordinal(1), inflect.portuguese().ordinal(1))
+  assert_eq(inflect.language("pt-PT").ordinal(1), "1.º")
 }
 
 fn test_every_locale() -> ! {

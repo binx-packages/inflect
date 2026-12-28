@@ -121,5 +121,5 @@ fn test_catalan_tables() {
 
 fn test_catalan_texts() {
   assert_eq(inflect.catalan().apa("una nit a la ciutat vella"), "Una Nit a la Ciutat Vella")
-  assert_eq(inflect.slugs().language(inflect.Ca).make("Pa & vi de Montréal"), "pa-i-vi-de-montreal")
+  assert_eq(inflect.slugs().language("ca").make("Pa & vi de Montréal"), "pa-i-vi-de-montreal")
 }

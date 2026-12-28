@@ -50,47 +50,70 @@ fn check_language(code: inflect.Locale) {
 }
 
 fn test_french() {
-  check_language(inflect.Fr)
+  check_language("fr")
 }
 
 fn test_spanish() {
-  check_language(inflect.Es)
+  check_language("es")
 }
 
 fn test_portuguese() {
-  check_language(inflect.PtPT)
+  check_language("pt-PT")
 }
 
 fn test_italian() {
-  check_language(inflect.It)
+  check_language("it")
 }
 
 fn test_norwegian() {
-  check_language(inflect.Nb)
+  check_language("nb")
 }
 
 fn test_turkish() {
-  check_language(inflect.Tr)
+  check_language("tr")
 }
 
 fn test_esperanto() {
-  check_language(inflect.Eo)
+  check_language("eo")
 }
 
 fn test_german() {
-  check_language(inflect.De)
+  check_language("de")
 }
 
 fn test_dutch() {
-  check_language(inflect.Nl)
+  check_language("nl")
 }
 
 fn test_catalan() {
-  check_language(inflect.Ca)
+  check_language("ca")
 }
 
 fn test_galician() {
-  check_language(inflect.Gl)
+  check_language("gl")
+}
+
+fn test_russian() {
+  check_language("ru")
+}
+
+fn test_czech() {
+  check_language("cs")
+}
+
+fn test_polish() {
+  check_language("pl")
+}
+
+fn test_ukrainian() {
+  check_language("uk")
+}
+
+// Words after a number have a list of their own.
+fn test_russian_after_a_number() {
+  let ru = inflect.russian()
+  check_shapes("ru count", fn(s) => ru.count(s, 5).len())
+  check_shapes("ru count of adjectives", fn(s) => ru.count("новый " + s, 2).len())
 }
 
 fn test_cases() {
@@ -107,7 +130,7 @@ fn test_cases() {
 fn test_slugs_and_ascii() {
   check_shapes("slug", fn(s) => inflect.slug(s).len())
   check_shapes("ascii", fn(s) => inflect.ascii(s).len())
-  let german = inflect.slugs().language(inflect.De).max(150_000).keep_repeats().replace("a", "bb").replace("-", "é")
+  let german = inflect.slugs().language("de").max(150_000).keep_repeats().replace("a", "bb").replace("-", "é")
   check_shapes("own slug", fn(s) => german.make(s).len())
   let cut = inflect.slugs().max(150_000).keep_repeats().cut_words().keep_case()
   check_shapes("cut slug", fn(s) => cut.make("x" + s + "x").len())

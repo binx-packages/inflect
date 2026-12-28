@@ -94,6 +94,43 @@ fn test_every_line_of_every_list() -> ! {
   }
 }
 
+// few.txt, many.txt and other.txt: every word of them after a number that asks for the
+// form. A word that is also the plural of another one is that plural: 5 очков is of
+// очко, and очки are glasses.
+fn test_every_word_after_a_number() -> ! {
+  let forms = {"few": inflect.Few, "many": inflect.Many, "other": inflect.Other}
+  var checked = 0
+  for locale in listed() {
+    let rules = inflect.language(locale)
+    for name in forms.keys() {
+      let file = "{folder(locale)}/{name}.txt"
+      if not fs.exists(file) {
+        continue
+      }
+      var n = 2
+      while "{rules.form(n)}" != "{forms[name] ?? inflect.Other}" {
+        n += 1
+      }
+      var wrong: List[String] = []
+      var seen: Map[String, Bool] = {}
+      for l in lines_of(file)? {
+        let word = l[0]
+        if word.starts_with("-") or seen.has(word) or rules.singular(word) != word {
+          continue
+        }
+        seen[word] = true
+        let expected = l.len() > 1 ? l[1] : word
+        if rules.plural_for(word, n) != expected {
+          wrong.push("{n} {word}: {rules.plural_for(word, n)}, not {expected}")
+        }
+        checked += 1
+      }
+      assert_eq(wrong, [])
+    }
+  }
+  assert(checked > 1_000, "{checked}")
+}
+
 // An ending holds for longer words too: bcw and the ending, or other letters
 // when a longer ending has those. The first line with an ending has it. "- -s" is what holds when no ending does.
 fn test_every_ending_holds_for_longer_words() -> ! {
@@ -108,20 +145,21 @@ fn test_every_ending_holds_for_longer_words() -> ! {
     for l in lines {
       if l[0] == "-" {
         // Another ending with this plural doesn't have it either.
-        seen["bcw" + (l.last() ?? "").replace("-", "")] = true
+        seen[l.last() ?? ""] = true
         continue
       }
       let start = start_for(lines, l)
       let one = start + l[0].slice(1, l[0].len())
       let many = start + (l.len() > 1 ? l[1].slice(1, l[1].len()) : one.slice(3, one.len()))
       if rules.plural(one) != many {
-        wrong.push("{one}: {rules.plural(one)}, not {many}")
+        wrong.push("{locale} {one}: {rules.plural(one)}, not {many}")
       }
-      if not seen.has(many) and rules.singular(many) != one {
-        wrong.push("{many}: {rules.singular(many)}, not {one}")
+      if not seen.has(l.len() > 1 ? l[1] : l[0]) and rules.singular(many) != one {
+        wrong.push("{locale} {many}: {rules.singular(many)}, not {one}")
       }
-      seen[one] = true
-      seen[many] = true
+      // By their endings: another line may be tried with other letters before it.
+      seen[l[0]] = true
+      seen[l.len() > 1 ? l[1] : l[0]] = true
     }
     assert_eq(wrong, [])
   }
@@ -135,8 +173,11 @@ private fn start_for(lines: List[List[String]], line: List[String]) -> String {
     for l in lines {
       for i in 0..2 {
         let mine = (line.len() > i ? line[i] : line[0]).replace("-", "")
-        let other = (l.len() > i ? l[i] : l[0]).replace("-", "")
-        free = free and not (other.len() > mine.len() and (start + mine).ends_with(other))
+        // In Polish -nie is a singular, and -wnie a plural: both sides count.
+        for end in l.slice(0, 2 < l.len() ? 2 : l.len()) {
+          let other = end.replace("-", "")
+          free = free and not (other.len() > mine.len() and (start + mine).ends_with(other))
+        }
       }
     }
     if free {

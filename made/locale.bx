@@ -97,8 +97,9 @@ enum Locale {
   // Central: which form a number asks for, and no words
   Ckb = "ckb"
 
-  // Czech: letters, signs and which form a number asks for, no plurals yet
+  // Czech. cs-CZ: the same
   Cs = "cs"
+  CsCZ = "cs-CZ"
 
   // Swampy Cree: which form a number asks for, and no words
   Csw = "csw"
@@ -460,8 +461,9 @@ enum Locale {
   // Nigerian Pidgin: which form a number asks for, and no words
   Pcm = "pcm"
 
-  // Polish: letters, signs and which form a number asks for, no plurals yet
+  // Polish. pl-PL: the same
   Pl = "pl"
+  PlPL = "pl-PL"
 
   // Prussian: which form a number asks for, and no words
   Prg = "prg"
@@ -485,8 +487,11 @@ enum Locale {
   // Rombo: which form a number asks for, and no words
   Rof = "rof"
 
-  // Russian: letters, signs and which form a number asks for, no plurals yet
+  // Russian. ru-RU, ru-BY, ru-KZ: the same
   Ru = "ru"
+  RuRU = "ru-RU"
+  RuBY = "ru-BY"
+  RuKZ = "ru-KZ"
 
   // Rwa: which form a number asks for, and no words
   Rwk = "rwk"
@@ -633,8 +638,9 @@ enum Locale {
   // Uyghur: which form a number asks for, and no words
   Ug = "ug"
 
-  // Ukrainian: letters, signs and which form a number asks for, no plurals yet
+  // Ukrainian. uk-UA: the same
   Uk = "uk"
+  UkUA = "uk-UA"
 
   // Urdu: which form a number asks for, and no words
   Ur = "ur"
@@ -698,7 +704,7 @@ enum Locale {
   // number asks for, and for some its letters and signs.
   fn has_words(self) -> Bool {
     match self {
-      Ca, CaES, CaAD, De, DeDE, DeAT, DeCH, En, EnUS, EnCA, EnGB, EnAU, Eo, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, Gl, GlES, It, ItIT, ItCH, Nb, NbNO, Nl, NlNL, NlBE, Pt, PtBR, PtPT, Tr, TrTR -> true
+      Ca, CaES, CaAD, Cs, CsCZ, De, DeDE, DeAT, DeCH, En, EnUS, EnCA, EnGB, EnAU, Eo, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, Gl, GlES, It, ItIT, ItCH, Nb, NbNO, Nl, NlNL, NlBE, Pl, PlPL, Pt, PtBR, PtPT, Ru, RuRU, RuBY, RuKZ, Tr, TrTR, Uk, UkUA -> true
       _ -> false
     }
   }
@@ -741,7 +747,8 @@ fn by_code(code: String) -> Locale? {
     "chr" -> Chr
     "ckb" -> Ckb
     "cs" -> Cs
-    "ces" -> Cs
+    "cs-cz" -> CsCZ
+    "ces", "cze" -> Cs
     "csw" -> Csw
     "cv" -> Cv
     "cy" -> Cy
@@ -900,6 +907,7 @@ fn by_code(code: String) -> Locale? {
     "pap" -> Pap
     "pcm" -> Pcm
     "pl" -> Pl
+    "pl-pl" -> PlPL
     "pol" -> Pl
     "prg" -> Prg
     "ps" -> Ps
@@ -912,6 +920,9 @@ fn by_code(code: String) -> Locale? {
     "ron", "mo" -> Ro
     "rof" -> Rof
     "ru" -> Ru
+    "ru-ru" -> RuRU
+    "ru-by" -> RuBY
+    "ru-kz" -> RuKZ
     "rus" -> Ru
     "rwk" -> Rwk
     "sah" -> Sah
@@ -968,6 +979,7 @@ fn by_code(code: String) -> Locale? {
     "tzm" -> Tzm
     "ug" -> Ug
     "uk" -> Uk
+    "uk-ua" -> UkUA
     "ukr" -> Uk
     "ur" -> Ur
     "uz" -> Uz

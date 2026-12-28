@@ -2,5 +2,11 @@
 
 name: Russian
 
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: ru-RU ru-BY ru-KZ
+
 # How else programs write the language.
 codes: rus
+
+# Abbreviations don't change: две ООО.
+acronyms change: no

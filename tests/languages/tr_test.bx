@@ -87,7 +87,7 @@ fn test_turkish_tables() {
 
 fn test_turkish_texts() {
   assert_eq(inflect.turkish().apa("kahve ve çay"), "Kahve ve Çay")
-  assert_eq(inflect.slugs().language(inflect.Tr).make("Kahve & çay"), "kahve-ve-cay")
+  assert_eq(inflect.slugs().language("tr").make("Kahve & çay"), "kahve-ve-cay")
 }
 
 // The capital of i is İ, and I is the capital of ı.

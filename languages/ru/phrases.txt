@@ -1,0 +1,8 @@
+# Russian: which words of a phrase take the plural.
+
+# The first noun, and the adjectives that touch it: новые заказы клиента. A noun has
+# no small word after it to stop the plural, so the end of a word says whether it's
+# an adjective.
+adjectives: -ый -кий -гий -хий -жий -ший -щий -чий -ний
+  -кой -гой -хой -жой -шой -вой -ной -той
+  -ая -яя -ое -ее

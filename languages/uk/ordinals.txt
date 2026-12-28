@@ -1,0 +1,11 @@
+# Ukrainian: what follows a number to say its place.
+
+# 1-й, 1-ша.
+first: -й
+first feminine: -ша
+others: -й
+others feminine: -а
+
+# What else people write. from_ordinal() reads it, and nothing writes it.
+read first: -ше -го
+read others: -га -тя -та -ма -е -го

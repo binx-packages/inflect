@@ -1,0 +1,96 @@
+/*
+  uk_test.bx: Ukrainian, where 5 and more ask for a form of their own.
+*/
+
+import inflect
+
+fn test_ukrainian_words() {
+  let uk = inflect.ukrainian()
+  let pairs = {
+    "замовлення": "замовлення",
+    "користувач": "користувачі",
+    "товар": "товари",
+    "клієнт": "клієнти",
+    "лікар": "лікарі",
+    "книга": "книги",
+    "категорія": "категорії",
+    "вулиця": "вулиці",
+    "область": "області",
+    "місто": "міста",
+    "вікно": "вікна",
+    "поле": "поля",
+    "ім'я": "імена",
+    "день": "дні",
+    "рік": "роки",
+    "стіл": "столи",
+    "ніч": "ночі",
+    "будинок": "будинки",
+    "українець": "українці",
+    "людина": "люди",
+    "дитина": "діти",
+    "теля": "телята",
+    "меню": "меню",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(uk.plural(one), many)
+    assert_eq(uk.plural(many), many)
+    assert_eq(uk.singular(one), one)
+    assert_eq(uk.singular(many), one)
+  }
+  assert_eq([uk.plural("США"), uk.plural("PDF")], ["США", "PDF"])
+}
+
+// The apostrophe before я, ю, є and ї is a part of the word, straight or not.
+fn test_ukrainian_apostrophe() {
+  let uk = inflect.ukrainian()
+  assert_eq([uk.plural("м'яч"), uk.singular("м'ячі"), uk.plural("М’яч")], ["м'ячі", "м'яч", "М’ячі"])
+  assert_eq([uk.plural("ім’я"), uk.count("ім’я", 5), uk.count("об'єкт", 5)], ["імена", "5 імен", "5 об'єктів"])
+  assert_eq([uk.snake("Ім'яКлієнта"), uk.table("Об'єкт")], ["імя_клієнта", "обєкти"])
+}
+
+// 1 кіт, 3 коти, 5 котів, and 21 кіт.
+fn test_ukrainian_counts() {
+  let uk = inflect.ukrainian()
+  let cats = [uk.count("кіт", 1), uk.count("кіт", 3), uk.count("кіт", 5), uk.count("кіт", 21), uk.count("коти", 11)]
+  assert_eq(cats, ["1 кіт", "3 коти", "5 котів", "21 кіт", "11 котів"])
+  let fives = {
+    "замовлення": "замовлень",
+    "Клієнт": "Клієнтів",
+    "книга": "книг",
+    "сторінка": "сторінок",
+    "категорія": "категорій",
+    "область": "областей",
+    "місто": "міст",
+    "вікно": "вікон",
+    "людина": "людей",
+    "рік": "років",
+    "день": "днів",
+    "США": "США",
+  }
+  for one in fives.keys() {
+    assert_eq(uk.count(one, 5), "5 {fives[one] ?? ""}")
+  }
+}
+
+// The first noun, and the adjectives that touch it.
+fn test_ukrainian_phrases() {
+  let uk = inflect.ukrainian()
+  let pairs = {
+    "новий рахунок": "нові рахунки",
+    "нова книга": "нові книги",
+    "рахунок клієнта": "рахунки клієнта",
+    "банківська картка": "банківські картки",
+  }
+  for one in pairs.keys() {
+    assert_eq(uk.plural(one), pairs[one] ?? "")
+  }
+  assert_eq(uk.count("новий рахунок", 5), "5 нових рахунків")
+}
+
+fn test_ukrainian_texts() {
+  let uk = inflect.ukrainian()
+  assert_eq([uk.ordinal(1), uk.ordinal(3), uk.feminine().ordinal(1), uk.feminine().ordinal(2)], ["1-й", "3-й", "1-ша", "2-а"])
+  assert_eq(uk.from_ordinal("21-го") ?? 0, 21)
+  assert_eq(uk.apa("подорож до міста"), "Подорож до Міста")
+}

@@ -1,0 +1,4 @@
+# Russian: the words a title writes small.
+
+small:
+  а без в во для до за и из или к ко на над не но о об от по под при про с со у

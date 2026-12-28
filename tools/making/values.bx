@@ -72,6 +72,10 @@ private fn language(f: Folder, t: Tables, words: WordList, region: WordList) -> 
   l.acronym_end = f.setting("acronyms take")
   l.every_word = f.setting("every word") == "yes"
   l.links = f.setting("links")
+  l.adjectives = f.setting("adjectives")
+  l.few = tables.one_way(t.after["few"] ?? {})
+  l.many = tables.one_way(t.after["many"] ?? {})
+  l.other = tables.one_way(t.after["other"] ?? {})
   l.prefixes = f.setting("prefixes")
   l.counts = counter(f.counts)
   l.places = counter(f.places)

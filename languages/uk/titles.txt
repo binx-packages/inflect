@@ -1,0 +1,4 @@
+# Ukrainian: the words a title writes small.
+
+small:
+  а або без для до з за зі й і із на над о об від під по при та у в

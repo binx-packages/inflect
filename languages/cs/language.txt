@@ -2,5 +2,14 @@
 
 name: Czech
 
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: cs-CZ
+
 # How else programs write the language.
-codes: ces
+codes: ces cze
+
+# The name of a type has no accents: Objednavka, objednavky.
+accents: names
+
+# Abbreviations don't change: dvě PDF.
+acronyms change: no

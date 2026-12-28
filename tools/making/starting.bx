@@ -132,8 +132,9 @@ private fn next_steps(code: String) -> String {
 private fn files_of(only: List[String]) -> List[String]! {
   var out: List[String] = []
   for t in reading.topics() {
-    // Unicode CLDR knows how a language counts: only who asks for it gets this one.
-    let wanted = only.len() == 0 and t.file != "counting.txt"
+    // Unicode CLDR knows how a language counts, and most have one plural: only who
+    // asks for these files gets them.
+    let wanted = only.len() == 0 and not ["counting.txt", "few.txt", "many.txt", "other.txt"].contains(t.file)
     if wanted or only.contains(t.file.replace(".txt", "")) {
       out.push(t.file)
     }
@@ -164,6 +165,7 @@ private fn of_language(file: String, name: String) -> String {
     "endings.txt" -> ENDINGS
     "words.txt" -> WORDS
     "phrases.txt" -> PHRASES
+    "few.txt", "many.txt", "other.txt" -> AFTER.replace("FORM", file.replace(".txt", ""))
     "ordinals.txt" -> ORDINALS
     "titles.txt" -> TITLES
     "signs.txt" -> SIGNS
@@ -261,6 +263,18 @@ let WORDS = """
   petit-fils petits-fils  # example
   """
 
+let AFTER = """
+  # LANGUAGE: a word after a number that asks for FORM, when that isn't the plural.
+  # `try` shows which numbers do. A line is a word, or a dash and how it ends, and
+  # what it becomes; the longest ending wins. These examples are Russian.
+
+  # заказ: 2 заказа.
+  -з -за  # example
+
+  # день: 2 дня.
+  день дня  # example
+  """
+
 let PHRASES = """
   # LANGUAGE: which words of a phrase take the plural. These examples are French.
 
@@ -274,6 +288,11 @@ let PHRASES = """
 
   # With 'yes': what doesn't change before a dash: ouvre-boîtes, demi-heures.
   prefixes: ouvre porte demi ex vice  # example
+
+  # Or, in a language where the noun comes before what it belongs to, without a small
+  # word: how its adjectives end. They take the plural with the first noun, and the
+  # rest stays: новые заказы клиента. Take the line out if not.
+  adjectives: -ый -ая -ое  # example
   """
 
 let ORDINALS = """

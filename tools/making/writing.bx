@@ -6,7 +6,7 @@
 import inflect
 import letters.{chars}
 import tools.making.{counting}
-import plurals.{Language}
+import plurals.{Language, WordList}
 import tools.making.reading.{Folder, Line}
 import tools.making.values.{Spoken}
 
@@ -45,6 +45,12 @@ private fn language_file(s: Spoken, names: Map[String, String]) -> String {
     parts.push(table("MANY", list.many_slots, list.many_pool, s.tables.many.len(), "one word to its plural"))
     parts.push(table("ONE", list.one_slots, list.one_pool, s.tables.one.len(), "a plural to its one word"))
     parts.push("// The shortest ending, in bytes.\nlet SHORTEST = {s.language.shortest}")
+  }
+  if s.of.len() == 0 {
+    for a in after_numbers(s.language) {
+      let count = (s.tables.after[a.form] ?? {}).len()
+      parts.push(table("AFTER_{a.form.upper()}", a.list.many_slots, a.list.many_pool, count, "one word to what it is after a number that asks for {a.form}"))
+    }
   }
   if s.folder.has_words() {
     parts.push(language_function(s, settings))
@@ -86,8 +92,24 @@ private fn table(kind: String, slots: String, pool: String, count: Int, says: St
   "// {count} words and endings: {says}.\nlet {kind}_SLOTS = {quoted(slots)}\n\nlet {kind}_POOL = {quoted(pool)}"
 }
 
+// The lists of few.txt and the like that a language has.
+private type After {
+  form: String
+  list: WordList
+}
+
+private fn after_numbers(l: Language) -> List[After] {
+  var out: List[After] = []
+  for a in [After("few", l.few), After("many", l.many), After("other", l.other)] {
+    if a.list.many_slots != "" {
+      out.push(a)
+    }
+  }
+  out
+}
+
 private fn quoted(s: String) -> String {
-  "'" + s.replace("\\", "\\\\") + "'"
+  "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'"
 }
 
 // ---------------------------------------------------------------- fn language()
@@ -123,6 +145,9 @@ private fn language_function(s: Spoken, settings: List[Named]) -> String {
       if s.language.words.many_slots != "" {
         lines.push(Named("words", tables))
         lines.push(Named("shortest", "SHORTEST"))
+      }
+      for a in after_numbers(s.language) {
+        lines.push(Named(a.form, "WordList(AFTER_{a.form.upper()}_SLOTS, AFTER_{a.form.upper()}_POOL)"))
       }
       for rule in s.folder.rules {
         lines.push(Named(rule, "rules.{rule}"))
@@ -183,6 +208,7 @@ private fn changes(l: Language, other: Language) -> List[Named] {
   let texts = {
     "acronym_end": [l.acronym_end, other.acronym_end],
     "links": [l.links, other.links],
+    "adjectives": [l.adjectives, other.adjectives],
     "prefixes": [l.prefixes, other.prefixes],
     "ordinals": [l.ordinals, other.ordinals],
     "reads_first": [l.reads_first, other.reads_first],

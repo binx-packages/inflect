@@ -135,5 +135,5 @@ fn test_dutch_tables() {
 
 fn test_dutch_texts() {
   assert_eq(inflect.dutch().apa("een avond in de oude stad"), "Een Avond in de Oude Stad")
-  assert_eq(inflect.slugs().language(inflect.Nl).make("Brood & kaas"), "brood-en-kaas")
+  assert_eq(inflect.slugs().language("nl").make("Brood & kaas"), "brood-en-kaas")
 }

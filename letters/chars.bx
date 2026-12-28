@@ -158,8 +158,13 @@ fn starts_at(s: String, i: Int, part: String) -> Bool {
   true
 }
 
-// After an apostrophe: is it the end of don't, it's, we're, I'll?
+// After an apostrophe: is it the end of don't, it's, we're, I'll? Or a part of the
+// word, like the one before я, ю, є and ї in Ukrainian: ім'я, об'єкт?
 fn is_contraction(s: String, i: Int) -> Bool {
+  if i < s.len() and s.byte(i) >= 0xD0 {
+    let c = lower_char(char_at(s, i) >> 3)
+    return c == 0x44F or c == 0x44E or c == 0x454 or c == 0x457
+  }
   var to = i
   while to < s.len() and to < i + 3 and kind_of(s.byte(to)) != 0 and s.byte(to) < 128 {
     to += 1

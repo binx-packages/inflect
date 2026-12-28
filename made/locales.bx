@@ -11,6 +11,7 @@ import slugs.{Signs}
 fn with_words() -> List[Locale] {
   [
     locale.Ca,
+    locale.Cs,
     locale.De,
     locale.En,
     locale.Eo,
@@ -21,9 +22,12 @@ fn with_words() -> List[Locale] {
     locale.It,
     locale.Nb,
     locale.Nl,
+    locale.Pl,
     locale.Pt,
     locale.PtPT,
+    locale.Ru,
     locale.Tr,
+    locale.Uk,
   ]
 }
 
@@ -32,6 +36,7 @@ fn with_words() -> List[Locale] {
 fn words_of(l: Locale) -> Language? {
   match l {
     Ca, CaES, CaAD -> ca.language()
+    Cs, CsCZ -> cs.language()
     De, DeDE, DeAT, DeCH -> de.language()
     En, EnUS, EnCA, EnGB, EnAU -> none
     Eo -> eo.language()
@@ -42,9 +47,12 @@ fn words_of(l: Locale) -> Language? {
     It, ItIT, ItCH -> it.language()
     Nb, NbNO -> nb.language()
     Nl, NlNL, NlBE -> nl.language()
+    Pl, PlPL -> pl.language()
     Pt, PtBR -> pt.language()
     PtPT -> pt_pt.language()
+    Ru, RuRU, RuBY, RuKZ -> ru.language()
     Tr, TrTR -> tr.language()
+    Uk, UkUA -> uk.language()
     _ -> Language(counts: counts_of(l), places: places_of(l))
   }
 }
@@ -64,7 +72,7 @@ fn counts_of(l: Locale) -> fn(Amount) -> Form {
     Bs, Hr, Sr -> counting.counts_hr
     Ca, CaES, CaAD, Gl, GlES, It, ItIT, ItCH, Lld, PtPT, Scn, Vec -> counting.counts_ca
     Ceb, Fil -> counting.counts_ceb
-    Cs, Sk -> counting.counts_cs
+    Cs, CsCZ, Sk -> counting.counts_cs
     Cy -> counting.counts_cy
     Da -> counting.counts_da
     Dsb, Hsb -> counting.counts_dsb
@@ -83,9 +91,9 @@ fn counts_of(l: Locale) -> fn(Amount) -> Form {
     Lv, Prg -> counting.counts_lv
     Mk -> counting.counts_mk
     Mt -> counting.counts_mt
-    Pl -> counting.counts_pl
+    Pl, PlPL -> counting.counts_pl
     Ro -> counting.counts_ro
-    Ru, Uk -> counting.counts_ru
+    Ru, RuRU, RuBY, RuKZ, Uk, UkUA -> counting.counts_ru
     Sgs -> counting.counts_sgs
     Shi -> counting.counts_shi
     Si -> counting.counts_si
@@ -98,7 +106,7 @@ fn counts_of(l: Locale) -> fn(Amount) -> Form {
 fn places_of(l: Locale) -> fn(Amount) -> Form {
   match l {
     Af -> counting.places_af
-    Ak, Am, An, Ar, Ars, Asa, Ast, Bem, Bez, Bho, Bm, Bo, Br, Brx, Bs, Ce, Ceb, Cgg, Chr, Ckb, Cs, Csw, Cv, Da, De, DeDE, DeAT, DeCH, Doi, Dsb, Dv, Dz, Ee, El, Eo, Et, Eu, Fa, Ff, Fi, Fo, Fur, Fy, Gl, GlES, Gsw, Guw, Gv, Ha, Haw, He, Hnj, Hr, Hsb, Ia, Id, Ie, Ig, Ii, Io, Is, Iu, Ja, Jbo, Jgo, Jmc, Jv, Kab, Kaj, Kcg, Kde, Kea, Kkj, Kl, Km, Kn, Ko, Ks, Ksb, Ksh, Ku, Ky, Lag, Lb, Lg, Lkt, Ln, Lt, Lv, Mas, Mg, Mgo, Ml, Mn, Mt, My, Nah, Naq, Nb, NbNO, Nd, Nl, NlNL, NlBE, Nnh, Nqo, Nr, Nso, Ny, Nyn, Om, Os, Osa, Pa, Pap, Pcm, Pl, Prg, Ps, Pt, PtBR, PtPT, Rm, Rof, Ru, Rwk, Sah, Saq, Sat, Sd, Sdh, Se, Seh, Ses, Sg, Sgs, Shi, Si, Sk, Sl, Sma, Smi, Smj, Smn, Sms, Sn, So, Sr, Ss, Ssy, St, Su, Sw, Syr, Ta, Te, Teo, Tg, Th, Ti, Tig, Tn, To, Tpi, Tr, TrTR, Ts, Tzm, Ug, Ur, Uz, Ve, Vo, Vun, Wa, Wae, Wo, Xh, Xog, Yi, Yo, Yue, Zh, Zu -> counting.places_cs
+    Ak, Am, An, Ar, Ars, Asa, Ast, Bem, Bez, Bho, Bm, Bo, Br, Brx, Bs, Ce, Ceb, Cgg, Chr, Ckb, Cs, CsCZ, Csw, Cv, Da, De, DeDE, DeAT, DeCH, Doi, Dsb, Dv, Dz, Ee, El, Eo, Et, Eu, Fa, Ff, Fi, Fo, Fur, Fy, Gl, GlES, Gsw, Guw, Gv, Ha, Haw, He, Hnj, Hr, Hsb, Ia, Id, Ie, Ig, Ii, Io, Is, Iu, Ja, Jbo, Jgo, Jmc, Jv, Kab, Kaj, Kcg, Kde, Kea, Kkj, Kl, Km, Kn, Ko, Ks, Ksb, Ksh, Ku, Ky, Lag, Lb, Lg, Lkt, Ln, Lt, Lv, Mas, Mg, Mgo, Ml, Mn, Mt, My, Nah, Naq, Nb, NbNO, Nd, Nl, NlNL, NlBE, Nnh, Nqo, Nr, Nso, Ny, Nyn, Om, Os, Osa, Pa, Pap, Pcm, Pl, PlPL, Prg, Ps, Pt, PtBR, PtPT, Rm, Rof, Ru, RuRU, RuBY, RuKZ, Rwk, Sah, Saq, Sat, Sd, Sdh, Se, Seh, Ses, Sg, Sgs, Shi, Si, Sk, Sl, Sma, Smi, Smj, Smn, Sms, Sn, So, Sr, Ss, Ssy, St, Su, Sw, Syr, Ta, Te, Teo, Tg, Th, Ti, Tig, Tn, To, Tpi, Tr, TrTR, Ts, Tzm, Ug, Ur, Uz, Ve, Vo, Vun, Wa, Wae, Wo, Xh, Xog, Yi, Yo, Yue, Zh, Zu -> counting.places_cs
     As, Bn -> counting.places_as
     Az -> counting.places_az
     Bal, Fil, Fr, FrFR, FrBE, FrCH, FrCA, Ga, Hy, Lo, Ms, Ro, Vi -> counting.places_fr
@@ -124,7 +132,7 @@ fn places_of(l: Locale) -> fn(Amount) -> Form {
     Sq -> counting.places_sq
     Sv -> counting.places_sv
     Tk -> counting.places_tk
-    Uk -> counting.places_uk
+    Uk, UkUA -> counting.places_uk
   }
 }
 
@@ -133,7 +141,7 @@ fn signs_of(l: Locale) -> Signs {
   match l {
     Bg -> bg.signs()
     Ca, CaES, CaAD -> ca.signs()
-    Cs -> cs.signs()
+    Cs, CsCZ -> cs.signs()
     Da -> da.signs()
     De, DeDE, DeAT, DeCH -> de.signs()
     El -> el.signs()
@@ -155,17 +163,17 @@ fn signs_of(l: Locale) -> Signs {
     Mk -> mk.signs()
     Nb, NbNO -> nb.signs()
     Nl, NlNL, NlBE -> nl.signs()
-    Pl -> pl.signs()
+    Pl, PlPL -> pl.signs()
     Pt, PtBR -> pt.signs()
     PtPT -> pt_pt.signs()
     Ro -> ro.signs()
-    Ru -> ru.signs()
+    Ru, RuRU, RuBY, RuKZ -> ru.signs()
     Sk -> sk.signs()
     Sl -> sl.signs()
     Sr -> sr.signs()
     Sv -> sv.signs()
     Tr, TrTR -> tr.signs()
-    Uk -> uk.signs()
+    Uk, UkUA -> uk.signs()
     Vi -> vi.signs()
 
     // Nobody told how these say & and @: a slug leaves them out.

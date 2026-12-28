@@ -1,0 +1,4 @@
+# Czech: the words a title writes small.
+
+small:
+  a aby ale bez do i k ke na nad nebo o od po pod pro při s se u v ve z za ze

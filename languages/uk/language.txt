@@ -2,5 +2,11 @@
 
 name: Ukrainian
 
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: uk-UA
+
 # How else programs write the language.
 codes: ukr
+
+# Abbreviations don't change: дві США.
+acronyms change: no

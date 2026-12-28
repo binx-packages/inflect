@@ -117,10 +117,10 @@ fn test_french_tables() {
 
 // What Canada changes: @ is an arobas. The rest is French.
 fn test_french_in_canada() -> ! {
-  let ca = inflect.language(inflect.FrCA)
+  let ca = inflect.language("fr-CA")
   assert_eq(ca.plural("journal"), "journaux")
   assert_eq(ca.ordinal(1), "1er")
-  assert_eq(inflect.slugs().language(inflect.FrCA).make("bagels & cie @ Montréal"), "bagels-et-cie-arobas-montreal")
-  assert_eq(inflect.slugs().language(inflect.Fr).make("bagels & cie @ Montréal"), "bagels-et-cie-arobase-montreal")
+  assert_eq(inflect.slugs().language("fr-CA").make("bagels & cie @ Montréal"), "bagels-et-cie-arobas-montreal")
+  assert_eq(inflect.slugs().language("fr").make("bagels & cie @ Montréal"), "bagels-et-cie-arobase-montreal")
   assert_eq(inflect.slugs().language(inflect.Locale.from("fra_CA")?).make("@"), "arobas")
 }

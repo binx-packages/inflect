@@ -42,5 +42,5 @@ fn test_esperanto_names_and_texts() {
   assert_eq(eo.type_name("mendoj_linioj"), "MendoLinio")
   assert_eq(eo.table("Cambro"), "cambroj")
   assert_eq(eo.apa("nokto en la malnova haveno"), "Nokto en la Malnova Haveno")
-  assert_eq(inflect.slugs().language(inflect.Eo).make("Ĉokolado & kafo"), "cokolado-kaj-kafo")
+  assert_eq(inflect.slugs().language("eo").make("Ĉokolado & kafo"), "cokolado-kaj-kafo")
 }

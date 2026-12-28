@@ -8,7 +8,7 @@ import inflect
 import languages.en.{rules}
 import letters.{capitals, chars, writer}
 import made.{en}
-import plurals.{Language, acronyms, english, lists}
+import plurals.{Language, WordList, acronyms, english, lists}
 
 // Many of it, or one of it. Only the word that counts changes: points of sale.
 // `naming`: the text is the name of a type or a table, and has no accents.
@@ -43,6 +43,34 @@ fn phrase(set: inflect.Inflector, text: String, many: Bool, naming: Bool) -> Str
     none -> {}
   }
   replaced(set, text, b, heads(set, text, b), many, naming)
+}
+
+// The text after a number, by a list of the forms it takes there: 5 новых заказов.
+// The list goes from the one word, so a plural is made one first.
+fn counted(set: inflect.Inflector, text: String, list: WordList) -> String {
+  if text.contains("’") {
+    return counted(set, text.replace("’", "'"), list).replace("'", "’")
+  }
+
+  let one = phrase(set, text, true, false) == text ? phrase(set, text, false, false) : text
+  let b = splitting.bounds(set, one)
+  if b.len() == 0 {
+    return one
+  }
+  let dotted_i = splitting.has_dotted_i(set)
+  var parts: List[String] = []
+  var at = 0
+  for i in b.len() == 2 ? [0] : heads(set, one, b) {
+    let word = one.slice(b[2 * i], b[2 * i + 1])
+    let low = writer.lower_in(word, dotted_i)
+    let short = capitals.is_all_capitals(word) and is_acronym(set, word)
+    let to = short ? "" : lists.look_up(list.many_slots, list.many_pool, low, 1)
+    parts.push(one.slice(at, b[2 * i]))
+    parts.push(to == "" ? turned(set, word, true, false) : with_its_capitals(word, low, to, dotted_i))
+    at = b[2 * i + 1]
+  }
+  parts.push(one.slice(at, one.len()))
+  parts.join("")
 }
 
 // The text with these of its words turned.
@@ -114,6 +142,10 @@ fn heads(set: inflect.Inflector, text: String, b: List[Int]) -> List[Int] {
     return splitting.all_of(n)
   }
 
+  if l.adjectives != "" {
+    return heads_with_adjectives(text, b, l.adjectives)
+  }
+
   // The last word, or the one before the first link: glass MED vann.
   for i in 1..n {
     if l.links != "" and chars.in_list(l.links, splitting.nth(text, b, i)) {
@@ -121,6 +153,35 @@ fn heads(set: inflect.Inflector, text: String, b: List[Int]) -> List[Int] {
     }
   }
   [n - 1]
+}
+
+// The first noun, and the adjectives that touch it: новые заказы клиента. A noun
+// before a dash stays: интернет-магазины.
+private fn heads_with_adjectives(text: String, b: List[Int], adjectives: String) -> List[Int] {
+  let ends = adjectives.replace("-", "").split(" ")
+  let n = b.len() / 2
+  var out: List[Int] = []
+  var found = false
+  for i in 0..n {
+    let w = splitting.nth(text, b, i)
+    var is_adjective = false
+    for end in ends {
+      is_adjective = is_adjective or w.ends_with(end)
+    }
+    if is_adjective {
+      out.push(i)
+      continue
+    }
+    if found {
+      break
+    }
+    if i + 1 < n and text.byte(b[2 * i + 1]) == 45 {
+      continue
+    }
+    out.push(i)
+    found = true
+  }
+  out
 }
 
 // Which words of a phrase take the plural in French, Spanish and Portuguese:
@@ -148,6 +209,10 @@ fn phrase_heads(text: String, b: List[Int], links: String, prefixes: String) -> 
 
 // A word in its plural or singular, with the capitals it had.
 fn turned(set: inflect.Inflector, word: String, many: Bool, naming: Bool) -> String {
+  if word.contains("’") {
+    return turned(set, word.replace("’", "'"), many, naming).replace("'", "’")
+  }
+
   // IDs, POs: capitals and a small s, or what its language has.
   let end = acronym_end(set)
   if not many and word.ends_with(end) {
@@ -176,6 +241,13 @@ fn turned(set: inflect.Inflector, word: String, many: Bool, naming: Bool) -> Str
     if many and to == low + "s" and is_acronym(set, word) {
       return word + "s"
     }
+  }
+  with_its_capitals(word, low, to, dotted_i)
+}
+
+// What a word becomes, with the capitals it had. `low` is the word in small letters.
+private fn with_its_capitals(word: String, low: String, to: String, dotted_i: Bool) -> String {
+  if capitals.is_all_capitals(word) {
     return writer.relettered(to, inflect.Upper, dotted_i)
   }
   // Your own words may have capitals of their own.

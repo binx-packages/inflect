@@ -1,0 +1,5 @@
+# Polish: what follows a number to say its place.
+
+# 1., 2., 3.
+first: .
+others: .

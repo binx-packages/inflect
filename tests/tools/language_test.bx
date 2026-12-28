@@ -383,6 +383,47 @@ fn test_a_language_counts_its_own_way() -> ! {
 }
 
 // A line of others.txt: a language that only counts.
+// few.txt and the like: what a word becomes after a number. And the adjectives that
+// go with a noun.
+fn test_words_after_a_number() -> ! {
+  let p = places("after")?
+  let made = says(["new", "ru", "Russian", "--only", "language,few,many,phrases"], p)
+  check_says(made, "ru/few.txt")
+  check_says(made, "ru/many.txt")
+  check_says(fs.read("{p.languages}/ru/few.txt")?, "# Russian: a word after a number that asks for few, when")
+  check_says(says(["check", "ru"], p), "ru/few.txt:6\n    this is still the example")
+
+  put(p, "ru/language.txt", "name: Russian\n")?
+  put(p, "ru/endings.txt", "-ый -ые\n-з -зы\n-я -и\n- -\n")?
+  put(p, "ru/words.txt", "день дни\nобъ'ём объ'ёмы\nм'яч м'ячи\n")?
+  put(p, "ru/few.txt", "-ый -ых\n-з -за\nдень дня\n")?
+  put(p, "ru/many.txt", "-ый -ых\n-з -зов\nдень дней\nкофе\nм'яч м'ячей\n")?
+  put(p, "ru/phrases.txt", "adjectives: -ый\n")?
+  let tried = says(["try", "ru", "заказ", "день", "новый заказ клиента", "м'яч"], p)
+  check_says(tried, "count     0 заказов, 1 заказ, 2 заказа, 5 заказов, 21 заказ")
+  check_says(tried, "count     0 дней, 1 день, 2 дня, 5 дней, 21 день")
+  check_says(tried, "count     0 новых заказов клиента, 1 новый заказ клиента, 2 новых заказа клиента, 5 новых заказов")
+  check_says(tried, "count     0 м'ячей, 1 м'яч, 2 м'ячи, 5 м'ячей, 21 м'яч")
+
+  // What programs get: a list for each form, and an apostrophe in its quotes.
+  check_says(says(["make"], p), "ru.bx")
+  let file = fs.read("{p.made}/ru.bx")?
+  check_says(file, "few: WordList(AFTER_FEW_SLOTS, AFTER_FEW_POOL),")
+  check_says(file, "many: WordList(AFTER_MANY_SLOTS, AFTER_MANY_POOL),")
+  check_says(file, "adjectives: \"-ый\",")
+  check_says(file, "м\\'яч>м\\'ячей;")
+  check_says(file, "объ-ём>")
+
+  // Its mistakes, and a region with such a file.
+  put(p, "ru/few.txt", "день дня дню\n- -а\nДень дня\n")?
+  put(p, "ru/ru_by/few.txt", "день дня\n")?
+  let all = says(["check", "ru"], p)
+  check_says(all, "ru/few.txt:1\n    a line here is a word, or a dash and the end of one, and what it becomes")
+  check_says(all, "ru/few.txt:2\n    a line here is a word")
+  check_says(all, "ru/few.txt:3\n    'День' has a capital")
+  check_says(all, "ru/ru_by/few.txt:1\n    only a language has this file, not a region")
+}
+
 fn test_languages_without_a_folder() -> ! {
   let p = places("others")?
   put(p, "pt/language.txt", "name: Portuguese\ncodes: por\n")?

@@ -119,7 +119,7 @@ fn bench_slug_4_titles() -> Int {
 }
 
 fn bench_slug_4_titles_in_french() -> Int {
-  let slugs = inflect.slugs().language(inflect.Fr).max(60)
+  let slugs = inflect.slugs().language("fr").max(60)
   var n = 0
   for t in texts() {
     n += slugs.make(t).len()
@@ -194,9 +194,35 @@ fn bench_plural_8_words_in_galician() -> Int {
   plurals_of(inflect.galician(), ["pedido", "libro", "canción", "animal", "chave", "factura", "enderezo", "produto"])
 }
 
+fn bench_plural_8_words_in_russian() -> Int {
+  plurals_of(inflect.russian(), ["заказ", "книга", "дом", "клиент", "ключ", "счёт", "адрес", "товар"])
+}
+
+fn bench_plural_8_words_in_czech() -> Int {
+  plurals_of(inflect.czech(), ["objednávka", "kniha", "dům", "zákazník", "klíč", "faktura", "adresa", "produkt"])
+}
+
+fn bench_plural_8_words_in_polish() -> Int {
+  plurals_of(inflect.polish(), ["zamówienie", "książka", "dom", "klient", "klucz", "faktura", "adres", "produkt"])
+}
+
+fn bench_plural_8_words_in_ukrainian() -> Int {
+  plurals_of(inflect.ukrainian(), ["замовлення", "книга", "дім", "клієнт", "ключ", "рахунок", "адреса", "товар"])
+}
+
+// 0 котов, 7 котов: a plural, and the word after a number.
+fn bench_count_8_words_in_russian() -> Int {
+  let ru = inflect.russian()
+  var total = 0
+  for word in ["заказ", "книга", "дом", "клиент", "ключ", "счёт", "адрес", "товар"] {
+    total += ru.count(word, 7).len()
+  }
+  total
+}
+
 // The form of a number, in a word with three.
 fn bench_choose_8_numbers_in_russian() -> Int {
-  let ru = inflect.language(inflect.Ru)
+  let ru = inflect.language("ru")
   let cats = inflect.Forms(one: "кот", few: "кота", many: "котов")
   var total = 0
   for n in 0..8 {

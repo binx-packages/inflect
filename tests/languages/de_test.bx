@@ -114,5 +114,5 @@ fn test_german_tables() {
 
 fn test_german_texts() {
   assert_eq(inflect.german().apa("ein Abend in der alten Stadt"), "Ein Abend in der Alten Stadt")
-  assert_eq(inflect.slugs().language(inflect.De).make("Käse & Brötchen"), "kaese-und-broetchen")
+  assert_eq(inflect.slugs().language("de").make("Käse & Brötchen"), "kaese-und-broetchen")
 }

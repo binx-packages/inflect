@@ -100,5 +100,5 @@ fn test_galician_tables() {
 
 fn test_galician_texts() {
   assert_eq(inflect.galician().apa("unha noite na cidade vella"), "Unha Noite na Cidade Vella")
-  assert_eq(inflect.slugs().language(inflect.Gl).make("Pan & viño"), "pan-e-vino")
+  assert_eq(inflect.slugs().language("gl").make("Pan & viño"), "pan-e-vino")
 }

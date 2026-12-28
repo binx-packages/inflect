@@ -43,8 +43,11 @@ fn topics() -> List[Topic] {
     ]),
     Topic("endings.txt", "how words end, and what the end becomes in the plural"),
     Topic("words.txt", "the words that don't follow the endings"),
+    Topic("few.txt", "the words after a number that asks for few, 2 кота, when it isn't the plural"),
+    Topic("many.txt", "the same for many: 5 котов"),
+    Topic("other.txt", "the same for other: 5 koček"),
     Topic("counting.txt", "which form a number asks for, when Unicode CLDR doesn't say it right", counting_names()),
-    Topic("phrases.txt", "which words of a phrase take the plural", ["every word", "links", "prefixes"]),
+    Topic("phrases.txt", "which words of a phrase take the plural", ["every word", "links", "prefixes", "adjectives"]),
     Topic("ordinals.txt", "what follows a number to say its place: 1st, 2nd", [
       "first",
       "first feminine",
@@ -103,6 +106,7 @@ type Folder {
   endings: List[Line] = []
   words: List[Line] = []
   letters: List[Line] = []
+  after: Map[String, List[Line]] = {}          // few.txt and the like, by form
   rules: List[String] = [] // the functions of its rules.bx
   counts: List[Rule] = []  // which form a number asks for: 1 cat, 2 cats
   places: List[Rule] = []  // and its place: 1st, 2nd
@@ -414,7 +418,12 @@ fn with_file(f: Folder, topic: Topic, file: String, lines: List[String]) -> Fold
       o.problems.push(Problem(file, number, "this is still the example: write yours, or take the line out"))
     }
     if topic.settings.len() == 0 {
-      o = topic.file == "letters.txt" ? with_letter(o, Line(file, number, words)) : with_words(o, topic, Line(file, number, words))
+      let line = Line(file, number, words)
+      o = match topic.file {
+        "letters.txt" -> with_letter(o, line)
+        "words.txt", "endings.txt" -> with_words(o, topic, line)
+        _ -> with_form(o, topic.file.replace(".txt", ""), line)
+      }
       continue
     }
 
@@ -476,7 +485,7 @@ private fn with_words(f: Folder, topic: Topic, line: Line) -> Folder {
   for i in 0..l.words.len() {
     let word = l.words[i]
     let end = word.ends_with("'s") ? "'s" : ""
-    l.words[i] = word.slice(0, word.len() - end.len()).replace("'", "-") + end
+    l.words[i] = as_key(word.slice(0, word.len() - end.len())) + end
   }
   if l.words.len() == 1 {
     l.words.push(l.words[0])
@@ -487,6 +496,39 @@ private fn with_words(f: Folder, topic: Topic, line: Line) -> Folder {
     o.words.push(l)
   }
   o
+}
+
+// few.txt and the like: a word, or how it ends, and what it becomes after a number.
+private fn with_form(f: Folder, form: String, line: Line) -> Folder {
+  var o = f
+  let ending = line.words[0].starts_with("-")
+  var says = wrong_words(line.words, ending)
+  if says == "" and (line.words.len() > 2 or line.words[0] == "-") {
+    says = "a line here is a word, or a dash and the end of one, and what it becomes after a number"
+  }
+  if says == "" and f.parent != "" {
+    says = "only a language has this file, not a region"
+  }
+  if says != "" {
+    o.problems.push(Problem(line.file, line.number, says))
+    return o
+  }
+  var l = line
+  l.words.push(l.words[0])
+  var lines = o.after[form] ?? []
+  lines.push(l)
+  o.after[form] = lines
+  o
+}
+
+// How the lists write a phrase: a dash between its words, chef-d-œuvre. The apostrophe
+// of ім'я is a part of the word.
+private fn as_key(phrase: String) -> String {
+  var out = phrase
+  for letter in ["я", "ю", "є", "ї"] {
+    out = out.replace("'" + letter, "`" + letter)
+  }
+  out.replace("'", "-").replace("`", "'")
 }
 
 // What's wrong with a line of words, or "".

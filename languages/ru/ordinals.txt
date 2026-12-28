@@ -1,0 +1,11 @@
+# Russian: what follows a number to say its place.
+
+# 1-й, 1-я.
+first: -й
+first feminine: -я
+others: -й
+others feminine: -я
+
+# What else people write. from_ordinal() reads it, and nothing writes it.
+read first: -ый -ая -ое -е -го
+read others: -ый -ой -ий -ая -ья -ое -ье -е -го

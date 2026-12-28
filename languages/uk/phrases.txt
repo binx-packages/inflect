@@ -1,0 +1,8 @@
+# Ukrainian: which words of a phrase take the plural.
+
+# The first noun, and the adjectives that touch it: нові замовлення клієнта. A noun
+# has no small word after it to stop the plural, so the end of a word says whether
+# it's an adjective.
+adjectives: -ий -ній
+  -ова -ева -вна -чна -льна -йна -тна -ська -зька -цька -нова -стара -велика -мала
+  -ове -еве -вне -чне -льне -йне -тне -ське -зьке -цьке -нове -старе -велике -мале

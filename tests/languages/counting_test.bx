@@ -99,7 +99,7 @@ private fn examples(rule: String) -> List[String] {
 // ================================================================ a word in all its forms
 
 fn test_choose() -> ! {
-  let ru = inflect.language(inflect.Ru)
+  let ru = inflect.language("ru")
   let cats = Forms(one: "кот", few: "кота", many: "котов")
   assert_eq(ru.count_forms(1, cats), "1 кот")
   assert_eq(ru.count_forms(3, cats), "3 кота")
@@ -112,11 +112,11 @@ fn test_choose() -> ! {
   assert_eq(ru.choose_decimal(1.5, cats), "кота")
   assert_eq(ru.form(5), inflect.Many)
 
-  let pl = inflect.language(inflect.Pl)
+  let pl = inflect.language("pl")
   let files = Forms(one: "plik", few: "pliki", many: "plików", other: "pliku")
   assert_eq([pl.choose(1, files), pl.choose(22, files), pl.choose(12, files), pl.choose_decimal(0.5, files)], ["plik", "pliki", "plików", "pliku"])
 
-  let ar = inflect.language(inflect.Ar)
+  let ar = inflect.language("ar")
   let books = Forms(zero: "لا كتب", one: "كتاب", two: "كتابان", few: "كتب", many: "كتابًا", other: "كتاب")
   assert_eq([ar.choose(0, books), ar.choose(2, books), ar.choose(3, books), ar.choose(11, books)], ["لا كتب", "كتابان", "كتب", "كتابًا"])
 
@@ -132,10 +132,10 @@ fn test_choose() -> ! {
 // counting() knows the numbers of a language, and no word of it.
 fn test_counting_only() {
   let cats = Forms(one: "кот", few: "кота", many: "котов")
-  assert_eq(inflect.counting(inflect.Ru).count_forms(3, cats), "3 кота")
-  assert_eq(inflect.counting(inflect.Cy).form(6), inflect.Many)
-  assert_eq(inflect.counting(inflect.It).place_form(8), inflect.Many)
-  assert_eq(inflect.counting(inflect.Fr).count("journal", 2), "2 journal")
+  assert_eq(inflect.counting("ru").count_forms(3, cats), "3 кота")
+  assert_eq(inflect.counting("cy").form(6), inflect.Many)
+  assert_eq(inflect.counting("it").place_form(8), inflect.Many)
+  assert_eq(inflect.counting("fr").count("journal", 2), "2 journal")
 }
 
 // A form that nobody gave: the nearest one.
@@ -151,7 +151,7 @@ fn test_forms_that_are_missing() {
 
 // Numbers as long as they get, and what comes after the point.
 fn test_long_numbers() -> ! {
-  let ru = inflect.language(inflect.Ru)
+  let ru = inflect.language("ru")
   assert_eq(ru.form(9_223_372_036_854_775_801), inflect.One)
   assert_eq(ru.form(-9_223_372_036_854_775_807 - 1), inflect.Many)
   assert_eq(ru.decimal_form("12345678901234567890123456789012345671".to_decimal() ?? -7), inflect.One)
@@ -162,7 +162,7 @@ fn test_long_numbers() -> ! {
   assert_eq(fr.decimal_form("1.00000000000000000000000000000000001".to_decimal() ?? -7), inflect.One)
 
   // Danish looks at what comes after the point, however far it is.
-  let da = inflect.language(inflect.Da)
+  let da = inflect.language("da")
   assert_eq(da.decimal_form("0.00000000000000000000000000000000001".to_decimal() ?? -7), inflect.One)
   assert_eq([da.decimal_form(0.0), da.decimal_form(1.00), da.decimal_form(-1.5)], [inflect.Other, inflect.One, inflect.One])
 }

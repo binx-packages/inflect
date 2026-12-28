@@ -1,0 +1,10 @@
+# Polish: which words of a phrase take the plural.
+
+# The first noun, and the adjectives that touch it: nowe karty kredytowe klienta. A
+# noun has no small word after it to stop the plural, so the end of a word says
+# whether it's an adjective.
+adjectives: -wy -ny -ty -ły -ry -my -szy -czy -ży -cy -ski -cki -dzki
+  -towa -kowa -nowa -lowa -rowa -zowa -gowa -bowa -iowa
+  -czna -lna -yjna -tna -dna -żna -jska -ńska -rska -wska -lska -cka -dzka
+  -stara -mała -duża -dobra
+  -we -ne -te -łe -re -me -sze -skie -ckie -dzkie -duże

@@ -2,5 +2,14 @@
 
 name: Polish
 
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: pl-PL
+
 # How else programs write the language.
 codes: pol
+
+# The name of a type has no accents: Zamowienie, zamowienia.
+accents: names
+
+# Abbreviations don't change: dwa PDF.
+acronyms change: no

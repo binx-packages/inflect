@@ -1,0 +1,452 @@
+# Czech: how words end, and what the end becomes in the plural. The longest ending
+# wins; when two lines have the same plural, singular() takes the first.
+
+# ---------------------------------------------------------------- the same in the plural
+
+-ce -ce
+-že -že
+-še -še
+-če -če -čata
+-je -je
+-ře -ře -řata
+-ně -ně -ňata
+
+# ---------------------------------------------------------------- a consonant
+
+-b -by -bi
+-c -ce -cy
+-č -če
+-d -dy -di
+-ď -dě
+-f -fy -fové
+-g -gy -gové
+-h -hy -hové
+-ch -chy -chové
+-j -je
+-k -ky -kové
+-l -ly -lové -li -lé
+-m -my -mové -mi
+-n -ny -ni -nové
+-ň -ně
+-p -py -pi -pové
+-r -ry -rové -ři
+-ř -ře
+-s -sy -sové -si
+-š -še
+-t -ty -ti -tové -té
+-ť -tě
+-v -vy -vi -vové
+-x -xy
+-z -zy -zové
+-ž -že
+-ek -ky
+-ost -osti
+-st -sty -sti
+-eň -ně
+
+# ---------------------------------------------------------------- people
+
+-ík -íky -íci
+-ník -níci
+-ovník -ovníky
+-ák -áky -áci
+-ec -ci
+-tel -telé -tle
+-ista -isté -isti
+-log -logové
+-ent -enti
+-ment -menty
+-ant -anti
+-án -áni
+-ián -iáni
+-ér -éři
+-er -ery
+-or -ory
+-tor -tory
+-ář -áři -áře
+-ovač -ovače
+-ač -ače -ači
+-ínač -ínače
+-ímač -ímače
+-ič -iče -iči
+-man -mani
+-ita -ity
+-ina -iny
+-ína -íny
+-éna -ény
+-ana -any
+-ána -ány
+-eta -ety
+-ava -avy
+-oda -ody
+-ida -idy
+-ila -ily
+-era -ery
+-dce -dci -dcové
+-čan -čané
+-ďan -ďané
+-ťan -ťané
+-eut -euti
+
+# ---------------------------------------------------------------- a vowel
+
+-a -y
+-ba -by
+-fa -fy
+-ga -gy
+-ha -hy
+-ma -my -mata
+-pa -py
+-sa -sy
+-ša -šy
+-ta -ty
+-za -zy
+-cha -chy
+-da -dy
+-va -vy
+-ra -ry
+-la -ly
+-na -ny
+-ka -ky
+-čka -čky
+-íčka -íčky
+-ička -ičky
+-átka -átky
+-ata -aty
+-áta -áty
+-ota -oty
+-iva -ivy
+-áda -ády
+-ča -či
+-ie -ie
+-ice -ice
+-e -e
+-ě -ě
+-esa -esy
+-o -a
+-eum -ea
+-ium -ia
+-trum -tra
+-ismus -ismy
+-izmus -izmy
+-saurus -sauři
+-us -usy
+-í -í
+-ví -ví
+
+# ---------------------------------------------------------------- adjectives: vrátný, nová faktura, nové auto
+
+-ý -é
+-á -é
+-é -á
+-ní -ní
+
+# ---------------------------------------------------------------- anything else
+
+# A word that ends another way doesn't change: menu.
+- -
+
+# These don't change.
+-iště -iště
+-má -má
+-pá -pá
+
+# More of them.
+-acek -acci
+-adec -adce
+-adek -adky
+-aha -ahy
+-aj -aje
+-alok -aloci
+-ama -amata
+-anic -anici
+-apa -apy
+-apež -apežové
+-archa -archové
+-arva -arvy
+-ase -asata
+-ast -asti
+-atr -atří
+-aň -aně
+-ař -aři
+-ašek -aškové
+-ben -bny
+-bka -bky
+-bník -bníky
+-bouček -boučky
+-bro -bra
+-bínek -bínky
+-bě -bata
+-cet -cty
+-chod -chody
+-chta -chty
+-cka -cky
+-cléř -cléři
+-dba -dby
+-dea -deje
+-dek -dkové
+-den -dny
+-dita -diti
+-dka -dky
+-dlo -dla
+-dnik -dniky
+-dova -dovy
+-edovec -edovce
+-ehet -ehty
+-ej -eje
+-el -ele
+-elec -elci
+-elist -elisti
+-elit -elity
+-elán -elány
+-ená -ené
+-eriér -eriéry
+-esta -esty
+-ev -ve
+-ezek -ezci
+-eán -eány
+-eč -eče -eči
+-eř -eře
+-ešek -ešky
+-eť -eti
+-ež -eže
+-fel -fle
+-gr -gři
+-helník -helníky
+-herce -herci
+-hléb -hleby
+-hna -hny
+-hoř -hoři
+-hoť -hoti
+-hra -hry
+-icho -icha
+-iga -igy
+-ik -ici
+-ika -iky
+-inec -ince
+-istr -istři
+-itro -itra
+-ivel -ivly
+-iéra -iéry
+-jda -jdové
+-jem -jmy
+-jen -jny
+-jev -jevy
+-jka -jky
+-jsek -jsci
+-jíc -jíci
+-jšek -jšky
+-kan -kani
+-klad -klady
+-klo -kla
+-kán -kány
+-kát -káty
+-lach -laši
+-lba -lby
+-lec -lce
+-ledek -ledky
+-leva -levy
+-lid -lidy
+-livo -liva
+-lk -lci
+-lka -lky
+-lna -lny
+-lněk -lňky
+-loha -lohy
+-lovo -lova
+-luha -luhové
+-luk -luci
+-ládě -láďata
+-lát -láty
+-látko -látka
+-líček -líčky
+-líčko -líčka
+-mat -maty
+-mba -mby
+-mec -mce
+-mek -mky
+-meno -mena
+-mus -my
+-mán -mány
+-nba -nby
+-nda -ndy
+-nich -niši
+-nius -niové
+-nka -nky
+-nuk -nuci
+-nán -nány
+-nát -náty
+-nátor -nátoři
+-níh -něhy
+-níček -níčky
+-níčko -níčka
+-níže -nížata
+-oba -oby
+-oc -oci
+-och -oši
+-ocha -ochy
+-oduch -oduši
+-oj -oje
+-oket -okty
+-ola -oly
+-oleno -olena
+-omeček -omečky
+-omár -omáři
+-onec -once
+-orán -orány
+-osta -ostové
+-otek -otci
+-otel -otly
+-otr -otři
+-otra -otry
+-ouba -ouby
+-oudek -oudky
+-oun -ouni
+-ozel -ozli
+-oč -oče
+-ož -ože
+-pad -pady
+-pen -pny
+-pka -pky
+-pora -pory
+-pánek -pánky
+-rah -razi
+-rat -raty
+-rec -rce
+-rel -rli
+-res -resy
+-ret -rety
+-rinc -rinci
+-rka -rky
+-rma -rmy
+-rna -rny
+-rnec -rnce
+-rník -rníky
+-rný -rní
+-rok -roci
+-rouk -rouci
+-rven -rvny
+-rvenec -rvence
+-rál -rálové
+-rám -rámy
+-ránek -ránkové -ránci
+-ráška -ráškové
+-rýc -rýci
+-san -sany
+-sba -sby
+-seda -sedové
+-sel -slové
+-ska -sky
+-ský -ští
+-slo -sla
+-sna -sny
+-stra -stry
+-stvo -stva
+-sudek -sudky
+-sátko -sátka
+-síček -síčky
+-tah -tahy
+-tan -tany
+-tba -tby
+-tec -tcové
+-teček -tečky
+-tečko -tečka
+-tiv -tivy
+-tka -tky
+-tlet -tleti
+-tna -tny
+-truh -truzi
+-tupce -tupci
+-tva -tvy
+-tát -táty
+-tář -táře
+-tě -ťata
+-třek -třky
+-tůl -toly
+-udák -udáci
+-ula -uly
+-um -a
+-upě -upata
+-ura -ury
+-use -usata
+-uva -uvy
+-uče -učata
+-učina -učinové
+-učík -učíci
+-ušek -uškové
+-vač -vači
+-vba -vby
+-vik -viky
+-vka -vky
+-vna -vny
+-vod -vody
+-voda -vodové
+-víčko -víčka
+-xuál -xuálové
+-yba -yby
+-yklus -ykly
+-ynek -ynkové
+-ytek -ytky
+-zev -zvy
+-zeň -zně
+-zka -zky
+-zna -zny
+-znik -zniky
+-zník -zníky
+-zén -zény
+-ába -áby
+-ácha -áchové
+-áj -áje
+-áma -ámy
+-ápek -ápci
+-áreček -árečky
+-ást -ásti
+-áva -ávy
+-áza -ázy
+-ázen -áznové
+-áč -áče -áči
+-áň -áně
+-áž -áže
+-éšť -eště
+-ída -ídy
+-ídek -ídci
+-ílý -ílí
+-ínek -ínci -ínkové
+-ítr -ětry
+-íva -ívy
+-íň -íně
+-íř -íři -íře
+-íšek -íšci -íškové
+-ýk -ýci
+-ýtko -ýtka
+-ýza -ýzy
+-ček -čci -čkové
+-čet -čty
+-čista -čisty
+-čník -čníky
+-čátko -čátka
+-ďka -ďky
+-ěc -ěci
+-ěd -ědové
+-ěda -ědy
+-ěna -ěny
+-ěst -ěsti
+-ěten -ětny
+-ěď -ědi
+-ěť -ěti
+-ěž -ěže
+-ňka -ňky
+-ňátko -ňátka
+-řezen -řezny
+-řik -řiky
+-řka -řky
+-říšek -říšky
+-ška -šky
+-ůh -ohové -ozi
+-ůl -oli
+-ůra -ůry
+-ůza -ůzy
+-ůň -oňové
+-žba -žby
+-žik -žiky
+-žka -žky

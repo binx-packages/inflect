@@ -1,0 +1,4 @@
+# Polish: the words a title writes small.
+
+small:
+  a ale albo bez dla do i lub na nad o od po pod przez przy u w we z za ze

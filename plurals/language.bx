@@ -41,6 +41,10 @@ type Language {
   // With every_word, what stays before a dash: OUVRE-boîtes.
   prefixes: String = ""
 
+  // The ends of adjectives, which change with the word they go with: новый заказ,
+  // новые заказы. With them, the first word that isn't one takes the plural.
+  adjectives: String = ""
+
   // Which word takes the plural, as a function: its place, from 0.
   head: (fn(String, List[Int]) -> Int)? = none
 
@@ -52,6 +56,12 @@ type Language {
 
   // The same for a place in a row: 1st, 2nd. none: Other for all of them.
   places: (fn(Amount) -> Form)? = none
+
+  // The words that such a number changes, when it isn't into the plural: 2 кота, 5
+  // котов. Each is a list from the one word, and only the first half of a WordList.
+  few: WordList = WordList()
+  many: WordList = WordList()
+  other: WordList = WordList()
 
   // A word after a number is in the singular: 3 kitap in Turkish.
   one_after_number: Bool = false
