@@ -1,0 +1,132 @@
+/*
+  es_test.bx: Spanish.
+*/
+
+import inflect
+
+fn test_spanish_words() {
+  let es = inflect.spanish()
+  let pairs = {
+    "pedido": "pedidos",
+    "luz": "luces",
+    "pez": "peces",
+    "camión": "camiones",
+    "canción": "canciones",
+    "almacén": "almacenes",
+    "calcetín": "calcetines",
+    "joven": "jóvenes",
+    "examen": "exámenes",
+    "imagen": "imágenes",
+    "régimen": "regímenes",
+    "carácter": "caracteres",
+    "inglés": "ingleses",
+    "autobús": "autobuses",
+    "país": "países",
+    "mes": "meses",
+    "lunes": "lunes",
+    "crisis": "crisis",
+    "paraguas": "paraguas",
+    "tórax": "tórax",
+    "rubí": "rubíes",
+    "menú": "menús",
+    "sofá": "sofás",
+    "club": "clubes",
+    "rey": "reyes",
+    "reloj": "relojes",
+    "viaje": "viajes",
+    "coche": "coches",
+    "sándwich": "sándwiches",
+    "calle": "calles",
+    "hombre": "hombres",
+    "árbol": "árboles",
+    "análisis": "análisis",
+    "chocolatería": "chocolaterías",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(es.plural(one), many)
+    assert_eq(es.plural(many), many)
+    assert_eq(es.singular(many), one)
+    assert_eq(es.singular(one), one)
+  }
+
+  // Plurals that are read, and not written.
+  assert_eq(es.singular("rubís"), "rubí")
+  assert_eq(es.singular("clubs"), "club")
+}
+
+fn test_spanish_phrases() {
+  let es = inflect.spanish()
+  let pairs = {
+    "punto de venta": "puntos de venta",
+    "tarjeta bancaria": "tarjetas bancarias",
+    "palabra clave": "palabras clave",
+    "fecha límite": "fechas límite",
+    "hombre rana": "hombres rana",
+    "coche-cama": "coches-cama",
+    "ex-presidente": "ex-presidentes",
+    "café con leche": "cafés con leche",
+    "LíneaDePedido": "LíneasDePedido",
+    "CAMIÓN": "CAMIONES",
+    "Árbol": "Árboles",
+    "ONG": "ONG",
+    "cliente VIP": "clientes VIP",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(es.plural(one), many)
+    assert_eq(es.singular(many), one)
+  }
+}
+
+fn test_spanish_numbers() {
+  let es = inflect.spanish().thousands(".")
+  assert_eq(es.count("camión", 0), "0 camiones")
+  assert_eq(es.count("camión", 1), "1 camión")
+  assert_eq(es.count("camión", 12500), "12.500 camiones")
+  assert_eq(es.ordinal(1), "1.º")
+  assert_eq(es.feminine().ordinal(3), "3.ª")
+  let read = {"1.º": 1, "1º": 1, "1.er": 1, "1er": 1, "2.ª": 2, "3ª": 3, "20o": 20}
+  for text in read.keys() {
+    assert_eq(es.from_ordinal(text) ?? 0, read[text] ?? -1)
+  }
+  for bad in ["2er", "3rd", "4"] {
+    assert_eq(es.from_ordinal(bad) ?? 0, 0)
+  }
+}
+
+// The name of a type has no accents, and its table has none either.
+fn test_spanish_tables() {
+  let es = inflect.spanish()
+  let pairs = {
+    "Pedido": "pedidos",
+    "LineaDePedido": "lineas_de_pedido",
+    "Cancion": "canciones",
+    "Joven": "jovenes",
+    "Pais": "paises",
+    "Mes": "meses",
+    "Ingles": "ingleses",
+    "Autobus": "autobuses",
+    "Arbol": "arboles",
+    "Luz": "luces",
+    "Imagen": "imagenes",
+    "Analisis": "analisis",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(es.table(one), table)
+    assert_eq(es.type_name(table), one)
+    assert_eq(es.type_name(es.address(one)), one)
+    assert_eq(es.foreign_type(es.foreign_key(one)), one)
+  }
+  assert_eq(es.foreign_key("LineaDePedido"), "linea_de_pedido_id")
+
+  // Accents that are there stay.
+  assert_eq(es.table("Canción"), "canciones")
+  assert_eq(es.table("País"), "países")
+}
+
+fn test_spanish_texts() {
+  assert_eq(inflect.spanish().apa("una noche en el puerto viejo"), "Una Noche en el Puerto Viejo")
+  assert_eq(inflect.slugs().language("es").make("Pan & café @ Montréal"), "pan-y-cafe-arroba-montreal")
+}

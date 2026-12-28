@@ -1,0 +1,20 @@
+/*
+  languages/words/pt_pt_words.bx: made by tools/words.py from pt_pt.txt. Change
+  that, never this file.
+*/
+
+import languages.{WordList}
+
+// 20 words and endings: one word to its plural.
+let MANY_SLOTS = '03D00004a00000002b00000000000000100000000000M01E02>00000005101a00001300004P00000002001U03\\00?00000000000004B00000000000000000000000000000000000000002R00000000003200004000000]000000000000000000'
+
+let MANY_POOL = 'hifen>hifenes;polen>polenes;liquen>liquenes;especimen>especimenes;abdomen>abdomenes;gluten>glutenes;eden>edenes;canone>canones;colon>colones;certamen>certamenes;hífen>hífenes;pólen>pólenes;líquen>líquenes;espécimen>espécimenes;abdómen>abdómenes;glúten>glútenes;éden>édenes;cânone>cânones;cólon>cólones;certâmen>certâmenes;'
+
+// 21 words and endings: a plural to its one word.
+let ONE_SLOTS = '00000000100000000000[01S01o02L00005?00000001A00000000000002>01c03j00M00000000000004P00000?00000000000000000000000000000000002`00004^00003@00004>00000k00000000000000000003R00004o000000030000000'
+
+let ONE_POOL = 'hifenes>hifen;hifens>hífen;polenes>polen;liquenes>liquen;especimenes>especimen;abdomenes>abdomen;glutenes>gluten;edenes>eden;canones>canone;colones>colon;certamenes>certamen;hífenes>hífen;pólenes>pólen;líquenes>líquen;espécimenes>espécimen;abdómenes>abdómen;glútenes>glúten;édenes>éden;cânones>cânone;cólones>cólon;certâmenes>certâmen;'
+
+fn words() -> WordList {
+  WordList(MANY_SLOTS, MANY_POOL, ONE_SLOTS, ONE_POOL)
+}

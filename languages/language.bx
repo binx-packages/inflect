@@ -47,7 +47,7 @@ type Language {
   // What follows 1, 1 feminine, another number, another number feminine.
   ordinals: String = ". . . ."
 
-  // What else people write after 1, after 2, and after any number but 1.
+  // What else people write after 1, only after 2, and after any number but 1.
   // from_ordinal() reads it too.
   reads_first: String = ""
   reads_second: String = ""

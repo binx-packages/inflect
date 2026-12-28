@@ -1,0 +1,15 @@
+# Portugal: only the words whose plural isn't the one of pt.txt. The words that
+# Portugal spells its own way (bebé, ténis, abdómen) are in pt.txt.
+
+accents: optional
+
+hífen hífenes hifens
+pólen pólenes
+líquen líquenes
+espécimen espécimenes
+abdómen abdómenes
+glúten glútenes
+éden édenes
+cânone cânones
+cólon cólones
+certâmen certâmenes

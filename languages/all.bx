@@ -3,7 +3,7 @@
   or a new region is a file beside this one, and a line in entries().
 */
 
-import languages.{Language, en, fr, fr_ca}
+import languages.{Language, en, es, fr, fr_ca, pt, pt_pt}
 
 private type Entry {
   code: String
@@ -15,8 +15,11 @@ private type Entry {
 private fn entries() -> List[Entry] {
   [
     Entry("en", en.language),
+    Entry("es", es.language),
     Entry("fr", fr.language),
     Entry("fr-CA", fr_ca.language),
+    Entry("pt", pt.language),
+    Entry("pt-PT", pt_pt.language),
   ]
 }
 

@@ -16,7 +16,7 @@
     let fr = inflect.french()
     fr.plural("journal")                                     // journaux
 
-    let quebec = inflect.locale("fr-CA")?                      // the same by its code
+    let quebec = inflect.locale("fr-CA")?                    // by its code
 
     let names = inflect.english().acronyms(["ID", "API"])
     names.pascal("api_key_id")                               // APIKeyID
@@ -34,7 +34,7 @@
 
 import letters.{writer}
 import cases.{rewriting, splitting, titles}
-import languages.{Language, all, en, fr, spelling}
+import languages.{Language, all, en, es, fr, pt, spelling}
 import names.{names}
 import plurals.{forms, numbers}
 import slugs.{ascii, making}
@@ -606,6 +606,15 @@ fn english() -> Inflector {
 
 fn french() -> Inflector {
   Inflector(language: fr.language())
+}
+
+fn spanish() -> Inflector {
+  Inflector(language: es.language())
+}
+
+// Portuguese as Brazil writes it: locale("pt-PT") is Portugal's.
+fn portuguese() -> Inflector {
+  Inflector(language: pt.language())
 }
 
 /*

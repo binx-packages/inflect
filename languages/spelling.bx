@@ -79,7 +79,6 @@ fn and_word(language: String) -> String {
     "da" -> "og"
     "de" -> "und"
     "el" -> "kai"
-    "es" -> "y"
     "et" -> "ja"
     "fi" -> "ja"
     "hr" -> "i"
@@ -93,7 +92,6 @@ fn and_word(language: String) -> String {
     "nb" -> "og"
     "nl" -> "en"
     "pl" -> "i"
-    "pt" -> "e"
     "ro" -> "si"
     "ru" -> "i"
     "sk" -> "a"
@@ -112,9 +110,7 @@ fn at_word(language: String) -> String {
   match language {
     "ca" -> "arrova"
     "cs" -> "zavinac"
-    "es" -> "arroba"
     "it" -> "chiocciola"
-    "pt" -> "arroba"
     "sk" -> "zavinac"
     _ -> "at"
   }

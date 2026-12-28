@@ -30,11 +30,29 @@ private fn check_shapes(name: String, f: fn(String) -> Int) {
 fn test_words_and_phrases() {
   check_shapes("plural", fn(s) => inflect.plural(s).len())
   check_shapes("singular", fn(s) => inflect.singular(s).len())
-  let fr = inflect.french()
-  check_shapes("french plural", fn(s) => fr.plural(s).len())
-  check_shapes("french singular", fn(s) => fr.singular(s).len())
   let own = inflect.english().word("a b", "a c").ending("ab", "b").every_word()
   check_shapes("own plural", fn(s) => own.plural(s).len())
+}
+
+// The languages that have a list and its endings; French has the longest
+// phrases, and Portugal a list before the list.
+fn check_language(code: String) -> ! {
+  let set = inflect.locale(code)?
+  check_shapes("{code} plural", fn(s) => set.plural(s).len())
+  check_shapes("{code} singular", fn(s) => set.singular(s).len())
+  check_shapes("{code} table", fn(s) => set.table(s).len())
+}
+
+fn test_french() -> ! {
+  check_language("fr")?
+}
+
+fn test_spanish() -> ! {
+  check_language("es")?
+}
+
+fn test_portuguese() -> ! {
+  check_language("pt-PT")?
 }
 
 fn test_cases() {

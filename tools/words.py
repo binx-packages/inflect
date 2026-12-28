@@ -137,21 +137,33 @@ def tables(lines, plural, singular, shortest, accents):
     if accents:
         # The name of a type has no accents, and is one word for certain: a =
         # before it. Pais is a country, where pais in a text is parents.
-        names = [[plain(w) for w in l[:2]] for l in lines if l[0][0] != "-" and l[0] != plain(l[0])]
-        more_many, more_one = pairs([l for l in names if l[0] not in {k[0] for k in lines}])
-        many.update({"=" + w: to for w, to in more_many.items()})
-        one.update({"=" + w: to for w, to in more_one.items() if w in {k[1] for k in names}})
+        # A word that has none anyway comes first: the type Email has emails,
+        # whatever émail says.
+        words = [l for l in lines if l[0][0] != "-"]
+        for s, p, *_ in sorted(words, key=lambda l: l[0] != plain(l[0])):
+            many.setdefault("=" + plain(s), plain(p))
+        for s, p, *_ in words:
+            many.setdefault("=" + plain(p), plain(p))
+            one.setdefault("=" + plain(p), plain(s))
     return needed(many, plural, shortest), needed(one, singular, shortest)
 
 
 def pairs(lines):
     """What each line says, both ways. The first line has the last word."""
     many, one = {}, {}
-    for line in lines:
-        many.setdefault(line[0], line[1])
-        one.setdefault(line[0], line[0])
-        for w in line[1:]:
-            one.setdefault(w, line[0])
+    # A plural stays as it is, and so does a singular. But in Italian -e is a
+    # singular (ordine) and a plural (carte), so for endings that comes last.
+    endings = [l for l in lines if l[0][0] == "-"]
+    words = [l for l in lines if l[0][0] != "-"]
+    for s, p, *more in endings:
+        many.setdefault(s, p)
+        for w in (p, *more):
+            one.setdefault(w, s)
+    for s, p, *more in endings + words:
+        many.setdefault(s, p)
+        one.setdefault(s, s)
+        for w in (p, *more):
+            one.setdefault(w, s)
             many.setdefault(w, w)
     return many, one
 

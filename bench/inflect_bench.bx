@@ -139,3 +139,25 @@ fn bench_ascii_4_titles() -> Int {
 fn bench_the_lists_alone() -> Int {
   ones().len() + manys().len() + names().len() + texts().len()
 }
+
+// ================================================================ the other languages
+
+private fn plurals_of(set: inflect.Inflector, words: List[String]) -> Int {
+  var total = 0
+  for w in words {
+    total += set.plural(w).len()
+  }
+  total
+}
+
+fn bench_plural_8_words_in_french() -> Int {
+  plurals_of(inflect.french(), ["journal", "commande", "bijou", "prix", "bureau", "facture", "adresse", "produit"])
+}
+
+fn bench_plural_8_words_in_spanish() -> Int {
+  plurals_of(inflect.spanish(), ["pedido", "luz", "camión", "joven", "lunes", "factura", "ciudad", "producto"])
+}
+
+fn bench_plural_8_words_in_portuguese() -> Int {
+  plurals_of(inflect.portuguese(), ["pedido", "luz", "pão", "animal", "lápis", "fatura", "cidadão", "produto"])
+}

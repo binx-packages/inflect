@@ -1,0 +1,18 @@
+/*
+  languages/pt_pt.bx: Portuguese in Portugal, where it differs from pt.bx: zero
+  takes the plural (0 cafés), an ordinal has a dot (1.º), and a few words have
+  another plural (hífenes).
+*/
+
+import languages.{Language, pt}
+import languages.words.{pt_pt_words}
+
+fn language() -> Language {
+  var l = pt.language()
+  l.region = pt_pt_words.words()
+  l.singular_for = "1"
+  l.ordinals = ".º .ª .º .ª"
+  l.reads_first = "º ª .o .a o a"
+  l.reads = "º ª .o .a o a"
+  l
+}

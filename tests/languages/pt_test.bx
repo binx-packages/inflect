@@ -1,0 +1,162 @@
+/*
+  pt_test.bx: Portuguese, as Brazil writes it, and what Portugal changes.
+*/
+
+import inflect
+
+fn test_portuguese_words() {
+  let pt = inflect.portuguese()
+  let pairs = {
+    "pedido": "pedidos",
+    "pão": "pães",
+    "mão": "mãos",
+    "limão": "limões",
+    "cidadão": "cidadãos",
+    "alemão": "alemães",
+    "situação": "situações",
+    "animal": "animais",
+    "papel": "papéis",
+    "lençol": "lençóis",
+    "azul": "azuis",
+    "fuzil": "fuzis",
+    "réptil": "répteis",
+    "túnel": "túneis",
+    "responsável": "responsáveis",
+    "lápis": "lápis",
+    "ônibus": "ônibus",
+    "tórax": "tórax",
+    "mês": "meses",
+    "país": "países",
+    "gás": "gases",
+    "português": "portugueses",
+    "café": "cafés",
+    "bebê": "bebês",
+    "homem": "homens",
+    "jardim": "jardins",
+    "som": "sons",
+    "álbum": "álbuns",
+    "luz": "luzes",
+    "raiz": "raízes",
+    "flor": "flores",
+    "livre": "livres",
+    "caráter": "caracteres",
+    "pai": "pais",
+    "lei": "leis",
+    "herói": "heróis",
+    "hífen": "hifens",
+    "irmã": "irmãs",
+    "mãe": "mães",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(pt.plural(one), many)
+    assert_eq(pt.plural(many), many)
+    assert_eq(pt.singular(many), one)
+    assert_eq(pt.singular(one), one)
+  }
+
+  // Three plurals are right: one is written, the others are read.
+  assert_eq(pt.plural("vilão"), "vilões")
+  assert_eq(pt.singular("vilãos"), "vilão")
+}
+
+fn test_portuguese_phrases() {
+  let pt = inflect.portuguese()
+  let pairs = {
+    "guarda-chuva": "guarda-chuvas",
+    "guarda-noturno": "guardas-noturnos",
+    "palavra-chave": "palavras-chave",
+    "segunda-feira": "segundas-feiras",
+    "ex-aluno": "ex-alunos",
+    "bem-te-vi": "bem-te-vis",
+    "arco-íris": "arco-íris",
+    "abaixo-assinado": "abaixo-assinados",
+    "decreto-lei": "decretos-lei",
+    "pôr do sol": "pores do sol",
+    "pão de queijo": "pães de queijo",
+    "item de pedido": "itens de pedido",
+    "fim de semana": "fins de semana",
+    "conta corrente": "contas correntes",
+    "SITUAÇÃO": "SITUAÇÕES",
+    "Animal": "Animais",
+    "ONG": "ONGs",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(pt.plural(one), many)
+    assert_eq(pt.singular(many), one)
+  }
+}
+
+fn test_portuguese_numbers() {
+  let pt = inflect.portuguese().thousands(".")
+  assert_eq(pt.count("pão", 0), "0 pão")
+  assert_eq(pt.count("pão", 1), "1 pão")
+  assert_eq(pt.count("pão", 2), "2 pães")
+  assert_eq(pt.count("pão", 12500), "12.500 pães")
+  assert_eq(pt.ordinal(1), "1º")
+  assert_eq(pt.feminine().ordinal(2), "2ª")
+  for text in ["3º", "3ª", "3.º", "3o", "3a"] {
+    assert_eq(pt.from_ordinal(text) ?? 0, 3)
+  }
+  assert_eq(pt.from_ordinal("3rd") ?? 0, 0)
+}
+
+fn test_portuguese_tables() {
+  let pt = inflect.portuguese()
+  let pairs = {
+    "Pedido": "pedidos",
+    "ItemDePedido": "itens_de_pedido",
+    "Situacao": "situacoes",
+    "Pao": "paes",
+    "Mao": "maos",
+    "Pais": "paises",
+    "Pai": "pais",
+    "Animal": "animais",
+    "Papel": "papeis",
+    "Nivel": "niveis",
+    "Gas": "gases",
+    "Usuario": "usuarios",
+    "Mes": "meses",
+    "Cafe": "cafes",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(pt.table(one), table)
+    assert_eq(pt.type_name(table), one)
+    assert_eq(pt.type_name(pt.address(one)), one)
+    assert_eq(pt.foreign_type(pt.foreign_key(one)), one)
+  }
+
+  // In a text, pais are parents already.
+  assert_eq(pt.plural("pais"), "pais")
+  assert_eq(pt.singular("pais"), "pai")
+}
+
+fn test_portuguese_texts() {
+  assert_eq(inflect.portuguese().apa("uma noite no porto velho"), "Uma Noite no Porto Velho")
+  assert_eq(inflect.slugs().language("pt-BR").make("Pão & café @ Montréal"), "pao-e-cafe-arroba-montreal")
+}
+
+// Zero, ordinals, and a few words of its own; the rest is the same.
+fn test_portuguese_in_portugal() -> ! {
+  let pt = inflect.locale("pt-PT")?
+  assert_eq(pt.count("café", 0), "0 cafés")
+  assert_eq(pt.count("café", 1), "1 café")
+  assert_eq(pt.ordinal(1), "1.º")
+  assert_eq(pt.from_ordinal("1.ª") ?? 0, 1)
+  assert_eq(pt.plural("hífen"), "hífenes")
+  assert_eq(pt.singular("hífenes"), "hífen")
+  assert_eq(pt.table("Hifen"), "hifenes")
+  assert_eq(pt.type_name("hifenes"), "Hifen")
+  assert_eq(pt.plural("pão"), "pães")
+  assert_eq(pt.table("Situacao"), "situacoes")
+  let words = {"bebé": "bebés", "ténis": "ténis", "sénior": "seniores", "autocarro": "autocarros", "comboio": "comboios"}
+  for one in words.keys() {
+    assert_eq(pt.plural(one), words[one] ?? "")
+  }
+
+  // pt alone is Brazil, and so is a region without a file.
+  assert_eq(inflect.locale("pt")?.ordinal(1), "1º")
+  assert_eq(inflect.locale("pt_BR")?.ordinal(1), "1º")
+}
