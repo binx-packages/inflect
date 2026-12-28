@@ -12,11 +12,11 @@ Every change comes with a test, and `./test.sh` passes: it runs the tests and re
 
 ### A wrong word
 
-Add a line to its language's list, like `languages/words/pt.txt` (the README's "A new language in the package" says how a line is written), then:
+Add a line to its language's `words.txt`, like `languages/pt/words.txt`, or to its region's when only the region says it that way (`languages/pt/pt_pt/words.txt`). Then:
 
 ```sh
-python3 -I tools/words.py pt
-binx fmt .
+binx run tools/language.bx try pt "the word"
+binx run tools/language.bx make
 ./test.sh
 ```
 
@@ -24,7 +24,9 @@ The tests check every line of the lists by themselves. When a word has two plura
 
 ### A new language
 
-A language comes in when it's right: its rules, its irregular words, its compounds and its ordinals, written by someone who speaks it. It's a word list, a file, a line and its tests: the README's [A new language in the package](README.md#a-new-language-in-the-package) goes through them, regions included.
+A language comes in when it's right: its endings, its irregular words, its compounds and its ordinals, written by someone who speaks it. `binx run tools/language.bx new it Italian` makes the files, and the README's [A new language in the package](README.md#a-new-language-in-the-package) goes through the rest, regions included. Add its tests too, in `tests/languages/`: `es_test.bx` is a good start.
+
+Never edit `made/`. When a merge conflicts there, take either side (`git checkout --theirs made`) and run `binx run tools/language.bx make`.
 
 For anything bigger than a fix, open an issue first. One pull request per change.
 
