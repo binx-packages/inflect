@@ -32,6 +32,7 @@ let HELP = """
 type Places {
   languages: String = "languages"
   made: String = "made"
+  door: String = "inflect.bx"
 }
 
 // What to print. Fails with what to say when something is wrong.
@@ -42,7 +43,7 @@ fn run(args: List[String], places: Places) -> String! {
   let rest = args.slice(1, args.len())
   match args[0] {
     "new" -> new(rest, places)
-    "make" -> making.make(places.languages, places.made)
+    "make" -> making.make(places.languages, places.made, places.door)
     "check" -> checking.check(places.languages, rest.first() ?? "")
     "try" -> {
       if rest.len() == 0 {

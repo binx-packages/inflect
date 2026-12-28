@@ -1,8 +1,9 @@
 /*
   tools/making/writing.bx: the files of made/, as text: one for each language
-  and region, and made/locale.bx and made/locales.bx, which list them all.
+  and region, and made/locale.bx, made/locales.bx and made/speaking.bx, which list them all.
 */
 
+import inflect
 import letters.{chars}
 import plurals.{Language}
 import tools.making.reading.{Folder, Line}
@@ -14,6 +15,7 @@ let MADE = "// Made by `binx run tools/language.bx make` from "
 // The name of each file, and what it holds.
 fn files(root: String, folders: List[Folder]) -> Map[String, String] {
   var out = locale_files(root, folders)
+  out["speaking.bx"] = speaking_file(root, folders)
   for s in values.every(folders) {
     out[reading.folder_of(s.folder.code) + ".bx"] = language_file(s)
   }
@@ -227,6 +229,64 @@ private fn locale_files(root: String, folders: List[Folder]) -> Map[String, Stri
     "// How a locale writes slugs and plain ASCII.\nfn signs_of(l: Locale) -> Signs \{\n  match l \{\n{signs.join("\n")}\n  \}\n\}",
   ]
   { "locale.bx": enum_file.join("\n\n") + "\n", "locales.bx": list_file.join("\n\n") + "\n" }
+}
+
+// ---------------------------------------------------------------- a function for each language
+
+// speaking.bx: french() and the like. A program that calls one of them has the
+// words of that language only.
+private fn speaking_file(root: String, folders: List[Folder]) -> String {
+  var files: List[String] = []
+  var functions: List[String] = []
+  for f in speakers(folders) {
+    let file = reading.folder_of(f.code)
+    let quick = f.code == "en"         // none is English, which has quick ways of its own
+    if not quick {
+      files.push(file)
+    }
+    functions.push("// {f.setting("name")}.\nfn {function_of(f)}() -> Inflector \{\n  Inflector({quick ? "" : "language: {file}.language()"})\n\}")
+  }
+  var parts = [top(root), "import inflect.\{Inflector\}"]
+  if files.len() > 0 {
+    parts[1] += "\nimport made.\{{files.join(", ")}\}"
+  }
+  parts.join("\n\n") + "\n\n" + functions.join("\n\n") + "\n"
+}
+
+// The line of inflect.bx that offers those functions.
+let DOOR_LINE = "export made.speaking.\{"
+
+// inflect.bx with that line as it should be, or none when it has no such line.
+fn door(text: String, folders: List[Folder]) -> String? {
+  var names: List[String] = []
+  for f in speakers(folders) {
+    names.push(function_of(f))
+  }
+  names.sort()
+  var lines = text.split("\n")
+  for i in 0..lines.len() {
+    if lines[i].starts_with(DOOR_LINE) {
+      lines[i] = "{DOOR_LINE}{names.join(", ")}\}"
+      return lines.join("\n")
+    }
+  }
+  none
+}
+
+// The languages that have words, without their regions.
+private fn speakers(folders: List[Folder]) -> List[Folder] {
+  var out: List[Folder] = []
+  for f in folders {
+    if f.parent == "" and f.has_words() {
+      out.push(f)
+    }
+  }
+  out
+}
+
+// The function of a language: norwegian_bokmal() for Norwegian Bokmål.
+private fn function_of(f: Folder) -> String {
+  inflect.snake(inflect.ascii(f.setting("name") ?: f.code))
 }
 
 let FROM = """

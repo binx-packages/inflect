@@ -7,7 +7,7 @@ import tools.making.{checking, reading, writing}
 
 // Writes what changed. Fails, and writes nothing, when a file says something that
 // can't be right.
-fn make(from: String, to: String) -> String! {
+fn make(from: String, to: String, door: String) -> String! {
   let folders = reading.every(from)?
   let wrong = checking.stops(folders)
   if wrong != "" {
@@ -24,6 +24,18 @@ fn make(from: String, to: String) -> String! {
     }
   }
 
+  // The one line of inflect.bx that names every language.
+  let text = fs.read(door)?
+  match writing.door(text, folders) {
+    some(now) -> {
+      if now != text {
+        fs.write(door, now)?
+        changed.push("  {door}: the line of its functions")
+      }
+    }
+    none -> return Invalid("{door} has no line that starts with '{writing.DOOR_LINE}'")
+  }
+
   // The files of languages that aren't there any more.
   for name in fs.list(to)? {
     let path = "{to}/{name}"
@@ -38,9 +50,10 @@ fn make(from: String, to: String) -> String! {
   "Made:\n\n{changed.join("\n")}"
 }
 
-// The files of `to` that `make` would change: none when they're up to date.
-fn stale(from: String, to: String) -> List[String]! {
-  let files = writing.files(from, reading.every(from)?)
+// The files that `make` would change: none when they're up to date.
+fn stale(from: String, to: String, door: String) -> List[String]! {
+  let folders = reading.every(from)?
+  let files = writing.files(from, folders)
   var out: List[String] = []
   for name in files.keys() {
     let path = "{to}/{name}"
@@ -52,6 +65,10 @@ fn stale(from: String, to: String) -> List[String]! {
     if not files.has(name) {
       out.push("{to}/{name}")
     }
+  }
+  let text = fs.read(door)?
+  if (writing.door(text, folders) ?? "") != text {
+    out.push(door)
   }
   out
 }

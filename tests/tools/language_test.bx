@@ -12,7 +12,7 @@ import tools.making.{making, reading, values}
 
 // When this fails: binx run tools/language.bx make
 fn test_what_is_made_is_up_to_date() -> ! {
-  assert_eq(making.stale("languages", "made")?, [])
+  assert_eq(making.stale("languages", "made", "inflect.bx")?, [])
 }
 
 fn test_every_language_is_right() -> ! {
@@ -48,7 +48,9 @@ fn places(name: String) -> Places! {
   let root = "{fs.temp_dir()?}/{name}"
   fs.make_dir("{root}/languages")?
   fs.make_dir("{root}/made")?
-  Places("{root}/languages", "{root}/made")
+  let door = "{root}/inflect.bx"
+  fs.write(door, "// the door\nexport made.speaking.\{nobody\}\n\nfn first() \{\n\}\n")?
+  Places("{root}/languages", "{root}/made", door)
 }
 
 // What the command says, a failure too.
@@ -123,7 +125,9 @@ fn test_a_new_language() -> ! {
 
   check_says(says(["make"], p), "it.bx")
   assert_eq(says(["make"], p), "Everything in {p.made}/ is up to date.")
-  assert_eq(making.stale(p.languages, p.made)?, [])
+  assert_eq(making.stale(p.languages, p.made, p.door)?, [])
+  check_says(fs.read("{p.made}/speaking.bx")?, "// Italian.\nfn italian() -> Inflector \{\n  Inflector(language: it.language())\n\}\n")
+  assert_eq(fs.read(p.door)?, "// the door\nexport made.speaking.\{italian\}\n\nfn first() \{\n\}\n")
   let file = fs.read("{p.made}/it.bx")?
   check_says(file, "uomo>uomini;")
   check_says(file, "links: \"di da con per\",")
@@ -257,7 +261,7 @@ fn test_a_new_region() -> ! {
   // A folder that isn't there any more, and a file that somebody wrote.
   fs.remove_all("{p.languages}/pt/pt_ao")?
   fs.write("{p.made}/mine.bx", "// my own\n")?
-  assert_eq(making.stale(p.languages, p.made)?, [
+  assert_eq(making.stale(p.languages, p.made, p.door)?, [
     "{p.made}/locale.bx",
     "{p.made}/locales.bx",
     "{p.made}/mine.bx",
@@ -318,6 +322,21 @@ fn test_a_language_with_rules() -> ! {
   check_says(file, "import languages.pt.\{rules\}\nimport plurals.")
   check_says(file, "    plural: rules.plural,\n    ordinal_end: rules.ordinal_end,\n")
   check_says(fs.read("{p.made}/zz.bx")?, "    head: rules.head,\n")
+}
+
+// The line of inflect.bx that names the functions is made too.
+fn test_the_line_of_the_door() -> ! {
+  let p = places("door")?
+  put(p, "en/words.txt", "man men\n")?
+  put(p, "en/language.txt", "name: English\n")?
+  let _ = says(["make"], p)
+  check_says(fs.read("{p.made}/speaking.bx")?, "import inflect.\{Inflector\}\n\n// English.\nfn english() -> Inflector \{\n  Inflector()\n\}")
+  assert_eq(making.stale(p.languages, p.made, p.door)?, [])
+  fs.write(p.door, "export made.speaking.\{dutch\}\n")?
+  assert_eq(making.stale(p.languages, p.made, p.door)?, [p.door])
+  check_says(says(["make"], p), "inflect.bx: the line of its functions")
+  fs.write(p.door, "fn main() \{\n\}\n")?
+  check_says(says(["make"], p), "has no line that starts with 'export made.speaking.\{'")
 }
 
 // ================================================================ what's wrong

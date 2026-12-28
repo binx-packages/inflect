@@ -1,0 +1,25 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import inflect.{Inflector}
+import made.{es, fr, pt}
+
+// English.
+fn english() -> Inflector {
+  Inflector()
+}
+
+// Spanish.
+fn spanish() -> Inflector {
+  Inflector(language: es.language())
+}
+
+// French.
+fn french() -> Inflector {
+  Inflector(language: fr.language())
+}
+
+// Portuguese.
+fn portuguese() -> Inflector {
+  Inflector(language: pt.language())
+}

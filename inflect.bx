@@ -35,11 +35,16 @@
 
 export made.locale.{Locale}
 
+// One function for each language with words. `binx run tools/language.bx make`
+// writes this line, and only this one.
+export made.speaking.{english, french, portuguese, spanish}
+
 import letters.{writer}
 import cases.{rewriting, splitting, titles}
-import made.{es, fr, locales, pt}
+import made.{locales}
 import names.{names}
-import plurals.{Language, codes, english, forms, numbers}
+import plurals.english as quick
+import plurals.{Language, codes, forms, numbers}
 import slugs.{Signs, ascii, making}
 import text.{excerpts}
 
@@ -47,12 +52,12 @@ import text.{excerpts}
 
 // Many of it: plural("category") is "categories". A plural stays as it is.
 fn plural(word: String) -> String {
-  english.quick_phrase(word, true) ?: Inflector().plural(word)
+  quick.quick_phrase(word, true) ?: Inflector().plural(word)
 }
 
 // One of it: singular("people") is "person".
 fn singular(word: String) -> String {
-  english.quick_phrase(word, false) ?: Inflector().singular(word)
+  quick.quick_phrase(word, false) ?: Inflector().singular(word)
 }
 
 // The word for that many: plural_for("coffee", 1) is "coffee".
@@ -161,18 +166,18 @@ fn apa(text: String) -> String {
 // The table of a type: table("OrderLine") is "order_lines".
 fn table(type_name: String) -> String {
   let name = snake(names.base(type_name))
-  english.quick_phrase(name, true) ?: Inflector().plural(name)
+  quick.quick_phrase(name, true) ?: Inflector().plural(name)
 }
 
 // The address of a type: address("OrderLine") is "order-lines".
 fn address(type_name: String) -> String {
   let name = kebab(names.base(type_name))
-  english.quick_phrase(name, true) ?: Inflector().plural(name)
+  quick.quick_phrase(name, true) ?: Inflector().plural(name)
 }
 
 // The type of a table or an address: type_name("order_lines") is "OrderLine".
 fn type_name(table: String) -> String {
-  pascal(english.quick_phrase(table, false) ?: Inflector().singular(table))
+  pascal(quick.quick_phrase(table, false) ?: Inflector().singular(table))
 }
 
 // The column that points to a type: foreign_key("OrderLine") is "order_line_id".
@@ -602,28 +607,11 @@ type Inflector {
   }
 }
 
-// English, the language of the short functions.
-fn english() -> Inflector {
-  Inflector()
-}
-
-fn french() -> Inflector {
-  Inflector(language: fr.language())
-}
-
-fn spanish() -> Inflector {
-  Inflector(language: es.language())
-}
-
-// Portuguese as Brazil writes it: language(inflect.PtPT) is Portugal's.
-fn portuguese() -> Inflector {
-  Inflector(language: pt.language())
-}
-
 /*
   Any language, by its name: language(inflect.PtBR). inflect.Locale has them all.
   A language that has letters and signs only (has_words() says so) leaves words as
-  they are.
+  they are. A program that speaks one language is smaller with its own function,
+  inflect.portuguese(): this one brings them all.
 */
 fn language(l: Locale) -> Inflector {
   Inflector(language: locales.words_of(l))
