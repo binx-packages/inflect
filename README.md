@@ -16,7 +16,7 @@ fn main() {
 }
 ```
 
-- **English and French**, and a way to add your own language. English is the default.
+- **English, French, Spanish and Portuguese**, by name or by code (`fr-CA`), and a way to add your own language. English is the default.
 - **A type and its table are the inverse of each other**: `OrderLine` gives `order_lines`, which gives `OrderLine` back. Tested on 4,699 nouns, alone and in longer names; the 24 that don't come back are [listed](#limits).
 - **More than A to Z**: `Éric`, `straße`, `İstanbul`, `ΟΔΟΣ` in the cases; 2,793 spellings to ASCII, Chinese, Japanese and Korean among them.
 - **Straight-line time**: hostile text can't make a function slow. It asks for no permission.
@@ -34,7 +34,7 @@ binx add github.com/binx-packages/inflect
 - [Names, written another way](#names-written-another-way)
 - [Names for a framework](#names-for-a-framework)
 - [Your own words and settings](#your-own-words-and-settings)
-- [French](#french)
+- [Languages](#languages): [French](#french), [Spanish](#spanish), [Portuguese](#portuguese)
 - [A language of your own](#a-language-of-your-own)
 - [Slugs](#slugs)
 - [ASCII](#ascii)
@@ -43,7 +43,8 @@ binx add github.com/binx-packages/inflect
 - [Choices](#choices)
 - [Speed](#speed)
 - [Limits](#limits)
-- [The word lists, and updating them](#the-word-lists-and-updating-them)
+- [A new language in the package](#a-new-language-in-the-package)
+- [The folders](#the-folders)
 - [Tests](#tests)
 
 ## One and many
@@ -158,7 +159,7 @@ inflect.module("shop.orders.OrderLine")   // shop.orders
 
 ## Your own words and settings
 
-The functions above use the usual settings. Anything else starts with `inflect.english()`, `inflect.french()` or `inflect.language()`: a value with the same functions, and settings to chain. Make it once and keep it.
+The functions above use the usual settings. Anything else starts with `inflect.english()`, `inflect.locale("fr-CA")` or `inflect.language()`: a value with the same functions, and settings to chain. Make it once and keep it.
 
 ```binx
 let names = inflect.english()
@@ -193,7 +194,28 @@ names.type_name("oauth_tokens")           // OAuthToken
 | `feminine()` | Feminine ordinals: `1re` |
 | `minor_words(list)` | The words `apa` writes small |
 
-## French
+## Languages
+
+```binx
+inflect.french().plural("journal")        // journaux
+inflect.spanish().plural("luz")           // luces
+inflect.portuguese().plural("animal")     // animais
+inflect.locale("pt-BR")?.plural("animal")    // animais
+inflect.locales().join(" ")               // en es fr fr-CA pt pt-PT
+```
+
+`locale(code)` takes the code a browser or a setting gives. `fr-CA`, `fr_CA` and `fr-ca` are the same. A region the package has nothing special for speaks its language: `fr-BE` and `fr-FR` give `fr`. A language that isn't there is an error that lists those that are.
+
+A region has a code of its own only where something in this package differs:
+
+| Code | What differs from the language |
+|---|---|
+| `fr-CA` | `@` in a slug is `arobas`, and `arobase` in `fr` |
+| `pt-PT` | Zero takes the plural (`0 cafés`), an ordinal has a dot (`1.º`), and a few words have another plural (`hífenes`) |
+
+Every word of a phrase takes the plural in these three languages, up to the first small word (`de`, `à`, `con`...). A type's name has no accents in BinX, and neither has its table: `Cancion` gives `canciones`, which gives `Cancion` back.
+
+### French
 
 ```binx
 let fr = inflect.french()
@@ -215,32 +237,96 @@ fr.from_ordinal("3ème") ?? 0              // 3
 fr.table("LigneDeCommande")               // lignes_de_commande
 ```
 
-In a French phrase every word takes the plural, up to the first small word (`de`, `à`, `en`...). Zero takes the singular.
+Zero takes the singular.
+
+### Spanish
+
+```binx
+let es = inflect.spanish()
+
+es.plural("luz")                          // luces
+es.plural("camión")                       // camiones
+es.plural("joven")                        // jóvenes
+es.plural("régimen")                      // regímenes
+es.plural("carácter")                     // caracteres
+es.plural("lunes")                        // lunes
+es.plural("rubí")                         // rubíes
+es.singular("clubs")                      // club
+es.plural("tarjeta bancaria")             // tarjetas bancarias
+es.plural("punto de venta")               // puntos de venta
+es.plural("palabra clave")                // palabras clave
+es.plural("ONG")                          // ONG
+es.count("camión", 0)                     // 0 camiones
+es.ordinal(1)                             // 1.º
+es.feminine().ordinal(3)                  // 3.ª
+es.from_ordinal("1er") ?? 0               // 1
+es.table("LineaDePedido")                 // lineas_de_pedido
+es.type_name("canciones")                 // Cancion
+```
+
+Abbreviations don't change. Where two plurals are right (`rubíes` and `rubís`, `clubes` and `clubs`), the first one is written and both are read.
+
+### Portuguese
+
+```binx
+let pt = inflect.portuguese()
+
+pt.plural("pão")                          // pães
+pt.plural("mão")                          // mãos
+pt.plural("limão")                        // limões
+pt.plural("fuzil")                        // fuzis
+pt.plural("réptil")                       // répteis
+pt.plural("lápis")                        // lápis
+pt.plural("guarda-chuva")                 // guarda-chuvas
+pt.plural("guarda-noturno")               // guardas-noturnos
+pt.plural("pôr do sol")                   // pores do sol
+pt.plural("palavra-chave")                // palavras-chave
+pt.count("pão", 0)                        // 0 pão
+pt.ordinal(1)                             // 1º
+pt.feminine().ordinal(2)                  // 2ª
+pt.table("ItemDePedido")                  // itens_de_pedido
+pt.type_name("situacoes")                 // Situacao
+pt.table("Pais")                          // paises
+pt.plural("pais")                         // pais
+```
+
+`pt` is Portuguese as Brazil writes it. The last two lines aren't a mistake: a type `Pais` can only be a country (`país`), and `pais` in a text is already the plural of `pai`. A word with three right plurals (`vilões`, `vilãos`) writes the most usual one and reads the others.
+
+Portugal is `inflect.locale("pt-PT")?`. The words it spells its own way (`bebé`, `ténis`, `sénior`) are known in both.
+
+```binx
+let portugal = inflect.locale("pt-PT")?
+
+portugal.count("café", 0)                 // 0 cafés
+portugal.ordinal(1)                       // 1.º
+portugal.plural("hífen")                  // hífenes
+```
 
 ## A language of your own
 
-A language is a value with its rules. The start of a Spanish one:
+A language is a value with its rules. The start of an Italian one:
 
 ```binx
-let es = inflect.language()
-  .ending("", "es")
-  .ending("a", "as")
-  .ending("e", "es")
-  .ending("o", "os")
-  .ending("z", "ces")
-  .ending("ión", "iones")
-  .same("lunes")
+let it = inflect.language()
+  .ending("o", "i")
+  .ending("a", "e")
+  .ending("e", "i")
+  .ending("ca", "che")
+  .ending("à", "à")
+  .word("uomo", "uomini")
+  .word("problema", "problemi")
   .every_word()
-  .ordinals_by(fn(n) => "{n}.º")
+  .ordinals_by(fn(n) => "{n}º")
 
-es.plural("casa")                         // casas
-es.plural("luz")                          // luces
-es.singular("camiones")                   // camión
-es.plural("tarjeta roja")                 // tarjetas rojas
-es.ordinal(3)                             // 3.º
+it.plural("ordine")                       // ordini
+it.plural("amica")                        // amiche
+it.singular("amiche")                     // amica
+it.plural("città")                        // città
+it.plural("carta rossa")                  // carte rosse
+it.ordinal(3)                             // 3º
 ```
 
-Until you add a rule, no word changes.
+Until you add a rule, no word changes. When two endings share a plural (`o` and `e` both give `i`), the last one added wins in the singular: `ordini` gives `ordine`, and a word like `libro` needs its own line. To give the language to everyone, see [A new language in the package](#a-new-language-in-the-package).
 
 ## Slugs
 
@@ -321,7 +407,7 @@ inflect.wrap("A latte and a croissant", 10).replace("\n", " / ")    // A latte /
 |---|---|---|---|---|
 | Plural, singular | ✓ | jinzhu/inflection, go-pluralize | Inflector | `plural`, `singular` |
 | For a number, with the number | ✓ | go-pluralize | – | `plural($w, $n, prependCount: true)` |
-| French | ✓ | – | – | with a setting (Doctrine) |
+| French, Spanish, Portuguese | ✓ | – | – | with a setting (Doctrine) |
 | Your own words, unchanged words, rules | ✓ | ✓ | – | ✓ |
 | A compound's right word (`mothers-in-law`) | ✓ | – | – | – |
 | Is it a plural, a singular | ✓ | go-pluralize | – | – |
@@ -347,7 +433,17 @@ The same nouns given to each package. The answer is right when the word list (AG
 
 Read these numbers with care: inflect's list was corrected with the help of the same word lists, so the first two lines flatter it. The common nouns hold every irregular one and a third of the regular ones; a list of ordinary words would bring all five closer to 100%.
 
-In French, on 16,606 nouns of the Lexique dictionary (not in this repository, its license doesn't allow it), 98.9% of the plurals and 98.4% of the singulars are right.
+The other languages were checked with dictionaries that aren't in this repository, because their licenses don't fit this one: Lexique for French, and FreeLing's (GNU Affero GPL) for Spanish and Portuguese. "Frequent" are the nouns among the 50,000 words most used in film subtitles. The last column is a type that comes back from its table.
+
+| | Nouns | Plural | Singular | Type and back |
+|---|---|---|---|---|
+| French | 16,606 | 98.9% | 98.4% | – |
+| Spanish, frequent | 9,832 | 98.74% | 99.19% | 99.45% |
+| Spanish, all | 49,254 | 98.78% | 97.78% | 97.96% |
+| Portuguese, frequent | 10,063 | 99.03% | 98.89% | 99.42% |
+| Portuguese, all | 57,313 | 99.30% | 98.63% | 98.67% |
+
+The same care is needed here: the lists were written by hand, then corrected after looking at the frequent words that came out different, so the lines of frequent words flatter them. In the other direction, part of what counts as wrong is a mistake of the dictionary (`infieis` for `infiéis`), or another plural that people write (`esprays` for `espráis`).
 
 The eight cases that heck also has gave the same answer as heck on 3,664 random names; 1,500 of them are in the tests.
 
@@ -374,28 +470,31 @@ One pass over a small list of words, on an Apple M1. Each number is the time for
 
 | Benchmark | inflect | inflect `--unchecked` | Go | Rust |
 |---|---|---|---|---|
-| Plural of 16 words | **1.30 µs** | 1.21 µs | 79.2 µs (jinzhu), 129 µs (go-pluralize) | 11.2 µs (Inflector) |
-| Singular of 16 words | **1.46 µs** | 1.34 µs | 113 µs (jinzhu), 242 µs (go-pluralize) | 14.7 µs (Inflector) |
-| Table of 8 types | **1.94 µs** | 1.88 µs | 135 µs (strcase and jinzhu) | 8.16 µs (Inflector) |
-| `snake` of 8 names | 0.71 µs | 0.72 µs | 0.87 µs (strcase) | 1.76 µs (heck), 4.86 µs (convert_case), **0.51 µs** (Inflector) |
-| `pascal` of 8 names | 0.72 µs | 0.72 µs | 0.56 µs (strcase) | 1.94 µs (heck), 5.52 µs (convert_case), **0.43 µs** (Inflector) |
-| Slug of 4 titles | 0.96 µs | 0.88 µs | 8.73 µs (gosimple/slug) | **0.28 µs** (slug) |
-| The same, with settings (`fr`, 60 characters) | 3.62 µs | 3.44 µs | – | – |
+| Plural of 16 words | **1.19 µs** | 1.08 µs | 79.2 µs (jinzhu), 129 µs (go-pluralize) | 11.2 µs (Inflector) |
+| Singular of 16 words | **1.35 µs** | 1.19 µs | 113 µs (jinzhu), 242 µs (go-pluralize) | 14.7 µs (Inflector) |
+| Table of 8 types | **1.85 µs** | 1.79 µs | 135 µs (strcase and jinzhu) | 8.16 µs (Inflector) |
+| `snake` of 8 names | 0.72 µs | 0.71 µs | 0.87 µs (strcase) | 1.76 µs (heck), 4.86 µs (convert_case), **0.51 µs** (Inflector) |
+| `pascal` of 8 names | 0.73 µs | 0.71 µs | 0.56 µs (strcase) | 1.94 µs (heck), 5.52 µs (convert_case), **0.43 µs** (Inflector) |
+| Slug of 4 titles | 0.98 µs | 0.87 µs | 8.73 µs (gosimple/slug) | **0.28 µs** (slug) |
+| The same, with settings (`fr`, 60 characters) | 4.03 µs | 3.89 µs | – | – |
+| Plural of 8 words in French | 1.37 µs | 1.23 µs | – | – |
+| Plural of 8 words in Spanish | 1.77 µs | 1.64 µs | – | – |
+| Plural of 8 words in Portuguese | 2.99 µs | 2.86 µs | – | – |
 | ASCII of 4 titles | 0.59 µs | 0.52 µs | 0.82 µs (unidecode) | **0.22 µs** (deunicode) |
 
 "inflect" is the default build. `--unchecked` turns off the overflow and index checks of the whole build, which changes little here.
 
-The plurals are far ahead because the irregular words are in a hash table and the rules look at the last letters; the others try one regular expression after another. The slugs, the ASCII and `pascal` are lost to Rust: 3.5, 2.7 and 1.7 times slower. strcase is also faster at `pascal`, and both strcase and Inflector break words with accents, which `snake` and `pascal` don't. A name with an accent, or a setting on names or slugs, takes the longer way through the code: 0.65 µs for `ÉricLine` against 0.07 µs for `OrderLine`, and the slugs of the table's seventh line.
+The plurals are far ahead because the irregular words are in a hash table and the rules look at the last letters; the others try one regular expression after another. The slugs, the ASCII and `pascal` are lost to Rust: 3.5, 2.7 and 1.7 times slower. strcase is also faster at `pascal`, and both strcase and Inflector break words with accents, which `snake` and `pascal` don't. A name with an accent, or a setting on names or slugs, takes the longer way through the code: 0.65 µs for `ÉricLine` against 0.07 µs for `OrderLine`, and the slugs of the table's seventh line. The other languages take it for each word with an accent; half of the Portuguese words above have one.
 
-How it was measured: `binx bench`, `go test -bench .` in `bench/go`, `cargo run --release` in `bench/rust`, three rounds taking turns, the best of each. **The computer was busy with other work** (load average 8 to 18): the best numbers of an earlier series agreed within 5%, but measure again on a quiet one before you rely on small differences. BinX's numbers include making the list of words (about 0.04 µs each time), which Go and Rust have as constants.
+How it was measured: `binx bench`, `go test -bench .` in `bench/go`, `cargo run --release` in `bench/rust`, three rounds taking turns, the best of each. **The computer was busy with other work** (load average 8 to 40): the best numbers of an earlier series agreed within 5%, but measure again on a quiet one before you rely on small differences. The Go and Rust numbers are from the first version of this package, on the same computer. BinX's numbers include making the list of words (about 0.04 µs each time), which Go and Rust have as constants.
 
 
 ## Limits
 
 - **24 of the 4,699 nouns don't come back from their table.** Some share a plural with another word, or are hardly nouns: `ax`, `basis`, `by`, `dis`, `his`, `sis`, `us`, `taxis`, `aery`, `blintz`, `pickax`, `doggy`, `hanky`, `hippy`. The plural of the others is a word of its own, and keeps its `s`: `acoustic`, `crossroad`, `good`, `mean`, `phonetic`, `saving`, `short`, `shucks`, `datum`, `medium`. For a type with one of these names, add `.word("Saving", "savings")`.
 - **A rare word may be wrong.** No list has them all. Unknown words follow the rules of the language; `word` corrects one.
-- **French compounds without a line of their own** go by their first part (`ouvre-`, `demi-`, `porte-`), so rare ones can come out wrong. Some words have a plural that depends on their sense (`ciel`, `œil`); the usual one is given.
-- **French rules know nouns, not sentences**: no adjectives' feminine forms, no verbs.
+- **Compounds without a line of their own**, in French, Spanish and Portuguese, go by their first part (`ouvre-`, `ex-`, `guarda-`), so rare ones can come out wrong. Some words have a plural that depends on their sense (`ciel`, `œil`); the usual one is given.
+- **The rules know nouns, not sentences**: no adjectives' feminine forms, no verbs.
 - **Your own rules are endings and functions, not regular expressions**, which jinzhu/inflection and go-pluralize take. A function can use the `regex` package.
 - **Settings are values, never global.** Laravel, strcase and jinzhu/inflection change their rules for the whole program; here you pass the value.
 - **Turkish `I` and `ı`** follow the English rule in the cases (`I` gives `i`). The `text` package has the Turkish one.
@@ -404,12 +503,107 @@ How it was measured: `binx bench`, `go test -bench .` in `bench/go`, `cargo run 
 - **No random or toggled cases** (convert_case has them), and no tests like `is_snake` (compare with the case).
 - **The parts of `Str` that aren't about words** (`contains`, `replace`, `uuid`, `random`, `mask`...) are BinX's own `String` methods, or other packages.
 
-## The word lists, and updating them
+## A new language in the package
 
-`languages/words/en.txt`, `languages/words/fr.txt` and `languages/words/acronyms.txt` were written for this package. `tools/words.py` leaves out the words the rules get right, and writes the others as hash tables in strings (`languages/words/tables.bx`), so a program starts with nothing to build. `tools/unicode.py` makes the letters and their spelling (`letters/unicode.bx`) from Unicode 18.0.0.
+You need to speak it. Take Italian, whose code is `it`:
+
+**1. The words: `languages/words/it.txt`.** One line for each word that no ending gets right, and one for each ending. Look at `es.txt` for a whole one.
+
+```
+accents: names
+
+-o -i
+-e -i
+-a -e
+-ca -che
+-à -à
+
+uomo uomini
+problema problemi
+ordine ordini
+```
+
+- `uomo uomini` is a word and its plural. Other plurals of it go after, on the same line: `singular` reads them too. A word alone on its line doesn't change.
+- `-ca -che` is an ending, for every longer word without a line of its own. The longest ending wins. A line `- -s` is for the words that no other ending takes; without one they don't change, like Italian's foreign words.
+- When two lines give one plural, the first one has the singular: `libri` is `libro`, and `ordine ordini` needs its line to come back.
+- `accents: names` says that types are written without the accents of their words. With `accents: optional`, texts may leave them out too.
+
+Write the list yourself: never copy one whose license doesn't allow it.
+
+**2. The rest: `languages/it.bx`.** What isn't a word: the numbers that take the singular, the ordinals, the small words that end the plural of a phrase. Every field is explained in `languages/language.bx`, and has a default.
+
+```
+import languages.{Language}
+import languages.words.{it_words}
+
+fn language() -> Language {
+  Language(
+    words: it_words.words(),
+    every_word: true,
+    links: "di del della da in con su per a e o",
+    ordinals: "º ª º ª",
+    minor: "di del della da in con su per a e o il la lo i gli le un una",
+    and_word: "e",
+    at_word: "chiocciola",
+  )
+}
+```
+
+**3. One line in `languages/all.bx`:** `Entry("it", it.language),` and `it` in its `import`. That's all `locale("it")` needs.
+
+**4. Its tests: `tests/languages/it_test.bx`.** Words, phrases and compounds, zero, ordinals and reading them back, a few types and their tables, a title, a slug with `&` and `@`. `es_test.bx` is a good start. The tests of every line of the list, of every ending and of every word as a type run by themselves.
 
 ```sh
-python3 -I tools/words.py > languages/words/tables.bx
+python3 -I tools/words.py it
+binx fmt .
+./test.sh
+```
+
+Then check it on a dictionary, and write the percentages above with the dictionary's name.
+
+**A region** is the same with less: a file that changes its language, `languages/fr_ca.bx` for `fr-CA`, and its line in `languages/all.bx`. All of it:
+
+```
+import languages.{Language, fr}
+
+fn language() -> Language {
+  var l = fr.language()
+  l.at_word = "arobas"
+  l
+}
+```
+
+Words that differ in the region go in a list of their own (`languages/words/pt_pt.txt`), which is asked before the language's. A region where nothing differs needs no file: `locale` already gives its language.
+
+### Languages that don't fit yet
+
+A word here has one plural, made at its end, and a number asks for one or many. Italian, Catalan and Galician fit that. These don't:
+
+- **German**: the ending depends on the word's gender and class, and the vowel often changes too (`Haus`, `Häuser`). Nearly every word would need a line. The cases (`den Häusern`) have no place at all.
+- **Polish, Russian, Czech**: a number asks for one of three forms (2 `koty`, 5 `kotów`), and there are only two here.
+- **Arabic**: the plural changes the inside of the word, two of something has its own form, and a number asks for one of six.
+
+## The folders
+
+| Folder | What is in it |
+|---|---|
+| `inflect.bx` | The door: every public name and the settings |
+| `languages/` | What each language knows, one file each, and `all.bx`, the list of them |
+| `languages/words/` | The word lists (`.txt`), written for this package, and the tables made from them (`_words.bx`) |
+| `letters/` | Letters of every alphabet, and their capitals |
+| `cases/` | Where words start, `snake_case` and its cousins, titles |
+| `plurals/` | Plurals, singulars, counts and ordinals, for any language |
+| `names/` | A type, its table and back |
+| `slugs/` | Slugs and ASCII |
+| `text/` | The first words of a text, its lines |
+| `tools/` | The programs that make the tables |
+| `tests/` | The tests, those of each language in `tests/languages/`, and `tests/data/` |
+| `bench/`, `examples/` | The benchmarks, with the Go and Rust ones, and a program |
+
+`tools/words.py` leaves out the words the endings get right, and writes the others as hash tables in strings, so a program starts with nothing to build. `tools/unicode.py` makes the letters and their spelling (`letters/unicode.bx`) from Unicode 18.0.0.
+
+```sh
+python3 -I tools/words.py                          # every list, or the codes you give
 
 tools/download.sh                                  # Unicode's files into tools/data, not committed
 python3 -I tools/unicode.py > letters/unicode.bx
@@ -424,16 +618,18 @@ binx fmt .
 ./test.sh
 ```
 
-59 tests, every line of the three files run. It runs `binx test --coverage --min 100`.
+80 tests, and every line of the package runs. `./test.sh` is `binx test --coverage --min 100`.
 
-| File | What it checks |
+| File in `tests/` | What it checks |
 |---|---|
-| `words_test.bx` | Every line of the word lists, and 4,699 nouns from AGID and SCOWL |
-| `inflect_test.bx` | Phrases, capitals, numbers, French, your own words; that a type and its table are the inverse of each other, on four names for each of the 4,699 nouns |
+| `languages/lists_test.bx` | Every line and every ending of every word list, and that every word of them comes back from its table |
+| `languages/en_test.bx` | 4,699 nouns from AGID and SCOWL |
+| `languages/fr_test.bx`, `es_test.bx`, `pt_test.bx` | Words, phrases, numbers, tables, titles and slugs of each, and their regions |
+| `inflect_test.bx` | Phrases, capitals, numbers, codes, your own words; that a type and its table are the inverse of each other, on four names for each of the 4,699 nouns |
 | `case_test.bx` | 1,500 random names in eight cases, against heck; the settings |
 | `slug_test.bx` | Slugs against gosimple/slug, unique slugs, 31 languages, ASCII |
 | `same_test.bx` | The usual names take a short way through the code, the others a long one: both answer the same on 9,000 random texts |
-| `hostile_test.bx` | 21 shapes of slow text, 200,000 pieces long, through 23 functions |
+| `hostile_test.bx` | 21 shapes of slow text, 200,000 pieces long, through 30 functions |
 
 `examples/montreal.bx` is a program that uses most of it.
 

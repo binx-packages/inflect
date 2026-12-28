@@ -12,11 +12,11 @@ Every change comes with a test, and `./test.sh` passes: it runs the tests and re
 
 ### A wrong word
 
-Add a line to `languages/words/en.txt` or `languages/words/fr.txt` (the top of each file says how), then:
+Add a line to its language's list, like `languages/words/pt.txt` (the README's "A new language in the package" says how a line is written), then:
 
 ```sh
-python3 -I tools/words.py > languages/words/tables.bx
-binx fmt languages/words/tables.bx
+python3 -I tools/words.py pt
+binx fmt .
 ./test.sh
 ```
 
@@ -24,7 +24,7 @@ The tests check every line of the lists by themselves. When a word has two plura
 
 ### A new language
 
-A language comes in when it's right: its rules, its irregular words, its compounds and its ordinals, checked by someone who speaks it. Until then, the README shows how a program adds its own.
+A language comes in when it's right: its rules, its irregular words, its compounds and its ordinals, written by someone who speaks it. It's a word list, a file, a line and its tests: the README's [A new language in the package](README.md#a-new-language-in-the-package) goes through them, regions included.
 
 For anything bigger than a fix, open an issue first. One pull request per change.
 
