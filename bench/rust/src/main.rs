@@ -1,4 +1,4 @@
-// The same work as ../../../inflect_bench.bx, with the Rust crates:
+// The same work as ../../inflect_bench.bx, with the Rust crates:
 // cargo run --release. The middle of 10 batches of about 25 ms, as binx bench.
 use convert_case::{Case, Casing};
 use heck::{ToSnakeCase, ToUpperCamelCase};

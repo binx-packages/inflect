@@ -406,13 +406,13 @@ How it was measured: `binx bench`, `go test -bench .` in `bench/go`, `cargo run 
 
 ## The word lists, and updating them
 
-`gen/english.txt`, `gen/french.txt` and `gen/acronyms.txt` were written for this package. `gen/words.py` leaves out the words the rules get right, and writes the others as hash tables in strings (`inflect_words.bx`), so a program starts with nothing to build. `gen/unicode.py` makes the letters and their spelling (`inflect_unicode.bx`) from Unicode 18.0.0.
+`languages/words/en.txt`, `languages/words/fr.txt` and `languages/words/acronyms.txt` were written for this package. `tools/words.py` leaves out the words the rules get right, and writes the others as hash tables in strings (`languages/words/tables.bx`), so a program starts with nothing to build. `tools/unicode.py` makes the letters and their spelling (`letters/unicode.bx`) from Unicode 18.0.0.
 
 ```sh
-python3 -I gen/words.py > inflect_words.bx
+python3 -I tools/words.py > languages/words/tables.bx
 
-gen/download.sh                                  # Unicode's files into gen/data, not committed
-python3 -I gen/unicode.py > inflect_unicode.bx
+tools/download.sh                                  # Unicode's files into tools/data, not committed
+python3 -I tools/unicode.py > letters/unicode.bx
 
 binx fmt .
 ./test.sh
@@ -439,4 +439,4 @@ binx fmt .
 
 ## License
 
-Apache-2.0: see [LICENSE](LICENSE). The nouns in `testdata/` come from AGID and SCOWL, by Kevin Atkinson, and the letters from Unicode: see [NOTICE](NOTICE).
+Apache-2.0: see [LICENSE](LICENSE). The nouns in `tests/data/` come from AGID and SCOWL, by Kevin Atkinson, and the letters from Unicode: see [NOTICE](NOTICE).

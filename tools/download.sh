@@ -1,6 +1,6 @@
 #!/bin/sh
-# Downloads the Unicode files gen/unicode.py reads into gen/data (about 11 MB,
-# not committed). Another version: UNICODE=19.0.0 gen/download.sh
+# Downloads the Unicode files tools/unicode.py reads into tools/data (about 11 MB,
+# not committed). Another version: UNICODE=19.0.0 tools/download.sh
 set -eu
 cd "$(dirname "$0")"
 UNICODE="${UNICODE:-18.0.0}"

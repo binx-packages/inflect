@@ -12,11 +12,11 @@ Every change comes with a test, and `./test.sh` passes: it runs the tests and re
 
 ### A wrong word
 
-Add a line to `gen/english.txt` or `gen/french.txt` (the top of each file says how), then:
+Add a line to `languages/words/en.txt` or `languages/words/fr.txt` (the top of each file says how), then:
 
 ```sh
-python3 -I gen/words.py > inflect_words.bx
-binx fmt inflect_words.bx
+python3 -I tools/words.py > languages/words/tables.bx
+binx fmt languages/words/tables.bx
 ./test.sh
 ```
 

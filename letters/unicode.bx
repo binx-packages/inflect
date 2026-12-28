@@ -1,6 +1,6 @@
 /*
-  inflect_unicode.bx: letters and their spelling, from Unicode 18.0.0.
-  Made by gen/unicode.py: change that, never this file.
+  letters/unicode.bx: letters and their spelling, from Unicode 18.0.0.
+  Made by tools/unicode.py: change that, never this file.
 */
 
 // The Unicode version of these tables.

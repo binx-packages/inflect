@@ -1,6 +1,6 @@
 /*
   case_test.bx: names written another way, where the libraries disagree, and
-  the settings that decide. testdata/heck.txt has 1,500 random names as the
+  the settings that decide. tests/data/heck.txt has 1,500 random names as the
   Rust crate heck 0.5 writes them, in eight cases.
 */
 
@@ -27,7 +27,7 @@ fn test_every_case() {
 
 fn test_the_names_of_heck() -> ! {
   var n = 0
-  for line in fs.read("testdata/heck.txt")?.split("\n") {
+  for line in fs.read("tests/data/heck.txt")?.split("\n") {
     let p = line.split("\t")
     if p.len() != 9 {
       continue

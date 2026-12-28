@@ -1,8 +1,8 @@
 """
-testwords.py: makes testdata/english.txt from AGID and SCOWL, Kevin Atkinson's
+testwords.py: makes tests/data/english.txt from AGID and SCOWL, Kevin Atkinson's
 word lists (http://wordlist.aspell.net, see NOTICE).
 
-    python3 -I gen/testwords.py agid-2016.01.19 scowl-2020.12.07 > testdata/english.txt
+    python3 -I tools/testwords.py agid-2016.01.19 scowl-2020.12.07 > tests/data/english.txt
 
 A line is a singular, a tab, then its plurals, the usual one first: the nouns
 of SCOWL up to size 35 (every third regular one, to keep the file small) and

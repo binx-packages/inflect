@@ -1,7 +1,7 @@
 """
-words.py: makes inflect_words.bx from english.txt and french.txt.
+words.py: makes languages/words/tables.bx from english.txt and french.txt.
 
-    python3 -I gen/words.py > inflect_words.bx
+    python3 -I tools/words.py > languages/words/tables.bx
 
 Each language gets two tables: one word to its plural, and a plural to its
 one word. A table is two strings, so a program starts with nothing to build:
@@ -17,7 +17,7 @@ against the real ones.
 
 import os
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "languages", "words")
 VOWELS = "aeiou"
 
 
@@ -172,16 +172,16 @@ def acronyms():
 
 def main():
     print("/*")
-    print("  inflect_words.bx: the English and French words that don't follow the")
-    print("  rules. Made by gen/words.py from the lists in gen/:")
+    print("  languages/words/tables.bx: the English and French words that don't follow the")
+    print("  rules. Made by tools/words.py from the lists in tools/:")
     print("  change those, never this file.")
     print("*/")
     print()
     print("// Words written in capitals that take a small s: IDs, URLs.")
     print(f'let ACRONYMS = "{acronyms()}"')
     for title, name, plural, singular in (
-        ("ENGLISH", "english.txt", english_plural, english_singular),
-        ("FRENCH", "french.txt", french_plural, french_singular),
+        ("ENGLISH", "en.txt", english_plural, english_singular),
+        ("FRENCH", "fr.txt", french_plural, french_singular),
     ):
         many, one = tables(name, plural, singular)
         for kind, table in (("PLURAL", many), ("SINGULAR", one)):

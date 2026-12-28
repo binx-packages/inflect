@@ -1,4 +1,4 @@
 .DS_Store
 bench/rust/target/
-gen/data/
+tools/data/
 __pycache__/

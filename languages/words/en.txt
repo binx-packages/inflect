@@ -5,7 +5,7 @@
 # ending: it holds for every longer word (postman, chairman) that has no line
 # of its own. When two words share a plural (axis, axe), the first line wins.
 #
-# gen/words.py makes inflect_words.bx from this file.
+# tools/words.py makes languages/words/tables.bx from this file.
 
 # ---------------------------------------------------------------- people
 

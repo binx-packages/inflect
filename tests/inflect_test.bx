@@ -368,7 +368,7 @@ fn test_tables_and_addresses() {
 fn test_a_type_and_its_table_are_the_inverse_of_each_other() -> ! {
   var lost: List[String] = []
   var n = 0
-  for line in fs.read("testdata/english.txt")?.trim().split("\n") {
+  for line in fs.read("tests/data/english.txt")?.trim().split("\n") {
     let one = line.split("\t")[0]
     let name = inflect.upper_first(one)
     n += 1

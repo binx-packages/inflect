@@ -1,8 +1,8 @@
 """
-unicode.py: makes inflect_unicode.bx from Unicode's own files.
+unicode.py: makes letters/unicode.bx from Unicode's own files.
 
-    gen/download.sh
-    python3 -I gen/unicode.py > inflect_unicode.bx
+    tools/download.sh
+    python3 -I tools/unicode.py > letters/unicode.bx
 
 It has two tables, both read by a two-stage lookup (a page of 256 code points,
 then the code point in it):
@@ -342,8 +342,8 @@ def main():
     ascii_ = two_stage({cp: ids[t] for cp, t in text.items()}, 2, 512)
 
     print("/*")
-    print(f"  inflect_unicode.bx: letters and their spelling, from Unicode {version}.")
-    print("  Made by gen/unicode.py: change that, never this file.")
+    print(f"  letters/unicode.bx: letters and their spelling, from Unicode {version}.")
+    print("  Made by tools/unicode.py: change that, never this file.")
     print("*/")
     print()
     print("// The Unicode version of these tables.")

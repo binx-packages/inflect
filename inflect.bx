@@ -28,12 +28,12 @@
   the rules of English and French; phrases; numbers; names for a framework;
   titles; text; ASCII; slugs.
 
-  inflect_words.bx (irregular words) and inflect_unicode.bx (letters) are
-  made by the programs in gen/.
+  languages/words/tables.bx (irregular words) and letters/unicode.bx (letters) are
+  made by the programs in tools/.
 */
 
-import inflect_unicode
-import inflect_words
+import letters.{unicode}
+import languages.words.{tables}
 
 // ================================================================ the short functions
 
@@ -244,13 +244,13 @@ private fn triple_at(s: String, i: Int) -> Int {
   ((s.byte(i) - 48) * 64 + s.byte(i + 1) - 48) * 64 + s.byte(i + 2) - 48
 }
 
-// Where a character's kind is in inflect_unicode.KINDS.
+// Where a character's kind is in unicode.KINDS.
 private fn letter_cell(c: Int) -> Int {
   if c >= 0x20000 {
     return 0
   }
-  let page = pair_at(inflect_unicode.LETTER_PAGES, (c >> 8) * 2)
-  pair_at(inflect_unicode.LETTERS, (page * 256 + (c & 255)) * 2) * 4
+  let page = pair_at(unicode.LETTER_PAGES, (c >> 8) * 2)
+  pair_at(unicode.LETTERS, (page * 256 + (c & 255)) * 2) * 4
 }
 
 private fn kind_of(c: Int) -> Int {
@@ -270,7 +270,7 @@ private fn kind_of(c: Int) -> Int {
   if c >= 0x20000 and c < 0x40000 {
     return UNCASED
   }
-  inflect_unicode.KINDS.byte(letter_cell(c)) - 48
+  unicode.KINDS.byte(letter_cell(c)) - 48
 }
 
 private fn lower_char(c: Int) -> Int {
@@ -278,10 +278,10 @@ private fn lower_char(c: Int) -> Int {
     return c >= 65 and c <= 90 ? c + 32 : c
   }
   let cell = letter_cell(c)
-  if inflect_unicode.KINDS.byte(cell) - 48 != CAPITAL {
+  if unicode.KINDS.byte(cell) - 48 != CAPITAL {
     return c
   }
-  c + triple_at(inflect_unicode.KINDS, cell + 1) - 65536
+  c + triple_at(unicode.KINDS, cell + 1) - 65536
 }
 
 private fn upper_char(c: Int) -> Int {
@@ -289,10 +289,10 @@ private fn upper_char(c: Int) -> Int {
     return c >= 97 and c <= 122 ? c - 32 : c
   }
   let cell = letter_cell(c)
-  if inflect_unicode.KINDS.byte(cell) - 48 == CAPITAL {
+  if unicode.KINDS.byte(cell) - 48 == CAPITAL {
     return c
   }
-  c + triple_at(inflect_unicode.KINDS, cell + 1) - 65536
+  c + triple_at(unicode.KINDS, cell + 1) - 65536
 }
 
 private fn is_apostrophe(c: Int) -> Bool {
@@ -380,14 +380,14 @@ private type Writer {
     n > 0 and is_ascii_word(self.out[n - 1])
   }
 
-  // A spelling of inflect_unicode.bx. `twice` writes its first consonant twice.
+  // A spelling of letters/unicode.bx. `twice` writes its first consonant twice.
   var fn spelling(self, n: Int, twice: Bool) {
-    var from = triple_at(inflect_unicode.STARTS, n * 3)
-    let to = triple_at(inflect_unicode.STARTS, n * 3 + 3)
+    var from = triple_at(unicode.STARTS, n * 3)
+    let to = triple_at(unicode.STARTS, n * 3 + 3)
     if from == to {
       return
     }
-    let first = inflect_unicode.SPELLINGS.byte(from)
+    let first = unicode.SPELLINGS.byte(from)
     if first == 96 {
       // Hindi and its cousins: a vowel sign takes the place of the a that the
       // consonant before carries.
@@ -401,7 +401,7 @@ private type Writer {
       self.out.push(first == 99 ? 116 : first)
     }
     for i in from..to {
-      self.out.push(inflect_unicode.SPELLINGS.byte(i))
+      self.out.push(unicode.SPELLINGS.byte(i))
     }
   }
 
@@ -1177,7 +1177,7 @@ type Inflector {
   }
 
   private fn is_acronym(self, word: String) -> Bool {
-    self.spelled.has(lower(word)) or has_no_vowel(word) or inflect_words.ACRONYMS.contains(" {word} ")
+    self.spelled.has(lower(word)) or has_no_vowel(word) or tables.ACRONYMS.contains(" {word} ")
   }
 
   // ================================================================ phrases
@@ -1506,7 +1506,7 @@ private fn is_contraction(s: String, i: Int) -> Bool {
 
 // ================================================================ the lists
 
-// A table of inflect_words.bx, found by its number: a constant text costs
+// A table of languages/words/tables.bx, found by its number: a constant text costs
 // nothing where it's used, a list of them would be made again each time.
 let ENGLISH_MANY = 0
 
@@ -1518,19 +1518,19 @@ let FRENCH_ONE = 3
 
 private fn slots_of(which: Int) -> String {
   match which {
-    0 -> inflect_words.ENGLISH_PLURAL_SLOTS
-    1 -> inflect_words.ENGLISH_SINGULAR_SLOTS
-    2 -> inflect_words.FRENCH_PLURAL_SLOTS
-    _ -> inflect_words.FRENCH_SINGULAR_SLOTS
+    0 -> tables.ENGLISH_PLURAL_SLOTS
+    1 -> tables.ENGLISH_SINGULAR_SLOTS
+    2 -> tables.FRENCH_PLURAL_SLOTS
+    _ -> tables.FRENCH_SINGULAR_SLOTS
   }
 }
 
 private fn pool_of(which: Int) -> String {
   match which {
-    0 -> inflect_words.ENGLISH_PLURAL_POOL
-    1 -> inflect_words.ENGLISH_SINGULAR_POOL
-    2 -> inflect_words.FRENCH_PLURAL_POOL
-    _ -> inflect_words.FRENCH_SINGULAR_POOL
+    0 -> tables.ENGLISH_PLURAL_POOL
+    1 -> tables.ENGLISH_SINGULAR_POOL
+    2 -> tables.FRENCH_PLURAL_POOL
+    _ -> tables.FRENCH_SINGULAR_POOL
   }
 }
 
@@ -2496,13 +2496,13 @@ private fn is_han(c: Int) -> Bool {
   c >= 0x3400 and c <= 0x9FFF or c >= 0xF900 and c <= 0xFAFF
 }
 
-// The number of a character's spelling in inflect_unicode.bx, or 0.
+// The number of a character's spelling in letters/unicode.bx, or 0.
 private fn spelling_of(c: Int) -> Int {
   if c >= 0x20000 {
     return 0
   }
-  let page = pair_at(inflect_unicode.ASCII_PAGES, (c >> 8) * 2)
-  pair_at(inflect_unicode.ASCII, (page * 256 + (c & 255)) * 2)
+  let page = pair_at(unicode.ASCII_PAGES, (c >> 8) * 2)
+  pair_at(unicode.ASCII, (page * 256 + (c & 255)) * 2)
 }
 
 // Korean syllables are made of three letters, written with the official
@@ -2976,8 +2976,8 @@ private fn quick_ascii(text: String, slug: Bool) -> String {
       continue
     }
     let s = spelling_of(letter)
-    for j in triple_at(inflect_unicode.STARTS, s * 3)..triple_at(inflect_unicode.STARTS, s * 3 + 3) {
-      out[to] = inflect_unicode.SPELLINGS.byte(j)
+    for j in triple_at(unicode.STARTS, s * 3)..triple_at(unicode.STARTS, s * 3 + 3) {
+      out[to] = unicode.SPELLINGS.byte(j)
       to += 1
     }
   }
@@ -2992,7 +2992,7 @@ private fn near_accent(s: String, i: Int) -> Bool {
     return false
   }
   let c = char_at(s, i) >> 3
-  let first = c < 128 ? c | 32 : inflect_unicode.SPELLINGS.byte(triple_at(inflect_unicode.STARTS, spelling_of(c) * 3)) | 32
+  let first = c < 128 ? c | 32 : unicode.SPELLINGS.byte(triple_at(unicode.STARTS, spelling_of(c) * 3)) | 32
   let may = match first {
     115 -> true
     116 -> true

@@ -1,12 +1,12 @@
 /*
   slug_test.bx: slugs and their settings, unique slugs, and plain ASCII.
-  testdata/slugs.txt has 351 texts with the slug that the Go package
+  tests/data/slugs.txt has 351 texts with the slug that the Go package
   gosimple/slug 1.15 makes of them.
 */
 
 import fs
 import inflect
-import inflect_unicode
+import letters.{unicode}
 
 // ================================================================ slugs
 
@@ -41,7 +41,7 @@ fn test_slugs() {
 fn test_the_slugs_of_gosimple() -> ! {
   let others = ["'", "&", "@", "_", "€", "№", "हिन्दी", "شارع"]
   var n = 0
-  for line in fs.read("testdata/slugs.txt")?.split("\n") {
+  for line in fs.read("tests/data/slugs.txt")?.split("\n") {
     let p = line.split("\t")
     var skip = p.len() != 2
     for o in others {
@@ -238,7 +238,7 @@ fn test_unique_among_a_list() {
 // ================================================================ ASCII
 
 fn test_ascii() {
-  assert_eq(inflect_unicode.VERSION, "18.0.0")
+  assert_eq(unicode.VERSION, "18.0.0")
   let expected = {
     "Montréal": "Montreal",
     "Œuvre, Æsop, ﬁne": "Oeuvre, Aesop, fine",

@@ -1,6 +1,6 @@
 /*
-  inflect_words.bx: the English and French words that don't follow the
-  rules. Made by gen/words.py from the lists in gen/:
+  languages/words/tables.bx: the English and French words that don't follow the
+  rules. Made by tools/words.py from the lists in tools/:
   change those, never this file.
 */
 

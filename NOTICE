@@ -3,11 +3,11 @@ Copyright 2026 Israel Pereira and the BinX contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-The English and French word lists of the package (gen/english.txt,
-gen/french.txt, gen/acronyms.txt, and inflect_words.bx made from them) were
+The English and French word lists of the package (languages/words/en.txt,
+languages/words/fr.txt, languages/words/acronyms.txt, and languages/words/tables.bx made from them) were
 written for it.
 
-testdata/english.txt, used by the tests only, holds nouns taken from two word
+tests/data/english.txt, used by the tests only, holds nouns taken from two word
 lists by Kevin Atkinson (http://wordlist.aspell.net): AGID 2016.01.19,
 Copyright 2000-2014 by Kevin Atkinson, and SCOWL 2020.12.07, Copyright
 2000-2018 by Kevin Atkinson. Both say:
@@ -23,13 +23,13 @@ Copyright 2000-2014 by Kevin Atkinson, and SCOWL 2020.12.07, Copyright
 
 Their full notices, with those of the lists they were made from (WordNet, Moby,
 ENABLE2K, the UK Advanced Cryptics Dictionary and others), are in
-testdata/AGID-README.txt and testdata/SCOWL-Copyright.txt.
+tests/data/AGID-README.txt and tests/data/SCOWL-Copyright.txt.
 
-testdata/heck.txt and testdata/slugs.txt hold what the Rust crate heck 0.5 and
+tests/data/heck.txt and tests/data/slugs.txt hold what the Rust crate heck 0.5 and
 the Go package gosimple/slug 1.15 answer for made-up names and texts. No code
 of theirs is in this product.
 
-inflect_unicode.bx is made from UnicodeData.txt and Unihan_Readings.txt of the
+letters/unicode.bx is made from UnicodeData.txt and Unihan_Readings.txt of the
 Unicode Character Database (Unicode 18.0.0), distributed under the Unicode
 License V3:
 

@@ -1,13 +1,13 @@
 /*
   words_test.bx: the plural and singular of thousands of words. The lists of
-  gen/ line by line, then the 4,699 nouns of testdata/english.txt, which come
+  tools/ line by line, then the 4,699 nouns of tests/data/english.txt, which come
   from AGID and SCOWL (see NOTICE).
 */
 
 import fs
 import inflect
 
-// ================================================================ the lists of gen/
+// ================================================================ the lists of tools/
 
 // The lines of a list, without its comments.
 fn lines_of(file: String) -> List[List[String]]! {
@@ -76,16 +76,16 @@ fn check_list(file: String, rules: inflect.Inflector) -> Int! {
 }
 
 fn test_every_line_of_the_english_list() -> ! {
-  assert(check_list("gen/english.txt", inflect.english()) > 600)
+  assert(check_list("languages/words/en.txt", inflect.english()) > 600)
 }
 
 fn test_every_line_of_the_french_list() -> ! {
-  assert(check_list("gen/french.txt", inflect.french()) > 400)
+  assert(check_list("languages/words/fr.txt", inflect.french()) > 400)
 }
 
 fn test_every_ending_holds_for_longer_words() -> ! {
   for rules in [inflect.english(), inflect.french()] {
-    let file = rules.plural("journal") == "journaux" ? "gen/french.txt" : "gen/english.txt"
+    let file = rules.plural("journal") == "journaux" ? "languages/words/fr.txt" : "languages/words/en.txt"
     var wrong: List[String] = []
     for l in lines_of(file) {
       if not l[0].starts_with("-") {
@@ -105,7 +105,7 @@ fn test_every_ending_holds_for_longer_words() -> ! {
 }
 
 fn test_the_acronyms() -> ! {
-  for l in lines_of("gen/acronyms.txt") {
+  for l in lines_of("languages/words/acronyms.txt") {
     for a in l {
       assert_eq(inflect.plural(a), a + "s")
       assert_eq(inflect.singular(a + "s"), a)
@@ -125,7 +125,7 @@ fn test_the_nouns_of_agid_and_scowl() -> ! {
   var plurals: List[String] = []
   var singulars: List[String] = []
   var n = 0
-  for line in fs.read("testdata/english.txt")?.trim().split("\n") {
+  for line in fs.read("tests/data/english.txt")?.trim().split("\n") {
     let p = line.split("\t")
     let many = p[1].split(" ")
     if not many.contains(inflect.plural(p[0])) {
@@ -148,7 +148,7 @@ fn test_the_nouns_of_agid_and_scowl() -> ! {
 // A plural stays a plural, and a singular a singular.
 fn test_twice_is_once() -> ! {
   var wrong: List[String] = []
-  for line in fs.read("testdata/english.txt")?.trim().split("\n") {
+  for line in fs.read("tests/data/english.txt")?.trim().split("\n") {
     let one = line.split("\t")[0]
     let many = inflect.plural(one)
     if inflect.plural(many) != many {

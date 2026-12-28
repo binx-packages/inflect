@@ -1,4 +1,4 @@
-// The same work as ../../inflect_bench.bx, with the Go packages:
+// The same work as ../inflect_bench.bx, with the Go packages:
 // go test -bench .
 package inflectbench
 
