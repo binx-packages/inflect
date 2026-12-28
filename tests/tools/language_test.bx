@@ -1,0 +1,345 @@
+/*
+  language_test.bx: the command of tools/language.bx: new, make, check and try,
+  in a folder of its own, and made/ against languages/.
+*/
+
+import fs
+import inflect
+import tools.making.arguments.{Places}
+import tools.making.{making, reading, values}
+
+// ================================================================ what's committed
+
+// When this fails: binx run tools/language.bx make
+fn test_what_is_made_is_up_to_date() -> ! {
+  assert_eq(making.stale("languages", "made")?, [])
+}
+
+fn test_every_language_is_right() -> ! {
+  let says = arguments.run(["check"], Places())?
+  assert(says.starts_with("Every language is right.\n\nLetters and signs only, no words yet: bg, "), says)
+}
+
+// The values that `try` and `check` work with are those that programs get.
+fn test_a_language_read_is_the_one_made() -> ! {
+  for s in values.every(reading.every("languages")?) {
+    let made = inflect.language(inflect.Locale.from(s.folder.code)?)
+    let read = inflect.Inflector(language: s.language)
+    for word in ["animal", "chef d'œuvre", "Gás", "point of sale", "hífen", "lápices", "PDF"] {
+      assert_eq("{s.folder.code} {read.plural(word)}", "{s.folder.code} {made.plural(word)}")
+      assert_eq(read.singular(word), made.singular(word))
+      assert_eq(read.apa(word), made.apa(word))
+      assert_eq(read.count(word, 0), made.count(word, 0))
+    }
+    for n in [1, 2, 3] {
+      assert_eq(read.ordinal(n), made.ordinal(n))
+      assert_eq(read.from_ordinal("{n}º") ?? 0, made.from_ordinal("{n}º") ?? 0)
+    }
+    let slugs = inflect.slugs().language(inflect.Locale.from(s.folder.code)?)
+    let text = "Über & Åse @ Їжак моїй Đ Ø Ж Ъ ή"
+    assert_eq(inflect.Slugs(signs: s.signs).make(text), slugs.make(text))
+  }
+}
+
+// ================================================================ the command
+
+// A folder with nothing in it.
+fn places(name: String) -> Places! {
+  let root = "{fs.temp_dir()?}/{name}"
+  fs.make_dir("{root}/languages")?
+  fs.make_dir("{root}/made")?
+  Places("{root}/languages", "{root}/made")
+}
+
+// What the command says, a failure too.
+fn says(args: List[String], p: Places) -> String {
+  match arguments.run(args, p) {
+    ok(text) -> text
+    err(e) -> "error: " + e.message
+  }
+}
+
+// A file of the test: `path` is it/words.txt.
+fn put(p: Places, path: String, text: String) -> ! {
+  let parts = path.split("/")
+  fs.make_dir("{p.languages}/{parts.slice(0, parts.len() - 1).join("/")}")?
+  fs.write("{p.languages}/{path}", text)?
+}
+
+fn check_says(text: String, part: String) {
+  assert(text.contains(part), "'{part}' isn't in:\n{text}")
+}
+
+fn test_the_help() -> ! {
+  let p = places("help")?
+  for args in [[], ["help"], ["--help"]] {
+    let text = says(args, p)
+    check_says(text, "binx run tools/language.bx new it Italian")
+    check_says(text, "  endings   how words end")
+  }
+  check_says(says(["mkae"], p), "error: there's no 'mkae'.\n\nThe languages of inflect.")
+  check_says(says(["try"], p), "error: try what?")
+  check_says(says(["new"], p), "error: new what?")
+  check_says(says(["new", "it", "--only"], p), "error: --only what?")
+}
+
+// A language from nothing: its files, its examples, its words, and what's made.
+fn test_a_new_language() -> ! {
+  let p = places("new")?
+  let made = says(["new", "it", "Italian"], p)
+  for file in ["language", "endings", "words", "phrases", "ordinals", "titles", "signs"] {
+    check_says(made, "it/{file}.txt")
+    check_says(fs.read("{p.languages}/it/{file}.txt")?, "# Italian")
+  }
+  assert(not fs.exists("{p.languages}/it/letters.txt"))
+
+  // The examples are French, and nothing is made with them.
+  check_says(says(["check", "it"], p), "it/words.txt:6\n    this is still the example")
+  check_says(says(["make"], p), "error: nothing was made. Repair this first:")
+  assert_eq(fs.list(p.made)?, [])
+  check_says(says(["try", "it", "journal"], p), "plural    journaux")
+
+  // Its own files, and what's missing.
+  put(p, "it/language.txt", "name: Italian\ncodes: ita\n")?
+  put(p, "it/endings.txt", "- -\n-o -i\n-a -e\n-e -i\n")?
+  put(p, "it/words.txt", "uomo uomini\ncittà\n")?
+  put(p, "it/phrases.txt", "every word: yes\n")?
+  put(p, "it/ordinals.txt", "first: º\nfirst feminine: ª\nothers: º\nothers feminine: ª\n")?
+  put(p, "it/titles.txt", "")?
+  let missing = says(["check", "it"], p)
+  check_says(missing, "it/titles.txt (a note)\n    which words are small")
+  check_says(missing, "it/phrases.txt (a note)\n    every word of a phrase")
+  put(p, "it/titles.txt", "small: di e il la\n")?
+  put(p, "it/phrases.txt", "every word: yes\nlinks: di da\n  con per\n")?
+  put(p, "it/signs.txt", "&: e\n@: chiocciola\n")?
+  assert_eq(says(["check", "it"], p), "it is right: nothing is missing, and nothing contradicts itself.")
+
+  let tried = says(["try", "it", "libro", "punto di vista"], p)
+  check_says(tried, "    plural    libri\n    singular  libro, from libri\n    count     0 libri, 1 libro, 2 libri, 5 libri, 21 libri")
+  check_says(tried, "table     the type PuntoDiVista has punti_di_vista, and punti_di_vista gives PuntoDiVista")
+  check_says(tried, "places    1º 2º 3º")
+  check_says(tried, "feminine  1ª 2ª 3ª")
+  check_says(tried, "a @ b     a-chiocciola-b")
+
+  check_says(says(["make"], p), "it.bx")
+  assert_eq(says(["make"], p), "Everything in {p.made}/ is up to date.")
+  assert_eq(making.stale(p.languages, p.made)?, [])
+  let file = fs.read("{p.made}/it.bx")?
+  check_says(file, "uomo>uomini;")
+  check_says(file, "links: \"di da con per\",")
+  check_says(fs.read("{p.made}/locale.bx")?, "  // Italian\n  It = \"it\"\n")
+
+  // `new` again only adds what isn't there.
+  let again = says(["new", "it", "Italian", "--only", "letters,words"], p)
+  check_says(again, "Made:\n\n  {p.languages}/it/letters.txt\n\nThere already, and not touched:\n\n  {p.languages}/it/words.txt")
+  check_says(fs.read("{p.languages}/it/words.txt")?, "uomo uomini")
+}
+
+// A language that had letters and signs only: they stay, and it gets the rest.
+fn test_words_for_a_language_with_letters() -> ! {
+  let p = places("letters")?
+  put(p, "it/language.txt", "name: Italian\ncodes: ita\n")?
+  put(p, "it/signs.txt", "&: e\n@: chiocciola\n")?
+  let made = says(["new", "it", "Italian"], p)
+  check_says(made, "it/language.txt, with what words need")
+  check_says(made, "There already, and not touched:\n\n  {p.languages}/it/signs.txt")
+  let text = fs.read("{p.languages}/it/language.txt")?
+  assert(text.starts_with("name: Italian\ncodes: ita\n\n# Regions that speak it"), text)
+  check_says(text, "\nsingular for: 1\n")
+
+  // Only once.
+  let _ = says(["new", "it", "Italian"], p)
+  assert_eq(fs.read("{p.languages}/it/language.txt")?, text)
+}
+
+fn test_a_new_region() -> ! {
+  let p = places("region")?
+  check_says(says(["new", "pt-AO", "Angola", "--only", "words"], p), "error: a region needs its language first: new pt Name")
+  portuguese(p)?
+  check_says(says(["new", "pt-AO", "Angola"], p), "error: a region only holds what differs")
+  check_says(says(["new", "pt-AO", "Angola", "--only", "word"], p), "error: there's no topic 'word'")
+  check_says(says(["new", "pt-AO", "Angola", "--only", "words,endings,letters,signs,language"], p), "pt/pt_ao/signs.txt")
+  assert(not fs.exists("{p.languages}/pt/pt_ao/titles.txt"))
+  check_says(fs.read("{p.languages}/pt/pt_ao/signs.txt")?, "# Angola: only the lines of ../signs.txt that differ here.\n\n# What pt says now. Take the # off a line, and change it.\n# &: e\n")
+  check_says(says(["check", "pt-AO"], p), "Portuguese, pt-AO\n\n")
+  check_says(says(["check", "pt-AO"], p), "still the example")
+  fs.remove("{p.languages}/pt/pt_ao/endings.txt")?
+  fs.remove("{p.languages}/pt/pt_ao/letters.txt")?
+
+  // One word, one sign and one number of its own; the rest is Portuguese.
+  put(p, "pt/pt_ao/words.txt", "pão pãos pães\n")?
+  put(p, "pt/pt_ao/signs.txt", "@: at\n")?
+  put(p, "pt/pt_ao/language.txt", "name: Angola\nsingular for: 1\n")?
+  check_says(says(["check", "pt-AO"], p), "pt-AO is right")
+  let there = says(["try", "pt-AO", "pão", "mão"], p)
+  check_says(there, "Portuguese, Angola\n")
+  check_says(there, "plural    pãos\n    singular  pão, from pãos\n    count     0 pãos, 1 pão")
+  check_says(there, "plural    mãos")
+  check_says(there, "a & b     a-e-b\n    a @ b     a-at-b")
+  check_says(says(["try", "pt", "pão"], p), "plural    pães")
+
+  assert(says(["make"], p).starts_with("Made:"))
+  let file = fs.read("{p.made}/pt_ao.bx")?
+  check_says(file, "  var l = pt.language()\n  l.region = WordList(MANY_SLOTS, MANY_POOL, ONE_SLOTS, ONE_POOL)\n")
+  check_says(file, "l.singular_for = \"1\"")
+  check_says(file, "Signs(\"e\", \"at\")")
+  assert(not file.contains("mão"), file)
+  let list = fs.read("{p.made}/locale.bx")?
+  check_says(list, "  // Portuguese, Angola: its own settings, signs and words\n  PtAO = \"pt-AO\"")
+  check_says(list, "  // Portuguese. pt-BR: the same\n  Pt = \"pt\"\n  PtBR = \"pt-BR\"")
+
+  // An alias that gets a folder of its own: the folder is used.
+  put(p, "pt/pt_br/words.txt", "mão mões\n")?
+  put(p, "pt/pt_ao/words.txt", "pão pãos pães\nmão mãos\n")?
+  check_says(says(["check", "pt-AO"], p), "words.txt:2 (a note)\n    'mão' is the same in pt")
+  check_says(says(["check", "pt"], p), "language.txt:2 (a note)\n    'pt-BR' has a folder of its own")
+  check_says(says(["make"], p), "pt_br.bx")
+  check_says(fs.read("{p.made}/locale.bx")?, "  // Portuguese\n  Pt = \"pt\"\n\n")
+  fs.remove_all("{p.languages}/pt/pt_br")?
+  let _ = says(["make"], p)
+
+  // A folder that isn't there any more, and a file that somebody wrote.
+  fs.remove_all("{p.languages}/pt/pt_ao")?
+  fs.write("{p.made}/mine.bx", "// my own\n")?
+  assert_eq(making.stale(p.languages, p.made)?, [
+    "{p.made}/locale.bx",
+    "{p.made}/locales.bx",
+    "{p.made}/mine.bx",
+    "{p.made}/pt_ao.bx",
+  ])
+  check_says(says(["make"], p), "pt_ao.bx: removed")
+  assert(fs.exists("{p.made}/mine.bx"))
+}
+
+// A small Portuguese, with an ending and a word that a region can change.
+fn portuguese(p: Places) -> ! {
+  put(p, "pt/language.txt", "name: Portuguese\naliases: pt-BR\ncodes: por\nsingular for: 0 1\naccents: optional\n")?
+  put(p, "pt/endings.txt", "- -s\n-ão -ões\n")?
+  put(p, "pt/words.txt", "pão pães\nmão mãos\nlápis\n")?
+  put(p, "pt/ordinals.txt", "first: º\nothers: º\n")?
+  put(p, "pt/titles.txt", "small: a de o\n")?
+  put(p, "pt/signs.txt", "&: e\n@: arroba\n")?
+}
+
+// An ending of a region also wins over the words of its language that have it,
+// so those need their line again.
+fn test_an_ending_of_a_region() -> ! {
+  let p = places("ending")?
+  portuguese(p)?
+  put(p, "pt/pt_ao/endings.txt", "-ão -ãos\n")?
+  let there = says(["try", "pt-AO", "limão", "pão", "mão", "lápis", "Pao"], p)
+  check_says(there, "plural    limãos")
+  check_says(there, "plural    pães")
+  check_says(there, "plural    mãos")
+  check_says(there, "plural    lápis")
+  check_says(there, "the type Pao has paes, and paes gives Pao")
+}
+
+fn test_a_region_without_changes() -> ! {
+  let p = places("same")?
+  portuguese(p)?
+  put(p, "pt/pt_ao/signs.txt", "# nothing yet\n")?
+  put(p, "pt/pt_mz/letters.txt", "ç ss\n")?
+  let _ = says(["make"], p)
+  check_says(fs.read("{p.made}/pt_ao.bx")?, "fn language() -> Language \{\n  pt.language()\n\}\n\nfn signs() -> Signs \{\n  pt.signs()\n\}\n")
+  check_says(fs.read("{p.made}/pt_mz.bx")?, "    // ç\n    231 -> \"ss\"\n")
+  check_says(fs.read("{p.made}/pt_mz.bx")?, "Signs(\"e\", \"arroba\", letter)")
+}
+
+// A rule in code: the first `make` calls it, and the lists keep every line until
+// the tool is compiled with it.
+fn test_a_language_with_rules() -> ! {
+  let p = places("rules")?
+  portuguese(p)?
+  put(p, "pt/rules.bx", "fn plural(w: String) -> String \{\n  w\n\}\n\nfn ordinal_end(_n: Int) -> String \{\n  \"o\"\n\}\n")?
+  put(p, "pt/endings.txt", "-ão -ões\n")?
+  put(p, "pt/ordinals.txt", "")?
+  put(p, "zz/rules.bx", "fn head(_t: String, _b: List[Int]) -> Int \{\n  0\n\}\n")?
+  put(p, "zz/words.txt", "a b\n")?
+  assert_eq(says(["check", "pt"], p), "pt is right: nothing is missing, and nothing contradicts itself.")
+  let _ = says(["make"], p)
+  let file = fs.read("{p.made}/pt.bx")?
+  check_says(file, "import languages.pt.\{rules\}\nimport plurals.")
+  check_says(file, "    plural: rules.plural,\n    ordinal_end: rules.ordinal_end,\n")
+  check_says(fs.read("{p.made}/zz.bx")?, "    head: rules.head,\n")
+}
+
+// ================================================================ what's wrong
+
+fn test_codes() -> ! {
+  let p = places("codes")?
+  for code in ["i", "ital", "IT", "it_IT", "it-it", "it-", "it-1", "it-ITA", "1t", ""] {
+    check_says(says(["new", code, "Name"], p), "error: '{code}' isn't the code of a language")
+  }
+  check_says(says(["new", "it"], p), "error: say its name too")
+  for code in ["it", "fil", "es-419", "sr-Latn", "sr-Latn-RS", "pt-BR"] {
+    assert(reading.is_code(code), code)
+    assert_eq(reading.code_of(reading.folder_of(code)), code)
+  }
+  assert_eq(reading.case_of("sr-Latn-RS"), "SrLatnRS")
+  assert_eq(reading.case_of("es-419"), "Es419")
+  check_says(says(["check", "it"], p), "error: there's no {p.languages}/it/")
+  check_says(says(["try", "it"], p), "error: there's no {p.languages}/it/")
+}
+
+// Every mistake of a file, with its line.
+fn test_mistakes() -> ! {
+  let p = places("mistakes")?
+  portuguese(p)?
+  put(p, "pt/words.txt", "pão pães\npão pãos\npão pães\n-ão -ões\nPão Pães\na>b\nhipopotomonstrosesquipedaliofobia\npães pãeses\n")?
+  put(p, "pt/endings.txt", "-ão -ões\nmão mãos\n-desproporcionado -s\n")?
+  put(p, "pt/phrases.txt", "  de do\nlinks: de\nlinks: do\nevery one: yes\nnothing\n  more\n")?
+  put(p, "pt/letters.txt", "ç\nş s\n")?
+  put(p, "pt/ordinals.txt", "")?
+  put(p, "pt/verbs.txt", "")?
+  put(p, "pt/.hidden", "")?
+  put(p, "pt/br/words.txt", "a b\n")?
+  put(p, "português/signs.txt", "&: e\n")?
+  fs.write("{p.languages}/README", "")?
+  let all = says(["check", "pt"], p)
+  for part in [
+    "pt/words.txt:2\n    'pão' becomes 'pãos' here and 'pães' in line 1, which wins",
+    "pt/words.txt:3 (a note)\n    'pão' is already in line 1",
+    "pt/words.txt:4\n    '-ão' is an ending: it goes to endings.txt",
+    "pt/words.txt:5\n    'Pão' has a capital",
+    "pt/words.txt:6\n    'a>b' has a sign",
+    "pt/words.txt:7\n    'hipopotomonstrosesquipedaliofobia' is too long: 23 bytes at most",
+    "pt/words.txt:8\n    the plural of 'pães' comes out as 'pães'",
+    "pt/endings.txt:2\n    'mão' has no dash before it",
+    "pt/endings.txt:3\n    '-desproporcionado' is too long: 11 bytes",
+    "pt/endings.txt\n    what does a word do when no ending fits?",
+    "pt/phrases.txt:1\n    a line that starts with a space",
+    "pt/phrases.txt:3\n    'links' is there twice",
+    "pt/phrases.txt:4\n    'every one' has no meaning here: write 'every word: ...', 'links: ...', 'prefixes: ...'",
+    "pt/phrases.txt:5\n    'nothing' has no meaning here",
+    "pt/phrases.txt:6\n    a line that starts with a space",
+    "pt/phrases.txt\n    'links' and 'prefixes' do nothing without 'every word: yes'",
+    "pt/letters.txt:1\n    a line here is a letter",
+    "pt/ordinals.txt\n    how is 1st written?",
+    "pt/verbs.txt\n    this file has no meaning here: a language has language.txt, ",
+  ] {
+    check_says(all, part)
+  }
+  assert(not all.contains("hidden"), all)
+  let every = says(["check"], p)
+  check_says(every, "pt/br\n    'br' isn't the code of a region of pt, like pt_ca")
+  check_says(every, "'português' isn't the code of a language")
+}
+
+fn test_two_languages_that_clash() -> ! {
+  let p = places("clash")?
+  portuguese(p)?
+  put(p, "pt/language.txt", "name: Portuguese\naliases: pt-BR gl br pt_AO\ncodes: por\n")?
+  put(p, "pt/pt_br/signs.txt", "&: e\n")?
+  put(p, "gl/language.txt", "codes: por\n")?
+  let text = says(["check"], p)
+  check_says(text, "'pt-BR' has a folder of its own, {p.languages}/pt/pt_br/, which is used")
+  check_says(says(["make"], p), "error: nothing was made. Repair this first:\n\n  {p.languages}/gl/language.txt:1\n    'por' is also in")
+  check_says(text, "'gl' has a folder of its own")
+  check_says(text, "'pt_AO' isn't written like pt-BR")
+  check_says(text, "'por' is also in {p.languages}/gl/language.txt")
+  check_says(text, "gl/language.txt\n    it has no name")
+  check_says(text, "gl/signs.txt\n    how is & said?")
+  check_says(text, "gl/signs.txt\n    how is @ said?")
+  check_says(text, "pt/pt_br/signs.txt:1 (a note)\n    '&' is the same in pt")
+}
