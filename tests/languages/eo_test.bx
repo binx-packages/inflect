@@ -1,0 +1,46 @@
+/*
+  eo_test.bx: Esperanto.
+*/
+
+import inflect
+
+fn test_esperanto_words() {
+  let eo = inflect.esperanto()
+  let pairs = {
+    "domo": "domoj",
+    "ĉambro": "ĉambroj",
+    "kategorio": "kategorioj",
+    "ruĝa domo": "ruĝaj domoj",
+    "taso da kafo": "tasoj da kafo",
+    "MendoDeKliento": "MendojDeKliento",
+    "poŝt-adreso": "poŝt-adresoj",
+    "KAFO": "KAFOJ",
+    "hodiaŭ": "hodiaŭ",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(eo.plural(one), many)
+    assert_eq(eo.plural(many), many)
+    assert_eq(eo.singular(many), one)
+    assert_eq(eo.singular(one), one)
+  }
+}
+
+fn test_esperanto_numbers() {
+  let eo = inflect.esperanto()
+  assert_eq(eo.count("kafo", 0), "0 kafoj")
+  assert_eq(eo.count("kafo", 1), "1 kafo")
+  assert_eq(eo.count("kafo", 3), "3 kafoj")
+  assert_eq(eo.ordinal(3), "3-a")
+  assert_eq(eo.from_ordinal("21-a") ?? 0, 21)
+  assert_eq(eo.from_ordinal("1a") ?? 0, 1)
+}
+
+fn test_esperanto_names_and_texts() {
+  let eo = inflect.esperanto()
+  assert_eq(eo.table("MendoLinio"), "mendoj_linioj")
+  assert_eq(eo.type_name("mendoj_linioj"), "MendoLinio")
+  assert_eq(eo.table("Cambro"), "cambroj")
+  assert_eq(eo.apa("nokto en la malnova haveno"), "Nokto en la Malnova Haveno")
+  assert_eq(inflect.slugs().language(inflect.Eo).make("Ĉokolado & kafo"), "cokolado-kaj-kafo")
+}

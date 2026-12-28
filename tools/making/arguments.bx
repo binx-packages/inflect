@@ -8,7 +8,7 @@ let HELP = """
   The languages of inflect. Each one is a folder of languages/, with a text file
   for each topic. This makes the files, and what programs use from them.
 
-    binx run tools/language.bx new it Italian
+    binx run tools/language.bx new ro Romanian
         The files of a language, filled with explained examples to replace.
 
     binx run tools/language.bx new pt-AO Angola --only words,signs
@@ -76,7 +76,7 @@ private fn new(args: List[String], places: Places) -> String! {
     i += 1
   }
   if words.len() == 0 {
-    return Invalid("new what? The code of a language and its name: new it Italian")
+    return Invalid("new what? The code of a language and its name: new ro Romanian")
   }
   starting.start(places.languages, words[0], words.slice(1, words.len()).join(" "), only)
 }

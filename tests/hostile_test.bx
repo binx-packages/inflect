@@ -55,6 +55,22 @@ fn test_portuguese() {
   check_language(inflect.PtPT)
 }
 
+fn test_italian() {
+  check_language(inflect.It)
+}
+
+fn test_norwegian() {
+  check_language(inflect.Nb)
+}
+
+fn test_turkish() {
+  check_language(inflect.Tr)
+}
+
+fn test_esperanto() {
+  check_language(inflect.Eo)
+}
+
 fn test_cases() {
   check_shapes("snake", fn(s) => inflect.snake(s).len())
   check_shapes("words", fn(s) => inflect.words(s).len())

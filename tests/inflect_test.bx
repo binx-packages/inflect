@@ -300,7 +300,7 @@ fn test_every_locale() -> ! {
       assert_eq(set.plural("abc"), "abc")
       match inflect.locale(l.text()) {
         ok(_i) -> assert(false, l.text())
-        err(e) -> assert(e.message.contains("not its words: it has en, es, fr, fr-CA, "), e.message)
+        err(e) -> assert(e.message.contains("not its words: it has en, eo, es, fr, "), e.message)
       }
     }
   }

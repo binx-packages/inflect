@@ -1,0 +1,9 @@
+# Esperanto: which words of a phrase take the plural.
+
+# Every word does: ruĝaj domoj.
+every word: yes
+
+# What follows one of these says which kind it is, and stays: tasoj da kafo.
+links:
+  de da al el en kun sen por pri per pro sur sub super ĉe ĝis inter kontraŭ
+  laŭ post antaŭ tra trans ĉirkaŭ ekster dum aŭ kaj ol ke kiu la

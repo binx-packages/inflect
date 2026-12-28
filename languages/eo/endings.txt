@@ -1,0 +1,11 @@
+# Esperanto: how words end, and what the end becomes in the plural. Every noun
+# ends in o and every adjective in a, without exceptions. What ends otherwise
+# doesn't change.
+
+- -
+
+# domo, domoj.
+-o -oj
+
+# ruĝa, ruĝaj.
+-a -aj

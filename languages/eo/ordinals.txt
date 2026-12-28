@@ -1,0 +1,9 @@
+# Esperanto: what follows a number to say its place.
+
+# 1-a, 2-a
+first: -a
+others: -a
+
+# What else people write. from_ordinal() reads it, and nothing writes it.
+read first: a
+read others: a

@@ -5,22 +5,25 @@
 */
 
 fn plural(w: String) -> String {
-  // Already a plural: kitaplar.
-  singular(w) != w ? w : w + (is_front(w, w.len()) ? "ler" : "lar")
+  if is_plural(w) {
+    return w
+  }
+  w + (is_front(w) ? "ler" : "lar")
 }
 
 fn singular(w: String) -> String {
-  let n = w.len() - 3
-  if n < 2 or not (w.ends_with("lar") or w.ends_with("ler")) {
-    return w
-  }
-  w.slice(0, n)
+  is_plural(w) ? w.slice(0, w.len() - 3) : w
 }
 
-// Is the last vowel before byte `end` one of e, i, ö and ü? A word without a
+// kitaplar, evler; but not lar.
+private fn is_plural(w: String) -> Bool {
+  w.len() > 4 and (w.ends_with("lar") or w.ends_with("ler"))
+}
+
+// Is the last vowel of the word one of e, i, ö and ü? A word without a
 // vowel is an abbreviation, whose letters are read with an e.
-private fn is_front(w: String, end: Int) -> Bool {
-  var i = end
+private fn is_front(w: String) -> Bool {
+  var i = w.len()
   while i > 0 {
     i -= 1
     match w.byte(i) {

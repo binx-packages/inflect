@@ -1,0 +1,9 @@
+# Esperanto: what it's called, and how it counts.
+
+name: Esperanto
+
+# How else programs write the language: the three letters of ISO 639-2.
+codes: epo
+
+# A type has no accents: Cambro for ĉambro.
+accents: names

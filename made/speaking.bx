@@ -2,11 +2,16 @@
 // Change that, never this file.
 
 import inflect.{Inflector}
-import made.{es, fr, it, nb, pt, tr}
+import made.{eo, es, fr, it, nb, pt, tr}
 
 // English.
 fn english() -> Inflector {
   Inflector()
+}
+
+// Esperanto.
+fn esperanto() -> Inflector {
+  Inflector(language: eo.language())
 }
 
 // Spanish.

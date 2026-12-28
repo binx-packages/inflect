@@ -2,7 +2,7 @@
 // Change that, never this file.
 
 import made.locale.{Locale}
-import made.{bg, ca, counting, cs, da, de, el, en, es, et, fi, fr, fr_ca, hr, hu, id, it, kk, lt, lv, mk, nb, nl, pl, pt, pt_pt, ro, ru, sk, sl, sr, sv, tr, uk, vi}
+import made.{bg, ca, counting, cs, da, de, el, en, eo, es, et, fi, fr, fr_ca, hr, hu, id, it, kk, lt, lv, mk, nb, nl, pl, pt, pt_pt, ro, ru, sk, sl, sr, sv, tr, uk, vi}
 import plurals.{Amount, Language}
 import plurals.form.{Form}
 import slugs.{Signs}
@@ -11,6 +11,7 @@ import slugs.{Signs}
 fn with_words() -> List[Locale] {
   [
     locale.En,
+    locale.Eo,
     locale.Es,
     locale.Fr,
     locale.FrCA,
@@ -27,6 +28,7 @@ fn with_words() -> List[Locale] {
 fn words_of(l: Locale) -> Language? {
   match l {
     En, EnUS, EnCA, EnGB, EnAU -> none
+    Eo -> eo.language()
     Es, EsES, EsMX, EsAR, EsCO, Es419 -> es.language()
     Fr, FrFR, FrBE, FrCH -> fr.language()
     FrCA -> fr_ca.language()
@@ -128,6 +130,7 @@ fn signs_of(l: Locale) -> Signs {
     De -> de.signs()
     El -> el.signs()
     En, EnUS, EnCA, EnGB, EnAU -> en.signs()
+    Eo -> eo.signs()
     Es, EsES, EsMX, EsAR, EsCO, Es419 -> es.signs()
     Et -> et.signs()
     Fi -> fi.signs()

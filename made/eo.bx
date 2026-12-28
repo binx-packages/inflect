@@ -1,0 +1,38 @@
+// Made by `binx run tools/language.bx make` from languages/eo/.
+// Change that, never this file.
+
+import made.{counting}
+import plurals.{Language, WordList}
+import slugs.{Signs}
+
+// 2 words and endings: one word to its plural.
+let MANY_SLOTS = '000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000001000000000'
+
+let MANY_POOL = '-o>-oj;-a>-aj;'
+
+// 2 words and endings: a plural to its one word.
+let ONE_SLOTS = '000000000000000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000'
+
+let ONE_POOL = '-oj>-o;-aj>-a;'
+
+// The shortest ending, in bytes.
+let SHORTEST = 1
+
+fn language() -> Language {
+  Language(
+    words: WordList(MANY_SLOTS, MANY_POOL, ONE_SLOTS, ONE_POOL),
+    shortest: SHORTEST,
+    counts: counting.counts_bg,
+    places: counting.places_cs,
+    every_word: true,
+    links: "de da al el en kun sen por pri per pro sur sub super ĉe ĝis inter kontraŭ laŭ post antaŭ tra trans ĉirkaŭ ekster dum aŭ kaj ol ke kiu la",
+    ordinals: "-a -a -a -a",
+    reads_first: "a",
+    reads: "a",
+    minor: "al aŭ ĉe da de el en kaj kun la ol per por pri sen sub sur tra",
+  )
+}
+
+fn signs() -> Signs {
+  Signs("kaj", "ce")
+}

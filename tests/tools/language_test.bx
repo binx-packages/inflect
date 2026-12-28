@@ -77,7 +77,7 @@ fn test_the_help() -> ! {
   let p = places("help")?
   for args in [[], ["help"], ["--help"]] {
     let text = says(args, p)
-    check_says(text, "binx run tools/language.bx new it Italian")
+    check_says(text, "binx run tools/language.bx new ro Romanian")
     check_says(text, "  endings   how words end")
   }
   check_says(says(["mkae"], p), "error: there's no 'mkae'.\n\nThe languages of inflect.")

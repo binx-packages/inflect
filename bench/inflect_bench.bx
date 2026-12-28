@@ -161,3 +161,30 @@ fn bench_plural_8_words_in_spanish() -> Int {
 fn bench_plural_8_words_in_portuguese() -> Int {
   plurals_of(inflect.portuguese(), ["pedido", "luz", "pão", "animal", "lápis", "fatura", "cidadão", "produto"])
 }
+
+fn bench_plural_8_words_in_italian() -> Int {
+  plurals_of(inflect.italian(), ["ordine", "libro", "città", "amica", "problema", "fattura", "indirizzo", "prodotto"])
+}
+
+fn bench_plural_8_words_in_norwegian() -> Int {
+  plurals_of(inflect.norwegian_bokmal(), ["bestilling", "bok", "hus", "lærer", "sykkel", "faktura", "adresse", "vare"])
+}
+
+fn bench_plural_8_words_in_turkish() -> Int {
+  plurals_of(inflect.turkish(), ["kitap", "sipariş", "saat", "ürün", "kapı", "fatura", "adres", "müşteri"])
+}
+
+fn bench_plural_8_words_in_esperanto() -> Int {
+  plurals_of(inflect.esperanto(), ["mendo", "libro", "ĉambro", "domo", "urbo", "fakturo", "adreso", "kliento"])
+}
+
+// The form of a number, in a word with three.
+fn bench_choose_8_numbers_in_russian() -> Int {
+  let ru = inflect.language(inflect.Ru)
+  let cats = inflect.Forms(one: "кот", few: "кота", many: "котов")
+  var total = 0
+  for n in 0..8 {
+    total += ru.choose(n * 7, cats).len()
+  }
+  total
+}

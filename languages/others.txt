@@ -40,7 +40,6 @@ dsb: Lower Sorbian
 dv: Divehi
 dz: Dzongkha
 ee: Ewe
-eo: Esperanto
 eu: Basque
 fa: Persian
 ff: Fula

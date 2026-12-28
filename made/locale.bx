@@ -138,7 +138,7 @@ enum Locale {
   EnGB = "en-GB"
   EnAU = "en-AU"
 
-  // Esperanto: which form a number asks for, and no words
+  // Esperanto
   Eo = "eo"
 
   // Spanish. es-ES, es-MX, es-AR, es-CO, es-419: the same
@@ -690,7 +690,7 @@ enum Locale {
   // number asks for, and for some its letters and signs.
   fn has_words(self) -> Bool {
     match self {
-      En, EnUS, EnCA, EnGB, EnAU, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, It, ItIT, ItCH, Nb, NbNO, Pt, PtBR, PtPT, Tr, TrTR -> true
+      En, EnUS, EnCA, EnGB, EnAU, Eo, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, It, ItIT, ItCH, Nb, NbNO, Pt, PtBR, PtPT, Tr, TrTR -> true
       _ -> false
     }
   }
@@ -753,6 +753,7 @@ fn by_code(code: String) -> Locale? {
     "en-au" -> EnAU
     "eng" -> En
     "eo" -> Eo
+    "epo" -> Eo
     "es" -> Es
     "es-es" -> EsES
     "es-mx" -> EsMX
