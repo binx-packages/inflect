@@ -5,7 +5,7 @@
 import inflect
 
 fn test_portuguese_words() {
-  let pt = inflect.portuguese()
+  let pt = inflect.brazilian_portuguese()
   let pairs = {
     "pedido": "pedidos",
     "pão": "pães",
@@ -61,7 +61,7 @@ fn test_portuguese_words() {
 }
 
 fn test_portuguese_phrases() {
-  let pt = inflect.portuguese()
+  let pt = inflect.brazilian_portuguese()
   let pairs = {
     "guarda-chuva": "guarda-chuvas",
     "guarda-noturno": "guardas-noturnos",
@@ -89,7 +89,7 @@ fn test_portuguese_phrases() {
 }
 
 fn test_portuguese_numbers() {
-  let pt = inflect.portuguese().thousands(".")
+  let pt = inflect.brazilian_portuguese().thousands(".")
   assert_eq(pt.count("pão", 0), "0 pão")
   assert_eq(pt.count("pão", 1), "1 pão")
   assert_eq(pt.count("pão", 2), "2 pães")
@@ -103,7 +103,7 @@ fn test_portuguese_numbers() {
 }
 
 fn test_portuguese_tables() {
-  let pt = inflect.portuguese()
+  let pt = inflect.brazilian_portuguese()
   let pairs = {
     "Pedido": "pedidos",
     "ItemDePedido": "itens_de_pedido",
@@ -134,7 +134,7 @@ fn test_portuguese_tables() {
 }
 
 fn test_portuguese_texts() {
-  assert_eq(inflect.portuguese().apa("uma noite no porto velho"), "Uma Noite no Porto Velho")
+  assert_eq(inflect.brazilian_portuguese().apa("uma noite no porto velho"), "Uma Noite no Porto Velho")
   assert_eq(inflect.slugs().language("pt-BR").make("Pão & café @ Montréal"), "pao-e-cafe-arroba-montreal")
 }
 

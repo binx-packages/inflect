@@ -127,7 +127,7 @@ fn test_a_new_language() -> ! {
   check_says(says(["make"], p), "it.bx")
   assert_eq(says(["make"], p), "Everything in {p.made}/ is up to date.")
   assert_eq(making.stale(p.languages, p.made, p.door)?, [])
-  check_says(fs.read("{p.made}/speaking.bx")?, "// Italian.\nfn italian() -> Inflector \{\n  Inflector(language: it.language())\n\}\n")
+  check_says(fs.read("{p.made}/speaking.bx")?, "// Italian: the same as language(\"it\").\nfn italian() -> Inflector \{\n  Inflector(language: it.language())\n\}\n")
   assert_eq(fs.read(p.door)?, "// the door\nexport made.speaking.\{italian\}\n\nfn first() \{\n\}\n")
   let file = fs.read("{p.made}/it.bx")?
   check_says(file, "uomo>uomini;")
@@ -164,14 +164,14 @@ fn test_new_says_what_is_missing() -> ! {
 
   // A name that's there already is in the line to type, and no file is written.
   put(p, "nb/language.txt", "name: Norwegian Bokmål\n")?
-  assert_eq(says(["new", "nb"], p), "error: The name is missing. Type: binx run tools/language.bx new nb Norwegian Bokmål")
+  assert_eq(says(["new", "nb"], p), "error: The name is missing. Type: binx run tools/language.bx new nb \"Norwegian Bokmål\"")
   assert_eq(fs.list("{p.languages}/nb")?, ["language.txt"])
 
   portuguese(p)?
   let line = "Type: binx run tools/language.bx new pt-AO"
-  assert_eq(says(["new", "pt-AO"], p), "error: The name is missing, and the files that differ from pt. {line} \"Its name in English\" --only words,signs")
-  assert_eq(says(["new", "pt-AO", "Angola"], p), "error: The files that differ from pt are missing. {line} Angola --only words,signs")
-  assert_eq(says(["new", "pt-AO", "--only", "words"], p), "error: The name is missing. {line} \"Its name in English\" --only words")
+  assert_eq(says(["new", "pt-AO"], p), "error: The name is missing, and the files that differ from pt. {line} \"Its name in English, like Canadian French\" --only words,signs")
+  assert_eq(says(["new", "pt-AO", "Angolan Portuguese"], p), "error: The files that differ from pt are missing. {line} \"Angolan Portuguese\" --only words,signs")
+  assert_eq(says(["new", "pt-AO", "--only", "words"], p), "error: The name is missing. {line} \"Its name in English, like Canadian French\" --only words")
   assert(not fs.exists("{p.languages}/pt/pt_ao"))
 }
 
@@ -191,14 +191,21 @@ fn test_an_alias_gets_a_rule_of_its_own() -> ! {
   check_says(fs.read("{p.made}/locale.bx")?, "  PtBR = \"pt-BR\"\n")
 
   // It says what an alias is, and how to give it a rule.
-  let line = "binx run tools/language.bx new pt-BR \"Its name in English\" --only words"
+  let line = "binx run tools/language.bx new pt-BR \"Its name in English, like Canadian French\" --only words"
   assert_eq(says(["new", "pt-BR"], p), "error: pt-BR is another name for pt, and follows all its rules. To give it a rule of its own, which wins over the one of pt: {line}")
-  check_says(says(["new", "pt-BR", "Brazil"], p), "binx run tools/language.bx new pt-BR Brazil --only words")
+  check_says(says(["new", "pt-BR", "Brazilian Portuguese"], p), "binx run tools/language.bx new pt-BR \"Brazilian Portuguese\" --only words")
 
-  let made = says(["new", "pt-BR", "Brazil", "--only", "words"], p)
-  check_says(made, "Made:\n\n  {p.languages}/pt/pt_br/words.txt\n")
+  // An alias that has a name already keeps it, and its function.
+  put(p, "pt/language.txt", "name: Portuguese\naliases: pt-BR = Brazilian Portuguese\n  pt-MZ\ncodes: por\naccents: optional\n")?
+  let _ = says(["make"], p)
+  let before = "// Brazilian Portuguese: the same as language(\"pt-BR\").\nfn brazilian_portuguese() -> Inflector \{\n  Inflector(language: pt.language())\n"
+  check_says(fs.read("{p.made}/speaking.bx")?, before)
+  check_says(fs.read("{p.made}/locale.bx")?, "  // Brazilian Portuguese: pt is its short form\n  PtBR = \"pt-BR\"\n\n  // Portuguese, the short form of pt-BR. pt-MZ: the same\n  Pt = \"pt\"\n  PtMZ = \"pt-MZ\"\n")
+  let made = says(["new", "pt-BR", "--only", "words"], p)
+  check_says(made, "Made:\n\n  {p.languages}/pt/pt_br/language.txt\n  {p.languages}/pt/pt_br/words.txt\n")
   check_says(made, "pt-BR was another name for pt. It has a folder now: a line in it wins over the one of pt, and everything else is still pt's.")
-  assert_eq(fs.list("{p.languages}/pt/pt_br")?, ["words.txt"])
+  assert_eq(fs.list("{p.languages}/pt/pt_br")?, ["language.txt", "words.txt"])
+  check_says(fs.read("{p.languages}/pt/pt_br/language.txt")?, "\nname: Brazilian Portuguese\n")
 
   put(p, "pt/pt_br/words.txt", "pão pãos\n")?
   assert_eq(says(["check", "pt-BR"], p), "pt-BR is right: nothing is missing, and nothing contradicts itself.")
@@ -213,17 +220,18 @@ fn test_an_alias_gets_a_rule_of_its_own() -> ! {
   assert_eq(list.split("  PtBR = \"pt-BR\"\n").len(), 2)
   check_says(fs.read("{p.made}/locales.bx")?, "    PtBR -> pt_br.language()\n")
   check_says(fs.read("{p.made}/pt_br.bx")?, "pão>pãos;")
+  check_says(fs.read("{p.made}/speaking.bx")?, before.replace("pt.language", "pt_br.language"))
 }
 
 fn test_a_new_region() -> ! {
   let p = places("region")?
-  check_says(says(["new", "pt-AO", "Angola", "--only", "words"], p), "error: a region needs its language first: new pt Name")
+  check_says(says(["new", "pt-AO", "Angolan Portuguese", "--only", "words"], p), "error: a region needs its language first: new pt Name")
   portuguese(p)?
-  check_says(says(["new", "pt-AO", "Angola", "--only", "word"], p), "error: there's no topic 'word'")
-  check_says(says(["new", "pt-AO", "Angola", "--only", "words,endings,letters,signs,language"], p), "pt/pt_ao/signs.txt")
+  check_says(says(["new", "pt-AO", "Angolan Portuguese", "--only", "word"], p), "error: there's no topic 'word'")
+  check_says(says(["new", "pt-AO", "Angolan Portuguese", "--only", "words,endings,letters,signs,language"], p), "pt/pt_ao/signs.txt")
   assert(not fs.exists("{p.languages}/pt/pt_ao/titles.txt"))
-  check_says(fs.read("{p.languages}/pt/pt_ao/signs.txt")?, "# Angola: only the lines of ../signs.txt that differ here.\n\n# What pt says now. Take the # off a line, and change it.\n# &: e\n")
-  check_says(says(["check", "pt-AO"], p), "Portuguese, pt-AO\n\n")
+  check_says(fs.read("{p.languages}/pt/pt_ao/signs.txt")?, "# Angolan Portuguese: only the lines of ../signs.txt that differ here.\n\n# What pt says now. Take the # off a line, and change it.\n# &: e\n")
+  check_says(says(["check", "pt-AO"], p), "Angolan Portuguese\n\n")
   check_says(says(["check", "pt-AO"], p), "still the example")
   fs.remove("{p.languages}/pt/pt_ao/endings.txt")?
   fs.remove("{p.languages}/pt/pt_ao/letters.txt")?
@@ -231,11 +239,11 @@ fn test_a_new_region() -> ! {
   // One word, one sign and one number of its own; the rest is Portuguese.
   put(p, "pt/pt_ao/words.txt", "pão pãos pães\n")?
   put(p, "pt/pt_ao/signs.txt", "@: at\n")?
-  put(p, "pt/pt_ao/language.txt", "name: Angola\n")?
+  put(p, "pt/pt_ao/language.txt", "name: Angolan Portuguese\nacronyms change: no\n")?
   put(p, "pt/pt_ao/counting.txt", "one: i = 1 and v = 0\nplace few: n = 3\n")?
   check_says(says(["check", "pt-AO"], p), "pt-AO is right")
   let there = says(["try", "pt-AO", "pão", "mão"], p)
-  check_says(there, "Portuguese, Angola\n")
+  check_says(there, "Angolan Portuguese\n")
   check_says(there, "plural    pãos\n    singular  pão, from pãos\n    count     0 pãos, 1 pão")
   check_says(there, "plural    mãos")
   check_says(there, "a & b     a-e-b\n    a @ b     a-at-b")
@@ -248,7 +256,7 @@ fn test_a_new_region() -> ! {
   check_says(file, "Signs(\"e\", \"at\")")
   assert(not file.contains("mão"), file)
   let list = fs.read("{p.made}/locale.bx")?
-  check_says(list, "  // Portuguese, Angola: its own counting, settings, signs and words\n  PtAO = \"pt-AO\"")
+  check_says(list, "  // Angolan Portuguese: Portuguese with its own counting, settings, signs and words\n  PtAO = \"pt-AO\"")
   check_says(list, "  // Portuguese. pt-BR: the same\n  Pt = \"pt\"\n  PtBR = \"pt-BR\"")
 
   // An alias that gets a folder of its own: the folder is used.
@@ -266,12 +274,69 @@ fn test_a_new_region() -> ! {
   assert_eq(making.stale(p.languages, p.made, p.door)?, [
     "{p.made}/locale.bx",
     "{p.made}/locales.bx",
+    "{p.made}/speaking.bx",
     "{p.made}/counting.bx",
     "{p.made}/mine.bx",
     "{p.made}/pt_ao.bx",
+    p.door,
   ])
   check_says(says(["make"], p), "pt_ao.bx: removed")
   assert(fs.exists("{p.made}/mine.bx"))
+}
+
+/*
+  A name of two words, a region of it, and an alias with a name: each has a
+  function, and `new` asks for the names.
+*/
+fn test_names_and_functions() -> ! {
+  let p = places("names")?
+  check_says(says(["new", "ht"], p), "new ht \"Its name in English\"")
+  let _ = says(["new", "ht", "Haitian Creole", "--only", "language,words,signs"], p)
+  check_says(fs.read("{p.languages}/ht/language.txt")?, "\nname: Haitian Creole\n")
+  check_says(fs.read("{p.languages}/ht/language.txt")?, "pt-BR = Brazilian Portuguese makes brazilian_portuguese()")
+  put(p, "ht/language.txt", "name: Haitian Creole\naliases: ht-HT ht-FR = French Haitian Creole ht-DO\n")?
+  put(p, "ht/words.txt", "a b\n")?
+  put(p, "ht/signs.txt", "&: ak\n@: at\n")?
+
+  check_says(says(["new", "ht-CA", "--only", "signs"], p), "new ht-CA \"Its name in English, like Canadian French\" --only signs")
+  let made = says(["new", "ht-CA", "Canadian Haitian Creole", "--only", "signs"], p)
+  check_says(made, "Made:\n\n  {p.languages}/ht/ht_ca/language.txt\n  {p.languages}/ht/ht_ca/signs.txt\n")
+  put(p, "ht/ht_ca/signs.txt", "@: arobas\n")?
+
+  // `make`, and what programs get.
+  check_says(says(["make"], p), "ht_ca.bx")
+  let file = fs.read("{p.made}/speaking.bx")?
+  check_says(file, "// Haitian Creole: the same as language(\"ht\").\nfn haitian_creole() -> Inflector \{\n  Inflector(language: ht.language())\n\}")
+  check_says(file, "// French Haitian Creole: the same as language(\"ht-FR\").\nfn french_haitian_creole() -> Inflector \{\n  Inflector(language: ht.language())\n\}")
+  check_says(file, "// Canadian Haitian Creole: the same as language(\"ht-CA\").\nfn canadian_haitian_creole() -> Inflector \{\n  Inflector(language: ht_ca.language())\n\}")
+  check_says(fs.read(p.door)?, "export made.speaking.\{canadian_haitian_creole, french_haitian_creole, haitian_creole\}\n")
+  check_says(fs.read("{p.made}/locale.bx")?, "  // Haitian Creole, the short form of ht-FR. ht-HT, ht-DO: the same\n")
+  check_says(says(["try", "ht-DO", "a"], p), "Haitian Creole (ht-DO is another name for ht)")
+
+  // A region without a name has no good function: `check` says so.
+  put(p, "ht/ht_ca/language.txt", "")?
+  check_says(says(["check", "ht-CA"], p), "ht/ht_ca/language.txt\n    it has no name, which its function takes: inflect.canadian_french(). Write 'name: '")
+}
+
+// Two names that make one function stop `make`, which would write a broken file.
+fn test_two_functions_with_one_name() -> ! {
+  let p = places("functions")?
+  portuguese(p)?
+  put(p, "pt/language.txt", "name: Portuguese\naliases: pt-BR = Brazilian Portuguese\ncodes: por\n")?
+  put(p, "pt/pt_ao/language.txt", "name: Brazilian portuguese\n")?
+  let text = says(["make"], p)
+  check_says(text, "error: nothing was made. Repair this first:")
+  check_says(text, "pt/language.txt:2\n    'Brazilian Portuguese' gives pt-BR the function inflect.brazilian_portuguese(), and pt-AO has it already, in {p.languages}/pt/pt_ao/language.txt. Give one of them another name")
+  check_says(text, "pt/pt_ao/language.txt:1\n    'Brazilian portuguese' gives pt-AO the function")
+  assert_eq(fs.list(p.made)?, [])
+
+  // Two languages, and a name that isn't there.
+  put(p, "pt/pt_ao/language.txt", "name: Angolan Portuguese\n")?
+  put(p, "gl/language.txt", "name: Portuguese\naliases: gl-ES =\n")?
+  put(p, "gl/words.txt", "a b\n")?
+  let more = says(["check"], p)
+  check_says(more, "gl/language.txt:1\n    'Portuguese' gives gl the function inflect.portuguese(), and pt has it already")
+  check_says(more, "gl/language.txt:2\n    a name is missing after '=': pt-BR = Brazilian Portuguese")
 }
 
 // A small Portuguese, with an ending and a word that a region can change.
@@ -333,7 +398,7 @@ fn test_the_line_of_the_door() -> ! {
   put(p, "en/words.txt", "man men\n")?
   put(p, "en/language.txt", "name: English\n")?
   let _ = says(["make"], p)
-  check_says(fs.read("{p.made}/speaking.bx")?, "import inflect.\{Inflector\}\n\n// English.\nfn english() -> Inflector \{\n  Inflector()\n\}")
+  check_says(fs.read("{p.made}/speaking.bx")?, "import inflect.\{Inflector\}\n\n// English: the same as language(\"en\").\nfn english() -> Inflector \{\n  Inflector()\n\}")
   assert_eq(making.stale(p.languages, p.made, p.door)?, [])
   fs.write(p.door, "export made.speaking.\{dutch\}\n")?
   assert_eq(making.stale(p.languages, p.made, p.door)?, [p.door])
@@ -433,7 +498,7 @@ fn test_languages_without_a_folder() -> ! {
   check_says(list, "// Hebrew: which form a number asks for, and no words\n  He = \"he\"")
   check_says(list, "\"he\" -> He\n    \"iw\" -> He\n")
   check_says(fs.read("{p.made}/locales.bx")?, "    He -> counting.counts_he\n")
-  check_says(says(["check", "iw"], p), "he has a line in {p.languages}/others.txt, and nothing else")
+  check_says(says(["check", "iw"], p), "he has a line in {p.languages}/others.txt, and nothing else: inflect knows which form a number asks for, and no words. To add them: binx run tools/language.bx new he")
   assert(not says(["check"], p).contains("Hebrew"))
   check_says(says(["new", "ks"], p), "new ks Kashmiri")
   check_says(says(["new", "ks", "Kashmiri", "--only", "counting"], p), "ks/counting.txt")

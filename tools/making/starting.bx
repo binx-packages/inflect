@@ -12,7 +12,7 @@ fn start(root: String, code: String, name: String, only: List[String]) -> String
   if not reading.is_code(code) {
     return Invalid("'{code}' isn't the code of a language. It's two or three small letters (it), with a dash and the region in capitals for a region (pt-AO)")
   }
-  let wanted = files_of(only)?
+  var wanted = files_of(only)?
   let parts = code.split("-")
   let folders = reading.every(root)?
   let path = parts.len() == 1 ? "{root}/{code}" : "{root}/{parts[0]}/{reading.folder_of(code)}"
@@ -21,6 +21,13 @@ fn start(root: String, code: String, name: String, only: List[String]) -> String
   if lacking != "" {
     return Invalid(lacking)
   }
+
+  // A region has a name too, for its function: angolan_portuguese().
+  let region = parts.len() > 1
+  if region and not wanted.contains("language.txt") and not fs.exists("{path}/language.txt") {
+    wanted.insert(0, "language.txt")
+  }
+  let called = name ?: name_there(code, folders)
 
   var made: List[String] = []
   var there: List[String] = []
@@ -41,7 +48,7 @@ fn start(root: String, code: String, name: String, only: List[String]) -> String
       continue
     }
     fs.make_dir(path)?
-    fs.write(whole, parts.len() == 1 ? of_language(file, name) : of_region(file, name, parts[0], folders))?
+    fs.write(whole, region ? of_region(file, called, parts[0], folders) : of_language(file, called))?
     made.push("  {whole}")
   }
   var out: List[String] = []
@@ -69,18 +76,24 @@ private fn missing(root: String, code: String, name: String, only: List[String],
   if region and not fs.exists("{root}/{language}") {
     return "a region needs its language first: new {language} Name"
   }
-  let called = name ?: name_there(code, folders) ?: "\"{ITS_NAME}\""
+  let there = name_there(code, folders)
+  let called = quoted(name ?: there ?: (region ? "{ITS_NAME}, like Canadian French" : ITS_NAME))
   if region and only.len() == 0 {
     if is_alias(code, folders) {
       return "{code} is another name for {language}, and follows all its rules. To give it a rule of its own, which wins over the one of {language}: {COMMAND} {code} {called} --only words"
     }
-    let says = name == "" ? "The name is missing, and the files that differ from {language}." : "The files that differ from {language} are missing."
+    let says = (name ?: there) == "" ? "The name is missing, and the files that differ from {language}." : "The files that differ from {language} are missing."
     return "{says} Type: {COMMAND} {code} {called} --only words,signs"
   }
-  if name == "" {
+  if name == "" and not (region and there != "") {
     return "The name is missing. Type: {COMMAND} {code} {called}{region ? " --only {only.join(",")}" : ""}"
   }
   ""
+}
+
+// As it's typed in a command: a name of two words needs its quotes.
+private fn quoted(name: String) -> String {
+  name.contains(" ") ? "\"{name}\"" : name
 }
 
 // Is it a name of a language that has no folder of its own?
@@ -97,11 +110,16 @@ fn not_there(root: String, code: String) -> String {
   "there's no {root}/{reading.folder_of(code)}/. To make it: {COMMAND} {code} \"{ITS_NAME}\"{only}"
 }
 
-// The name of a language that has its folder already, or "".
+// The name that a language, a region or an alias has already, or "".
 private fn name_there(code: String, folders: List[Folder]) -> String {
   for f in folders {
     if f.code == code {
       return f.setting("name")
+    }
+    for a in f.aliases() {
+      if a.code == code and a.name != "" {
+        return a.name
+      }
     }
   }
   ""
@@ -186,8 +204,10 @@ let LANGUAGE = """
 // The rest of language.txt: what only a language with words needs.
 let COUNTING = """
   # Regions that speak it and have nothing of their own, so that people find their
-  # code in the editor: pt-BR in Portuguese. Take the line out if there are none.
-  aliases: xx-XX  # example
+  # code in the editor: fr-BE in French. With a name, one has a function too:
+  # pt-BR = Brazilian Portuguese makes brazilian_portuguese(). Take the line out if
+  # there are none.
+  aliases: xx-XX = Its Name xx-YY  # example
 
   # Which numbers take the singular comes from Unicode CLDR. This is for a language
   # that has the singular after every number, 3 kitap in Turkish: singular
@@ -339,8 +359,10 @@ let LETTERS = """
 
 // A region's file shows what its language says now, as comments to change.
 private fn of_region(file: String, name: String, language: String, folders: List[Folder]) -> String {
-  let _topic = file.replace(".txt", "")
   var out = ["# {name}: only the lines of ../{file} that differ here.", ""]
+  if file == "language.txt" {
+    out = ["# {name}: its name, and only the settings of ../{file} that differ here.", "", "name: {name}", ""]
+  }
   if file == "words.txt" or file == "endings.txt" or file == "letters.txt" {
     let line = match file {
       "words.txt" -> "a word, its plural, then other plurals that people write"

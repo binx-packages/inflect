@@ -14,12 +14,14 @@ fn main() {
   print(inflect.slug("Café de Montréal"))    // cafe-de-montreal
   print(inflect.ordinal(3))                  // 3rd
 
-  print(inflect.language("fr").plural("journal"))      // journaux
-  print(inflect.french().plural("journal"))            // journaux: the same
+  print(inflect.language("fr").plural("journal"))        // journaux
+  print(inflect.french().plural("journal"))              // journaux: the same
+  print(inflect.language("pt-BR").plural("pão"))         // pães
+  print(inflect.brazilian_portuguese().plural("pão"))    // pães: the same
 }
 ```
 
-- **16 languages**: `language("pt-BR")`, a code that the editor completes and the compiler checks, or the shortcut `portuguese()`. `locale(code)` takes a code that arrives while the program runs. English is the default, and a command starts a new language.
+- **16 languages**: `language("pt-BR")`, a code that the editor completes and the compiler checks, or a function by its name, `brazilian_portuguese()`. `locale(code)` takes a code that arrives while the program runs. English is the default, and a command starts a new language.
 - **A type and its table are the inverse of each other**: `OrderLine` gives `order_lines`, which gives `OrderLine` back. Tested on 4,699 nouns, alone and in longer names; the 24 that don't come back are [listed](#limits).
 - **More than A to Z**: `Éric`, `straße`, `İstanbul`, `ΟΔΟΣ` in the cases; 2,793 spellings to ASCII, Chinese, Japanese and Korean among them.
 - **Straight-line time**: hostile text can't make a function slow. It asks for no permission.
@@ -162,7 +164,7 @@ inflect.module("shop.orders.OrderLine")   // shop.orders
 
 ## Your own words and settings
 
-The functions above use the usual settings. Anything else starts with `inflect.english()`, `inflect.locale("fr-CA")` or `inflect.language()`: a value with the same functions, and settings to chain. Make it once and keep it.
+The functions above use the usual settings. Anything else starts with `inflect.english()`, `inflect.language("fr-CA")` or `inflect.canadian_french()`: a value with the same functions, and settings to chain. Make it once and keep it.
 
 ```binx
 let names = inflect.english()
@@ -201,14 +203,15 @@ names.type_name("oauth_tokens")           // OAuthToken
 ## Languages
 
 ```binx
-inflect.language("fr").plural("journal")      // journaux
-inflect.french().plural("journal")            // journaux
-inflect.language("pt-BR").plural("animal")    // animais
-inflect.locale("pt-BR")?.plural("animal")     // animais
+inflect.language("fr").plural("journal")           // journaux
+inflect.french().plural("journal")                 // journaux
+inflect.language("pt-BR").plural("animal")         // animais
+inflect.brazilian_portuguese().plural("animal")    // animais
+inflect.locale("pt-BR")?.plural("animal")          // animais
 ```
 
 - **`language("fr")`** when you write the program. The editor completes the code, and a wrong one is an error before the program runs.
-- **`french()`, `turkish()`** and the like are shortcuts, one for each language with plurals.
+- **`french()`, `canadian_french()`, `brazilian_portuguese()`** and the like are the same thing by name: one for each language with plurals, and for the regions in bold below.
 - **`locale(code)`** when the code arrives while the program runs, from a browser or a setting. `fr-CA`, `fr_CA`, `fr-ca` and `fra-CA` are the same, and a region without changes of its own speaks its language: `fr-SN` gives `fr`. A language that isn't there is an error.
 
 The codes are the cases of an enum, `inflect.Locale`: `"pt-BR"` and `inflect.PtBR` are the same value. The name is for where no function asks for a language, such as a variable or a list.
@@ -218,9 +221,9 @@ The codes are the cases of an enum, `inflect.Locale`: `"pt-BR"` and `inflect.PtB
 | `en`, `en-US`, `en-CA`, `en-GB`, `en-AU` | English |
 | `es`, `es-ES`, `es-MX`, `es-AR`, `es-CO`, `es-419` | Spanish |
 | `fr`, `fr-FR`, `fr-BE`, `fr-CH` | French |
-| `fr-CA` | French in Canada: `@` in a slug is `arobas`, and `arobase` in `fr` |
-| `pt`, `pt-BR` | Portuguese, as Brazil writes it |
-| `pt-PT` | Portuguese in Portugal: zero takes the plural (`0 cafés`), an ordinal has a dot (`1.º`), and a few words have another plural (`hífenes`) |
+| **`fr-CA`** | French in Canada, `canadian_french()`: `@` in a slug is `arobas`, and `arobase` in `fr` |
+| **`pt-BR`**, `pt` | Portuguese in Brazil, `brazilian_portuguese()`. `pt` and `portuguese()` are the short form |
+| **`pt-PT`** | Portuguese in Portugal, `european_portuguese()`: zero takes the plural (`0 cafés`), an ordinal has a dot (`1.º`), and a few words have another plural (`hífenes`) |
 | `it`, `it-IT`, `it-CH` | Italian |
 | `de`, `de-DE`, `de-AT`, `de-CH` | German |
 | `nl`, `nl-NL`, `nl-BE` | Dutch |
@@ -349,7 +352,7 @@ Abbreviations don't change. Where two plurals are right (`rubíes` and `rubís`,
 ### Portuguese
 
 ```binx
-let pt = inflect.portuguese()
+let pt = inflect.brazilian_portuguese()
 
 pt.plural("pão")                          // pães
 pt.plural("mão")                          // mãos
@@ -370,12 +373,12 @@ pt.table("Pais")                          // paises
 pt.plural("pais")                         // pais
 ```
 
-`pt` is Portuguese as Brazil writes it. The last two lines aren't a mistake: a type `Pais` can only be a country (`país`), and `pais` in a text is already the plural of `pai`. A word with three right plurals (`vilões`, `vilãos`) writes the most usual one and reads the others.
+`portuguese()` and `language("pt")` are the short form of the same language. The last two lines aren't a mistake: a type `Pais` can only be a country (`país`), and `pais` in a text is already the plural of `pai`. A word with three right plurals (`vilões`, `vilãos`) writes the most usual one and reads the others.
 
-Portugal is `inflect.language("pt-PT")`. The words it spells its own way (`bebé`, `ténis`, `sénior`) are known in both.
+Portugal is `inflect.european_portuguese()`, or `language("pt-PT")`. The words it spells its own way (`bebé`, `ténis`, `sénior`) are known in both.
 
 ```binx
-let portugal = inflect.language("pt-PT")
+let portugal = inflect.european_portuguese()
 
 portugal.count("café", 0)    // 0 cafés
 portugal.ordinal(1)          // 1.º
@@ -875,18 +878,18 @@ binx run tools/language.bx make
 
 `make` writes `made/`, which programs use, and `language("ro")` knows its plurals, with the shortcut `romanian()`. The tests check every line of your files. Write the words yourself: never copy a list whose license doesn't allow it.
 
-**A region** holds only what differs from its language, one word if that's all:
+**A region** has its whole name, and only what differs from its language, one word if that's all:
 
 ```sh
-binx run tools/language.bx new pt-AO Angola --only words,signs
+binx run tools/language.bx new pt-AO "Angolan Portuguese" --only words,signs
 ```
 
-This makes `languages/pt/pt_ao/words.txt` and `signs.txt`. A line in them wins over the same line of `languages/pt/`; everything else is Portuguese. All of French in Canada is one line, `@: arobas`.
+This makes `words.txt` and `signs.txt` in `languages/pt/pt_ao/`, and a `language.txt` with the name, which gives programs `inflect.angolan_portuguese()`. A line in them wins over the same line of `languages/pt/`; everything else is Portuguese. All that differs in Canadian French is one line, `@: arobas`.
 
-**An alias** is a word in `language.txt`: `aliases: pt-BR` makes `language("pt-BR")` work. When it needs a rule of its own, it becomes a region, and programs stay the same:
+**An alias** is a word in `language.txt`: `aliases: fr-BE fr-CH` makes `language("fr-BE")` work. With a name it has a function too: `aliases: pt-BR = Brazilian Portuguese` makes `brazilian_portuguese()`. When it needs a rule of its own, it becomes a region, and programs stay the same:
 
 ```sh
-binx run tools/language.bx new pt-BR Brazil --only words
+binx run tools/language.bx new pt-BR --only words
 ```
 
 This makes `languages/pt/pt_br/words.txt`. One line in it wins over the one of `languages/pt/`, for `pt-BR` only.
@@ -933,7 +936,7 @@ python3 -I tools/unicode.py > letters/unicode.bx
 ./test.sh
 ```
 
-180 tests, and every line of the package and of its command runs. `./test.sh` is `binx test --coverage --min 100`.
+183 tests, and every line of the package and of its command runs. `./test.sh` is `binx test --coverage --min 100`.
 
 | File in `tests/` | What it checks |
 |---|---|

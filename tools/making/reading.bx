@@ -97,6 +97,13 @@ type Problem {
   note: Bool = false
 }
 
+// Another code of a language, and its name when it has one: pt-BR, Brazilian
+// Portuguese.
+type Alias {
+  code: String
+  name: String = ""
+}
+
 type Folder {
   path: String             // languages/pt/pt_pt
   code: String             // pt-PT
@@ -128,6 +135,34 @@ type Folder {
       some(l) -> l.words.join(" ")
       none -> ""
     }
+  }
+
+  // What its line of aliases says: "pt-BR = Brazilian Portuguese pt-MZ". A name goes
+  // on until the next code with a dash.
+  fn aliases(self) -> List[Alias] {
+    var out: List[Alias] = []
+    var in_name = false
+    for word in parts_of(self.setting("aliases")) {
+      if word == "=" and out.len() > 0 {
+        in_name = true
+      } else if in_name and not (word.contains("-") and is_code(word)) {
+        let last = out.pop() ?? Alias("")
+        out.push(Alias(last.code, last.name == "" ? word : "{last.name} {word}"))
+      } else {
+        out.push(Alias(word))
+        in_name = false
+      }
+    }
+    out
+  }
+
+  // The codes that also lead here: its aliases, and those of `codes`.
+  fn other_codes(self) -> List[String] {
+    var out = parts_of(self.setting("codes"))
+    for a in self.aliases() {
+      out.push(a.code)
+    }
+    out
   }
 
   // Does it know words? Danish has letters and signs only, for now.
@@ -336,8 +371,8 @@ fn find(folders: List[Folder], code: String) -> Folder? {
     }
   }
   for f in folders {
-    for other in (f.setting("aliases") + " " + f.setting("codes")).split(" ") {
-      if other != "" and folder_of(other) == wanted {
+    for other in f.other_codes() {
+      if folder_of(other) == wanted {
         return f
       }
     }

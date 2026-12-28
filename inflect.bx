@@ -15,6 +15,7 @@
 
     let fr = inflect.french()
     fr.plural("journal")                                     // journaux
+    inflect.brazilian_portuguese().plural("pão")             // pães
 
     let quebec = inflect.language("fr-CA")                   // a code you write
     let theirs = inflect.locale(code)?                       // one that arrives later
@@ -38,7 +39,7 @@ export plurals.form.{Form, Forms}
 
 // One function for each language with words. `binx run tools/language.bx make`
 // writes this line, and only this one.
-export made.speaking.{catalan, czech, dutch, english, esperanto, french, galician, german, italian, norwegian_bokmal, polish, portuguese, russian, spanish, turkish, ukrainian}
+export made.speaking.{brazilian_portuguese, canadian_french, catalan, czech, dutch, english, esperanto, european_portuguese, french, galician, german, italian, norwegian_bokmal, polish, portuguese, russian, spanish, turkish, ukrainian}
 
 import letters.{writer}
 import cases.{rewriting, splitting, titles}

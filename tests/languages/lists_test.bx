@@ -210,6 +210,40 @@ fn test_every_word_as_a_type() -> ! {
   }
 }
 
+// A function says what language(code) says, for every word of the lists: a region with
+// its language's words, and another name of one.
+fn test_the_functions_of_regions_and_other_names() -> ! {
+  check_same("pt-BR", inflect.brazilian_portuguese(), inflect.language("pt-BR"))?
+  check_same("pt-BR", inflect.brazilian_portuguese(), inflect.portuguese())?
+  check_same("pt-PT", inflect.european_portuguese(), inflect.language("pt-PT"))?
+  check_same("fr-CA", inflect.canadian_french(), inflect.language("fr-CA"))?
+
+  // Portugal has words of its own, and Portuguese's.
+  let portugal = inflect.european_portuguese()
+  assert_eq([portugal.plural("hífen"), portugal.plural("pão"), portugal.count("café", 0)], ["hífenes", "pães", "0 cafés"])
+}
+
+fn check_same(code: String, a: inflect.Inflector, b: inflect.Inflector) -> ! {
+  let language = code.split("-")[0]
+  var words = lines_of("languages/{language}/words.txt")?
+  let own = "languages/{language}/{code.lower().replace("-", "_")}/words.txt"
+  if fs.exists(own) {
+    for l in lines_of(own)? {
+      words.push(l)
+    }
+  }
+  assert(words.len() > 50)
+  for l in words {
+    for w in l {
+      let mine = [a.plural(w), a.singular(w), a.count(w, 0), a.count(w, 1), a.table(inflect.pascal(w)), a.apa("{w} de {w}")]
+      assert_eq(mine, [b.plural(w), b.singular(w), b.count(w, 0), b.count(w, 1), b.table(inflect.pascal(w)), b.apa("{w} de {w}")])
+    }
+  }
+  for n in 0..30 {
+    assert_eq([a.ordinal(n), a.feminine().ordinal(n), "{a.form(n)}"], [b.ordinal(n), b.feminine().ordinal(n), "{b.form(n)}"])
+  }
+}
+
 fn test_the_acronyms() {
   for a in parts_of(acronyms.ACRONYMS.replace("\n", " ")) {
     assert_eq(inflect.plural(a), a + "s")

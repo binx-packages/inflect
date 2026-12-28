@@ -2,84 +2,99 @@
 // Change that, never this file.
 
 import inflect.{Inflector}
-import made.{ca, cs, de, eo, es, fr, gl, it, nb, nl, pl, pt, ru, tr, uk}
+import made.{ca, cs, de, eo, es, fr, fr_ca, gl, it, nb, nl, pl, pt, pt_pt, ru, tr, uk}
 
-// Catalan.
+// Catalan: the same as language("ca").
 fn catalan() -> Inflector {
   Inflector(language: ca.language())
 }
 
-// Czech.
+// Czech: the same as language("cs").
 fn czech() -> Inflector {
   Inflector(language: cs.language())
 }
 
-// German.
+// German: the same as language("de").
 fn german() -> Inflector {
   Inflector(language: de.language())
 }
 
-// English.
+// English: the same as language("en").
 fn english() -> Inflector {
   Inflector()
 }
 
-// Esperanto.
+// Esperanto: the same as language("eo").
 fn esperanto() -> Inflector {
   Inflector(language: eo.language())
 }
 
-// Spanish.
+// Spanish: the same as language("es").
 fn spanish() -> Inflector {
   Inflector(language: es.language())
 }
 
-// French.
+// French: the same as language("fr").
 fn french() -> Inflector {
   Inflector(language: fr.language())
 }
 
-// Galician.
+// Canadian French: the same as language("fr-CA").
+fn canadian_french() -> Inflector {
+  Inflector(language: fr_ca.language())
+}
+
+// Galician: the same as language("gl").
 fn galician() -> Inflector {
   Inflector(language: gl.language())
 }
 
-// Italian.
+// Italian: the same as language("it").
 fn italian() -> Inflector {
   Inflector(language: it.language())
 }
 
-// Norwegian Bokmål.
+// Norwegian Bokmål: the same as language("nb").
 fn norwegian_bokmal() -> Inflector {
   Inflector(language: nb.language())
 }
 
-// Dutch.
+// Dutch: the same as language("nl").
 fn dutch() -> Inflector {
   Inflector(language: nl.language())
 }
 
-// Polish.
+// Polish: the same as language("pl").
 fn polish() -> Inflector {
   Inflector(language: pl.language())
 }
 
-// Portuguese.
+// Brazilian Portuguese: the same as language("pt-BR").
+fn brazilian_portuguese() -> Inflector {
+  Inflector(language: pt.language())
+}
+
+// Portuguese: the same as language("pt").
 fn portuguese() -> Inflector {
   Inflector(language: pt.language())
 }
 
-// Russian.
+// European Portuguese: the same as language("pt-PT").
+fn european_portuguese() -> Inflector {
+  Inflector(language: pt_pt.language())
+}
+
+// Russian: the same as language("ru").
 fn russian() -> Inflector {
   Inflector(language: ru.language())
 }
 
-// Turkish.
+// Turkish: the same as language("tr").
 fn turkish() -> Inflector {
   Inflector(language: tr.language())
 }
 
-// Ukrainian.
+// Ukrainian: the same as language("uk").
 fn ukrainian() -> Inflector {
   Inflector(language: uk.language())
 }

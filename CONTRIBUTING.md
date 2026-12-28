@@ -24,7 +24,7 @@ The tests check every line of the lists by themselves. When a word has two plura
 
 ### A new language
 
-A language comes in when it's right: its endings, its irregular words, its compounds and its ordinals, written by someone who speaks it. `binx run tools/language.bx new ro Romanian` makes the files, and the README's [A new language in the package](README.md#a-new-language-in-the-package) goes through the rest, regions included. Add its tests too, in `tests/languages/`: `es_test.bx` is a good start.
+A language comes in when it's right: its endings, its irregular words, its compounds and its ordinals, written by someone who speaks it. `binx run tools/language.bx new ro Romanian` makes the files, `new fr-CA "Canadian French" --only words` those of a region, and the README's [A new language in the package](README.md#a-new-language-in-the-package) goes through the rest. A name is the whole English one, because its function comes from it: Haitian Creole is `inflect.haitian_creole()`. When two would make the same function, `make` stops and says which. Add its tests too, in `tests/languages/`: `es_test.bx` is a good start.
 
 Never edit `made/`, nor the line of `inflect.bx` that starts with `export made.speaking`: `make` writes both. When a merge conflicts there, take either side (`git checkout --theirs made`) and run `binx run tools/language.bx make`.
 

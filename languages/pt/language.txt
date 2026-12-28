@@ -2,9 +2,9 @@
 
 name: Portuguese
 
-# Other names of the same thing. pt is written as Brazil does; pt_pt/ has what
-# Portugal changes.
-aliases: pt-BR
+# Other names of the same thing, and after = the name of a function. pt is written as
+# Brazil does; pt_pt/ has what Portugal changes.
+aliases: pt-BR = Brazilian Portuguese
 
 # How else programs write the language.
 codes: por

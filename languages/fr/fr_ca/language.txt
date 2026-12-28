@@ -1,0 +1,3 @@
+# Canadian French: its name, and only the settings of ../language.txt that differ here.
+
+name: Canadian French

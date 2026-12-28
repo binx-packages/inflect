@@ -182,7 +182,7 @@ enum Locale {
   FrBE = "fr-BE"
   FrCH = "fr-CH"
 
-  // French, fr-CA: its own signs
+  // Canadian French: French with its own signs
   FrCA = "fr-CA"
 
   // Friulian: which form a number asks for, and no words
@@ -471,11 +471,13 @@ enum Locale {
   // Pashto: which form a number asks for, and no words
   Ps = "ps"
 
-  // Portuguese. pt-BR: the same
-  Pt = "pt"
+  // Brazilian Portuguese: pt is its short form
   PtBR = "pt-BR"
 
-  // Portuguese, pt-PT: its own ordinals and words
+  // Portuguese, the short form of pt-BR
+  Pt = "pt"
+
+  // European Portuguese: Portuguese with its own ordinals and words
   PtPT = "pt-PT"
 
   // Romansh: which form a number asks for, and no words

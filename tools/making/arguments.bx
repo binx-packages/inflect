@@ -11,8 +11,8 @@ let HELP = """
     binx run tools/language.bx new ro Romanian
         The files of a language, filled with explained examples to replace.
 
-    binx run tools/language.bx new pt-AO Angola --only words,signs
-        A region: only the files that differ from its language.
+    binx run tools/language.bx new fr-CA "Canadian French" --only words,signs
+        A region, by its whole name: only the files that differ from its language.
 
     binx run tools/language.bx try it "libro" "uomo"
         What inflect does with some words, from the files as they are now.

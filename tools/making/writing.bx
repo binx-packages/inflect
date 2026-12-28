@@ -7,7 +7,7 @@ import inflect
 import letters.{chars}
 import tools.making.{counting}
 import plurals.{Language, WordList}
-import tools.making.reading.{Folder, Line}
+import tools.making.reading.{Alias, Folder, Line}
 import tools.making.values.{Spoken}
 
 // How every file starts: `make` only removes files that start with it.
@@ -316,13 +316,12 @@ private fn locale_files(root: String, folders: List[Folder], counters_by: Map[St
       files.push(file)
     }
     let own = reading.case_of(f.code)
-    let aliases = aliases_of(f, folders)
     var names = [own]
     cases.push(cases_of(f, folders))
     codes.push("    \"{f.code.lower()}\" -> {own}")
-    for a in aliases {
-      names.push(reading.case_of(a))
-      codes.push("    \"{a.lower()}\" -> {reading.case_of(a)}")
+    for a in aliases_of(f, folders) {
+      names.push(reading.case_of(a.code))
+      codes.push("    \"{a.code.lower()}\" -> {reading.case_of(a.code)}")
     }
     let others = f.setting("codes")
     if others != "" {
@@ -385,24 +384,57 @@ private fn counters(list: Map[String, List[String]]) -> String {
 
 // ---------------------------------------------------------------- a function for each language
 
+// A function of inflect: canadian_french() is language("fr-CA").
+type Function {
+  name: String             // canadian_french
+  says: String             // Canadian French
+  code: String             // fr-CA
+  folder: String           // the code of the folder that has its words: pt for pt-BR
+  file: String             // where its name is written
+  line: Int
+}
+
+// One for each language and region with plurals, and for each alias with a name.
+// The alias comes first: people in Brazil look for pt-BR, and pt is its short form.
+fn functions(folders: List[Folder]) -> List[Function] {
+  var out: List[Function] = []
+  for f in folders {
+    if not speaks(f, folders) {
+      continue
+    }
+    for a in aliases_of(f, folders) {
+      if a.name != "" {
+        out.push(Function(function_of(a.name), a.name, a.code, f.code, f.main_file(), line_of(f, "aliases")))
+      }
+    }
+    let says = f.setting("name") ?: f.code
+    out.push(Function(function_of(says), says, f.code, f.code, f.main_file(), line_of(f, "name")))
+  }
+  out
+}
+
+private fn line_of(f: Folder, setting: String) -> Int {
+  (f.settings[setting] ?? Line("", 0, [])).number
+}
+
 // speaking.bx: french() and the like. A program that calls one of them has the
 // words of that language only.
 private fn speaking_file(root: String, folders: List[Folder]) -> String {
   var files: List[String] = []
-  var functions: List[String] = []
-  for f in speakers(folders) {
-    let file = reading.folder_of(f.code)
-    let quick = f.code == "en"         // none is English, which has quick ways of its own
-    if not quick {
+  var functions_text: List[String] = []
+  for f in functions(folders) {
+    let file = reading.folder_of(f.folder)
+    let quick = f.folder == "en"       // none is English, which has quick ways of its own
+    if not quick and not files.contains(file) {
       files.push(file)
     }
-    functions.push("// {f.setting("name")}.\nfn {function_of(f)}() -> Inflector \{\n  Inflector({quick ? "" : "language: {file}.language()"})\n\}")
+    functions_text.push("// {f.says}: the same as language(\"{f.code}\").\nfn {f.name}() -> Inflector \{\n  Inflector({quick ? "" : "language: {file}.language()"})\n\}")
   }
   var parts = [top(root), "import inflect.\{Inflector\}"]
   if files.len() > 0 {
     parts[1] += "\nimport made.\{{files.join(", ")}\}"
   }
-  parts.join("\n\n") + "\n\n" + functions.join("\n\n") + "\n"
+  parts.join("\n\n") + "\n\n" + functions_text.join("\n\n") + "\n"
 }
 
 // The line of inflect.bx that offers those functions.
@@ -411,8 +443,8 @@ let DOOR_LINE = "export made.speaking.\{"
 // inflect.bx with that line as it should be, or none when it has no such line.
 fn door(text: String, folders: List[Folder]) -> String? {
   var names: List[String] = []
-  for f in speakers(folders) {
-    names.push(function_of(f))
+  for f in functions(folders) {
+    names.push(f.name)
   }
   names.sort()
   var lines = text.split("\n")
@@ -425,20 +457,9 @@ fn door(text: String, folders: List[Folder]) -> String? {
   none
 }
 
-// The languages that have words, without their regions.
-private fn speakers(folders: List[Folder]) -> List[Folder] {
-  var out: List[Folder] = []
-  for f in folders {
-    if f.parent == "" and f.has_words() {
-      out.push(f)
-    }
-  }
-  out
-}
-
-// The function of a language: norwegian_bokmal() for Norwegian Bokmål.
-private fn function_of(f: Folder) -> String {
-  inflect.snake(inflect.ascii(f.setting("name") ?: f.code))
+// The function of a name: norwegian_bokmal() for Norwegian Bokmål.
+private fn function_of(name: String) -> String {
+  inflect.snake(inflect.ascii(name))
 }
 
 let FROM = """
@@ -456,44 +477,74 @@ private fn has_words(known: List[String]) -> String {
 
 // The cases of a language, with a comment that says what they are.
 private fn cases_of(f: Folder, folders: List[Folder]) -> String {
-  let aliases = aliases_of(f, folders)
+  var before: List[String] = []      // the aliases with a name: Brazilian Portuguese
+  var named: List[String] = []       // and their codes
+  var plain: List[String] = []
+  for a in aliases_of(f, folders) {
+    if a.name == "" {
+      plain.push(a.code)
+    } else {
+      named.push(a.code)
+      before.push("  // {a.name}: {f.code} is its short form\n  {reading.case_of(a.code)} = \"{a.code}\"")
+    }
+  }
   var says = "  // {name_of(f, folders)}"
+  if named.len() > 0 {
+    says += ", the short form of {named.join(", ")}"
+  }
   if f.is_listed() {
     says += ": which form a number asks for, and no words"
   } else if not speaks(f, folders) {
     says += ": letters, signs and which form a number asks for, no plurals yet"
   }
   if f.parent != "" {
-    says += ": its own {topics_of(f)}"
+    says += ": {name_of(parent_of(f, folders), folders)} with its own {topics_of(f)}"
   }
-  if aliases.len() > 0 {
-    says += ". {aliases.join(", ")}: the same"
+  if plain.len() > 0 {
+    says += ". {plain.join(", ")}: the same"
   }
   var out = [says, "  {reading.case_of(f.code)} = \"{f.code}\""]
-  for a in aliases {
+  for a in plain {
     out.push("  {reading.case_of(a)} = \"{a}\"")
   }
-  out.join("\n")
+  before.push(out.join("\n"))
+  before.join("\n\n")
 }
 
 // What a region changes: "signs", "ordinals and words".
 private fn topics_of(f: Folder) -> String {
   var out: List[String] = []
   for file in f.files {
-    out.push(file == "language.txt" ? "settings" : file.split(".")[0])
+    // Its name alone isn't a setting that differs.
+    if file != "language.txt" {
+      out.push(file.split(".")[0])
+    } else if has_settings(f) {
+      out.push("settings")
+    }
   }
-  let last = out.pop() ?? ""
+  let last = out.pop() ?? "name"
   out.len() == 0 ? last : "{out.join(", ")} and {last}"
 }
 
-// The name of a folder: a region may leave it out.
+// Does its language.txt say more than its name?
+private fn has_settings(f: Folder) -> Bool {
+  for name in f.settings.keys() {
+    let from = (f.settings[name] ?? Line("", 0, [])).file
+    if name != "name" and from == f.main_file() {
+      return true
+    }
+  }
+  false
+}
+
+// The name of a folder, or for a region without one its language's and its code.
 fn name_of(f: Folder, folders: List[Folder]) -> String {
   let own = f.setting("name")
   if f.parent == "" {
     return own ?: f.code
   }
   let language = parent_of(f, folders)
-  "{language.setting("name") ?: f.parent}, {own ?: f.code}"
+  own ?: "{language.setting("name") ?: f.parent}, {f.code}"
 }
 
 private fn parent_of(f: Folder, folders: List[Folder]) -> Folder {
@@ -505,17 +556,18 @@ private fn parent_of(f: Folder, folders: List[Folder]) -> Folder {
   f
 }
 
-private fn speaks(f: Folder, folders: List[Folder]) -> Bool {
+// Does it know plurals, its own or its language's?
+fn speaks(f: Folder, folders: List[Folder]) -> Bool {
   f.has_words() or parent_of(f, folders).has_words()
 }
 
 // Its aliases that have no folder of their own.
-fn aliases_of(f: Folder, folders: List[Folder]) -> List[String] {
-  var out: List[String] = []
-  for a in f.setting("aliases").split(" ") {
-    var own = a == ""
+fn aliases_of(f: Folder, folders: List[Folder]) -> List[Alias] {
+  var out: List[Alias] = []
+  for a in f.aliases() {
+    var own = false
     for other in folders {
-      own = own or other.code == a
+      own = own or other.code == a.code
     }
     if not own {
       out.push(a)

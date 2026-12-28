@@ -30,7 +30,7 @@ fn check(root: String, code: String) -> String! {
     }
     if s.folder.is_listed() {
       if asked != "" {
-        return "{asked} has a line in {s.folder.path}, and nothing else: inflect knows which form a number asks for, and no words. To add them: {starting.COMMAND} new {asked}"
+        return "{asked} has a line in {s.folder.path}, and nothing else: inflect knows which form a number asks for, and no words. To add them: {starting.COMMAND} {asked}"
       }
       continue
     }
@@ -85,7 +85,7 @@ private fn told(list: List[Problem]) -> String {
 fn problems(s: Spoken, folders: List[Folder]) -> List[Problem] {
   let own = s.own
   var out: List[Problem] = []
-  for list in [own.problems, clashes(own, folders), missing(own), twice(own.endings), twice(own.words), wrong_answers(s, own), useless(own, s)] {
+  for list in [own.problems, clashes(own, folders), missing(own, folders), twice(own.endings), twice(own.words), wrong_answers(s, own), useless(own, s)] {
     for p in list {
       out.push(p)
     }
@@ -93,19 +93,30 @@ fn problems(s: Spoken, folders: List[Folder]) -> List[Problem] {
   out
 }
 
-// Two languages with the same alias or code, and aliases that can't be one.
+// Two languages with the same alias, code or function, and aliases that can't be one.
 private fn clashes(f: Folder, folders: List[Folder]) -> List[Problem] {
-  var out: List[Problem] = []
+  var out = same_functions(f, folders)
   for name in ["aliases", "codes"] {
     match f.settings[name] {
       some(line) -> {
-        for code in line.words {
+        var codes = line.words
+        if name == "aliases" {
+          codes = []
+          var names = 0
+          for a in f.aliases() {
+            codes.push(a.code)
+            names += a.name == "" ? 0 : 1
+          }
+          if line.words.join(" ").split("=").len() != names + 1 {
+            out.push(Problem(line.file, line.number, "a name is missing after '=': pt-BR = Brazilian Portuguese"))
+          }
+        }
+        for code in codes {
           if name == "aliases" and not reading.is_code(code) {
             out.push(Problem(line.file, line.number, "'{code}' isn't written like pt-BR: small letters, a dash, and the region in capitals"))
           }
           for other in folders {
-            let theirs = other.code != f.code and (other.setting("aliases") + " " + other.setting("codes")).split(" ").contains(code)
-            if theirs {
+            if other.code != f.code and other.other_codes().contains(code) {
               out.push(Problem(line.file, line.number, "'{code}' is also in {other.main_file()}"))
             }
             if other.code == code and other.parent != f.code {
@@ -120,10 +131,27 @@ private fn clashes(f: Folder, folders: List[Folder]) -> List[Problem] {
   out
 }
 
-// What a language needs, and doesn't have. A region needs nothing.
-private fn missing(f: Folder) -> List[Problem] {
+// Names that would give two functions the same name: Brazilian Portuguese twice.
+private fn same_functions(f: Folder, folders: List[Folder]) -> List[Problem] {
+  var out: List[Problem] = []
+  let all = writing.functions(folders)
+  for mine in all {
+    for other in all {
+      if mine.folder == f.code and mine.name == other.name and mine.code != other.code {
+        out.push(Problem(mine.file, mine.line, "'{mine.says}' gives {mine.code} the function inflect.{mine.name}(), and {other.code} has it already, in {other.file}. Give one of them another name"))
+      }
+    }
+  }
+  out
+}
+
+// What a language needs, and doesn't have. A region needs its name only.
+private fn missing(f: Folder, folders: List[Folder]) -> List[Problem] {
   var out: List[Problem] = []
   if f.parent != "" {
+    if f.setting("name") == "" and writing.speaks(f, folders) {
+      out.push(Problem("{f.path}/language.txt", 0, "it has no name, which its function takes: inflect.canadian_french(). Write 'name: ' and the whole name in English"))
+    }
     return out
   }
   let words = f.has_words()
