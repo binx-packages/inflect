@@ -1,0 +1,4 @@
+# Greek: how a slug says & and @.
+
+&: kai
+@: at

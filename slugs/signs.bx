@@ -1,0 +1,22 @@
+/*
+  slugs/signs.bx: how a language writes slugs and plain ASCII. The values are in
+  made/, which tools/language.bx writes from languages/.
+*/
+
+type Signs {
+  // The words for & and @.
+  and_word: String = "and"
+  at_word: String = "at"
+
+  // The letters it spells its own way: ue for ü in German. It takes a small
+  // letter, and whether it starts a word; "" for the letters that are written
+  // like in most languages.
+  letter: (fn(Int, Bool) -> String)? = none
+
+  fn has_letters(self) -> Bool {
+    match self.letter {
+      some(_f) -> true
+      none -> false
+    }
+  }
+}

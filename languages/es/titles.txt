@@ -1,0 +1,5 @@
+# Spanish: the words a title writes small.
+
+small:
+  a al ante con de del desde e el en entre la las lo los ni o para por que
+  sin sobre u un una y

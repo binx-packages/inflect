@@ -1,0 +1,16 @@
+# Spanish: which words of a phrase take the plural.
+
+# Every word does: tarjetas bancarias.
+every word: yes
+
+# What follows one of these says which kind it is, and stays:
+# puntos de venta.
+links:
+  de del la el los las lo al a en con sin por para y e o u que sobre entre
+  ante contra desde hasta según
+
+# Before a dash, these don't change: ex-presidentes.
+prefixes:
+  ex vice anti auto pre pos post pro sub super semi multi inter intra mini
+  macro micro no hispano anglo franco afro luso ítalo socio físico teórico
+  político

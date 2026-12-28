@@ -1,0 +1,4 @@
+# Spanish: how a slug says & and @.
+
+&: y
+@: arroba

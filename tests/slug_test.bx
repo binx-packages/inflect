@@ -55,7 +55,7 @@ fn test_the_slugs_of_gosimple() -> ! {
   assert(n > 150)
 }
 
-fn test_a_language_for_slugs() {
+fn test_a_language_for_slugs() -> ! {
   let expected = {
     "de": "ueber-uns-und-muenchen",
     "de-AT": "ueber-uns-und-muenchen",
@@ -64,13 +64,13 @@ fn test_a_language_for_slugs() {
     "en": "uber-uns-and-munchen",
   }
   for tag in expected.keys() {
-    assert_eq(inflect.slugs().language(tag).make("Über uns & München"), expected[tag] ?? "")
+    assert_eq(inflect.slugs().language(inflect.Locale.from(tag)?).make("Über uns & München"), expected[tag] ?? "")
   }
-  assert_eq(inflect.slugs().language("fr").make("info@exemple"), "info-arobase-exemple")
+  assert_eq(inflect.slugs().language(inflect.Fr).make("info@exemple"), "info-arobase-exemple")
 }
 
 // Every language has its own "and", under each of its codes.
-fn test_the_words_of_every_language() {
+fn test_the_words_of_every_language() -> ! {
   let ands = {
     "bul": "i",
     "cat": "i",
@@ -110,10 +110,9 @@ fn test_the_words_of_every_language() {
     "tur": "ve",
     "ukr": "ta",
     "vie": "va",
-    "xx": "and",
   }
   for tag in ands.keys() {
-    assert_eq("{tag} {inflect.slugs().language(tag).make("&")}", "{tag} {ands[tag] ?? ""}")
+    assert_eq("{tag} {inflect.slugs().language(inflect.Locale.from(tag)?).make("&")}", "{tag} {ands[tag] ?? ""}")
   }
   let ats = {
     "ca": "arrova",
@@ -126,7 +125,7 @@ fn test_the_words_of_every_language() {
     "en": "at",
   }
   for tag in ats.keys() {
-    assert_eq(inflect.slugs().language(tag).make("@"), ats[tag] ?? "")
+    assert_eq(inflect.slugs().language(inflect.Locale.from(tag)?).make("@"), ats[tag] ?? "")
   }
 }
 
@@ -270,21 +269,24 @@ fn test_ascii() {
   }
 }
 
-fn test_ascii_in_a_language() {
-  assert_eq(inflect.ascii_with("Müller Größe", "de", ""), "Mueller Groesse")
-  assert_eq(inflect.ascii_with("ÜBER Ärzte Öl", "deu", ""), "UeBER Aerzte Oel")
-  assert_eq(inflect.ascii_with("über Über ÜBER ö ä ë", "de", ""), "ueber Ueber UEBER oe ae e")
-  assert_eq(inflect.ascii_with("Ærø Åse", "da", ""), "Aeroe Aase")
-  assert_eq(inflect.ascii_with("Ærø Åse é", "nn-NO", ""), "Aeroe Aase e")
-  assert_eq(inflect.ascii_with("Đakovo š", "hr", ""), "Djakovo s")
-  assert_eq(inflect.ascii_with("Βήτη α", "el", ""), "Viti a")
-  assert_eq(inflect.ascii_with("Хърватия щъ а", "bg", ""), "Harvatiya shta a")
-  assert_eq(inflect.ascii_with("Живот Хљеб ц ч ш а", "sr", ""), "Zivot Hljeb c c s a")
-  assert_eq(inflect.ascii_with("ш", "mk", ""), "s")
-  assert_eq(inflect.ascii_with("Київ Гриць", "uk", ""), "Kyiv Hryts")
-  assert_eq(inflect.ascii_with("Яна Юлія Єва Їжак Йосип моя мою моє твій", "uk", ""), "Yana Yuliia Yeva Yizhak Yosyp moia moiu moie tvii")
-  assert_eq(inflect.ascii_with("Montréal", "fr", ""), "Montreal")
-  assert_eq(inflect.ascii_with("plain", "de", "?"), "plain")
-  assert_eq(inflect.ascii_with("☕ é", "fr", "?"), "? e")
-  assert_eq(inflect.ascii_with("Москва", "fr", ""), "Moskva")
+fn test_ascii_in_a_language() -> ! {
+  assert_eq(inflect.ascii_with("Müller Größe", inflect.De, ""), "Mueller Groesse")
+  assert_eq(inflect.ascii_with("ÜBER Ärzte Öl", inflect.Locale.from("deu")?, ""), "UeBER Aerzte Oel")
+  assert_eq(inflect.ascii_with("über Über ÜBER ö ä ë", inflect.De, ""), "ueber Ueber UEBER oe ae e")
+  assert_eq(inflect.ascii_with("Ærø Åse", inflect.Da, ""), "Aeroe Aase")
+  assert_eq(inflect.ascii_with("Ærø Åse é", inflect.Locale.from("nn-NO")?, ""), "Aeroe Aase e")
+  assert_eq(inflect.ascii_with("Đakovo š", inflect.Hr, ""), "Djakovo s")
+  assert_eq(inflect.ascii_with("Βήτη α", inflect.El, ""), "Viti a")
+  assert_eq(inflect.ascii_with("Хърватия щъ а", inflect.Bg, ""), "Harvatiya shta a")
+  assert_eq(inflect.ascii_with("Живот Хљеб ц ч ш а", inflect.Sr, ""), "Zivot Hljeb c c s a")
+  assert_eq(inflect.ascii_with("ш ж х ц ч", inflect.Mk, ""), "s z h c c")
+
+  // Decomposed letters: an a and a ring, an a and two dots.
+  assert_eq(inflect.ascii_with("Åse å ä", inflect.Da, ""), "Aase aa a")
+  assert_eq(inflect.ascii_with("Київ Гриць", inflect.Uk, ""), "Kyiv Hryts")
+  assert_eq(inflect.ascii_with("Яна Юлія Єва Їжак Йосип моя мою моє твій", inflect.Uk, ""), "Yana Yuliia Yeva Yizhak Yosyp moia moiu moie tvii")
+  assert_eq(inflect.ascii_with("Montréal", inflect.Fr, ""), "Montreal")
+  assert_eq(inflect.ascii_with("plain", inflect.De, "?"), "plain")
+  assert_eq(inflect.ascii_with("☕ é", inflect.Fr, "?"), "? e")
+  assert_eq(inflect.ascii_with("Москва", inflect.Fr, ""), "Moskva")
 }

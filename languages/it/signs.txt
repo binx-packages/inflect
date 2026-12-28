@@ -1,0 +1,4 @@
+# Italian: how a slug says & and @.
+
+&: e
+@: chiocciola

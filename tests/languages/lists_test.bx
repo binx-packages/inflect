@@ -1,33 +1,36 @@
 /*
-  lists_test.bx: the lists of languages/words/, line by line, for every
-  language of inflect.locales(). A new language has nothing to write here.
+  lists_test.bx: every line of languages/, for every language that has words. A
+  new language has nothing to write here.
 */
 
 import fs
 import inflect
-import languages.{acronyms}
+import plurals.{acronyms}
 
-// The codes that have a list: a region may have none of its own.
-fn listed() -> List[String] {
-  var out: List[String] = []
-  for code in inflect.locales() {
-    if fs.exists(list_of(code)) {
-      out.push(code)
+// The languages and regions that have a words.txt of their own.
+fn listed() -> List[inflect.Locale] {
+  var out: List[inflect.Locale] = []
+  for l in inflect.locales() {
+    if fs.exists("{folder(l)}/words.txt") {
+      out.push(l)
     }
   }
   out
 }
 
-fn list_of(code: String) -> String {
-  "languages/words/{code.lower().replace("-", "_")}.txt"
+// languages/pt/pt_pt for pt-PT.
+fn folder(l: inflect.Locale) -> String {
+  let code = l.text()
+  let language = code.split("-")[0]
+  code == language ? "languages/{language}" : "languages/{language}/{code.lower().replace("-", "_")}"
 }
 
-// The words and endings of a list, without its comments and its settings.
+// The lines of a file, without its comments.
 fn lines_of(file: String) -> List[List[String]]! {
   var out: List[List[String]] = []
   for line in fs.read(file)?.split("\n") {
     let words = parts_of(line.split("#")[0])
-    if words.len() > 0 and not words[0].ends_with(":") {
+    if words.len() > 0 {
       out.push(words)
     }
   }
@@ -52,9 +55,6 @@ fn check_list(file: String, rules: inflect.Inflector) -> Int! {
   var wrong: List[String] = []
   let lines = lines_of(file)
   for l in lines {
-    if l[0].starts_with("-") {
-      continue
-    }
     let singular = l[0]
     let plural = l.len() > 1 ? l[1] : singular
     if not many.has(singular) {
@@ -89,20 +89,23 @@ fn check_list(file: String, rules: inflect.Inflector) -> Int! {
 }
 
 fn test_every_line_of_every_list() -> ! {
-  for code in listed() {
-    assert(check_list(list_of(code), inflect.locale(code)?) > 0)
+  for l in listed() {
+    assert(check_list("{folder(l)}/words.txt", inflect.language(l)) > 0)
   }
 }
 
 // An ending holds for longer words too: bcw and the ending. The first line
 // with an ending has it. "- -s" is what holds when no ending does.
 fn test_every_ending_holds_for_longer_words() -> ! {
-  for code in listed() {
-    let rules = inflect.locale(code)?
+  for locale in listed() {
+    if not fs.exists("{folder(locale)}/endings.txt") {
+      continue
+    }
+    let rules = inflect.language(locale)
     var wrong: List[String] = []
     var seen: Map[String, Bool] = {}
-    for l in lines_of(list_of(code)) {
-      if not l[0].starts_with("-") or l[0] == "-" {
+    for l in lines_of("{folder(locale)}/endings.txt")? {
+      if l[0] == "-" {
         continue
       }
       let one = "bcw" + l[0].slice(1, l[0].len())
@@ -126,14 +129,11 @@ fn test_every_ending_holds_for_longer_words() -> ! {
   can't both come back, so the first one of the list has it.
 */
 fn test_every_word_as_a_type() -> ! {
-  for code in listed() {
-    let rules = inflect.locale(code)?
+  for locale in listed() {
+    let rules = inflect.language(locale)
     var wrong: List[String] = []
     var seen: Map[String, Bool] = {}
-    for l in lines_of(list_of(code)) {
-      if l[0].starts_with("-") {
-        continue
-      }
+    for l in lines_of("{folder(locale)}/words.txt")? {
       let type_name = inflect.pascal(inflect.ascii(l[0]))
       let table = rules.table(type_name)
       if not seen.has(table) and rules.type_name(table) != type_name {
@@ -143,17 +143,6 @@ fn test_every_word_as_a_type() -> ! {
     }
     assert_eq(wrong, [])
   }
-}
-
-// Every list of the folder belongs to a language that locale() knows.
-fn test_no_list_is_forgotten() -> ! {
-  var lists = 0
-  for file in fs.list("languages/words")? {
-    if file.ends_with(".txt") {
-      lists += 1
-    }
-  }
-  assert_eq(lists, listed().len())
 }
 
 fn test_the_acronyms() {

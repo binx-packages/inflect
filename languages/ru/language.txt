@@ -1,0 +1,6 @@
+# Russian: what it's called, and how it counts.
+
+name: Russian
+
+# How else programs write the language.
+codes: rus

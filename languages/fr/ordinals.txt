@@ -1,0 +1,12 @@
+# French: what follows a number to say its place.
+
+# 1er, 1re, 2e, 2e
+first: er
+first feminine: re
+others: e
+others feminine: e
+
+# What else people write. from_ordinal() reads it, and nothing writes it.
+read first: ère ere
+read second: nd nde
+read others: ème eme è

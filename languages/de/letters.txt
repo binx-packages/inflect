@@ -1,0 +1,5 @@
+# German: the letters it writes with a to z its own way.
+
+ä ae
+ö oe
+ü ue

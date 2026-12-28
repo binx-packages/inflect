@@ -1,0 +1,6 @@
+# Hungarian: what it's called, and how it counts.
+
+name: Hungarian
+
+# How else programs write the language.
+codes: hun

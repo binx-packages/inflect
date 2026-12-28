@@ -1,0 +1,11 @@
+# Spanish: what follows a number to say its place.
+
+# 1.º, 1.ª, 2.º, 2.ª
+first: .º
+first feminine: .ª
+others: .º
+others feminine: .ª
+
+# What else people write. from_ordinal() reads it, and nothing writes it.
+read first: º ª .er er .ero ero .era era
+read others: º ª .o .a o a

@@ -1,0 +1,4 @@
+# English: how a slug says & and @.
+
+&: and
+@: at

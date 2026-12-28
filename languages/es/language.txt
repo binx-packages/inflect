@@ -1,0 +1,18 @@
+# Spanish: what it's called, and how it counts.
+
+name: Spanish
+
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: es-ES es-MX es-AR es-CO es-419
+
+# How else programs write the language: the three letters of ISO 639-2.
+codes: spa
+
+# The numbers that take the singular.
+singular for: 1
+
+# A type has no accents (Cancion), and in a text people may leave them out.
+accents: optional
+
+# Abbreviations don't change: las ONG, not las ONGs.
+acronyms change: no

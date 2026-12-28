@@ -128,5 +128,5 @@ fn test_spanish_tables() {
 
 fn test_spanish_texts() {
   assert_eq(inflect.spanish().apa("una noche en el puerto viejo"), "Una Noche en el Puerto Viejo")
-  assert_eq(inflect.slugs().language("es").make("Pan & café @ Montréal"), "pan-y-cafe-arroba-montreal")
+  assert_eq(inflect.slugs().language(inflect.Es).make("Pan & café @ Montréal"), "pan-y-cafe-arroba-montreal")
 }

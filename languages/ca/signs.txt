@@ -1,0 +1,4 @@
+# Catalan: how a slug says & and @.
+
+&: i
+@: arrova

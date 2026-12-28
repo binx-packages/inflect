@@ -1,0 +1,6 @@
+# Indonesian: what it's called, and how it counts.
+
+name: Indonesian
+
+# How else programs write the language.
+codes: ind

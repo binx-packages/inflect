@@ -1,0 +1,5 @@
+# Norwegian Bokmål: the letters it writes with a to z its own way.
+
+æ ae
+ø oe
+å aa

@@ -1,0 +1,6 @@
+# Macedonian: what it's called, and how it counts.
+
+name: Macedonian
+
+# How else programs write the language.
+codes: mkd

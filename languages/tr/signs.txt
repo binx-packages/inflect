@@ -1,0 +1,4 @@
+# Turkish: how a slug says & and @.
+
+&: ve
+@: at

@@ -1,0 +1,5 @@
+# Portuguese: the words a title writes small.
+
+small:
+  a ao aos as à às com da das de do dos e em entre na nas no nos o os ou
+  para pela pelas pelo pelos por que se sem sob sobre um uma

@@ -1,0 +1,10 @@
+# Ukrainian: the letters it writes with a to z its own way.
+# The second spelling is for the start of a word.
+
+г h
+и y
+й i y
+є ie ye
+ї i yi
+ю iu yu
+я ia ya

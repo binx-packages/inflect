@@ -1,0 +1,4 @@
+# Slovenian: how a slug says & and @.
+
+&: in
+@: at

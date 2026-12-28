@@ -1,0 +1,8 @@
+// Made by `binx run tools/language.bx make` from languages/cs/.
+// Change that, never this file.
+
+import slugs.{Signs}
+
+fn signs() -> Signs {
+  Signs("a", "zavinac")
+}

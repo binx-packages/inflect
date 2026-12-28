@@ -1,12 +1,14 @@
 /*
   plurals/forms.bx: the plural and the singular of words and phrases, for every
-  language. What a language knows is in languages/.
+  language. What a language knows is in made/, written from languages/.
 */
 
 import cases.{rewriting, splitting}
 import inflect
-import languages.{Language, acronyms, en, lists}
+import languages.en.{rules}
 import letters.{capitals, chars, writer}
+import made.{en}
+import plurals.{Language, acronyms, english, lists}
 
 // Many of it, or one of it. Only the word that counts changes: points of sale.
 // `naming`: the text is the name of a type or a table, and has no accents.
@@ -15,7 +17,7 @@ fn phrase(set: inflect.Inflector, text: String, many: Bool, naming: Bool) -> Str
     return one_word(set, text, many, naming)
   }
   if is_english(set) and rewriting.is_usual(set) and not has_words(set) {
-    let fast = en.quick_phrase(text, many)
+    let fast = english.quick_phrase(text, many)
     if fast != "" {
       return fast
     }
@@ -60,7 +62,7 @@ fn known_phrase(set: inflect.Inflector, text: String, b: List[Int], many: Bool, 
     some(t) -> to = t
     none -> to = match set.language {
       some(l) -> lists.find(l, key, many, naming, lists.NO_ENDING)
-      none -> en.listed(key, many)
+      none -> english.listed(key, many)
     }
   }
   if to == "" {
@@ -89,7 +91,7 @@ fn known_phrase(set: inflect.Inflector, text: String, b: List[Int], many: Bool, 
 fn heads(set: inflect.Inflector, text: String, b: List[Int]) -> List[Int] {
   let l = match set.language {
     some(l) -> l
-    none -> return [en.head(text, b)]
+    none -> return [rules.head(text, b)]
   }
   match l.head {
     some(head) -> return [head(text, b)]
@@ -196,11 +198,16 @@ fn one_word(set: inflect.Inflector, w: String, many: Bool, naming: Bool) -> Stri
   }
   let l = match set.language {
     some(l) -> l
-    none -> return many ? en.plural(w) : en.singular(w)
+    none -> return many ? english.plural(w) : english.singular(w)
   }
+  lists.find(l, w, many, naming, l.shortest) ?: by_rule(l, w, many)
+}
+
+// What a word becomes when no line of the lists knows it.
+private fn by_rule(l: Language, w: String, many: Bool) -> String {
   match many ? l.plural : l.singular {
     some(rule) -> rule(w)
-    none -> lists.find(l, w, many, naming, 0) ?: w
+    none -> w
   }
 }
 

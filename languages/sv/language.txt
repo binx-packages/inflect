@@ -1,0 +1,6 @@
+# Swedish: what it's called, and how it counts.
+
+name: Swedish
+
+# How else programs write the language.
+codes: swe

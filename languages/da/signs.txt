@@ -1,0 +1,4 @@
+# Danish: how a slug says & and @.
+
+&: og
+@: at

@@ -1,0 +1,227 @@
+/*
+  tools/making/checking.bx: `check`: what's missing in a language, and what
+  contradicts itself, in plain words, with the file and the line.
+*/
+
+import inflect
+import tools.making.{writing}
+import tools.making.reading.{Folder, Line, Problem}
+import tools.making.values.{Spoken}
+
+// ================================================================ what the command says
+
+// The problems of one language and its regions, or of all of them for "". Fails
+// when there's more than notes.
+fn check(root: String, code: String) -> String! {
+  let folders = reading.every(root)?
+  var out: List[String] = []
+  var found = false
+  var wrong = false
+  var wordless: List[String] = []
+  for s in values.every(folders) {
+    let mine = code == "" or s.folder.code == code or s.folder.parent == code
+    if not mine {
+      continue
+    }
+    found = true
+    // In a list of them all, those without words have one line together.
+    let letters_only = code == "" and not s.folder.has_words()
+    if letters_only {
+      wordless.push(s.folder.code)
+    }
+    let list = problems(s, folders)
+    for p in list {
+      wrong = wrong or not p.note
+    }
+    if list.len() > (letters_only ? 1 : 0) {
+      out.push("{writing.name_of(s.folder, folders)}\n\n{told(list)}")
+    }
+  }
+  if not found {
+    return Invalid("there's no {root}/{reading.folder_of(code)}/. To make one: binx run tools/language.bx new {code} Name")
+  }
+  if out.len() == 0 {
+    out.push(code == "" ? "Every language is right." : "{code} is right: nothing is missing, and nothing contradicts itself.")
+  }
+  if wordless.len() > 0 {
+    out.push("Letters and signs only, no words yet: {wordless.join(", ")}")
+  }
+  wrong ? Invalid(out.join("\n\n")) : out.join("\n\n")
+}
+
+// What makes `make` stop, for all the languages, or "".
+fn stops(folders: List[Folder]) -> String {
+  var out: List[Problem] = []
+  for f in folders {
+    for p in f.problems {
+      out.push(p)
+    }
+    for p in clashes(f, folders) {
+      if not p.note {
+        out.push(p)
+      }
+    }
+  }
+  told(out)
+}
+
+private fn told(list: List[Problem]) -> String {
+  var out: List[String] = []
+  for p in list {
+    let place = p.number > 0 ? "{p.file}:{p.number}" : p.file
+    out.push("  {place}{p.note ? " (a note)" : ""}\n    {p.says}")
+  }
+  out.join("\n")
+}
+
+// ================================================================ what's looked for
+
+fn problems(s: Spoken, folders: List[Folder]) -> List[Problem] {
+  let own = s.own
+  var out: List[Problem] = []
+  for list in [own.problems, clashes(own, folders), missing(own), twice(own.endings), twice(own.words), wrong_answers(s, own), useless(own, s)] {
+    for p in list {
+      out.push(p)
+    }
+  }
+  out
+}
+
+// Two languages with the same alias or code, and aliases that can't be one.
+private fn clashes(f: Folder, folders: List[Folder]) -> List[Problem] {
+  var out: List[Problem] = []
+  for name in ["aliases", "codes"] {
+    match f.settings[name] {
+      some(line) -> {
+        for code in line.words {
+          if name == "aliases" and not reading.is_code(code) {
+            out.push(Problem(line.file, line.number, "'{code}' isn't written like pt-BR: small letters, a dash, and the region in capitals"))
+          }
+          for other in folders {
+            let theirs = other.code != f.code and (other.setting("aliases") + " " + other.setting("codes")).split(" ").contains(code)
+            if theirs {
+              out.push(Problem(line.file, line.number, "'{code}' is also in {other.path}/language.txt"))
+            }
+            if other.code == code {
+              out.push(Problem(line.file, line.number, "'{code}' has a folder of its own, {other.path}/, which is used: take it out of this line", true))
+            }
+          }
+        }
+      }
+      none -> {}
+    }
+  }
+  out
+}
+
+// What a language needs, and doesn't have. A region needs nothing.
+private fn missing(f: Folder) -> List[Problem] {
+  var out: List[Problem] = []
+  if f.parent != "" {
+    return out
+  }
+  let words = f.has_words()
+  let language = "{f.path}/language.txt"
+  if f.setting("name") == "" {
+    out.push(Problem(language, 0, "it has no name. Write 'name: Italian'"))
+  }
+  if f.setting("&") == "" {
+    out.push(Problem("{f.path}/signs.txt", 0, "how is & said? Write '&: and' in the language; without it, a slug says and"))
+  }
+  if f.setting("@") == "" {
+    out.push(Problem("{f.path}/signs.txt", 0, "how is @ said? Write '@: at' in the language; without it, a slug says at"))
+  }
+  if not words {
+    out.push(Problem(f.path, 0, "it has letters and signs, and no words yet: plurals leave every word as it is", true))
+    return out
+  }
+  var ending = false
+  for l in f.endings {
+    ending = ending or l.words[0] == "-"
+  }
+  if not ending and not f.rules.contains("plural") {
+    out.push(Problem("{f.path}/endings.txt", 0, "what does a word do when no ending fits? Write '- -s', or '- -' when it doesn't change"))
+  }
+  if f.setting("first") == "" and not f.rules.contains("ordinal_end") {
+    out.push(Problem("{f.path}/ordinals.txt", 0, "how is 1st written? Write 'first: ' and what follows the 1; without it, it's '1.'"))
+  }
+  if f.setting("small") == "" {
+    out.push(Problem("{f.path}/titles.txt", 0, "which words are small in a title? Write 'small: a of the' in the language", true))
+  }
+  if f.setting("every word") == "yes" and f.setting("links") == "" {
+    out.push(Problem("{f.path}/phrases.txt", 0, "every word of a phrase takes the plural, and no word stops it. Write the small words after 'links:', like of and with", true))
+  }
+  if f.setting("every word") != "yes" and f.setting("links") + f.setting("prefixes") != "" {
+    out.push(Problem("{f.path}/phrases.txt", 0, "'links' and 'prefixes' do nothing without 'every word: yes'"))
+  }
+  out
+}
+
+// A word with two different plurals: the first line has the last word.
+private fn twice(lines: List[Line]) -> List[Problem] {
+  var seen: Map[String, Line] = {}
+  var out: List[Problem] = []
+  for l in lines {
+    match seen[l.words[0]] {
+      some(first) -> {
+        if first.words[1] == l.words[1] {
+          out.push(Problem(l.file, l.number, "'{l.words[0]}' is already in line {first.number}", true))
+        } else {
+          out.push(Problem(l.file, l.number, "'{l.words[0]}' becomes '{l.words[1]}' here and '{first.words[1]}' in line {first.number}, which wins. Write other plurals after the first one, on the same line"))
+        }
+      }
+      none -> seen[l.words[0]] = l
+    }
+  }
+  out
+}
+
+// The language as `make` would write it, asked for the words of its own lists.
+private fn wrong_answers(s: Spoken, own: Folder) -> List[Problem] {
+  let rules = inflect.Inflector(language: s.language)
+  var out: List[Problem] = []
+  var seen: Map[String, Bool] = {}
+  for l in own.words {
+    let word = l.words[0]
+    if seen.has(word) {
+      continue
+    }
+    seen[word] = true
+    let plural = rules.plural(word)
+    if plural != l.words[1] {
+      out.push(Problem(l.file, l.number, "the plural of '{word}' comes out as '{plural}': another line has '{word}' as a plural"))
+    }
+  }
+  out
+}
+
+// Lines that change nothing.
+private fn useless(own: Folder, s: Spoken) -> List[Problem] {
+  var out: List[Problem] = []
+  match s.of.first() {
+    some(language) -> {
+      let theirs = language.folder
+      for name in own.settings.keys() {
+        match own.settings[name] {
+          some(l) -> {
+            if theirs.setting(name) == l.words.join(" ") {
+              out.push(Problem(l.file, l.number, "'{name}' is the same in {own.parent}: a region only has what differs", true))
+            }
+          }
+          none -> {}
+        }
+      }
+
+      // A word that changes nothing: without its line, the region is the same.
+      for i in 0..own.words.len() {
+        var without = own
+        let l = without.words.remove_at(i)
+        if values.region(without, language).tables == s.tables {
+          out.push(Problem(l.file, l.number, "'{l.words[0]}' is the same in {own.parent}: a region only has what differs", true))
+        }
+      }
+    }
+    none -> {}
+  }
+  out
+}

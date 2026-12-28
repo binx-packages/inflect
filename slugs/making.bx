@@ -42,7 +42,7 @@ fn replaced(set: inflect.Slugs, text: String) -> String {
 
 fn slugged(set: inflect.Slugs, text: String) -> String {
   // What has no spelling, an emoji, separates words.
-  let s = set.letters ? text : ascii.spelled_out(text, set.tongue, " ", set.and_word, set.at_word)
+  let s = set.letters ? text : ascii.spelled_out(text, set.signs.letter, " ", set.signs.and_word, set.signs.at_word)
   var w = writer.Writer()
   var gap = 0               // separators waiting for the next letter
   var i = 0

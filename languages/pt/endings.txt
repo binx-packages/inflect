@@ -1,0 +1,117 @@
+# Portuguese: how words end, and what the end becomes in the plural. It holds for
+# every word that has no line in words.txt; the longest ending wins.
+
+# A vowel takes an s, and most foreign words do. What ends in -as, -es and
+# -os is a plural already.
+- -s
+-a -as
+-e -es
+-o -os
+-i -is
+-u -us
+-us -us
+
+# -ão has three plurals. This is by far the most frequent; the others are
+# below, one by one.
+-ão -ões
+
+# -em before -en: singular() reads homens as homem.
+-m -ns
+-em -ens
+-im -ins
+-om -ons
+-um -uns
+
+# When singular() reads -res, it's an e and an s after these letters: livres,
+# padres, torres.
+-bre -bres
+-cre -cres
+-dre -dres
+-fre -fres
+-gre -gres
+-pre -pres
+-tre -tres
+-vre -vres
+-rre -rres
+-r -res
+-z -zes
+-aiz -aízes
+-uiz -uízes
+-ês -eses
+-tese -teses
+-ocese -oceses
+-quese -queses
+
+# A last vowel with an accent keeps it. A singular in -ás, -és or -ós has its
+# line below: gás, país, convés.
+-á -ás
+-é -és
+-ó -ós
+-ô -ôs
+-í -ís
+-ú -ús
+
+# -l becomes an i, with an accent when the voice stays there.
+-al -ais
+-el -éis
+-ol -óis
+-ul -uis
+-il -is
+-ável -áveis
+-ível -íveis
+-óvel -óveis
+-úvel -úveis
+-ssil -sseis
+-átil -áteis
+-útil -úteis
+-ácil -áceis
+-ícil -íceis
+-ébil -ébeis
+-ágil -ágeis
+-értil -érteis
+-êxtil -êxteis
+-ntil -ntis
+-oril -oris
+-nil -nis
+
+# singular() reads -ais as -al, -eis as -el, -ois as -ol: the words with a
+# vowel there have their lines (rei, boi, pai).
+-ui -uis
+-quei -queis
+
+# Words that don't change: tórax, ônibus, crise and crises.
+-x -x
+-sis -sis
+-xi -xis
+-xis -xis
+-qui -quis
+-zi -zis
+-ti -tis
+-ini -inis
+-di -dis
+-pi -pis
+-polis -polis
+-ss -ss
+-vírus -vírus
+
+# ---------------------------------------------------------------- -ã and other vowels
+
+-ã -ãs
+-ãe -ães
+
+# ---------------------------------------------------------------- -l
+
+-tail -tails
+-ênsil -ênseis
+-ócil -óceis
+-óssil -ósseis
+
+# ---------------------------------------------------------------- a vowel and an s, where singular() would say -l
+
+-óia -óias
+
+-on -ons
+-en -ens
+-an -ans
+-in -ins
+-un -uns

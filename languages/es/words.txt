@@ -1,0 +1,958 @@
+# Spanish: the words that don't follow endings.txt. A word, its plural, then
+# other plurals that people write; a word alone doesn't change.
+
+# ---------------------------------------------------------------- an accent that moves
+
+carácter caracteres
+régimen regímenes
+espécimen especímenes
+virgen vírgenes
+margen márgenes
+aborigen aborígenes
+joven jóvenes
+orden órdenes
+desorden desórdenes
+crimen crímenes
+origen orígenes
+imagen imágenes
+volumen volúmenes
+resumen resúmenes
+examen exámenes
+germen gérmenes
+gluten glútenes
+polen pólenes
+liquen líquenes
+canon cánones
+mitin mítines
+póster pósteres pósters
+hipérbaton hipérbatos
+lapso lapsos
+dolmen dólmenes
+himen hímenes
+abdomen abdómenes
+semen sémenes
+certamen certámenes
+dictamen dictámenes
+gravamen gravámenes
+albumen albúmenes
+betún betunes
+cráter cráteres
+trolebús trolebuses
+pipermín pipermines
+numen númenes
+velamen velámenes
+omóplato omóplatos
+estigma estigmas
+cartel carteles
+cártel cárteles
+mástil mástiles
+tótem tótems tótemes
+ítem ítems ítemes
+álbum álbumes álbums
+memorándum memorándums
+memorando memorandos
+currículum currículums
+referéndum referéndums
+ultimátum ultimátums
+quórum quórums
+réquiem réquiems
+accésit accésits
+plácet plácets
+
+# ---------------------------------------------------------------- -en without an accent, one syllable
+
+tren trenes
+higiene higienes
+peine peines
+cicerone cicerones
+pene penes
+nene nenes
+ten tenes
+bien bienes
+sien sienes
+gen genes
+cien cienes
+edén edenes
+sostén sostenes
+harén harenes
+
+# ---------------------------------------------------------------- -s that is part of a plural of its own
+
+mes meses
+gas gases
+dios dioses
+semidiós semidioses
+res reses
+tos toses
+as ases
+bis bises
+vals valses
+lis lises
+seis seises
+adiós adioses
+bus buses
+autobús autobuses
+minibús minibuses
+microbús microbuses
+ómnibus
+obús obuses
+plus pluses
+pus
+país países
+anís anises
+gris grises
+cis cises
+chasis
+glis glises
+compás compases
+cabás cabases
+contrapás contrapases
+revés reveses
+envés enveses
+través traveses
+interés intereses
+desinterés desintereses
+estrés estreses
+inglés ingleses
+francés franceses
+portugués portugueses
+japonés japoneses
+holandés holandeses
+danés daneses
+albanés albaneses
+sudanés sudaneses
+pakistaní pakistaníes pakistanís
+irlandés irlandeses
+escocés escoceses
+galés galeses
+finlandés finlandeses
+leonés leoneses
+aragonés aragoneses
+cordobés cordobeses
+libanés libaneses
+tailandés tailandeses
+vietnamés vietnameses
+genovés genoveses
+milanés milaneses
+burgués burgueses
+marqués marqueses
+montañés montañeses
+montés monteses
+cortés corteses
+descortés descorteses
+hachís hachises
+feligrés feligreses
+arnés arneses
+ciprés cipreses
+pavés paveses
+entremés entremeses
+traspiés
+ciempiés
+puntapié puntapiés
+arrás arrases
+aguarrás aguarrases
+ananás ananases
+barrabás barrabases
+
+# ---------------------------------------------------------------- vowels with an accent, and an s
+
+mamá mamás
+papá papás
+sofá sofás
+bebé bebés
+chimpancé chimpancés
+caché cachés
+clisé clisés
+chaqué chaqués
+chassé chassés
+cabriolé cabriolés
+bisoñé bisoñés
+abecé abecés
+carmesí carmesíes
+relé relés
+peroné peronés
+acné acnés
+minué minués
+hotel hoteles
+pastel pasteles
+café cafés
+pie pies
+té tés
+fe fes
+chef chefs
+pagaré pagarés
+bidé bidés
+carné carnés
+chalé chalés
+comité comités
+puré purés
+buqué buqués
+paté patés
+consomé consomés
+canapé canapés
+corsé corsés
+cliché clichés
+rosé rosés
+tupé tupés
+filé filés
+parqué parqués
+bufé bufés
+filme filmes
+quinqué quinqués
+ballet ballets
+josé josés
+porqué porqués
+bisté bistés
+suflé suflés
+dominó dominós
+bongó bongós
+capó capós
+paletó paletós
+rondó rondós
+buró burós
+plató platós
+
+menú menús
+lulú lulús
+espíritu espíritus
+tribu tribus
+ímpetu ímpetus
+ambigú ambigús
+debú debús
+haikú haikús
+champú champús
+vermú vermús
+tutú tutús
+interviú interviús
+canesú canesús
+ragú ragús
+caribú caribúes caribús
+sí síes
+no noes
+yo yoes yos
+esquí esquís esquíes
+hindú hindúes hindús
+zulú zulúes zulús
+bambú bambúes bambús
+tabú tabúes tabús
+vudú vudúes vudús
+iglú iglúes iglús
+ñandú ñandúes ñandús
+tisú tisúes tisús
+frenesí frenesíes frenesís
+israelí israelíes israelís
+iraní iraníes iranís
+iraquí iraquíes iraquís
+marroquí marroquíes marroquís
+bisturí bisturíes bisturís
+colibrí colibríes colibrís
+jabalí jabalíes jabalís
+maniquí maniquíes maniquís
+ajonjolí ajonjolíes ajonjolís
+cursi cursis
+bikini bikinis
+pirulí pirulís
+popurrí popurrís
+gachí gachís
+gilí gilís
+recibí recibís
+sefardí sefardíes
+
+# ---------------------------------------------------------------- -i, and foreign -y
+
+taxi taxis
+kiwi kiwis
+safari safaris
+yogui yoguis
+espagueti espaguetis
+penalti penaltis
+bici bicis
+mini minis
+maxi maxis
+rey reyes
+virrey virreyes
+ley leyes
+buey bueyes
+grey greyes
+convoy convoyes
+hoy
+ay ayes
+jersey jerséis
+póney póneis
+poni ponis
+espray espráis
+penalty penaltis
+lobby lobbies lobbys
+party parties
+whisky whiskies whiskys
+gay gais gays
+hobby hobbies
+caray
+dandi dandis
+sexy sexis
+samurái samuráis
+samurai samurais
+guirigay guirigáis
+estay estayes estáis
+
+# ---------------------------------------------------------------- words in -s that don't change
+
+lunes
+diabetes
+brindis
+bilis
+sífilis
+géminis
+piscis
+frotis
+polis
+equis
+martes
+miércoles
+jueves
+viernes
+crisis
+tesis
+dosis
+oasis
+análisis
+síntesis
+hipótesis
+prótesis
+énfasis
+éxtasis
+metamorfosis
+paréntesis
+tenis
+pelvis
+pubis
+iris
+arcoíris
+cutis
+clítoris
+caries
+herpes
+bíceps
+tríceps
+fórceps
+cosmos
+caos
+atlas
+virus
+campus
+cactus
+corpus
+estatus
+bonus
+lapsus
+humus
+rictus
+eucaliptus
+hiatus
+pancreas
+páncreas
+hidropesía hidropesías
+albatros
+rinoceronte rinocerontes
+asbesto asbestos
+isósceles
+galimatías
+mesías
+matarratas
+pararrayos
+paraguas
+parabrisas
+parachoques
+paracaídas
+rascacielos
+abrelatas
+sacacorchos
+sacapuntas
+cortaúñas
+lavaplatos
+lavavajillas
+lavamanos
+limpiaparabrisas
+quitamanchas
+quitanieves
+rompecabezas
+rompeolas
+rompehielos
+portaaviones
+portafolios
+portavoz portavoces
+portaequipajes
+portaobjetos
+guardaespaldas
+guardacostas
+guardarropa guardarropas
+salvavidas
+saltamontes
+cumpleaños
+trabalenguas
+tocadiscos
+pasamanos
+pasamontañas
+pisapapeles
+espantapájaros
+cazatalentos
+cuentagotas
+cuentakilómetros
+marcapasos
+aguafiestas
+hincapié hincapiés
+correveidile correveidiles
+vivalavirgen
+cascanueces
+gilipollas
+apagafuegos
+apoyabrazos
+reposabrazos
+cortacircuitos
+cortafuegos
+cortavientos
+cortalápices
+bajapieles
+antimanchas
+andas
+agujetas
+judas
+chupatintas
+chotis
+besamanos
+bocazas
+pintalabios
+lanzallamas
+lanzacohetes
+cascarrabias
+lameculos
+rompecorazones
+mecenas
+corps
+trotamundos
+tragaperras
+matasanos
+montacargas
+abrecartas
+abrebotellas
+buscavidas
+guardabarros
+guardabosques
+guardarraíl guardarraíles
+papanatas
+aries
+tiroides
+tentempié tentempiés
+mandamás mandamases
+limpiabotas
+parasol parasoles
+quitasol quitasoles
+tocino tocinos
+metepatas
+tragaluz tragaluces
+aguanieves
+paramédico paramédicos
+portarretratos
+portamonedas
+sujetapapeles
+limpiacristales
+afilalápices
+sabelotodo sabelotodos
+tapacubos
+reposapiés
+reposacabezas
+posavasos
+mondadientes
+buscapersonas
+picapedrero picapedreros
+picaflor picaflores
+girasol girasoles
+mediodía mediodías
+telesquí telesquís
+
+# Nouns that are plurals: they have no singular.
+gafas
+alias
+jeans
+blues
+christmas
+vacaciones
+víveres
+nupcias
+exequias
+enseres
+afueras
+modales
+comestibles
+finanzas
+esponsales
+fauces
+añicos
+cosquillas
+tinieblas
+
+# ---------------------------------------------------------------- -nes: -n without an accent, or -ne
+
+pan panes
+plan planes
+clan clanes
+can canes
+flan flanes
+tan tanes
+fan fans
+imán imanes
+desmán desmanes
+afán afanes
+fin fines
+confín confines
+afín afines
+delfín delfines
+violín violines
+son sones
+don dones
+ton tones
+con cones
+ron rones
+non nones
+bon bones
+guion guiones
+ion iones
+truhan truhanes
+peatón peatones
+común comunes
+cine cines
+cisne cisnes
+autocine autocines
+carne carnes
+chisme chismes
+ene enes
+clon clones
+marine marines
+magazine magazines
+cíclope cíclopes
+cónclave cónclaves
+bungaló bungalós
+interfón interfonos
+micrófono micrófonos
+afrodisíaco afrodisíacos
+gene genes
+higiénico higiénicos
+
+# ---------------------------------------------------------------- -les: -le, not -l
+
+vale vales
+chale chales
+baile bailes
+fraile frailes
+chile chiles
+mole moles
+prole proles
+tele teles
+clavel claveles
+fuselaje fuselajes
+hule hules
+peñíscola peñíscolas
+bule bules
+eslabón eslabones
+timbre timbres
+dátil dátiles
+perfil perfiles
+alcohol alcoholes
+sol soles
+gol goles
+rol roles
+control controles
+tule tules
+atole atoles
+pozole pozoles
+mezcal mezcales
+esmalte esmaltes
+enlace enlaces
+ele eles
+dele deles
+ole oles
+ale ales
+pelele peleles
+ukelele ukeleles
+guacamole guacamoles
+índole índoles
+pale pales
+percale percales
+desfile desfiles
+misil misiles
+álcali álcalis
+soufflé soufflés
+
+# ---------------------------------------------------------------- -res: -re, not -r
+
+ere eres
+jinete jinetes
+folclore folclores
+folklore folklores
+apure apures
+premiere premieres
+trípode trípodes
+acre acres
+aire aires
+donaire donaires
+madre madres
+padre padres
+compadre compadres
+desaire desaires
+polizonte polizontes
+hectárea hectáreas
+cadáver cadáveres
+torre torres
+cierre cierres
+derrame derrames
+títere títeres
+cónsul cónsules
+prócer próceres
+software
+hardware
+pesebre pesebres
+desmadre desmadres
+lémur lémures
+cofrade cofrades
+yare yares
+
+# ---------------------------------------------------------------- -des: -de, not -d
+
+sede sedes
+conde condes
+alcalde alcaldes
+fraude fraudes
+laúd laúdes
+ataúd ataúdes
+red redes
+pared paredes
+huésped huéspedes
+césped céspedes
+vid vides
+lid lides
+ardid ardides
+adalid adalides
+áspid áspides
+cid cides
+sud sudes
+alarde alardes
+grande grandes
+golpe golpes
+club clubes clubs
+pub pubs pubes
+esmoquin esmóquines
+dude dudes
+jade jades
+envidia envidias
+trade trades
+nómade nómades
+ade ades
+alcaide alcaides
+decatlón decatlones
+molde moldes
+náyade náyades
+tríade tríades
+década décadas
+enchufe enchufes
+almirez almireces
+
+# ---------------------------------------------------------------- -ces: -ce, not -z
+
+roce roces
+goce goces
+doce doces
+trece treces
+once onces
+bronce bronces
+dulce dulces
+cauce cauces
+sauce sauces
+cruz cruces
+cruce cruces
+aprendiz aprendices
+codorniz codornices
+perdiz perdices
+lombriz lombrices
+barniz barnices
+matiz matices
+tapiz tapices
+cariz carices
+cerviz cervices
+raíz raíces
+maíz maíces
+nariz narices
+regaliz regalices
+feliz felices
+rechace rechaces
+congénere congéneres
+arúspice arúspices
+desguace desguaces
+empiece empieces
+duce duces
+luz luces
+índice índices
+vértice vértices
+vórtice vórtices
+hélice hélices
+cómplice cómplices
+ápice ápices
+códice códices
+apéndice apéndices
+cáliz cálices
+lápiz lápices
+artífice artífices
+orífice orífices
+cáustico cáusticos
+desenlace desenlaces
+avance avances
+alcance alcances
+balance balances
+lance lances
+trance trances
+percance percances
+romance romances
+chance chances
+pence pences
+quince quinces
+cuarzo cuarzos
+cónyuge cónyuges
+pontífice pontífices
+partícipe partícipes
+hojaldre hojaldres
+desliz deslices
+calce calces
+realce realces
+cace caces
+trace traces
+reemplace reemplaces
+múltiplice múltiplices
+súplice súplices
+óbice óbices
+
+# ---------------------------------------------------------------- -jes: -j, not -je
+
+reloj relojes
+contrarreloj contrarrelojes
+boj bojes
+carcaj carcajes
+troj trojes
+
+# ---------------------------------------------------------------- -ches: -ch, not -che
+
+sándwich sándwiches
+kitsch
+lunch lunches
+crómlech
+sketch sketches
+match matches
+ranch ranches
+flash flashes
+flashback flashbacks
+poncho ponchos
+
+# ---------------------------------------------------------------- -ses: -s after an accent
+
+frase frases
+base bases
+fase fases
+clase clases
+envase envases
+pase pases
+desfase desfases
+interfase interfases
+pose poses
+nurse nurses
+cese ceses
+ese eses
+eclipse eclipses
+elipse elipses
+corpse corpses
+lapse lapses
+catequesis
+diócesis
+génesis
+chipre
+
+# ---------------------------------------------------------------- foreign words that take an s
+
+show shows
+blog blogs
+chat chats
+robot robots
+web webs
+link links
+clic clics
+bloc blocs
+cómic cómics
+tic tics
+tuit tuits
+email emails
+test tests
+máster másteres másters
+mánager mánageres mánagers
+gánster gánsteres gánsters
+hámster hámsteres hámsters
+suéter suéteres suéters
+bar bares
+router routers
+servidor servidores
+token tokens
+password passwords
+newsletter newsletters
+smartphone smartphones
+marketing
+camping campings
+parking parkings
+casting castings
+ranking rankings
+ticket tickets
+tíquet tíquets
+carnet carnets
+debut debuts
+déficit déficits
+superávit superávits
+hábitat hábitats
+fax faxes
+box boxes
+clímax
+récord récords
+iceberg icebergs
+esnob esnobs
+boicot boicots
+complot complots
+coñac coñacs
+tándem tándems
+módem módems
+gin gins
+webcam webcams
+spam
+film films
+pdf pdfs
+sms
+login logins
+plugin plugins
+bacon bacons
+admin admins
+pin pines pins
+pixel pixeles
+píxel píxeles
+crack cracks
+rock rocks
+jazz
+look looks
+stock stocks
+stand stands
+sprint sprints
+interfaz interfaces
+barman bármanes barmans
+slogan slogans
+eslogan eslóganes
+currículo currículos
+yogur yogures
+yogurt yogurts
+pop pops
+sir sires
+internet
+golf
+surf
+cóctel cócteles
+vermut vermuts
+zigzag zigzags zigzagues
+airbag airbags
+tráiler tráileres tráilers
+líder líderes
+váter váteres
+clown clowns
+gong gongs
+kart karts
+poster posters
+spot spots
+boom booms
+gang gangs
+chip chips
+clip clips
+videoclip videoclips
+stop stops
+top tops
+set sets
+jet jets
+input inputs
+output outputs
+bit bits
+byte bytes
+kit kits
+round rounds
+sheriff sheriffs
+lord lores
+vis vises
+kilovatio kilovatios
+
+manager managers
+master masters
+poker pokers
+póker pókeres pókers
+trailer trailers
+driver drivers
+thriller thrillers
+amateur amateurs
+tour tours
+western westerns
+standard standards
+cross
+fang fangs
+star stars
+newton newtons
+búnker búnkeres
+bunker bunkers
+cowboy cowboys
+playboy playboys
+jockey jockeys
+whiskey whiskeys
+e-mail e-mails
+hip-hop
+tic-tac tic-tacs
+gurú gurús
+cucú cucús
+maní maníes manís
+graffiti
+paparazzi
+exprés
+senior seniors
+júnior júniores
+
+# ---------------------------------------------------------------- phrases whose second word stays
+
+palabra-clave palabras-clave
+fecha-límite fechas-límite
+año-luz años-luz
+hora-punta horas-punta
+hora-pico horas-pico
+hombre-rana hombres-rana
+hombre-lobo hombres-lobo
+hombre-bomba hombres-bomba
+hombre-orquesta hombres-orquesta
+hombre-anuncio hombres-anuncio
+mujer-policía mujeres-policía
+niño-prodigio niños-prodigio
+coche-bomba coches-bomba
+coche-cama coches-cama
+coche-patrulla coches-patrulla
+sofá-cama sofás-cama
+piso-piloto pisos-piloto
+ciudad-dormitorio ciudades-dormitorio
+ciudad-estado ciudades-estado
+pez-espada peces-espada
+pez-globo peces-globo
+perro-guía perros-guía
+célula-madre células-madre
+buque-escuela buques-escuela
+bebé-probeta bebés-probeta
+paquete-bomba paquetes-bomba
+carta-bomba cartas-bomba
+situación-límite situaciones-límite
+caso-límite casos-límite
+sala-cuna salas-cuna
+empresa-fantasma empresas-fantasma
+arco-iris
+visto-bueno vistos-buenos
+alta-mar altas-mares

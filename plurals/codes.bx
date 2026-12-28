@@ -1,0 +1,46 @@
+/*
+  plurals/codes.bx: the locale of a code that comes from outside.
+*/
+
+import made.locale.{Locale}
+
+// The longest code that can be one: sr-Latn-RS is 10.
+let LONGEST_CODE = 60
+
+// fr-CA, fr_CA and fr-ca are the same. When a region isn't there, its language
+// is: fr-SN gives fr, and zh-Hant-TW would try zh-Hant, then zh.
+fn find(text: String, by_code: fn(String) -> Locale?) -> Locale! {
+  var code = text.len() > LONGEST_CODE ? "" : text.lower().replace("_", "-")
+
+  // The three letters of a language, with a region: fra-CA is fr-CA.
+  let first = code.split("-")[0]
+  match by_code(first) {
+    some(l) -> code = l.text() + code.slice(first.len(), code.len())
+    none -> {}
+  }
+  while code != "" {
+    match by_code(code) {
+      some(l) -> return l
+      none -> {}
+    }
+    var to = code.len() - 1
+    while to > 0 and code.byte(to) != 45 {
+      to -= 1
+    }
+    code = code.slice(0, to)
+  }
+  Invalid("inflect has no language {shown(text)}: it knows {codes_of(Locale.all())}")
+}
+
+// A code in a message.
+fn shown(text: String) -> String {
+  text.len() > LONGEST_CODE ? "with a code of {text.len()} bytes" : "'{text}'"
+}
+
+fn codes_of(list: List[Locale]) -> String {
+  var out: List[String] = []
+  for l in list {
+    out.push(l.text())
+  }
+  out.join(", ")
+}

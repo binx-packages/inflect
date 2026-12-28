@@ -1,0 +1,6 @@
+# Kazakh: what it's called, and how it counts.
+
+name: Kazakh
+
+# How else programs write the language.
+codes: kaz kz

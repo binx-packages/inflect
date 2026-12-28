@@ -1,0 +1,6 @@
+# Greek: what it's called, and how it counts.
+
+name: Greek
+
+# How else programs write the language.
+codes: ell gr

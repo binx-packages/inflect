@@ -1,0 +1,34 @@
+// Made by `binx run tools/language.bx make` from languages/pt/pt_pt/.
+// Change that, never this file.
+
+import made.{pt}
+import plurals.{Language, WordList}
+import slugs.{Signs}
+
+// 17 words and endings: one word to its plural.
+let MANY_SLOTS = '03500003m00000002S00000000000000100000000000M01E01o00000004=00000001300000000000001a01U00000?00000000000003_00000000000000000000000000000000000000002C00000000002c00003M00000]000000000000000000'
+
+let MANY_POOL = 'hifen>hifenes;polen>polenes;liquen>liquenes;especimen>especimenes;abdomen>abdomenes;gluten>glutenes;eden>edenes;colon>colones;certamen>certamenes;hífen>hífenes;pólen>pólenes;líquen>líquenes;espécimen>espécimenes;glúten>glútenes;éden>édenes;cólon>cólones;certâmen>certâmenes;'
+
+// 8 words and endings: a plural to its one word.
+let ONE_SLOTS = '00000000000000000000000K00Z00000001]00000000000000000000000=00100000000000000000000n00000000000000000000000000000000000000000000001L00000000000000000000000000000000000000000001<000000000000000'
+
+let ONE_POOL = 'edenes>eden;colones>colon;canones>canone;certamenes>certamen;édenes>éden;cólones>cólon;cânones>cânone;certâmenes>certâmen;'
+
+// The shortest ending, in bytes.
+let SHORTEST = 0
+
+fn language() -> Language {
+  var l = pt.language()
+  l.region = WordList(MANY_SLOTS, MANY_POOL, ONE_SLOTS, ONE_POOL)
+  l.shortest = SHORTEST
+  l.singular_for = "1"
+  l.ordinals = ".º .ª .º .ª"
+  l.reads_first = "º ª .o .a o a"
+  l.reads = "º ª .o .a o a"
+  l
+}
+
+fn signs() -> Signs {
+  pt.signs()
+}

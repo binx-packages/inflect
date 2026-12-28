@@ -36,23 +36,23 @@ fn test_words_and_phrases() {
 
 // The languages that have a list and its endings; French has the longest
 // phrases, and Portugal a list before the list.
-fn check_language(code: String) -> ! {
-  let set = inflect.locale(code)?
+fn check_language(code: inflect.Locale) {
+  let set = inflect.language(code)
   check_shapes("{code} plural", fn(s) => set.plural(s).len())
   check_shapes("{code} singular", fn(s) => set.singular(s).len())
   check_shapes("{code} table", fn(s) => set.table(s).len())
 }
 
-fn test_french() -> ! {
-  check_language("fr")?
+fn test_french() {
+  check_language(inflect.Fr)
 }
 
-fn test_spanish() -> ! {
-  check_language("es")?
+fn test_spanish() {
+  check_language(inflect.Es)
 }
 
-fn test_portuguese() -> ! {
-  check_language("pt-PT")?
+fn test_portuguese() {
+  check_language(inflect.PtPT)
 }
 
 fn test_cases() {
@@ -69,7 +69,7 @@ fn test_cases() {
 fn test_slugs_and_ascii() {
   check_shapes("slug", fn(s) => inflect.slug(s).len())
   check_shapes("ascii", fn(s) => inflect.ascii(s).len())
-  let german = inflect.slugs().language("de").max(150_000).keep_repeats().replace("a", "bb").replace("-", "é")
+  let german = inflect.slugs().language(inflect.De).max(150_000).keep_repeats().replace("a", "bb").replace("-", "é")
   check_shapes("own slug", fn(s) => german.make(s).len())
   let cut = inflect.slugs().max(150_000).keep_repeats().cut_words().keep_case()
   check_shapes("cut slug", fn(s) => cut.make("x" + s + "x").len())

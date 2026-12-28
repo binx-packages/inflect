@@ -3,9 +3,9 @@
 */
 
 import inflect
-import languages.{Language, en}
+import languages.en.{rules}
 import letters.{chars, writer}
-import plurals.{forms}
+import plurals.{Language, forms}
 
 // Does this number take the singular?
 fn is_one(set: inflect.Inflector, n: Int) -> Bool {
@@ -51,7 +51,7 @@ fn ordinal(set: inflect.Inflector, n: Int) -> String {
   }
   let l = match set.language {
     some(l) -> l
-    none -> return "{n}{en.ordinal_end(n)}"
+    none -> return "{n}{rules.ordinal_end(n)}"
   }
   match l.ordinal_end {
     some(end) -> return "{n}{end(n)}"

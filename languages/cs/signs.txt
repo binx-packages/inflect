@@ -1,0 +1,4 @@
+# Czech: how a slug says & and @.
+
+&: a
+@: zavinac

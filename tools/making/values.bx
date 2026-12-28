@@ -1,0 +1,140 @@
+/*
+  tools/making/values.bx: a folder of languages/ as the values the package works
+  with. tools/making/writing.bx writes them as BinX in made/, and `try` and
+  `check` use them at once.
+*/
+
+import inflect
+import letters.{chars}
+import plurals.{Language, WordList, forms}
+import slugs.{Signs}
+import tools.making.reading.{Folder, Line}
+import tools.making.tables.{Rules, Tables}
+
+// A language or a region, read and worked out.
+type Spoken {
+  folder: Folder           // with what its language says, for a region
+  own: Folder              // as it's written
+  language: Language
+  signs: Signs
+  tables: Tables
+
+  // Its language, for a region.
+  of: List[Spoken] = []
+
+  // Are its signs and letters its own, and not those of its language?
+  fn own_signs(self) -> Bool {
+    match self.of.first() {
+      some(p) -> {
+        let mine = self.signs
+        mine.and_word != p.signs.and_word or mine.at_word != p.signs.at_word or self.folder.letters != p.folder.letters
+      }
+      none -> true
+    }
+  }
+}
+
+// Every folder, in the same order.
+fn every(folders: List[Folder]) -> List[Spoken] {
+  var out: List[Spoken] = []
+  for f in folders {
+    if f.parent == "" {
+      out.push(spoken(f))
+      continue
+    }
+    for s in out {
+      if s.folder.code == f.parent {
+        out.push(region(f, s))
+        break
+      }
+    }
+  }
+  out
+}
+
+private fn spoken(f: Folder) -> Spoken {
+  let t = tables.of_language(f, rules_of(f))
+  Spoken(f, f, language(f, t, tables.word_list(t), WordList()), signs(f), t)
+}
+
+fn region(f: Folder, parent: Spoken) -> Spoken {
+  let whole = f.joined_to(parent.folder)
+  let t = tables.of_region(whole, parent.tables, rules_of(whole))
+  Spoken(whole, f, language(whole, parent.tables, parent.language.words, tables.word_list(t)), signs(whole), t, [parent])
+}
+
+private fn language(f: Folder, t: Tables, words: WordList, region: WordList) -> Language {
+  var l = Language(words: words, region: region)
+  l.shortest = words.many_slots == "" ? 0 : tables.shortest_ending(t)
+  l.same_acronyms = f.setting("acronyms change") == "no"
+  l.every_word = f.setting("every word") == "yes"
+  l.links = f.setting("links")
+  l.prefixes = f.setting("prefixes")
+  l.singular_for = f.setting("singular for") ?: "1"
+  l.ordinals = ordinals(f)
+  l.reads_first = f.setting("read first")
+  l.reads_second = f.setting("read second")
+  l.reads = f.setting("read others")
+  l.minor = f.setting("small")
+
+  // The functions of its rules.bx.
+  match compiled(f) {
+    some(rules) -> {
+      l.plural = f.rules.contains("plural") ? rules.plural : none
+      l.singular = f.rules.contains("singular") ? rules.singular : none
+      l.head = f.rules.contains("head") ? rules.head : none
+      l.ordinal_end = f.rules.contains("ordinal_end") ? rules.ordinal_end : none
+    }
+    none -> {}
+  }
+  l
+}
+
+// What follows 1, 1 feminine, another number, another number feminine.
+private fn ordinals(f: Folder) -> String {
+  let first = f.setting("first") ?: "."
+  let others = f.setting("others") ?: "."
+  "{first} {f.setting("first feminine") ?: first} {others} {f.setting("others feminine") ?: others}"
+}
+
+fn signs(f: Folder) -> Signs {
+  let letters = f.letters
+  Signs(
+    f.setting("&") ?: "and",
+    f.setting("@") ?: "at",
+    letters.len() == 0 ? none : fn(c: Int, first: Bool) => letter(letters, c, first),
+  )
+}
+
+private fn letter(letters: List[Line], c: Int, first: Bool) -> String {
+  for l in letters {
+    if (chars.char_at(l.words[0], 0) >> 3) == c {
+      return first ? l.words.last() ?? "" : l.words[1]
+    }
+  }
+  ""
+}
+
+// The language as the last `make` left it: functions of a rules.bx can only
+// come from there. none when it has no rules.bx, or a new one.
+private fn compiled(f: Folder) -> Language? {
+  if f.rules.len() == 0 {
+    return none
+  }
+  match inflect.Locale.from(f.parent ?: f.code) {
+    ok(l) -> forms.language_of(inflect.language(l))
+    err(_e) -> none
+  }
+}
+
+private fn rules_of(f: Folder) -> Rules {
+  var r = tables.no_rules()
+  match compiled(f) {
+    some(l) -> {
+      r.plural = l.plural ?? r.plural
+      r.singular = l.singular ?? r.singular
+    }
+    none -> {}
+  }
+  r
+}

@@ -1,0 +1,4 @@
+# Romanian: how a slug says & and @.
+
+&: si
+@: at

@@ -1,0 +1,4 @@
+# Swedish: how a slug says & and @.
+
+&: och
+@: at

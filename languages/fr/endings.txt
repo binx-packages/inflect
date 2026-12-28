@@ -1,0 +1,35 @@
+# French: how words end, and what the end becomes in the plural. It holds for
+# every word that has no line in words.txt; the longest ending wins.
+
+- -s
+-x -x
+-z -z
+-eux -eux
+-al -aux
+-au -aux
+-eau -eaux
+-eu -eux
+-ss -ss
+-ès -ès
+-ais -ais
+-ois -ois
+
+# ---------------------------------------------------------------- -au and -eu that take an s
+
+-lieu -lieux
+
+# ---------------------------------------------------------------- words in -s that are singular
+
+-cours -cours
+-llis -llis
+-asis -asis
+-osis -osis
+-opsis -opsis
+-virus -virus
+-bus -bus
+-ctus -ctus
+-ulus -ulus
+-gus -gus
+-ius -ius
+-xus -xus
+-omus -omus

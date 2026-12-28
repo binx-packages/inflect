@@ -1,0 +1,6 @@
+# Finnish: what it's called, and how it counts.
+
+name: Finnish
+
+# How else programs write the language.
+codes: fin

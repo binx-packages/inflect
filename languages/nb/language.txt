@@ -1,0 +1,6 @@
+# Norwegian Bokmål: what it's called, and how it counts.
+
+name: Norwegian Bokmål
+
+# How else programs write the language.
+codes: nob nno nn no

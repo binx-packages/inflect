@@ -1,0 +1,74 @@
+/*
+  plurals/english.bx: the quick ways of English, the language of the short
+  functions. What English knows is in languages/en/, like any other language.
+*/
+
+import languages.en.{rules}
+import made.{en}
+import plurals.{lists}
+
+// Another form of a word or a phrase that has its line in the list, or "".
+fn listed(w: String, many: Bool) -> String {
+  if many {
+    return lists.look_up(en.MANY_SLOTS, en.MANY_POOL, w, lists.NO_ENDING)
+  }
+  lists.look_up(en.ONE_SLOTS, en.ONE_POOL, w, lists.NO_ENDING)
+}
+
+/*
+  The plural or singular of small ASCII letters and separators, like
+  order_line or "main street", when the last word is the one that counts: what
+  tables are. Gives "" for anything else, which plurals/forms.bx does.
+*/
+fn quick_phrase(text: String, many: Bool) -> String {
+  let n = text.len()
+  var start = n             // where the last word starts
+  while start > 0 and text.byte(start - 1) >= 97 and text.byte(start - 1) <= 122 {
+    start -= 1
+  }
+  if start == n {
+    return ""
+  }
+  if start == 0 {
+    return many ? plural(text) : singular(text)
+  }
+
+  // The word before it: "of" and its like may move the plural.
+  let gap = text.byte(start - 1)
+  if gap != 95 and gap != 45 and gap != 32 {
+    return ""
+  }
+  var from = start - 1
+  while from > 0 and text.byte(from - 1) >= 97 and text.byte(from - 1) <= 122 {
+    from -= 1
+  }
+  if start - 1 - from < 4 {
+    return ""
+  }
+  let last = text.slice(start, n)
+  match last {
+    "by" -> return ""
+    "up" -> return ""
+    "on" -> return ""
+    "elect" -> return ""
+    "martial" -> return ""
+    "public" -> return ""
+    "apparent" -> return ""
+    "laureate" -> return ""
+    "emeritus" -> return ""
+    "errant" -> return ""
+    "general" -> return ""
+    "vous" -> return ""
+    _ -> {}
+  }
+  text.slice(0, start) + (many ? plural(last) : singular(last))
+}
+
+// The list, then the rules.
+fn plural(w: String) -> String {
+  lists.look_up(en.MANY_SLOTS, en.MANY_POOL, w, en.SHORTEST) ?: rules.plural(w)
+}
+
+fn singular(w: String) -> String {
+  lists.look_up(en.ONE_SLOTS, en.ONE_POOL, w, en.SHORTEST) ?: rules.singular(w)
+}

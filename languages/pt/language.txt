@@ -1,0 +1,16 @@
+# Portuguese: what it's called, and how it counts.
+
+name: Portuguese
+
+# Other names of the same thing. pt is written as Brazil does; pt_pt/ has what
+# Portugal changes.
+aliases: pt-BR
+
+# How else programs write the language.
+codes: por br
+
+# The numbers that take the singular: 0 café, 1 café, 2 cafés.
+singular for: 0 1
+
+# A type has no accents (Situacao), and in a text people may leave them out.
+accents: optional

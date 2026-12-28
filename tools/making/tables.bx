@@ -1,0 +1,352 @@
+/*
+  tools/making/tables.bx: a language's words and endings as the tables that
+  plurals/lists.bx reads.
+
+  A language has two tables: one word to its plural, and a plural to its one
+  word. Each is two texts, so a program starts with nothing to build:
+
+    SLOTS  a hash table: 3 characters a slot, each worth 6 bits (its code minus
+           48), saying where the entry starts in POOL, plus 1. 0 is free.
+    POOL   the entries, one after the other: "mice>mouse;". An ending starts
+           with a dash, and =word is only for the name of a type.
+
+  What the endings or the rules already get right is left out.
+*/
+
+import plurals.{WordList, lists}
+import slugs.{ascii}
+import tools.making.reading.{Folder, Line}
+
+// One word to its plural, and a plural to its one word.
+type Tables {
+  many: Map[String, String] = {}
+  one: Map[String, String] = {}
+}
+
+// What a word becomes when no line knows it: a rules.bx, or the word itself.
+type Rules {
+  plural: fn(String) -> String
+  singular: fn(String) -> String
+}
+
+fn no_rules() -> Rules {
+  Rules(fn(w) => w, fn(w) => w)
+}
+
+// ================================================================ the tables of a language
+
+fn of_language(f: Folder, rules: Rules) -> Tables {
+  let all = every_line(f)
+  let shortest = shortest_ending(all)
+  Tables(needed(all.many, rules.plural, shortest), needed(all.one, rules.singular, shortest))
+}
+
+/*
+  The table of a region: what it needs before the one of its language, so that
+  together they answer what the region's lines and its language's say. An ending
+  of the region would also win over the words of the language: those have their
+  line here again.
+*/
+fn of_region(whole: Folder, language: Tables, rules: Rules) -> Tables {
+  let all = every_line(whole)
+  let shortest = shortest_ending(all)
+  Tables(
+    regional(all.many, language.many, rules.plural, shortest),
+    regional(all.one, language.one, rules.singular, shortest),
+  )
+}
+
+// The length of the shortest ending: 0 for "- -s".
+fn shortest_ending(t: Tables) -> Int {
+  var shortest = lists.LONGEST_ENDING
+  for table in [t.many, t.one] {
+    for w in table.keys() {
+      if w.starts_with("-") and w.len() - 1 < shortest {
+        shortest = w.len() - 1
+      }
+    }
+  }
+  shortest
+}
+
+// ================================================================ every line, both ways
+
+// Everything the lines say, with the words without their accents when the
+// language asks for it.
+fn every_line(f: Folder) -> Tables {
+  var t = both_ways(words_of(f.endings), words_of(f.words))
+  let accents = f.setting("accents")
+  if accents == "optional" {
+    // These come last: they never win. The plural of one that looks like a
+    // plural then (pais, ingles) is for names only.
+    var words: List[List[String]] = []
+    for l in words_of(f.words) {
+      if not l[0].ends_with("s") {
+        words.push(all_plain(l))
+      }
+    }
+    var endings: List[List[String]] = []
+    for l in words_of(f.endings) {
+      endings.push(all_plain(l))
+    }
+    let more = both_ways(endings, words)
+    t = Tables(added(more.many, t.many), added(more.one, t.one))
+    for l in words_of(f.words) {
+      if l[0].ends_with("s") and not t.one.has(plain(l[1])) {
+        t.one[plain(l[1])] = plain(l[0])
+      }
+    }
+  }
+  accents == "" ? t : with_names(t, words_of(f.words))
+}
+
+/*
+  The name of a type has no accents, and is one word for certain: a = before it.
+  Pais is a country, where pais in a text is parents. A word that has no accent
+  anyway comes first: the type Email has emails, whatever émail says.
+*/
+private fn with_names(t: Tables, words: List[List[String]]) -> Tables {
+  var o = t
+  for accented in [false, true] {
+    for l in words {
+      let name = "=" + plain(l[0])
+      if (plain(l[0]) != l[0]) == accented and not o.many.has(name) {
+        o.many[name] = plain(l[1])
+      }
+    }
+  }
+  for l in words {
+    let name = "=" + plain(l[1])
+    if not o.many.has(name) {
+      o.many[name] = plain(l[1])
+    }
+    if not o.one.has(name) {
+      o.one[name] = plain(l[0])
+    }
+  }
+  o
+}
+
+// What each line says, both ways. The first line has the last word.
+private fn both_ways(endings: List[List[String]], words: List[List[String]]) -> Tables {
+  var t = Tables()
+
+  // A plural stays as it is, and so does a singular. But in Italian -e is a
+  // singular (ordine) and a plural (carte), so for endings that comes last.
+  for l in endings {
+    t = with_line(t, l, false)
+  }
+  for l in endings {
+    t = with_line(t, l, true)
+  }
+  for l in words {
+    t = with_line(t, l, true)
+  }
+  t
+}
+
+private fn with_line(t: Tables, l: List[String], stays: Bool) -> Tables {
+  var o = t
+  let one = l[0]
+  if not o.many.has(one) {
+    o.many[one] = l[1]
+  }
+  if stays and not o.one.has(one) {
+    o.one[one] = one
+  }
+  for i in 1..l.len() {
+    if not o.one.has(l[i]) {
+      o.one[l[i]] = one
+    }
+    if stays and not o.many.has(l[i]) {
+      o.many[l[i]] = l[i]
+    }
+  }
+  o
+}
+
+private fn words_of(lines: List[Line]) -> List[List[String]] {
+  var out: List[List[String]] = []
+  for l in lines {
+    out.push(l.words)
+  }
+  out
+}
+
+private fn all_plain(words: List[String]) -> List[String] {
+  var out: List[String] = []
+  for w in words {
+    out.push(plain(w))
+  }
+  out
+}
+
+fn plain(w: String) -> String {
+  ascii.plain(w)
+}
+
+// The first table, with the second one over it.
+private fn added(under: Map[String, String], over: Map[String, String]) -> Map[String, String] {
+  var out = under
+  for w in over.keys() {
+    out[w] = over[w] ?? w
+  }
+  out
+}
+
+// ================================================================ what a table can leave out
+
+// The answer of a table for a word: its own line, its longest ending, the rule.
+private fn answer(table: Map[String, String], w: String, rule: fn(String) -> String, shortest: Int) -> String {
+  found(table, w, shortest) ?? rule(w)
+}
+
+private fn found(table: Map[String, String], w: String, shortest: Int) -> String? {
+  match table[w] {
+    some(to) -> return to
+    none -> {}
+  }
+  var n = w.len() - 1 < lists.LONGEST_ENDING ? w.len() - 1 : lists.LONGEST_ENDING
+  while n >= shortest and n >= 0 {
+    let from = w.len() - n
+    // Not in the middle of a letter.
+    if n == 0 or (w.byte(from) & 0xC0) != 0x80 {
+      match table["-" + w.slice(from, w.len())] {
+        some(to) -> return w.slice(0, from) + to.slice(1, to.len())
+        none -> {}
+      }
+    }
+    n -= 1
+  }
+  none
+}
+
+// The entries that a shorter ending or the rule doesn't already give.
+private fn needed(table: Map[String, String], rule: fn(String) -> String, shortest: Int) -> Map[String, String] {
+  var out: Map[String, String] = {}
+  for w in endings_of(table) {
+    let to = table[w] ?? w
+    if answer(out, "bcw" + w.slice(1, w.len()), rule, shortest) != "bcw" + to.slice(1, to.len()) {
+      out[w] = to
+    }
+  }
+  for w in words_then_names(table) {
+    let to = table[w] ?? w
+    let name = w.replace("=", "")
+    if (out[name] ?? "") == to {
+      continue
+    }
+    // A joined word always has its line: without one, each part changes.
+    if w.contains("-") or answer(out, name, rule, shortest) != to {
+      out[w] = to
+    }
+  }
+  out
+}
+
+// The same for a region, whose table is asked before its language's.
+private fn regional(
+  table: Map[String, String],
+  language: Map[String, String],
+  rule: fn(String) -> String,
+  shortest: Int,
+) -> Map[String, String] {
+  var out: Map[String, String] = {}
+  for w in endings_of(table) {
+    let to = table[w] ?? w
+    let word = "bcw" + w.slice(1, w.len())
+    if (found(out, word, shortest) ?? answer(language, word, rule, shortest)) != "bcw" + to.slice(1, to.len()) {
+      out[w] = to
+    }
+  }
+  for w in words_then_names(table) {
+    let to = table[w] ?? w
+    let name = w.replace("=", "")
+    let own = w == name ? none : language[w]
+    let now = own ?? found(out, name, shortest) ?? answer(language, name, rule, shortest)
+    let joined = w.contains("-") and not out.has(name) and not language.has(name) and not language.has(w)
+    if joined or now != to {
+      out[w] = to
+    }
+  }
+  out
+}
+
+// The endings, the shortest first.
+private fn endings_of(table: Map[String, String]) -> List[String] {
+  var out: List[String] = []
+  for length in 0..lists.LONGEST_ENDING + 1 {
+    for w in table.keys() {
+      if w.starts_with("-") and w.len() == length + 1 {
+        out.push(w)
+      }
+    }
+  }
+  out
+}
+
+// The words for names last: they need a line when the others answer wrong.
+private fn words_then_names(table: Map[String, String]) -> List[String] {
+  var out: List[String] = []
+  for names in [false, true] {
+    for w in table.keys() {
+      if not w.starts_with("-") and w.starts_with("=") == names {
+        out.push(w)
+      }
+    }
+  }
+  out
+}
+
+// ================================================================ the texts
+
+fn word_list(t: Tables) -> WordList {
+  if t.many.len() + t.one.len() == 0 {
+    return WordList()
+  }
+  let many = packed(t.many)
+  let one = packed(t.one)
+  WordList(many[0], many[1], one[0], one[1])
+}
+
+// The slots and the pool of a table.
+private fn packed(table: Map[String, String]) -> List[String] {
+  let words = table.keys()
+  var size = 64
+  while size < 3 * words.len() {
+    size *= 2
+  }
+  var slots: List[Int] = List.filled(size, 0)
+  var pool: List[String] = []
+  var at = 0
+  for w in words {
+    var i = hash(w) & size - 1
+    while slots[i] > 0 {
+      i = i + 1 & size - 1
+    }
+    slots[i] = at + 1
+    let entry = "{w}>{table[w] ?? w};"
+    pool.push(entry)
+    at += entry.len()
+  }
+  assert(at < 64 * 64 * 64, "too many words for slots of 3 characters")
+
+  var numbers: List[Byte] = []
+  for n in slots {
+    numbers.push(48 + (n >> 12))
+    numbers.push(48 + (n >> 6 & 63))
+    numbers.push(48 + (n & 63))
+  }
+  [numbers.to_bytes().to_string() ?? "", pool.join("")]
+}
+
+// The hash of plurals/lists.bx: from the last byte to the first.
+private fn hash(w: String) -> Int {
+  var h = 0
+  var i = w.len()
+  while i > 0 {
+    i -= 1
+    h = (h * 33 + w.byte(i)) & 0xFFFFFF
+  }
+  h
+}

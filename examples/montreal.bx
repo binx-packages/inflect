@@ -30,7 +30,7 @@ fn main() -> ! {
   print("{inflect.ordinal(3)} order, {fr.ordinal(1)} client, {fr.feminine().ordinal(1)} commande")
 
   print("\nPages")
-  let slugs = inflect.slugs().language("fr").max(40).reserved(["nouveau"])
+  let slugs = inflect.slugs().language(inflect.Fr).max(40).reserved(["nouveau"])
   var used: List[String] = []
   for title in ["Café Olimpico", "Café Olimpico", "Nouveau", "L'été à Montréal & Québec: où manger dehors?"] {
     let taken = used

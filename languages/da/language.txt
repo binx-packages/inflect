@@ -1,0 +1,6 @@
+# Danish: what it's called, and how it counts.
+
+name: Danish
+
+# How else programs write the language.
+codes: dan

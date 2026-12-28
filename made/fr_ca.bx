@@ -1,0 +1,14 @@
+// Made by `binx run tools/language.bx make` from languages/fr/fr_ca/.
+// Change that, never this file.
+
+import made.{fr}
+import plurals.{Language}
+import slugs.{Signs}
+
+fn language() -> Language {
+  fr.language()
+}
+
+fn signs() -> Signs {
+  Signs("et", "arobas")
+}

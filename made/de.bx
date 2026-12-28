@@ -1,0 +1,20 @@
+// Made by `binx run tools/language.bx make` from languages/de/.
+// Change that, never this file.
+
+import slugs.{Signs}
+
+fn signs() -> Signs {
+  Signs("und", "at", letter)
+}
+
+private fn letter(c: Int, _first: Bool) -> String {
+  match c {
+    // ä
+    228 -> "ae"
+    // ö
+    246 -> "oe"
+    // ü
+    252 -> "ue"
+    _ -> ""
+  }
+}

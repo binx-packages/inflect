@@ -1,0 +1,103 @@
+# Spanish: how words end, and what the end becomes in the plural. It holds for
+# every word that has no line in words.txt; the longest ending wins.
+
+# A vowel takes an s, and so do most foreign words. -as, -es and -os are
+# plurals already.
+- -s
+-a -as
+-e -es
+-ie -ies
+-ue -ues
+-i -is
+-us -us
+-u -us
+
+# The consonants of Spanish take -es. When singular() reads -es, it's an e and
+# an s after these letters: noches, hombres, valles, viajes.
+-che -ches
+-je -jes
+-ble -bles
+-cle -cles
+-gle -gles
+-ple -ples
+-tle -tles
+-lle -lles
+-bre -bres
+-cre -cres
+-dre -dres
+-fre -fres
+-gre -gres
+-pre -pres
+-tre -tres
+-rre -rres
+-aire -aires
+-nde -ndes
+-lde -ldes
+-rde -rdes
+-ide -ides
+-aude -audes
+-rne -rnes
+-nce -nces
+-lce -lces
+-rce -rces
+-fle -fles
+-zle -zles
+-giene -gienes
+-d -des
+-l -les
+-n -nes
+-r -res
+-j -jes
+-z -ces
+-ch -ches
+-sh -shes
+-ey -eyes
+-oy -oyes
+-uy -uyes
+
+# Words that don't change: tórax, crisis, metrópolis.
+-x -x
+-sis -sis
+-xis -xis
+-itis -itis
+-polis -polis
+-ss -ss
+
+# The accent of the last syllable isn't needed in the plural: camiones.
+-ase -ases
+-ose -oses
+-use -uses
+-ón -ones
+-án -anes
+-ín -ines
+-ún -unes
+-én -enes
+-ien -ienes
+-en -enes
+-és -eses
+-á -ás
+-bús -buses
+-pié -piés
+
+# One syllable more: the accent has to be written. Exámenes, orígenes.
+-amen -ámenes
+-emen -émenes
+-imen -ímenes
+-omen -ómenes
+-umen -úmenes
+-agen -ágenes
+-igen -ígenes
+-rgen -rgenes
+-ermen -érmenes
+-orden -órdenes
+-oven -óvenes
+
+# A last í or ú: rubíes, tabúes. The spoken plural is read too (rubís).
+-í -íes -ís
+-ú -úes -ús
+
+# -triz: actrices. -iz with its accent: raíces, narices have their lines.
+-triz -trices
+
+# -s after a vowel with an accent, when the e is in the word: índices.
+-éndice -éndices

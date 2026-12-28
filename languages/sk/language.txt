@@ -1,0 +1,6 @@
+# Slovak: what it's called, and how it counts.
+
+name: Slovak
+
+# How else programs write the language.
+codes: slk

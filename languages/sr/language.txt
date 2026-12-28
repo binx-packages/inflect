@@ -1,0 +1,6 @@
+# Serbian: what it's called, and how it counts.
+
+name: Serbian
+
+# How else programs write the language.
+codes: srp

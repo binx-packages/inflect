@@ -1,0 +1,6 @@
+# Latvian: what it's called, and how it counts.
+
+name: Latvian
+
+# How else programs write the language.
+codes: lav

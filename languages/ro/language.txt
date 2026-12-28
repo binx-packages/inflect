@@ -1,0 +1,6 @@
+# Romanian: what it's called, and how it counts.
+
+name: Romanian
+
+# How else programs write the language.
+codes: ron

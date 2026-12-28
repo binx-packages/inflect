@@ -1,0 +1,70 @@
+/*
+  tools/making/trying.bx: `try`: what a language does with some words, so that
+  somebody who speaks it sees at once whether it's right. It reads the text files
+  as they are now: nothing has to be made first.
+*/
+
+import inflect
+import tools.making.{reading, values, writing}
+
+// The numbers it shows.
+let NUMBERS = [0, 1, 2, 5, 21]
+
+fn show(root: String, code: String, words: List[String]) -> String! {
+  let folders = reading.every(root)?
+  for s in values.every(folders) {
+    if s.folder.code != code {
+      continue
+    }
+    let set = inflect.Inflector(language: s.language)
+    let slugs = inflect.Slugs(signs: s.signs)
+    var out = [writing.name_of(s.folder, folders)]
+    for w in words {
+      out.push(word(set, slugs, w))
+    }
+    out.push(about(set, slugs))
+    return out.join("\n\n")
+  }
+  Invalid("there's no {root}/{reading.folder_of(code)}/: `binx run tools/language.bx new {code} Name` makes it")
+}
+
+private fn word(set: inflect.Inflector, slugs: inflect.Slugs, w: String) -> String {
+  let plural = set.plural(w)
+  var counts: List[String] = []
+  for n in NUMBERS {
+    counts.push(set.count(w, n))
+  }
+  [
+    "  {w}",
+    line("plural", plural),
+    line("singular", "{set.singular(plural)}, from {plural}"),
+    line("count", counts.join(", ")),
+    line("table", table(set, inflect.pascal(inflect.ascii(w)))),
+    line("slug", slugs.make(w)),
+  ].join("\n")
+}
+
+private fn table(set: inflect.Inflector, type_name: String) -> String {
+  let to = set.table(type_name)
+  "the type {type_name} has {to}, and {to} gives {set.type_name(to)}"
+}
+
+private fn about(set: inflect.Inflector, slugs: inflect.Slugs) -> String {
+  var ordinals: List[String] = []
+  var feminine: List[String] = []
+  for n in [1, 2, 3, 4, 11, 21] {
+    ordinals.push(set.ordinal(n))
+    feminine.push(set.feminine().ordinal(n))
+  }
+  [
+    "  For every word",
+    line("places", ordinals.join(" ")),
+    line("feminine", feminine.join(" ")),
+    line("a & b", slugs.make("a & b")),
+    line("a @ b", slugs.make("a @ b")),
+  ].join("\n")
+}
+
+private fn line(name: String, says: String) -> String {
+  "    {name.pad_right(10, " ")}{says}"
+}

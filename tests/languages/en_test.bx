@@ -5,7 +5,7 @@
 
 import fs
 import inflect
-import languages.{en}
+import made.{en}
 
 // ================================================================ 4,699 nouns
 

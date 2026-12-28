@@ -1,0 +1,73 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import made.locale.{Locale}
+import made.{bg, ca, cs, da, de, el, en, es, et, fi, fr, fr_ca, hr, hu, id, it, kk, lt, lv, mk, nb, nl, pl, pt, pt_pt, ro, ru, sk, sl, sr, sv, tr, uk, vi}
+import plurals.{Language}
+import slugs.{Signs}
+
+// The languages and regions that have words, without their aliases.
+fn with_words() -> List[Locale] {
+  [
+    locale.En,
+    locale.Es,
+    locale.Fr,
+    locale.FrCA,
+    locale.Pt,
+    locale.PtPT,
+  ]
+}
+
+// What a locale knows about words. none for English, which has quick ways of its
+// own.
+fn words_of(l: Locale) -> Language? {
+  match l {
+    En, EnUS, EnCA, EnGB, EnAU -> none
+    Es, EsES, EsMX, EsAR, EsCO, Es419 -> es.language()
+    Fr, FrFR, FrBE, FrCH -> fr.language()
+    FrCA -> fr_ca.language()
+    Pt, PtBR -> pt.language()
+    PtPT -> pt_pt.language()
+    _ -> Language()
+  }
+}
+
+// How a locale writes slugs and plain ASCII.
+fn signs_of(l: Locale) -> Signs {
+  match l {
+    Bg -> bg.signs()
+    Ca -> ca.signs()
+    Cs -> cs.signs()
+    Da -> da.signs()
+    De -> de.signs()
+    El -> el.signs()
+    En, EnUS, EnCA, EnGB, EnAU -> en.signs()
+    Es, EsES, EsMX, EsAR, EsCO, Es419 -> es.signs()
+    Et -> et.signs()
+    Fi -> fi.signs()
+    Fr, FrFR, FrBE, FrCH -> fr.signs()
+    FrCA -> fr_ca.signs()
+    Hr -> hr.signs()
+    Hu -> hu.signs()
+    Id -> id.signs()
+    It -> it.signs()
+    Kk -> kk.signs()
+    Lt -> lt.signs()
+    Lv -> lv.signs()
+    Mk -> mk.signs()
+    Nb -> nb.signs()
+    Nl -> nl.signs()
+    Pl -> pl.signs()
+    Pt, PtBR -> pt.signs()
+    PtPT -> pt_pt.signs()
+    Ro -> ro.signs()
+    Ru -> ru.signs()
+    Sk -> sk.signs()
+    Sl -> sl.signs()
+    Sr -> sr.signs()
+    Sv -> sv.signs()
+    Tr -> tr.signs()
+    Uk -> uk.signs()
+    Vi -> vi.signs()
+  }
+}

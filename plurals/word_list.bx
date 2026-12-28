@@ -1,0 +1,12 @@
+/*
+  plurals/word_list.bx: the words and endings of a language, as they are in
+  made/. tools/making/tables.bx explains the tables, and plurals/lists.bx reads
+  them.
+*/
+
+type WordList {
+  many_slots: String = ""
+  many_pool: String = ""
+  one_slots: String = ""
+  one_pool: String = ""
+}

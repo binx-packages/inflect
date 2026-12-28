@@ -1,0 +1,4 @@
+# Kazakh: how a slug says & and @.
+
+&: jane
+@: at

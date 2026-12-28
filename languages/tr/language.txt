@@ -1,0 +1,6 @@
+# Turkish: what it's called, and how it counts.
+
+name: Turkish
+
+# How else programs write the language.
+codes: tur

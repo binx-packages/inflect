@@ -1,0 +1,311 @@
+/*
+  tools/making/writing.bx: the files of made/, as text: one for each language
+  and region, and made/locale.bx and made/locales.bx, which list them all.
+*/
+
+import letters.{chars}
+import plurals.{Language}
+import tools.making.reading.{Folder, Line}
+import tools.making.values.{Spoken}
+
+// How every file starts: `make` only removes files that start with it.
+let MADE = "// Made by `binx run tools/language.bx make` from "
+
+// The name of each file, and what it holds.
+fn files(root: String, folders: List[Folder]) -> Map[String, String] {
+  var out = locale_files(root, folders)
+  for s in values.every(folders) {
+    out[reading.folder_of(s.folder.code) + ".bx"] = language_file(s)
+  }
+  out
+}
+
+private fn top(from: String) -> String {
+  "{MADE}{from}/.\n// Change that, never this file."
+}
+
+// ================================================================ a language
+
+private fn language_file(s: Spoken) -> String {
+  var parts = [top(s.folder.path), imports(s)]
+  let list = s.of.len() == 0 ? s.language.words : s.language.region
+  if list.many_slots != "" {
+    parts.push(table("MANY", list.many_slots, list.many_pool, s.tables.many.len(), "one word to its plural"))
+    parts.push(table("ONE", list.one_slots, list.one_pool, s.tables.one.len(), "a plural to its one word"))
+    parts.push("// The shortest ending, in bytes.\nlet SHORTEST = {s.language.shortest}")
+  }
+  if s.folder.has_words() {
+    parts.push(language_function(s))
+  }
+  parts.push(signs_function(s))
+  if s.folder.letters.len() > 0 and s.own_signs() {
+    parts.push(letter_function(s.folder.letters))
+  }
+  parts.join("\n\n") + "\n"
+}
+
+private fn imports(s: Spoken) -> String {
+  var out: List[String] = []
+  let file = reading.folder_of(s.folder.code)
+  if s.of.len() == 0 and s.folder.rules.len() > 0 {
+    out.push("import languages.{file}.\{rules\}")
+  }
+  if s.of.len() > 0 {
+    out.push("import made.\{{reading.folder_of(s.folder.parent)}\}")
+  }
+  let list = s.of.len() == 0 ? s.language.words : s.language.region
+  if s.folder.has_words() {
+    out.push(list.many_slots == "" ? "import plurals.\{Language\}" : "import plurals.\{Language, WordList\}")
+  }
+  out.push("import slugs.\{Signs\}")
+  out.join("\n")
+}
+
+private fn table(kind: String, slots: String, pool: String, count: Int, says: String) -> String {
+  "// {count} words and endings: {says}.\nlet {kind}_SLOTS = {quoted(slots)}\n\nlet {kind}_POOL = {quoted(pool)}"
+}
+
+private fn quoted(s: String) -> String {
+  "'" + s.replace("\\", "\\\\") + "'"
+}
+
+// ---------------------------------------------------------------- fn language()
+
+// A field of a Language, and its value as BinX.
+private type Named {
+  name: String
+  value: String
+}
+
+private fn language_function(s: Spoken) -> String {
+  let tables = "WordList(MANY_SLOTS, MANY_POOL, ONE_SLOTS, ONE_POOL)"
+  match s.of.first() {
+    some(parent) -> {
+      var lines = changes(s.language, parent.language)
+      if s.language.region.many_slots != "" {
+        lines.insert(0, Named("region", tables))
+        lines.insert(1, Named("shortest", "SHORTEST"))
+      }
+      let name = reading.folder_of(s.folder.parent)
+      if lines.len() == 0 {
+        return "fn language() -> Language \{\n  {name}.language()\n\}"
+      }
+      var out = ["fn language() -> Language \{", "  var l = {name}.language()"]
+      for l in lines {
+        out.push("  l.{l.name} = {l.value}")
+      }
+      out.push("  l\n\}")
+      out.join("\n")
+    }
+    none -> {
+      var lines: List[Named] = []
+      if s.language.words.many_slots != "" {
+        lines.push(Named("words", tables))
+        lines.push(Named("shortest", "SHORTEST"))
+      }
+      for rule in s.folder.rules {
+        lines.push(Named(rule, "rules.{rule}"))
+      }
+      for l in changes(s.language, Language()) {
+        lines.push(l)
+      }
+      var out = ["fn language() -> Language \{", "  Language("]
+      for l in lines {
+        out.push("    {l.name}: {l.value},")
+      }
+      out.push("  )\n\}")
+      out.join("\n")
+    }
+  }
+}
+
+// The settings of a language that another one doesn't have.
+private fn changes(l: Language, other: Language) -> List[Named] {
+  var out: List[Named] = []
+  if l.same_acronyms != other.same_acronyms {
+    out.push(Named("same_acronyms", "{l.same_acronyms}"))
+  }
+  if l.every_word != other.every_word {
+    out.push(Named("every_word", "{l.every_word}"))
+  }
+  let texts = {
+    "links": [l.links, other.links],
+    "prefixes": [l.prefixes, other.prefixes],
+    "singular_for": [l.singular_for, other.singular_for],
+    "ordinals": [l.ordinals, other.ordinals],
+    "reads_first": [l.reads_first, other.reads_first],
+    "reads_second": [l.reads_second, other.reads_second],
+    "reads": [l.reads, other.reads],
+    "minor": [l.minor, other.minor],
+  }
+  for name in texts.keys() {
+    let two = texts[name] ?? ["", ""]
+    if two[0] != two[1] {
+      out.push(Named(name, "\"{two[0]}\""))
+    }
+  }
+  out
+}
+
+// ---------------------------------------------------------------- fn signs()
+
+private fn signs_function(s: Spoken) -> String {
+  if not s.own_signs() {
+    return "fn signs() -> Signs \{\n  {reading.folder_of(s.folder.parent)}.signs()\n\}"
+  }
+  let letter = s.folder.letters.len() > 0 ? ", letter" : ""
+  "fn signs() -> Signs \{\n  Signs(\"{s.signs.and_word}\", \"{s.signs.at_word}\"{letter})\n\}"
+}
+
+private fn letter_function(letters: List[Line]) -> String {
+  var twice = false        // is one written another way at the start of a word?
+  var arms: List[String] = []
+  for l in letters {
+    let c = chars.char_at(l.words[0], 0) >> 3
+    let usual = quoted_word(l.words[1])
+    let at_start = quoted_word(l.words.last() ?? "")
+    twice = twice or usual != at_start
+    arms.push("    // {l.words[0]}\n    {c} -> {usual == at_start ? usual : "first ? {at_start} : {usual}"}")
+  }
+  let first = twice ? "first" : "_first"
+  "private fn letter(c: Int, {first}: Bool) -> String \{\n  match c \{\n{arms.join("\n")}\n    _ -> \"\"\n  \}\n\}"
+}
+
+private fn quoted_word(s: String) -> String {
+  "\"{s}\""
+}
+
+// ================================================================ the list of them all
+
+// locale.bx is the enum, which programs see; locales.bx leads to the files.
+private fn locale_files(root: String, folders: List[Folder]) -> Map[String, String] {
+  var files: List[String] = []
+  var cases: List[String] = []       // of the enum
+  var codes: List[String] = []       // of by_code
+  var words: List[String] = []       // of words_of
+  var signs: List[String] = []       // of signs_of
+  var known: List[String] = []       // the cases that have words
+  var one_each: List[String] = []    // the same, without the aliases
+  for f in folders {
+    let file = reading.folder_of(f.code)
+    files.push(file)
+    let own = reading.case_of(f.code)
+    let aliases = aliases_of(f, folders)
+    var names = [own]
+    cases.push(cases_of(f, folders))
+    codes.push("    \"{f.code.lower()}\" -> {own}")
+    for a in aliases {
+      names.push(reading.case_of(a))
+      codes.push("    \"{a.lower()}\" -> {reading.case_of(a)}")
+    }
+    let others = f.setting("codes")
+    if others != "" {
+      codes.push("    \"{others.replace(" ", "\", \"")}\" -> {own}")
+    }
+    signs.push("    {names.join(", ")} -> {file}.signs()")
+    if not speaks(f, folders) {
+      continue
+    }
+    for n in names {
+      known.push(n)
+    }
+    one_each.push("    locale.{own},")
+    words.push("    {names.join(", ")} -> {f.code == "en" ? "none" : "{file}.language()"}")
+  }
+  files.sort()
+  let enum_file = [
+    top(root),
+    "import plurals.\{codes\}",
+    "/*\n  Every language, region and alias, with its code as its text. The comments say\n  what inflect knows about each.\n*/\nenum Locale \{\n{cases.join("\n\n")}\n\n{FROM}\n\n{has_words(known)}\n\}",
+    "// The locale of a code in small letters, exactly.\nfn by_code(code: String) -> Locale? \{\n  match code \{\n{codes.join("\n")}\n    _ -> none\n  \}\n\}",
+  ]
+  let list_file = [
+    top(root),
+    "import made.locale.\{Locale\}\nimport made.\{{files.join(", ")}\}\nimport plurals.\{Language\}\nimport slugs.\{Signs\}",
+    "// The languages and regions that have words, without their aliases.\nfn with_words() -> List[Locale] \{\n  [\n{one_each.join("\n")}\n  ]\n\}",
+    "// What a locale knows about words. none for English, which has quick ways of its\n// own.\nfn words_of(l: Locale) -> Language? \{\n  match l \{\n{words.join("\n")}\n    _ -> Language()\n  \}\n\}",
+    "// How a locale writes slugs and plain ASCII.\nfn signs_of(l: Locale) -> Signs \{\n  match l \{\n{signs.join("\n")}\n  \}\n\}",
+  ]
+  { "locale.bx": enum_file.join("\n\n") + "\n", "locales.bx": list_file.join("\n\n") + "\n" }
+}
+
+let FROM = """
+    // The locale of a text that comes from a browser or a setting: fr-CA, fr_CA,
+    // fr-ca and fra-CA are the same. A region without changes of its own has its
+    // language: fr-SN is Fr. Fails when the language isn't there.
+    fn from(text: String) -> Locale! \{
+      codes.find(text, by_code)
+    \}
+  """
+
+private fn has_words(known: List[String]) -> String {
+  "  // Does inflect know its plurals? If not, only its letters and signs.\n  fn has_words(self) -> Bool \{\n    match self \{\n      {known.join(", ")} -> true\n      _ -> false\n    \}\n  \}"
+}
+
+// The cases of a language, with a comment that says what they are.
+private fn cases_of(f: Folder, folders: List[Folder]) -> String {
+  let aliases = aliases_of(f, folders)
+  var says = "  // {name_of(f, folders)}"
+  if not speaks(f, folders) {
+    says += ": letters and signs, no plurals yet"
+  }
+  if f.parent != "" {
+    says += ": its own {topics_of(f)}"
+  }
+  if aliases.len() > 0 {
+    says += ". {aliases.join(", ")}: the same"
+  }
+  var out = [says, "  {reading.case_of(f.code)} = \"{f.code}\""]
+  for a in aliases {
+    out.push("  {reading.case_of(a)} = \"{a}\"")
+  }
+  out.join("\n")
+}
+
+// What a region changes: "signs", "ordinals and words".
+private fn topics_of(f: Folder) -> String {
+  var out: List[String] = []
+  for file in f.files {
+    out.push(file == "language.txt" ? "settings" : file.split(".")[0])
+  }
+  let last = out.pop() ?? ""
+  out.len() == 0 ? last : "{out.join(", ")} and {last}"
+}
+
+// The name of a folder: a region may leave it out.
+fn name_of(f: Folder, folders: List[Folder]) -> String {
+  let own = f.setting("name")
+  if f.parent == "" {
+    return own ?: f.code
+  }
+  let language = parent_of(f, folders)
+  "{language.setting("name") ?: f.parent}, {own ?: f.code}"
+}
+
+private fn parent_of(f: Folder, folders: List[Folder]) -> Folder {
+  for p in folders {
+    if p.code == f.parent {
+      return p
+    }
+  }
+  f
+}
+
+private fn speaks(f: Folder, folders: List[Folder]) -> Bool {
+  f.has_words() or parent_of(f, folders).has_words()
+}
+
+// Its aliases that have no folder of their own.
+fn aliases_of(f: Folder, folders: List[Folder]) -> List[String] {
+  var out: List[String] = []
+  for a in f.setting("aliases").split(" ") {
+    var own = a == ""
+    for other in folders {
+      own = own or other.code == a
+    }
+    if not own {
+      out.push(a)
+    }
+  }
+  out
+}

@@ -1,0 +1,4 @@
+# Hungarian: how a slug says & and @.
+
+&: es
+@: at

@@ -3,33 +3,38 @@
 */
 
 import inflect
-import languages.{spelling}
 import letters.{chars, unicode, writer}
+import slugs.{Signs}
 
 // The text with letters from a to z only, for no language in particular.
 fn plain(text: String) -> String {
-  quick_ascii(text, false) ?: spelled_out(text, "en", "", "", "")
+  quick_ascii(text, false) ?: spelled_out(text, none, "", "", "")
 }
 
-// The same as one language writes it: ascii_with("Müller", "de", "") is
-// "Mueller". `unknown` takes the place of what has no spelling.
-fn ascii_with(text: String, language: String, unknown: String) -> String {
+// The same as one language writes it: Müller is Mueller in German. `unknown`
+// takes the place of what has no spelling.
+fn ascii_with(text: String, signs: Signs, unknown: String) -> String {
   if chars.is_ascii(text) {
     return text
   }
-  let code = spelling.language_code(language)
-  if not spelling.has_own_spelling(code) and unknown == "" {
+  if not signs.has_letters() and unknown == "" {
     let fast = quick_ascii(text, false)
     if fast != "" {
       return fast
     }
   }
-  spelled_out(text, code, unknown, "", "")
+  spelled_out(text, signs.letter, unknown, "", "")
 }
 
-// ASCII for the text. For a slug, & and @ become words: "" leaves them.
-fn spelled_out(text: String, language: String, unknown: String, and_word: String, at_word: String) -> String {
-  let own = spelling.has_own_spelling(language)
+// ASCII for the text. `letter`: the letters a language spells its own way. For a
+// slug, & and @ become words: "" leaves them.
+fn spelled_out(
+  text: String,
+  letter: (fn(Int, Bool) -> String)?,
+  unknown: String,
+  and_word: String,
+  at_word: String,
+) -> String {
   var w = writer.Writer()
   var before = 0
   var doubled = false       // after っ: the next consonant is written twice
@@ -66,18 +71,25 @@ fn spelled_out(text: String, language: String, unknown: String, and_word: String
       continue
     }
 
-    if own {
-      let low = chars.lower_char(c)
-      let mine = spelling.own_spelling(language, low, not w.ends_in_word())
-      if mine != "" {
-        w.text(low == c ? mine : writer.first_letter(mine, inflect.Upper))
-        continue
+    match letter {
+      some(spelled) -> {
+        let low = chars.lower_char(c)
+        let mine = spelled(low, not w.ends_in_word())
+        if mine != "" {
+          w.text(low == c ? mine : writer.first_letter(mine, inflect.Upper))
+          continue
+        }
+
+        // A decomposed ü: u, then its two dots. The u is written already.
+        let whole = with_mark(was, c)
+        let rest = whole == 0 ? "" : spelled(whole, false)
+        if rest != "" {
+          let capital = was < 97 and i < text.len() and chars.kind_of(chars.char_at(text, i) >> 3) == chars.CAPITAL
+          w.text(capital ? rest.slice(1, rest.len()).upper() : rest.slice(1, rest.len()))
+          continue
+        }
       }
-      // A decomposed ü: u, then its two dots.
-      if c == 0x308 and language == "de" and is_umlaut(was) {
-        w.char(was < 97 and i < text.len() and chars.kind_of(chars.char_at(text, i) >> 3) == chars.CAPITAL ? 69 : 101)
-        continue
-      }
+      none -> {}
     }
 
     let han = is_han(c)
@@ -103,12 +115,20 @@ fn spelled_out(text: String, language: String, unknown: String, and_word: String
   w.done()
 }
 
-fn is_umlaut(c: Int) -> Bool {
-  match c | 32 {
-    97 -> true
-    111 -> true
-    117 -> true
-    _ -> false
+// The small letter that an ASCII letter and a mark after it make, or 0: ü for u
+// and two dots, å for a and a ring.
+fn with_mark(letter: Int, mark: Int) -> Int {
+  if mark == 0x30A {
+    return letter | 32 == 97 ? 0xE5 : 0
+  }
+  if mark != 0x308 {
+    return 0
+  }
+  match letter | 32 {
+    97 -> 0xE4
+    111 -> 0xF6
+    117 -> 0xFC
+    _ -> 0
   }
 }
 

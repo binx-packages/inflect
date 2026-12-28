@@ -1,0 +1,4 @@
+# Ukrainian: how a slug says & and @.
+
+&: ta
+@: at

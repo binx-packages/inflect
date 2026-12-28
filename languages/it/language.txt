@@ -1,0 +1,6 @@
+# Italian: what it's called, and how it counts.
+
+name: Italian
+
+# How else programs write the language.
+codes: ita

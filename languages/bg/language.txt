@@ -1,0 +1,6 @@
+# Bulgarian: what it's called, and how it counts.
+
+name: Bulgarian
+
+# How else programs write the language.
+codes: bul

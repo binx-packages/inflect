@@ -1,0 +1,6 @@
+# Dutch: what it's called, and how it counts.
+
+name: Dutch
+
+# How else programs write the language.
+codes: nld

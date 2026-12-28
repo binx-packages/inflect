@@ -1,0 +1,7 @@
+# Macedonian: the letters it writes with a to z its own way.
+
+ж z
+х h
+ц c
+ч c
+ш s

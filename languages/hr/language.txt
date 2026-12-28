@@ -1,0 +1,6 @@
+# Croatian: what it's called, and how it counts.
+
+name: Croatian
+
+# How else programs write the language.
+codes: hrv

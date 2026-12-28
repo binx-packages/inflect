@@ -1,0 +1,6 @@
+# Vietnamese: what it's called, and how it counts.
+
+name: Vietnamese
+
+# How else programs write the language.
+codes: vie

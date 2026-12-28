@@ -1,0 +1,4 @@
+# Indonesian: how a slug says & and @.
+
+&: dan
+@: at

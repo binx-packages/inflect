@@ -1,0 +1,57 @@
+/*
+  tools/making/making.bx: `make`: writes made/ from languages/.
+*/
+
+import fs
+import tools.making.{checking, reading, writing}
+
+// Writes what changed. Fails, and writes nothing, when a file says something that
+// can't be right.
+fn make(from: String, to: String) -> String! {
+  let folders = reading.every(from)?
+  let wrong = checking.stops(folders)
+  if wrong != "" {
+    return Invalid("nothing was made. Repair this first:\n\n{wrong}")
+  }
+  let files = writing.files(from, folders)
+  var changed: List[String] = []
+  for name in files.keys() {
+    let path = "{to}/{name}"
+    let text = files[name] ?? ""
+    if not fs.exists(path) or fs.read(path)? != text {
+      fs.write(path, text)?
+      changed.push("  {path}")
+    }
+  }
+
+  // The files of languages that aren't there any more.
+  for name in fs.list(to)? {
+    let path = "{to}/{name}"
+    if not files.has(name) and fs.read(path)?.starts_with(writing.MADE) {
+      fs.remove(path)?
+      changed.push("  {path}: removed")
+    }
+  }
+  if changed.len() == 0 {
+    return "Everything in {to}/ is up to date."
+  }
+  "Made:\n\n{changed.join("\n")}"
+}
+
+// The files of `to` that `make` would change: none when they're up to date.
+fn stale(from: String, to: String) -> List[String]! {
+  let files = writing.files(from, reading.every(from)?)
+  var out: List[String] = []
+  for name in files.keys() {
+    let path = "{to}/{name}"
+    if not fs.exists(path) or fs.read(path)? != (files[name] ?? "") {
+      out.push(path)
+    }
+  }
+  for name in fs.list(to)? {
+    if not files.has(name) {
+      out.push("{to}/{name}")
+    }
+  }
+  out
+}

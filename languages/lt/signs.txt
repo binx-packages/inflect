@@ -1,0 +1,4 @@
+# Lithuanian: how a slug says & and @.
+
+&: ir
+@: at

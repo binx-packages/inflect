@@ -1,0 +1,4 @@
+# French: the words a title writes small.
+
+small:
+  à au aux avec d dans de des du en et l la le les ou par pour sur un une

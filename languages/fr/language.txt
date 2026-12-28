@@ -1,0 +1,15 @@
+# French: what it's called, and how it counts.
+
+name: French
+
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: fr-FR fr-BE fr-CH
+
+# How else programs write the language: the three letters of ISO 639-2.
+codes: fra fre
+
+# The numbers that take the singular: 0 café, 1 café, 2 cafés.
+singular for: 0 1
+
+# A type has no accents: Proces for procès.
+accents: names

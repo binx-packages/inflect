@@ -1,0 +1,6 @@
+# Catalan: what it's called, and how it counts.
+
+name: Catalan
+
+# How else programs write the language.
+codes: cat

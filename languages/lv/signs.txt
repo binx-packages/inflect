@@ -1,0 +1,4 @@
+# Latvian: how a slug says & and @.
+
+&: un
+@: at

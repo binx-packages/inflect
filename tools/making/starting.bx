@@ -1,0 +1,272 @@
+/*
+  tools/making/starting.bx: `new`: the files of a language or a region, each one
+  filled with explained examples to replace.
+*/
+
+import fs
+import tools.making.reading.{Folder}
+
+// `only`: the topics asked for ("words", "signs"); [] is all of them, for a
+// language. Files that are there already stay as they are.
+fn start(root: String, code: String, name: String, only: List[String]) -> String! {
+  if not reading.is_code(code) {
+    return Invalid("'{code}' isn't the code of a language. It's two or three small letters (it), with a dash and the region in capitals for a region (pt-AO)")
+  }
+  let wanted = files_of(only)?
+  let parts = code.split("-")
+  let folders = reading.every(root)?
+  let path = parts.len() == 1 ? "{root}/{code}" : "{root}/{parts[0]}/{reading.folder_of(code)}"
+  if parts.len() == 1 {
+    if name == "" and not fs.exists("{path}/language.txt") {
+      return Invalid("say its name too, in English: new {code} Italian")
+    }
+  } else {
+    if not fs.exists("{root}/{parts[0]}") {
+      return Invalid("a region needs its language first: new {parts[0]} Name")
+    }
+    if only.len() == 0 {
+      return Invalid("a region only holds what differs from its language. Say what that is: new {code} {name ?: "Name"} --only words,signs\n\n{topics_text()}")
+    }
+  }
+
+  var made: List[String] = []
+  var there: List[String] = []
+  for file in wanted {
+    let whole = "{path}/{file}"
+    // A language with letters and signs only gets what it needs for words.
+    if file == "language.txt" and wordless(code, folders) {
+      fs.append(whole, "\n" + COUNTING + "\n")?
+      made.push("  {whole}, with what words need")
+      continue
+    }
+    if fs.exists(whole) {
+      there.push("  {whole}")
+      continue
+    }
+    // Most languages write their letters like the others.
+    if file == "letters.txt" and only.len() == 0 {
+      continue
+    }
+    fs.make_dir(path)?
+    fs.write(whole, parts.len() == 1 ? of_language(file, name) : of_region(file, name ?: code, parts[0], folders))?
+    made.push("  {whole}")
+  }
+  var out: List[String] = []
+  if made.len() > 0 {
+    out.push("Made:\n\n{made.join("\n")}")
+  }
+  if there.len() > 0 {
+    out.push("There already, and not touched:\n\n{there.join("\n")}")
+  }
+  out.push("Next: replace the examples, then\n\n{next_steps(code)}")
+  out.join("\n\n")
+}
+
+// Is it there, without words, and without a word about how it counts?
+private fn wordless(code: String, folders: List[Folder]) -> Bool {
+  for f in folders {
+    if f.code == code {
+      return not f.has_words() and f.setting("name") != "" and not f.settings.has("singular for")
+    }
+  }
+  false
+}
+
+private fn next_steps(code: String) -> String {
+  [
+    "  binx run tools/language.bx try {code} \"a word\" \"another\"   is it right?",
+    "  binx run tools/language.bx check {code}                    what's missing?",
+    "  binx run tools/language.bx make                        then programs have it",
+  ].join("\n")
+}
+
+private fn files_of(only: List[String]) -> List[String]! {
+  var out: List[String] = []
+  for t in reading.topics() {
+    if only.len() == 0 or only.contains(t.file.replace(".txt", "")) {
+      out.push(t.file)
+    }
+  }
+  for o in only {
+    if not out.contains(o + ".txt") {
+      return Invalid("there's no topic '{o}'. A language has these:\n\n{topics_text()}")
+    }
+  }
+  out
+}
+
+// The topics, and what each is for.
+fn topics_text() -> String {
+  var out: List[String] = []
+  for t in reading.topics() {
+    out.push("  {t.file.replace(".txt", "").pad_right(10, " ")}{t.about}")
+  }
+  out.join("\n")
+}
+
+// ================================================================ a language
+
+private fn of_language(file: String, name: String) -> String {
+  let text = match file {
+    "language.txt" -> LANGUAGE + "\n\n" + COUNTING
+    "endings.txt" -> ENDINGS
+    "words.txt" -> WORDS
+    "phrases.txt" -> PHRASES
+    "ordinals.txt" -> ORDINALS
+    "titles.txt" -> TITLES
+    "signs.txt" -> SIGNS
+    _ -> LETTERS
+  }
+  text.replace("LANGUAGE", name) + "\n"
+}
+
+let LANGUAGE = """
+  # LANGUAGE: what it's called, and how it counts.
+
+  name: LANGUAGE
+
+  # How else programs write it: its three letters of ISO 639-2 (por, fra).
+  codes: xxx  # example
+  """
+
+// The rest of language.txt: what only a language with words needs.
+let COUNTING = """
+  # Regions that speak it and have nothing of their own, so that people find their
+  # code in the editor: pt-BR in Portuguese. Take the line out if there are none.
+  aliases: xx-XX  # example
+
+  # The numbers that take the singular. In French, 0 does too: 0 1
+  singular for: 1
+
+  # Has it accents? 'names': only the name of a type has none (Proces for procès).
+  # 'optional': people may leave them out in a text too. Take the line out if not.
+  accents: names  # example
+
+  # Do abbreviations take a plural? In Spanish they don't: las ONG.
+  acronyms change: yes
+  """
+
+let ENDINGS = """
+  # LANGUAGE: how words end, and what the end becomes in the plural. It holds for
+  # every word that has no line in words.txt; the longest ending wins.
+  #
+  # A line is a dash and the end of the word, then a dash and the end of its
+  # plural. These examples are French.
+
+  # What holds when no other line does. The end is empty: café, cafés.
+  - -s  # example
+
+  # journal, journaux
+  -al -aux  # example
+
+  # Already a plural, or no plural at all: prix.
+  -x -x  # example
+  """
+
+let WORDS = """
+  # LANGUAGE: the words that don't follow endings.txt. A word, its plural, then
+  # other plurals that people write; a word alone doesn't change. Everything in
+  # small letters. These examples are French.
+
+  # One œil, two yeux.
+  œil yeux  # example
+
+  # Some write cieux, and some ciels: the first is written, both are read.
+  ciel cieux ciels  # example
+
+  # One souris, two souris.
+  souris  # example
+
+  # A dash for the spaces of a phrase.
+  petit-fils petits-fils  # example
+  """
+
+let PHRASES = """
+  # LANGUAGE: which words of a phrase take the plural. These examples are French.
+
+  # 'yes': every word does, cartes bancaires. 'no': the last one does, bank cards.
+  every word: yes  # example
+
+  # With 'yes': the words that end the plural. What follows says which kind it is,
+  # and stays: numéros de commande. A longer list goes on in lines that start with
+  # a space.
+  links: de du des à en pour sans avec et  # example
+
+  # With 'yes': what doesn't change before a dash: ouvre-boîtes, demi-heures.
+  prefixes: ouvre porte demi ex vice  # example
+  """
+
+let ORDINALS = """
+  # LANGUAGE: what follows a number to say its place. These examples are French.
+
+  # 1er, 1re, 2e, 2e. Without the feminine lines, both are the same.
+  first: er  # example
+  first feminine: re  # example
+  others: e  # example
+  others feminine: e  # example
+
+  # What else people write. It's read, and never written: 1ère, 2nd, 3ème. Take
+  # these lines out if there's nothing.
+  read first: ère  # example
+  read second: nd nde  # example
+  read others: ème  # example
+  """
+
+let TITLES = """
+  # LANGUAGE: the words a title writes small. These examples are French.
+
+  small: à au de des du en et la le les ou pour un une  # example
+  """
+
+let SIGNS = """
+  # LANGUAGE: how a slug says & and @, in letters from a to z. These examples are
+  # French.
+
+  &: et  # example
+  @: arobase  # example
+  """
+
+let LETTERS = """
+  # LANGUAGE: the letters it writes with a to z its own way, small ones only. é, ñ
+  # and the like lose their accent without a line here. This example is German.
+
+  ü ue  # example
+
+  # And another way at the start of a word, as a third word. This one is Ukrainian.
+  є ie ye  # example
+  """
+
+// ================================================================ a region
+
+// A region's file shows what its language says now, as comments to change.
+private fn of_region(file: String, name: String, language: String, folders: List[Folder]) -> String {
+  let _topic = file.replace(".txt", "")
+  var out = ["# {name}: only the lines of ../{file} that differ here.", ""]
+  if file == "words.txt" or file == "endings.txt" or file == "letters.txt" {
+    let line = match file {
+      "words.txt" -> "a word, its plural, then other plurals that people write"
+      "endings.txt" -> "a dash and the end of a word, then a dash and the end of its plural"
+      _ -> "a letter, and how it's written with a to z"
+    }
+    out.push("# A line is {line}.")
+    out.push(file == "endings.txt" ? "-xx -xxs  # example" : "xx xxs  # example")
+    return out.join("\n") + "\n"
+  }
+  for t in reading.topics() {
+    if t.file != file {
+      continue
+    }
+    out.push("# What {language} says now. Take the # off a line, and change it.")
+    for f in folders {
+      if f.code == language {
+        for name in t.settings {
+          let now = f.setting(name)
+          if now != "" and name != "name" and name != "aliases" and name != "codes" {
+            out.push("# {name}: {now}")
+          }
+        }
+      }
+    }
+  }
+  out.join("\n") + "\n"
+}

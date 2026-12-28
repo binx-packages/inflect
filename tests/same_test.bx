@@ -136,6 +136,6 @@ fn test_the_one_pass_slugs_are_the_long_ones() {
       s = s + pick(texts)
     }
     assert_eq("{s}: {inflect.slug(s)}", "{s}: {inflect.slugs().make(s)}")
-    assert_eq("{s}: {inflect.ascii(s)}", "{s}: {ascii.spelled_out(s, "en", "", "", "")}")
+    assert_eq("{s}: {inflect.ascii(s)}", "{s}: {ascii.spelled_out(s, none, "", "", "")}")
   }
 }

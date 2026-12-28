@@ -1,0 +1,6 @@
+# Slovenian: what it's called, and how it counts.
+
+name: Slovenian
+
+# How else programs write the language.
+codes: slv

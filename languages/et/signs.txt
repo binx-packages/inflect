@@ -1,0 +1,4 @@
+# Estonian: how a slug says & and @.
+
+&: ja
+@: at

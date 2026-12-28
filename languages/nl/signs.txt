@@ -1,0 +1,4 @@
+# Dutch: how a slug says & and @.
+
+&: en
+@: at

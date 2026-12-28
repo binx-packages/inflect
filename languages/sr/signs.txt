@@ -1,0 +1,4 @@
+# Serbian: how a slug says & and @.
+
+&: i
+@: at

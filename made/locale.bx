@@ -1,0 +1,226 @@
+// Made by `binx run tools/language.bx make` from languages/.
+// Change that, never this file.
+
+import plurals.{codes}
+
+/*
+  Every language, region and alias, with its code as its text. The comments say
+  what inflect knows about each.
+*/
+enum Locale {
+  // Bulgarian: letters and signs, no plurals yet
+  Bg = "bg"
+
+  // Catalan: letters and signs, no plurals yet
+  Ca = "ca"
+
+  // Czech: letters and signs, no plurals yet
+  Cs = "cs"
+
+  // Danish: letters and signs, no plurals yet
+  Da = "da"
+
+  // German: letters and signs, no plurals yet
+  De = "de"
+
+  // Greek: letters and signs, no plurals yet
+  El = "el"
+
+  // English. en-US, en-CA, en-GB, en-AU: the same
+  En = "en"
+  EnUS = "en-US"
+  EnCA = "en-CA"
+  EnGB = "en-GB"
+  EnAU = "en-AU"
+
+  // Spanish. es-ES, es-MX, es-AR, es-CO, es-419: the same
+  Es = "es"
+  EsES = "es-ES"
+  EsMX = "es-MX"
+  EsAR = "es-AR"
+  EsCO = "es-CO"
+  Es419 = "es-419"
+
+  // Estonian: letters and signs, no plurals yet
+  Et = "et"
+
+  // Finnish: letters and signs, no plurals yet
+  Fi = "fi"
+
+  // French. fr-FR, fr-BE, fr-CH: the same
+  Fr = "fr"
+  FrFR = "fr-FR"
+  FrBE = "fr-BE"
+  FrCH = "fr-CH"
+
+  // French, fr-CA: its own signs
+  FrCA = "fr-CA"
+
+  // Croatian: letters and signs, no plurals yet
+  Hr = "hr"
+
+  // Hungarian: letters and signs, no plurals yet
+  Hu = "hu"
+
+  // Indonesian: letters and signs, no plurals yet
+  Id = "id"
+
+  // Italian: letters and signs, no plurals yet
+  It = "it"
+
+  // Kazakh: letters and signs, no plurals yet
+  Kk = "kk"
+
+  // Lithuanian: letters and signs, no plurals yet
+  Lt = "lt"
+
+  // Latvian: letters and signs, no plurals yet
+  Lv = "lv"
+
+  // Macedonian: letters and signs, no plurals yet
+  Mk = "mk"
+
+  // Norwegian Bokmål: letters and signs, no plurals yet
+  Nb = "nb"
+
+  // Dutch: letters and signs, no plurals yet
+  Nl = "nl"
+
+  // Polish: letters and signs, no plurals yet
+  Pl = "pl"
+
+  // Portuguese. pt-BR: the same
+  Pt = "pt"
+  PtBR = "pt-BR"
+
+  // Portuguese, pt-PT: its own settings, ordinals and words
+  PtPT = "pt-PT"
+
+  // Romanian: letters and signs, no plurals yet
+  Ro = "ro"
+
+  // Russian: letters and signs, no plurals yet
+  Ru = "ru"
+
+  // Slovak: letters and signs, no plurals yet
+  Sk = "sk"
+
+  // Slovenian: letters and signs, no plurals yet
+  Sl = "sl"
+
+  // Serbian: letters and signs, no plurals yet
+  Sr = "sr"
+
+  // Swedish: letters and signs, no plurals yet
+  Sv = "sv"
+
+  // Turkish: letters and signs, no plurals yet
+  Tr = "tr"
+
+  // Ukrainian: letters and signs, no plurals yet
+  Uk = "uk"
+
+  // Vietnamese: letters and signs, no plurals yet
+  Vi = "vi"
+
+  // The locale of a text that comes from a browser or a setting: fr-CA, fr_CA,
+  // fr-ca and fra-CA are the same. A region without changes of its own has its
+  // language: fr-SN is Fr. Fails when the language isn't there.
+  fn from(text: String) -> Locale! {
+    codes.find(text, by_code)
+  }
+
+  // Does inflect know its plurals? If not, only its letters and signs.
+  fn has_words(self) -> Bool {
+    match self {
+      En, EnUS, EnCA, EnGB, EnAU, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, Pt, PtBR, PtPT -> true
+      _ -> false
+    }
+  }
+}
+
+// The locale of a code in small letters, exactly.
+fn by_code(code: String) -> Locale? {
+  match code {
+    "bg" -> Bg
+    "bul" -> Bg
+    "ca" -> Ca
+    "cat" -> Ca
+    "cs" -> Cs
+    "ces" -> Cs
+    "da" -> Da
+    "dan" -> Da
+    "de" -> De
+    "deu" -> De
+    "el" -> El
+    "ell", "gr" -> El
+    "en" -> En
+    "en-us" -> EnUS
+    "en-ca" -> EnCA
+    "en-gb" -> EnGB
+    "en-au" -> EnAU
+    "eng" -> En
+    "es" -> Es
+    "es-es" -> EsES
+    "es-mx" -> EsMX
+    "es-ar" -> EsAR
+    "es-co" -> EsCO
+    "es-419" -> Es419
+    "spa" -> Es
+    "et" -> Et
+    "est" -> Et
+    "fi" -> Fi
+    "fin" -> Fi
+    "fr" -> Fr
+    "fr-fr" -> FrFR
+    "fr-be" -> FrBE
+    "fr-ch" -> FrCH
+    "fra", "fre" -> Fr
+    "fr-ca" -> FrCA
+    "hr" -> Hr
+    "hrv" -> Hr
+    "hu" -> Hu
+    "hun" -> Hu
+    "id" -> Id
+    "ind" -> Id
+    "it" -> It
+    "ita" -> It
+    "kk" -> Kk
+    "kaz", "kz" -> Kk
+    "lt" -> Lt
+    "lit" -> Lt
+    "lv" -> Lv
+    "lav" -> Lv
+    "mk" -> Mk
+    "mkd" -> Mk
+    "nb" -> Nb
+    "nob", "nno", "nn", "no" -> Nb
+    "nl" -> Nl
+    "nld" -> Nl
+    "pl" -> Pl
+    "pol" -> Pl
+    "pt" -> Pt
+    "pt-br" -> PtBR
+    "por", "br" -> Pt
+    "pt-pt" -> PtPT
+    "ro" -> Ro
+    "ron" -> Ro
+    "ru" -> Ru
+    "rus" -> Ru
+    "sk" -> Sk
+    "slk" -> Sk
+    "sl" -> Sl
+    "slv" -> Sl
+    "sr" -> Sr
+    "srp" -> Sr
+    "sv" -> Sv
+    "swe" -> Sv
+    "tr" -> Tr
+    "tur" -> Tr
+    "uk" -> Uk
+    "ukr" -> Uk
+    "vi" -> Vi
+    "vie" -> Vi
+    _ -> none
+  }
+}

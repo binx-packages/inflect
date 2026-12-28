@@ -5,6 +5,7 @@
 
 import fs
 import inflect
+import json
 
 // ================================================================ one and many
 
@@ -195,7 +196,7 @@ fn test_a_rule_as_a_function() {
 // ================================================================ French, and a language of your own
 
 fn spanish() -> inflect.Inflector {
-  inflect.language()
+  inflect.own_language()
     .ending("", "es")
     .ending("a", "as")
     .ending("e", "es")
@@ -223,7 +224,7 @@ fn test_a_language_of_your_own() {
   assert_eq(es.apa("casa de campo"), "Casa De Campo")
 
   // Without a rule, nothing changes.
-  let none_yet = inflect.language()
+  let none_yet = inflect.own_language()
   assert_eq(none_yet.plural("casa roja"), "casa roja")
   assert_eq(none_yet.singular("casas"), "casas")
   assert_eq(none_yet.ordinal(3), "3.")
@@ -277,23 +278,71 @@ fn test_counts() {
 
 // ================================================================ languages by code
 
-fn test_locales() -> ! {
-  assert(inflect.locales().contains("fr-CA"))
-  for code in ["fr-CA", "fr_CA", "fr-ca", "FR", "fr", "fr-BE", "fr-Latn-CH"] {
-    assert_eq(inflect.locale(code)?.plural("journal"), "journaux")
-  }
-  assert_eq(inflect.locale("en-GB")?.plural("city"), "cities")
-  for code in inflect.locales() {
-    assert_eq(inflect.locale(code)?.plural(""), "")
+fn test_a_language_by_its_name() {
+  assert_eq(inflect.language(inflect.Fr).plural("journal"), "journaux")
+  assert_eq(inflect.language(inflect.PtBR).plural("animal"), "animais")
+  assert_eq(inflect.language(inflect.EnCA).plural("city"), "cities")
+
+  // An alias is its language, and a region isn't.
+  assert_eq(inflect.language(inflect.PtBR).ordinal(1), inflect.portuguese().ordinal(1))
+  assert_eq(inflect.language(inflect.PtPT).ordinal(1), "1.º")
+}
+
+fn test_every_locale() -> ! {
+  for l in inflect.Locale.all() {
+    assert_eq(inflect.Locale.from(l.text())?, l)
+    assert_eq(inflect.Locale.from(l.text().upper().replace("-", "_"))?, l)
+    let set = inflect.language(l)
+    assert_eq(set.plural(""), "")
+
+    // Without words, a word stays as it is, and locale() says so.
+    if not l.has_words() {
+      assert_eq(set.plural("abc"), "abc")
+      match inflect.locale(l.text()) {
+        ok(_i) -> assert(false, l.text())
+        err(e) -> assert(e.message.contains("not its words: it has en, es, fr, fr-CA, "), e.message)
+      }
+    }
   }
 }
 
+type Reader {
+  name: String
+  speaks: inflect.Locale = inflect.En
+}
+
+// In a type of yours, a locale is its code.
+fn test_a_locale_in_json() -> ! {
+  let text = json.encode(Reader("Ana", inflect.PtBR))
+  assert_eq(text, "\{\"name\":\"Ana\",\"speaks\":\"pt-BR\"\}")
+  let back: Reader = json.decode(text)?
+  assert_eq(inflect.language(back.speaks).plural("pão"), "pães")
+}
+
+fn test_the_locale_of_a_text() -> ! {
+  for code in ["fr-CA", "fr_CA", "fr-ca", "FR", "fr", "fr-SN", "fr-Latn-CH", "fra", "fre-FR"] {
+    assert_eq(inflect.locale(code)?.plural("journal"), "journaux")
+  }
+  assert_eq(inflect.Locale.from("fr-SN")?, inflect.Fr)
+  assert_eq(inflect.Locale.from("FRA_ca")?, inflect.FrCA)
+  assert_eq(inflect.Locale.from("nn-NO")?, inflect.Nb)
+  assert_eq(inflect.locale("en-NZ")?.plural("city"), "cities")
+  assert_eq(inflect.locales().contains(inflect.FrCA), true)
+  assert_eq(inflect.locales().contains(inflect.FrFR), false)
+}
+
 fn test_a_language_that_is_not_there() {
-  for code in ["de", "de-FR", "", "-", "f", "french"] {
+  for code in ["xx", "xx-FR", "", "-", "f", "french", "-fr"] {
     match inflect.locale(code) {
       ok(_i) -> assert(false, code)
-      err(e) -> assert(e.message.contains("no language '{code}': it has en, ") and e.message.contains("fr, fr-CA"), e.message)
+      err(e) -> assert(e.message.contains("no language '{code}': it knows ") and e.message.contains("fr, fr-FR"), e.message)
     }
+  }
+
+  // A long text isn't a code, and isn't repeated.
+  match inflect.Locale.from("fr-" + "a-".repeat(500_000)) {
+    ok(_l) -> assert(false)
+    err(e) -> assert(e.message.starts_with("inflect has no language with a code of 1000003 bytes") and e.message.len() < 1000, e.message)
   }
 }
 

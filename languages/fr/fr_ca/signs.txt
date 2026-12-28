@@ -1,0 +1,4 @@
+# Canada: @ is mostly an arobas in Quebec, and an arobase in France (Vitrine
+# linguistique, Office québécois de la langue française).
+
+@: arobas

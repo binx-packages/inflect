@@ -1,0 +1,714 @@
+# Portuguese: the words that don't follow endings.txt. A word, its plural, then
+# other plurals that people write; a word alone doesn't change.
+
+# ---------------------------------------------------------------- -ão, -ãos
+
+mão mãos
+não nãos
+vão vãos
+desvão desvãos
+chão chãos
+grão grãos
+são sãos
+irmão irmãos
+cidadão cidadãos
+concidadão concidadãos
+cristão cristãos
+pagão pagãos
+artesão artesãos
+cortesão cortesãos
+órfão órfãos
+órgão órgãos
+sótão sótãos
+bênção bênçãos
+acórdão acórdãos
+orégão orégãos
+zângão zângãos
+gólfão gólfãos
+benção bençãos
+contramão contramãos
+corrimão corrimãos corrimões
+anão anões anãos
+ancião anciãos anciões anciães
+vilão vilões vilãos
+aldeão aldeões aldeãos aldeães
+verão verões verãos
+hortelão hortelãos hortelões
+afegão afegãos afegães
+senão senões
+temporão temporãos
+comarcão comarcãos
+rabão rabões
+
+# ---------------------------------------------------------------- -ão, -ães
+
+pão pães
+cão cães
+capitão capitães
+alemão alemães
+escrivão escrivães
+charlatão charlatães charlatões
+tabelião tabeliães
+catalão catalães
+capelão capelães
+sacristão sacristães sacristãos
+guardião guardiões guardiães
+mamão mamões
+bastião bastiões bastiães
+faisão faisões faisães
+cirurgião cirurgiões cirurgiães
+ermitão ermitões ermitães ermitãos
+refrão refrões refrãos refrães
+sultão sultões sultães sultãos
+massapão massapães
+deão deães deões
+
+# ---------------------------------------------------------------- -ã and other vowels
+
+mãe mães
+maçã maçãs
+fã fãs
+ímã ímãs
+imã imãs
+lã lãs
+rã rãs
+irmã irmãs
+manhã manhãs
+
+bebê bebês bebés
+bufê bufês
+mercê mercês
+frenesi frenesis
+ovni ovnis
+chassi chassis
+safári safáris
+júri júris
+pônei pôneis
+nó nós
+bebé bebés
+ipê ipês
+purê purês
+comitê comitês
+comité comités
+crochê crochês
+tricô tricôs
+bidê bidês
+buquê buquês
+cachê cachês
+clichê clichês
+dendê dendês
+glacê glacês
+guichê guichês
+matinê matinês
+nenê nenês
+patê patês
+balancê balancês
+canapê canapês
+dossiê dossiês
+dublê dublês
+filé filés
+fuzuê fuzuês
+metrô metrôs
+porquê porquês
+quê quês
+sapê sapês
+saquê saquês
+tevê tevês
+tê tês
+bê bês
+cê cês
+dê dês
+gê gês
+pê pês
+vê vês
+zê zês
+você vocês
+ateliê ateliês
+avô avôs
+avó avós
+trisavô trisavôs
+ponte-aérea pontes-aéreas
+karatê karatês
+caratê caratês
+mar mares
+chalé chalés
+jacaré jacarés
+chimpanzé chimpanzés
+cabaré cabarés
+relé relés
+pré prés
+maré marés
+candomblé candomblés
+oboé oboés
+oboe oboes
+picolé picolés
+ralé ralés
+café cafés
+pé pés
+fé fés
+axé axés
+turnê turnês
+suflê suflês
+lê lês
+rolê rolês
+cabriolé cabriolés
+apê apês
+
+# ---------------------------------------------------------------- a last s that belongs to the word
+
+mês meses
+país países
+gás gases
+biogás biogases
+ás ases
+lilás lilases
+convés conveses
+revés reveses
+viés vieses
+invés inveses
+través traveses
+através
+deus deuses
+semideus semideuses
+adeus adeuses
+rês reses
+três
+tris trises
+retrós retroses
+cós coses
+pus
+obus obuses
+ananás ananases
+albatroz albatrozes
+albatrós albatroses
+crise crises
+maionese maioneses
+tese teses
+anis anises
+lis lises
+luís luíses
+satanás satanases
+jesus
+arrás arrases
+aguarrás aguarrases
+antraz antrazes
+inglês ingleses
+francês franceses
+português portugueses
+japonês japoneses
+chinês chineses
+maltês malteses
+holandês holandeses
+tailandês tailandeses
+genovês genoveses
+canadense canadenses
+montês monteses
+torquês torqueses
+balinês balineses
+congolês congoleses
+senegalês senegaleses
+sudanês sudaneses
+islandês islandeses
+gaulês gauleses
+galês galeses
+albanês albaneses
+paquistanês paquistaneses
+neozelandês neozelandeses
+birmanês birmaneses
+aragonês aragoneses
+irlandês irlandeses
+escocês escoceses
+dinamarquês dinamarqueses
+norueguês noruegueses
+finlandês finlandeses
+libanês libaneses
+freguês fregueses
+burguês burgueses
+marquês marqueses
+camponês camponeses
+montanhês montanheses
+princês princeses
+cortês corteses
+milanês milaneses
+polonês poloneses
+siamês siameses
+
+# ---------------------------------------------------------------- words in -s that don't change
+
+lápis
+pires
+ônibus
+ónibus
+bônus
+bónus
+vírus
+tênis
+ténis
+oásis
+óculos
+simples
+atlas
+cais
+caos
+cosmos
+pâncreas
+bíceps
+tríceps
+fórceps
+cútis
+íris
+arco-íris
+pélvis
+pênis
+pénis
+púbis
+clitóris
+clítoris
+grátis
+herpes
+diabetes
+hermes
+hércules
+sífilis
+ourives
+alferes
+brutamontes
+haras
+mais
+menos
+mas
+lucas
+matias
+jeremias
+antivírus
+cannabis
+maricas
+bis
+judas
+messias
+trevas
+núpcias
+férias
+víveres
+pêsames
+parabéns
+arredores
+jeans
+blues
+reles
+piegas
+isósceles
+húmus
+cactus
+cacto cactos
+ânus
+ónus
+ônus
+campus
+corpus
+status
+lótus
+aspas
+cócegas
+olheiras
+stress stresses
+gauss
+marte martes
+saca-rolhas
+para-raios
+para-brisas
+para-choques
+para-lamas
+porta-aviões
+porta-luvas
+porta-malas
+porta-joias
+porta-chaves
+porta-retratos
+porta-voz porta-vozes
+porta-bandeira porta-bandeiras
+paraquedas
+paraquedista paraquedistas
+salva-vidas
+guarda-costas
+guarda-roupa guarda-roupas
+guarda-chuva guarda-chuvas
+guarda-sol guarda-sóis
+toca-discos
+lava-louças
+lava-jato lava-jatos
+lava-rápido lava-rápidos
+abre-latas
+quebra-nozes
+quebra-molas
+quebra-cabeça quebra-cabeças
+quebra-mar quebra-mares
+quebra-gelo quebra-gelos
+arranha-céu arranha-céus
+cata-vento cata-ventos
+mata-borrão mata-borrões
+troca-tintas
+tira-dúvidas
+corta-unhas
+busca-pés
+passatempo passatempos
+pontapé pontapés
+girassol girassóis
+mandachuva mandachuvas
+vaivém vaivéns
+bumba-meu-boi
+louva-a-deus
+leva-e-traz
+bem-te-vi bem-te-vis
+bem-me-quer bem-me-queres
+malmequer malmequeres
+pé-de-meia pés-de-meia
+pé-de-moleque pés-de-moleque
+joão-de-barro joões-de-barro
+porto-riquenho porto-riquenhos
+
+# ---------------------------------------------------------------- -l
+
+mal males
+cônsul cônsules
+procônsul procônsules
+dátil dáteis
+gatil gatis
+projéctil projécteis
+gol gols
+golo golos
+real reais
+mel méis
+fel féis
+gel géis geles
+réptil répteis
+projétil projéteis
+projetil projetis
+fóssil fósseis
+carrossel carrosséis
+dossel dosséis
+túnel túneis
+nível níveis
+móvel móveis
+imóvel imóveis
+automóvel automóveis
+álcool álcoois
+níquel níqueis
+rímel rímeis
+hotel hotéis
+pastel pastéis
+papel papéis
+farol faróis
+sol sóis
+lençol lençóis
+anzol anzóis
+caracol caracóis
+paiol paióis
+azul azuis
+paul pauis
+ágil ágeis
+fácil fáceis
+útil úteis
+hábil hábeis
+estéril estéreis
+sênior seniores
+móbil móbeis
+pênsil pênseis
+imbecil imbecis
+decibel decibéis
+email emails
+e-mail e-mails
+mail mails
+cocktail cocktails
+petrel petréis
+pixel pixels píxeis
+píxel píxeis
+label labels
+diesel
+nickel nickels
+cartel cartéis
+
+# -il, where singular() would say -i.
+mil
+barril barris
+fuzil fuzis
+perfil perfis
+vinil vinis
+gentil gentis
+civil civis
+funil funis
+brasil brasis
+abril abris
+ardil ardis
+quadril quadris
+canil canis
+covil covis
+refil refis
+sutil sutis
+hostil hostis
+gradil gradis
+buril buris
+viril viris
+febril febris
+fabril fabris
+pueril pueris
+servil servis
+vil vis
+til tis
+esmeril esmeris
+redil redis
+cordil cordis
+cantaril cantaris
+primaveril primaveris
+senhoril senhoris
+edil edis
+alcantil alcantis
+táxi táxis
+mini minis
+
+# ---------------------------------------------------------------- a vowel and an s, where singular() would say -l
+
+pai pais
+papai papais
+ai ais
+samurai samurais
+mamãe mamães
+bonsai bonsais
+rei reis
+lei leis
+frei freis
+herói heróis
+anti-herói anti-heróis
+dói dóis
+boi bois
+oi ois
+dodói dodóis
+dois
+seis
+depois
+chapéu chapéus
+céu céus
+troféu troféus
+degrau degraus
+pau paus
+nau naus
+grau graus
+museu museus
+judeu judeus
+europeu europeus
+jóquei jóqueis
+jérsei jérseis
+vôlei vôleis
+hóquei hóqueis
+caubói caubóis
+cowboy cowboys
+
+# ---------------------------------------------------------------- -n, and other foreign endings
+
+hífen hifens hífenes
+pólen polens pólenes
+abdômen abdomens abdômenes
+abdómen abdómenes abdómens
+glúten glutens glútenes
+líquen liquens líquenes
+gérmen germens gérmenes
+cânon cânones
+cânone cânones
+espécimen espécimens espécimenes
+éden edens
+próton prótons
+protão protões
+nylon nylons
+náilon náilons
+neon neons
+néon néons
+hímen hímens
+sêmen sêmens
+sémen sémens
+plâncton plânctons
+gim gins
+gin gins
+spin spins
+western westerns
+soutien soutiens
+newton newtons
+franklin franklins
+elétron elétrons
+nêutron nêutrons
+íon íons
+íone íones
+bacon bacons
+cólon cólons
+mórmon mórmons
+batom batons
+marrom marrons
+jovem jovens
+design designs
+
+caráter caracteres
+carácter caracteres
+júnior juniores
+júniore juniores
+sénior seniores
+lúcifer luciferes
+hambúrguer hambúrgueres
+gângster gângsteres
+suéter suéteres
+pôster pôsteres
+póster pósteres
+zíper zíperes
+líder líderes
+pôr pores
+repórter repórteres
+mister misters
+manager managers
+rapper rappers
+thriller thrillers
+bunker bunkers
+challenger challengers
+scooter scooters
+star stars
+superstar superstars
+dossier dossiers
+atelier ateliers
+chofer choferes
+gangster gangsters
+outdoor outdoors
+router routers
+newsletter newsletters
+trailer trailers
+sr srs
+dr drs
+sra sras
+ar ares
+folclore folclores
+belvedere belvederes
+hardcore hardcores
+ampere amperes
+árvore árvores
+mármore mármores
+score scores
+manicure manicures
+pedicure pedicures
+gare gares
+cárcere cárceres
+software softwares
+hardware hardwares
+hectare hectares
+torre torres
+apendre apendres
+segure segures
+cor cores
+
+flash flashes
+hobby hobbies hobbys
+lobby lobbies lobbys
+whisky whiskies
+uísque uísques
+sherry sherries
+brandy brandies
+sketch sketches
+crash crashes
+match matches
+fax
+miss misses
+cross
+km
+kg
+cm
+mm
+zoom zooms
+modem modems
+slogan slogans
+item itens
+site sites
+web webs
+show shows
+blog blogs
+chip chips
+clip clips
+stop stops
+stand stands
+bit bits
+byte bytes
+job jobs
+fã-clube fã-clubes
+gentleman gentlemen
+quantum quanta
+curriculum curricula
+fórum fóruns
+álbum álbuns
+ultimato ultimatos
+um uns
+
+# ---------------------------------------------------------------- -zes: -z, or -ze
+
+onze onzes
+doze dozes
+treze trezes
+quinze quinzes
+quatorze quatorzes
+catorze catorzes
+kamikaze kamikazes
+bronze bronzes
+gaze gazes
+juiz juízes
+raiz raízes
+luz luzes
+deslize deslizes
+blaze blazes
+
+# ---------------------------------------------------------------- phrases whose second word stays
+
+palavra-chave palavras-chave
+bomba-relógio bombas-relógio
+salário-família salários-família
+decreto-lei decretos-lei
+homem-bomba homens-bomba
+homem-rã homens-rã
+homem-aranha homens-aranha
+peixe-espada peixes-espada
+peixe-boi peixes-boi
+carro-bomba carros-bomba
+caminhão-pipa caminhões-pipa
+navio-escola navios-escola
+escola-modelo escolas-modelo
+banana-maçã bananas-maçã
+manga-rosa mangas-rosa
+caneta-tinteiro canetas-tinteiro
+sofá-cama sofás-cama
+cidade-estado cidades-estado
+cidade-dormitório cidades-dormitório
+ano-luz anos-luz
+data-limite datas-limite
+célula-tronco células-tronco
+vale-transporte vales-transporte
+vale-refeição vales-refeição
+seguro-desemprego seguros-desemprego
+público-alvo públicos-alvo
+elemento-chave elementos-chave
+conta-corrente contas-correntes
+conta-gotas
+couve-flor couves-flores
+vaga-lume vaga-lumes
+cachorro-quente cachorros-quentes
+primeiro-ministro primeiros-ministros
+segunda-feira segundas-feiras
+guarda-noturno guardas-noturnos
+guarda-florestal guardas-florestais
+guarda-civil guardas-civis
+obra-prima obras-primas
+matéria-prima matérias-primas
+alto-falante alto-falantes
+baixo-relevo baixos-relevos
+curto-circuito curtos-circuitos
+puro-sangue puros-sangues
+amor-perfeito amores-perfeitos
+tique-taque tique-taques
+reco-reco reco-recos
+pingue-pongue pingue-pongues
+corre-corre corre-corres
+pega-pega pega-pegas
+tico-tico tico-ticos
+água-viva águas-vivas
+surdo-mudo surdos-mudos

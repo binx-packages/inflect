@@ -1,0 +1,130 @@
+# English: how words end, and what the end becomes in the plural. It holds for
+# every word that has no line in words.txt; the longest ending wins.
+
+# ---------------------------------------------------------------- people
+
+-person -people -persons
+-man -men
+-child -children
+-wife -wives
+-human -humans
+-folk -folk
+
+# ---------------------------------------------------------------- the body
+
+-foot -feet
+-tooth -teeth
+-self -selves
+-life -lives
+
+# ---------------------------------------------------------------- animals
+
+-wolf -wolves
+-fish -fish -fishes
+-deer -deer
+-fowl -fowl
+
+# ---------------------------------------------------------------- f and v
+
+-half -halves
+-shelf -shelves
+-leaf -leaves
+-loaf -loaves
+-knife -knives
+-scarf -scarves
+
+# ---------------------------------------------------------------- o
+
+-hero -heroes
+
+-shoe -shoes
+
+# ---------------------------------------------------------------- z
+
+-hertz -hertz
+
+# ---------------------------------------------------------------- singular words that end in s
+
+-dermis -dermises
+-polis -polises
+
+# ---------------------------------------------------------------- Greek -sis
+
+-lysis -lyses
+-thesis -theses
+-stasis -stases
+-gnosis -gnoses
+-neurosis -neuroses
+-psychosis -psychoses
+-nesis -neses
+-genesis -geneses
+
+# ---------------------------------------------------------------- Latin -us
+
+-coccus -cocci
+
+# ---------------------------------------------------------------- Latin -um and Greek -on
+
+-hedron -hedra -hedrons
+
+# ---------------------------------------------------------------- Latin -a and -x
+
+-trix -trices
+
+# ---------------------------------------------------------------- other languages
+
+-nese -nese
+-guese -guese
+-lese -lese
+-mese -mese
+
+# What the names of illnesses, plants and small animals end with. A line like
+# "-lla -llas -llae" only teaches singular(): villa keeps villas.
+-itis -itis -itises -itides
+-iosis -ioses
+-crosis -croses
+-brosis -broses
+-throsis -throses
+-llosis -lloses
+-ytosis -ytoses
+-atosis -atoses
+-idosis -idoses
+-phosis -phoses
+-riasis -riases
+-niasis -niases
+-resis -reses
+-mesis -meses
+-gesis -geses
+-physis -physes
+-lepsis -lepses
+-ylaxis -ylaxes
+-otaxis -otaxes
+-ngium -ngia
+-thecium -thecia
+-thelium -thelia
+-bacterium -bacteria
+-ticulum -ticula
+-phylum -phyla
+-ulus -uli
+-eolus -eoli
+-bacillus -bacilli
+-mouse -mice
+-iarch -iarchs
+-narch -narchs
+-rarch -rarchs
+-obranch -obranchs
+-ibranch -ibranchs
+-lla -llas -llae
+-ula -ulas -ulae
+-rna -rnas -rnae
+-iva -ivas -ivae
+-eau -eaus -eaux
+
+# ---------------------------------------------------------------- the same in both
+
+-species -species
+-ware -ware
+-wear -wear
+-aircraft -aircraft
+-nomics -nomics
+-dynamics -dynamics

@@ -1,0 +1,389 @@
+/*
+  tools/making/reading.bx: reads the text files of languages/ and says, with the
+  file and the line, what it can't understand.
+
+  A folder is a language (languages/pt/) and a folder inside it is one of its
+  regions (languages/pt/pt_pt/), which holds only the files and the lines that
+  differ. Two kinds of files:
+
+    lines      endings.txt, words.txt and letters.txt: a line is a word and what
+               it becomes
+    settings   the others: "name: value". A line that starts with a space goes on
+               with the value above it.
+
+  What follows a # is a comment.
+*/
+
+import fs
+import letters.{writer}
+import plurals.{lists}
+
+// What a file may hold, and what it's for.
+type Topic {
+  file: String
+  about: String
+
+  // The names of its settings; none for a file of lines.
+  settings: List[String] = []
+}
+
+// The order in which `new` makes them.
+fn topics() -> List[Topic] {
+  [
+    Topic("language.txt", "its name, its aliases, and which numbers take the singular", [
+      "name",
+      "aliases",
+      "codes",
+      "singular for",
+      "accents",
+      "acronyms change",
+    ]),
+    Topic("endings.txt", "how words end, and what the end becomes in the plural"),
+    Topic("words.txt", "the words that don't follow the endings"),
+    Topic("phrases.txt", "which words of a phrase take the plural", ["every word", "links", "prefixes"]),
+    Topic("ordinals.txt", "what follows a number to say its place: 1st, 2nd", [
+      "first",
+      "first feminine",
+      "others",
+      "others feminine",
+      "read first",
+      "read second",
+      "read others",
+    ]),
+    Topic("titles.txt", "the words a title writes small", ["small"]),
+    Topic("signs.txt", "how a slug says & and @", ["&", "@"]),
+    Topic("letters.txt", "the letters it writes with a to z its own way"),
+  ]
+}
+
+// The functions of a rules.bx that the package calls.
+fn rule_names() -> List[String] {
+  ["plural", "singular", "head", "ordinal_end"]
+}
+
+// ================================================================ what is read
+
+// A line of words, or a setting: value[0] is its value.
+type Line {
+  file: String
+  number: Int
+  words: List[String]
+}
+
+type Problem {
+  file: String
+  number: Int              // 0: the whole file
+  says: String
+
+  // It doesn't stop anything: a line that changes nothing, for example.
+  note: Bool = false
+}
+
+type Folder {
+  path: String             // languages/pt/pt_pt
+  code: String             // pt-PT
+  parent: String           // pt, for a region
+  files: List[String] = []
+  settings: Map[String, Line] = {}
+  endings: List[Line] = []
+  words: List[Line] = []
+  letters: List[Line] = []
+  rules: List[String] = [] // the functions of its rules.bx
+  problems: List[Problem] = []
+
+  // The value of a setting, or "".
+  fn setting(self, name: String) -> String {
+    match self.settings[name] {
+      some(l) -> l.words.join(" ")
+      none -> ""
+    }
+  }
+
+  // Does it know words? Danish has letters and signs only, for now.
+  fn has_words(self) -> Bool {
+    self.endings.len() > 0 or self.words.len() > 0 or self.rules.contains("plural")
+  }
+
+  // What a region says, then what its language says: the first one wins.
+  fn joined_to(self, language: Folder) -> Folder {
+    var o = self
+    o.settings = language.settings
+    o.settings.remove("name")
+    for name in self.settings.keys() {
+      match self.settings[name] {
+        some(l) -> o.settings[name] = l
+        none -> {}
+      }
+    }
+    o.endings = both(self.endings, language.endings)
+    o.words = both(self.words, language.words)
+    o.letters = both(self.letters, language.letters)
+    o.rules = language.rules
+    o
+  }
+}
+
+// ================================================================ codes and names
+
+// The code of a folder: pt_pt is pt-PT, sr_latn is sr-Latn.
+fn code_of(folder: String) -> String {
+  let parts = folder.split("_")
+  var out = [parts[0]]
+  for p in parts.slice(1, parts.len()) {
+    out.push(p.len() == 4 ? p.slice(0, 1).upper() + p.slice(1, 4) : p.upper())
+  }
+  out.join("-")
+}
+
+// The folder, and the BinX file, of a code: pt-PT is pt_pt.
+fn folder_of(code: String) -> String {
+  code.lower().replace("-", "_")
+}
+
+// The case of a code in the enum Locale: pt-PT is PtPT, es-419 is Es419.
+fn case_of(code: String) -> String {
+  var out = ""
+  for p in code.split("-") {
+    out += p.slice(0, 1).upper() + p.slice(1, p.len())
+  }
+  out
+}
+
+// A code as people should write it: pt, pt-BR, sr-Latn, es-419.
+fn is_code(code: String) -> Bool {
+  let parts = code.split("-")
+  if not is_made_of(parts[0], 97, 122) or parts[0].len() < 2 or parts[0].len() > 3 {
+    return false
+  }
+  for p in parts.slice(1, parts.len()) {
+    let region = p.len() == 2 and is_made_of(p, 65, 90) or p.len() == 3 and is_made_of(p, 48, 57)
+    let alphabet = p.len() == 4 and is_made_of(p.slice(0, 1), 65, 90) and is_made_of(p.slice(1, 4), 97, 122)
+    if not region and not alphabet {
+      return false
+    }
+  }
+  true
+}
+
+private fn is_made_of(s: String, from: Int, to: Int) -> Bool {
+  for i in 0..s.len() {
+    if s.byte(i) < from or s.byte(i) > to {
+      return false
+    }
+  }
+  s != ""
+}
+
+// ================================================================ reading
+
+// Every language of a folder like languages/, each one before its regions.
+fn every(root: String) -> List[Folder]! {
+  var out: List[Folder] = []
+  for name in fs.list(root)? {
+    let path = "{root}/{name}"
+    if not fs.is_dir(path) {
+      continue
+    }
+    out.push(folder(path, name, "")?)
+    for inner in fs.list(path)? {
+      if fs.is_dir("{path}/{inner}") {
+        out.push(folder("{path}/{inner}", inner, code_of(name))?)
+      }
+    }
+  }
+  out
+}
+
+private fn folder(path: String, name: String, parent: String) -> Folder! {
+  var f = Folder(path, code_of(name), parent)
+  if name != folder_of(f.code) or not is_code(f.code) or parent != "" and not f.code.starts_with(parent + "-") {
+    f.problems.push(Problem(path, 0, bad_folder(name, parent)))
+  }
+  for file in fs.list(path)? {
+    let whole = "{path}/{file}"
+    if fs.is_dir(whole) or file.starts_with(".") {
+      continue
+    }
+    f.files.push(file)
+    if file == "rules.bx" {
+      f.rules = rules_in(fs.read(whole)?)
+      continue
+    }
+    match topic_of(file) {
+      some(t) -> f = with_file(f, t, whole, fs.lines(whole)?)
+      none -> f.problems.push(Problem(whole, 0, "this file has no meaning here: a language has {file_names()}"))
+    }
+  }
+  f
+}
+
+private fn bad_folder(name: String, parent: String) -> String {
+  if parent == "" {
+    return "'{name}' isn't the code of a language, like pt: two or three small letters"
+  }
+  "'{name}' isn't the code of a region of {parent}, like {parent}_ca"
+}
+
+private fn topic_of(file: String) -> Topic? {
+  for t in topics() {
+    if t.file == file {
+      return t
+    }
+  }
+  none
+}
+
+fn file_names() -> String {
+  var names: List[String] = []
+  for t in topics() {
+    names.push(t.file)
+  }
+  names.join(", ") + " and rules.bx"
+}
+
+// The functions of a rules.bx that the package knows.
+private fn rules_in(text: String) -> List[String] {
+  var out: List[String] = []
+  for name in rule_names() {
+    if "\n{text}".contains("\nfn {name}(") {
+      out.push(name)
+    }
+  }
+  out
+}
+
+// The folder with what one of its files says.
+fn with_file(f: Folder, topic: Topic, file: String, lines: List[String]) -> Folder {
+  var o = f
+  var last = ""            // the setting that a line with a space goes on with
+  var number = 0
+  for text in lines {
+    number += 1
+    let words = parts_of(text.split("#")[0])
+    if words.len() == 0 {
+      continue
+    }
+    if text.contains(EXAMPLE) {
+      o.problems.push(Problem(file, number, "this is still the example: write yours, or take the line out"))
+    }
+    if topic.settings.len() == 0 {
+      o = topic.file == "letters.txt" ? with_letter(o, Line(file, number, words)) : with_words(o, topic, Line(file, number, words))
+      continue
+    }
+
+    // More of the setting above.
+    if text.starts_with(" ") {
+      match o.settings[last] {
+        some(before) -> {
+          var more = before
+          for w in words {
+            more.words.push(w)
+          }
+          o.settings[last] = more
+        }
+        none -> o.problems.push(Problem(file, number, "a line that starts with a space goes on with a setting, and there's none above it"))
+      }
+      continue
+    }
+    let line = words.join(" ")
+    let at = line.find(":") ?? -1
+    let name = at < 0 ? line : line.slice(0, at)
+    if at < 0 or not topic.settings.contains(name) {
+      last = ""
+      o.problems.push(Problem(file, number, "'{name}' has no meaning here: write {choices(topic)}"))
+      continue
+    }
+    if o.settings.has(name) {
+      o.problems.push(Problem(file, number, "'{name}' is there twice"))
+    }
+    last = name
+    o.settings[name] = Line(file, number, parts_of(line.slice(at + 1, line.len())))
+  }
+  o
+}
+
+// The mark of an example that `new` writes.
+let EXAMPLE = "# example"
+
+private fn choices(topic: Topic) -> String {
+  var out: List[String] = []
+  for s in topic.settings {
+    out.push("'{s}: ...'")
+  }
+  out.join(", ")
+}
+
+// endings.txt and words.txt: a word, its plural, then other plurals.
+private fn with_words(f: Folder, topic: Topic, line: Line) -> Folder {
+  var o = f
+  let endings = topic.file == "endings.txt"
+  let says = wrong_words(line.words, endings)
+  if says != "" {
+    o.problems.push(Problem(line.file, line.number, says))
+    return o
+  }
+  var l = line
+
+  // Phrases are looked up with dashes only: hors-d-œuvre.
+  for i in 0..l.words.len() {
+    l.words[i] = l.words[i].replace("'", "-")
+  }
+  if l.words.len() == 1 {
+    l.words.push(l.words[0])
+  }
+  if endings {
+    o.endings.push(l)
+  } else {
+    o.words.push(l)
+  }
+  o
+}
+
+// What's wrong with a line of words, or "".
+private fn wrong_words(words: List[String], endings: Bool) -> String {
+  for w in words {
+    let long = endings ? lists.LONGEST_ENDING + 1 : lists.LONGEST_PHRASE - 1
+    if w.starts_with("-") != endings {
+      return endings ? "'{w}' has no dash before it: a word goes to words.txt" : "'{w}' is an ending: it goes to endings.txt"
+    }
+    if w.len() > long {
+      return "'{w}' is too long: {long} bytes at most (é takes 2)"
+    }
+    if w.contains(">") or w.contains(";") or w.contains("=") or w.contains(":") {
+      return "'{w}' has a sign that isn't part of a word"
+    }
+    if writer.lower(w) != w {
+      return "'{w}' has a capital: words are written small, and keep their capitals when they're used"
+    }
+  }
+  ""
+}
+
+// letters.txt: a letter, how it's written, and how at the start of a word.
+private fn with_letter(f: Folder, line: Line) -> Folder {
+  var o = f
+  if line.words.len() < 2 or line.words.len() > 3 or line.words[0].len() > 4 {
+    o.problems.push(Problem(line.file, line.number, "a line here is a letter, how it's written, and how it's written at the start of a word when that's something else"))
+    return o
+  }
+  o.letters.push(line)
+  o
+}
+
+private fn parts_of(line: String) -> List[String] {
+  var out: List[String] = []
+  for w in line.replace("\t", " ").split(" ") {
+    if w != "" {
+      out.push(w)
+    }
+  }
+  out
+}
+
+private fn both(a: List[Line], b: List[Line]) -> List[Line] {
+  var out = a
+  for l in b {
+    out.push(l)
+  }
+  out
+}

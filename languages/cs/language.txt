@@ -1,0 +1,6 @@
+# Czech: what it's called, and how it counts.
+
+name: Czech
+
+# How else programs write the language.
+codes: ces

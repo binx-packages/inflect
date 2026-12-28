@@ -16,40 +16,43 @@
     let fr = inflect.french()
     fr.plural("journal")                                     // journaux
 
-    let quebec = inflect.locale("fr-CA")?                    // by its code
+    let quebec = inflect.language(inflect.FrCA)              // a case of inflect.Locale
+    let theirs = inflect.locale("fr-CA")?                    // a text from a browser
 
     let names = inflect.english().acronyms(["ID", "API"])
     names.pascal("api_key_id")                               // APIKeyID
 
-    inflect.slugs().language("de").max(40).make("Über uns")  // ueber-uns
+    inflect.slugs().language(inflect.De).max(40).make("Über uns")   // ueber-uns
 
   Every function reads its text from left to right a fixed number of times,
   so the time it takes grows in a straight line with the text.
 
   This file is the door: every public name, and the settings. The work is done
-  in the folders beside it: letters/, cases/, plurals/, names/, slugs/, text/,
-  and languages/, which holds what each language knows. A public type has to be
-  declared here for a program to name it.
+  in the folders beside it: letters/, cases/, plurals/, names/, slugs/ and text/.
+  languages/ holds what each language knows, a folder for each, as text;
+  tools/language.bx makes made/ from it.
 */
+
+export made.locale.{Locale}
 
 import letters.{writer}
 import cases.{rewriting, splitting, titles}
-import languages.{Language, all, en, es, fr, pt, spelling}
+import made.{es, fr, locales, pt}
 import names.{names}
-import plurals.{forms, numbers}
-import slugs.{ascii, making}
+import plurals.{Language, codes, english, forms, numbers}
+import slugs.{Signs, ascii, making}
 import text.{excerpts}
 
 // ================================================================ the short functions
 
 // Many of it: plural("category") is "categories". A plural stays as it is.
 fn plural(word: String) -> String {
-  en.quick_phrase(word, true) ?: Inflector().plural(word)
+  english.quick_phrase(word, true) ?: Inflector().plural(word)
 }
 
 // One of it: singular("people") is "person".
 fn singular(word: String) -> String {
-  en.quick_phrase(word, false) ?: Inflector().singular(word)
+  english.quick_phrase(word, false) ?: Inflector().singular(word)
 }
 
 // The word for that many: plural_for("coffee", 1) is "coffee".
@@ -158,18 +161,18 @@ fn apa(text: String) -> String {
 // The table of a type: table("OrderLine") is "order_lines".
 fn table(type_name: String) -> String {
   let name = snake(names.base(type_name))
-  en.quick_phrase(name, true) ?: Inflector().plural(name)
+  english.quick_phrase(name, true) ?: Inflector().plural(name)
 }
 
 // The address of a type: address("OrderLine") is "order-lines".
 fn address(type_name: String) -> String {
   let name = kebab(names.base(type_name))
-  en.quick_phrase(name, true) ?: Inflector().plural(name)
+  english.quick_phrase(name, true) ?: Inflector().plural(name)
 }
 
 // The type of a table or an address: type_name("order_lines") is "OrderLine".
 fn type_name(table: String) -> String {
-  pascal(en.quick_phrase(table, false) ?: Inflector().singular(table))
+  pascal(english.quick_phrase(table, false) ?: Inflector().singular(table))
 }
 
 // The column that points to a type: foreign_key("OrderLine") is "order_line_id".
@@ -247,8 +250,8 @@ private type Ending {
 
 /*
   Everything the functions about words and names need to know. Start from
-  inflect.english(), inflect.french() or inflect.language(), and add your
-  settings; each one gives a new value:
+  inflect.english() or inflect.language(inflect.Fr), and add your settings; each
+  one gives a new value:
 
     let names = inflect.english()
       .word("latte", "lattes")
@@ -612,35 +615,41 @@ fn spanish() -> Inflector {
   Inflector(language: es.language())
 }
 
-// Portuguese as Brazil writes it: locale("pt-PT") is Portugal's.
+// Portuguese as Brazil writes it: language(inflect.PtPT) is Portugal's.
 fn portuguese() -> Inflector {
   Inflector(language: pt.language())
 }
 
 /*
-  The language of a code, as programs get it from a browser or a setting:
-  locale("fr-CA"). fr-CA, fr_CA and fr-ca are the same. A region the package
-  has nothing special for speaks its language: fr-BE is fr. Fails when the
-  language isn't there.
+  Any language, by its name: language(inflect.PtBR). inflect.Locale has them all.
+  A language that has letters and signs only (has_words() says so) leaves words as
+  they are.
 */
-fn locale(code: String) -> Inflector! {
-  // English has a quicker way.
-  if (all.known(code) ?? "") == "en" {
-    return english()
-  }
-  match all.find(code) {
-    some(l) -> Inflector(language: l)
-    none -> Invalid("inflect has no language '{code}': it has {locales().join(", ")}")
-  }
+fn language(l: Locale) -> Inflector {
+  Inflector(language: locales.words_of(l))
 }
 
-// The codes locale() knows: ["en", "fr", "fr-CA"...].
-fn locales() -> List[String] {
-  all.codes()
+/*
+  The language of a code that comes while the program runs, from a browser or a
+  setting: locale("fr-CA"). fr-CA, fr_CA and fr-ca are the same, and a region
+  without changes of its own speaks its language: fr-SN is fr. Fails when the
+  language isn't there, or when inflect doesn't know its words yet.
+*/
+fn locale(code: String) -> Inflector! {
+  let l = Locale.from(code)
+  if not l.has_words() {
+    return Invalid("inflect knows the letters of '{code}', and not its words: it has {codes.codes_of(locales())}")
+  }
+  language(l)
+}
+
+// The languages and regions whose words inflect knows, without their aliases.
+fn locales() -> List[Locale] {
+  locales.with_words()
 }
 
 // A language of your own: it knows no word and no rule until you add them.
-fn language() -> Inflector {
+fn own_language() -> Inflector {
   Inflector(language: Language())
 }
 
@@ -695,10 +704,10 @@ fn ascii(text: String) -> String {
   ascii.plain(text)
 }
 
-// The same as one language writes it: ascii_with("Müller", "de", "") is
-// "Mueller". `unknown` takes the place of what has no spelling.
-fn ascii_with(text: String, language: String, unknown: String) -> String {
-  ascii.ascii_with(text, language, unknown)
+// The same as one language writes it: ascii_with("Müller",
+// inflect.De, "") is "Mueller". `unknown` takes the place of what has no spelling.
+fn ascii_with(text: String, l: Locale, unknown: String) -> String {
+  ascii.ascii_with(text, locales.signs_of(l), unknown)
 }
 
 // ================================================================ slugs
@@ -707,14 +716,12 @@ fn ascii_with(text: String, language: String, unknown: String) -> String {
   How slugs are written. Start from inflect.slugs() and add your settings; each
   one gives a new value:
 
-    let slugs = inflect.slugs().language("fr").max(60)
+    let slugs = inflect.slugs().language(inflect.Fr).max(60)
     slugs.make("L'été à Montréal")            // l-ete-a-montreal
 */
 type Slugs {
   between: String = "-"
-  tongue: String = "en"
-  and_word: String = "and"
-  at_word: String = "at"
+  signs: Signs = Signs()
   most: Int = 0
   cuts: Bool = false
   capitals: Bool = false
@@ -735,13 +742,10 @@ type Slugs {
     o
   }
 
-  // How letters are spelled, and the words for & and @: .language("de").
-  fn language(self, tag: String) -> Slugs {
+  // How letters are spelled, and the words for & and @: .language(inflect.De).
+  fn language(self, l: Locale) -> Slugs {
     var o = self
-    let signs = spelling.signs(tag)
-    o.tongue = spelling.language_code(tag)
-    o.and_word = signs.and_word
-    o.at_word = signs.at_word
+    o.signs = locales.signs_of(l)
     o
   }
 

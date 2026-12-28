@@ -1,0 +1,13 @@
+# Portugal: only the words whose plural isn't the one of ../words.txt. The words
+# it spells its own way (bebé, ténis, abdómen) are there too.
+
+hífen hífenes hifens
+pólen pólenes
+líquen líquenes
+espécimen espécimenes
+abdómen abdómenes
+glúten glútenes
+éden édenes
+cólon cólones
+cânone cânones
+certâmen certâmenes

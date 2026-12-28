@@ -1,0 +1,19 @@
+# Portuguese: which words of a phrase take the plural.
+
+# Every word does: cartões bancários.
+every word: yes
+
+# What follows one of these says which kind it is, and stays:
+# pedidos de compra.
+links:
+  de da do das dos a à ao as às aos o os em na no nas nos com sem por para
+  pela pelo e ou que sobre entre até contra d
+
+# Before a dash, these don't change: guarda-chuvas, ex-alunos.
+prefixes:
+  guarda beija bate quebra para saca abre arranha caça conta corta lava
+  lança limpa mata papa passa pega pica porta puxa salva tira toca toma
+  troca vaga vira busca abaixo ex vice pré pós pró anti auto super sub semi
+  multi inter intra mini micro macro recém além aquém sem não bem mal arqui
+  contra extra infra ultra neo pan proto afro anglo franco luso ítalo greco
+  sócio político técnico físico sul norte grão grã

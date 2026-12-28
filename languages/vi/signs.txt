@@ -1,0 +1,4 @@
+# Vietnamese: how a slug says & and @.
+
+&: va
+@: at

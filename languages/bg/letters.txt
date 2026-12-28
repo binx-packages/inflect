@@ -1,0 +1,5 @@
+# Bulgarian: the letters it writes with a to z its own way.
+
+х h
+щ sht
+ъ a

@@ -1,0 +1,4 @@
+# Norwegian Bokmål: how a slug says & and @.
+
+&: og
+@: at
