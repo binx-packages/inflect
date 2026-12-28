@@ -10,6 +10,9 @@ import letters.{chars, unicode}
 type Writer {
   out: List[Byte] = []
 
+  // As in Turkish: the capital of i is İ, and I is the capital of ı.
+  dotted_i: Bool = false
+
   var fn char(self, c: Int) {
     if c < 128 {
       self.out.push(c)
@@ -69,7 +72,7 @@ type Writer {
       self.out.push(83)
       self.out.push(83)
     } else {
-      self.char(chars.upper_char(c))
+      self.char(c == 105 and self.dotted_i ? 0x130 : chars.upper_char(c))
     }
   }
 
@@ -78,7 +81,7 @@ type Writer {
     if c == 0x3A3 and last and not first {
       self.char(0x3C2)
     } else {
-      self.char(chars.lower_char(c))
+      self.char(c == 73 and self.dotted_i ? 0x131 : chars.lower_char(c))
     }
   }
 
@@ -147,26 +150,31 @@ type Writer {
   }
 }
 
-// The whole text in these letters.
-fn relettered(s: String, letters: inflect.Letters) -> String {
-  var w = Writer()
+// The whole text in these letters. `dotted_i`: as Turkish writes them.
+fn relettered(s: String, letters: inflect.Letters, dotted_i: Bool) -> String {
+  var w = Writer(dotted_i: dotted_i)
   w.part(s, 0, s.len(), letters, true)
   w.done()
+}
+
+// In small letters, and in those of a language where I is the capital of ı.
+fn lower_in(s: String, dotted_i: Bool) -> String {
+  dotted_i ? relettered(s, inflect.Lower, true) : lower(s)
 }
 
 fn lower(s: String) -> String {
   for i in 0..s.len() {
     if s.byte(i) >= 128 {
-      return relettered(s, inflect.Lower)
+      return relettered(s, inflect.Lower, false)
     }
   }
   s.lower()
 }
 
-fn first_letter(text: String, letters: inflect.Letters) -> String {
+fn first_letter(text: String, letters: inflect.Letters, dotted_i: Bool) -> String {
   if text == "" {
     return ""
   }
   let n = chars.char_at(text, 0) & 7
-  relettered(text.slice(0, n), letters) + text.slice(n, text.len())
+  relettered(text.slice(0, n), letters, dotted_i) + text.slice(n, text.len())
 }

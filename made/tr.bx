@@ -28,6 +28,7 @@ fn language() -> Language {
     counts: counting.counts_bg,
     places: counting.places_cs,
     one_after_number: true,
+    dotted_i: true,
     same_acronyms: true,
     minor: "ve veya ile ya da de ki mi mı mu mü için",
   )

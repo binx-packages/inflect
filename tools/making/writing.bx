@@ -35,7 +35,10 @@ private fn top(from: String) -> String {
 // ================================================================ a language
 
 private fn language_file(s: Spoken, names: Map[String, String]) -> String {
-  let settings = changes_of(s, names)
+  var settings = changes_of(s, names)
+  if s.folder.letters.len() > 0 and s.own_signs() {
+    settings.push(Named("letter", "letter"))
+  }
   var parts = [top(s.folder.path), imports(s, settings)]
   let list = s.of.len() == 0 ? s.language.words : s.language.region
   if list.many_slots != "" {
@@ -168,6 +171,9 @@ private fn changes(l: Language, other: Language) -> List[Named] {
   if l.one_after_number != other.one_after_number {
     out.push(Named("one_after_number", "{l.one_after_number}"))
   }
+  if l.dotted_i != other.dotted_i {
+    out.push(Named("dotted_i", "{l.dotted_i}"))
+  }
   if l.same_acronyms != other.same_acronyms {
     out.push(Named("same_acronyms", "{l.same_acronyms}"))
   }
@@ -175,6 +181,7 @@ private fn changes(l: Language, other: Language) -> List[Named] {
     out.push(Named("every_word", "{l.every_word}"))
   }
   let texts = {
+    "acronym_end": [l.acronym_end, other.acronym_end],
     "links": [l.links, other.links],
     "prefixes": [l.prefixes, other.prefixes],
     "ordinals": [l.ordinals, other.ordinals],

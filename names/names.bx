@@ -15,7 +15,13 @@ import slugs.{ascii}
 */
 fn named(set: inflect.Inflector, name: String, many: Bool) -> String {
   let to = forms.phrase(set, name, many, true)
-  chars.is_ascii(name) and not chars.is_ascii(to) ? ascii.plain(to) : to
+  if not chars.is_ascii(name) or chars.is_ascii(to) {
+    return to
+  }
+  match set.language {
+    some(l) -> ascii.plain_in(to, l.letter)
+    none -> ascii.plain(to)
+  }
 }
 
 // Where the last part of a full name starts: after the last . : / or \.

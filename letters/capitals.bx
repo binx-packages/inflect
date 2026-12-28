@@ -35,14 +35,15 @@ fn is_all_capitals(s: String) -> Bool {
   n > 1
 }
 
-// PDF, CSV: read letter by letter.
+// PDF, CSV: read letter by letter. A letter outside a to z may be a vowel: İL is
+// a word in Turkish.
 fn has_no_vowel(s: String) -> Bool {
   if s.len() > 5 {
     return false
   }
   for i in 0..s.len() {
     let b = s.byte(i) | 32
-    if chars.is_vowel(b) or b == 121 {
+    if chars.is_vowel(b) or b == 121 or b >= 128 {
       return false
     }
   }
@@ -63,12 +64,12 @@ fn common(a: String, b: String) -> Int {
 }
 
 // `word` with the capitals of `like`: all of them, the first, or none.
-fn dressed(word: String, like: String) -> String {
+fn dressed(word: String, like: String, dotted_i: Bool) -> String {
   if is_all_capitals(like) {
-    return writer.relettered(word, inflect.Upper)
+    return writer.relettered(word, inflect.Upper, dotted_i)
   }
   if chars.kind_of(chars.char_at(like, 0) >> 3) == chars.CAPITAL {
-    return writer.first_letter(word, inflect.Upper)
+    return writer.first_letter(word, inflect.Upper, dotted_i)
   }
   word
 }

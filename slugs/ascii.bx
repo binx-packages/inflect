@@ -11,6 +11,11 @@ fn plain(text: String) -> String {
   quick_ascii(text, false) ?: spelled_out(text, none, "", "", "")
 }
 
+// The same with the letters that a language spells its own way.
+fn plain_in(text: String, letter: (fn(Int, Bool) -> String)?) -> String {
+  ascii_with(text, Signs("", "", letter), "")
+}
+
 // The same as one language writes it: Müller is Mueller in German. `unknown`
 // takes the place of what has no spelling.
 fn ascii_with(text: String, signs: Signs, unknown: String) -> String {
@@ -60,6 +65,11 @@ fn spelled_out(
       continue
     }
 
+    // Catalan: col·lecció is colleccio.
+    if chars.is_double_l(text, i - 2, c) {
+      continue
+    }
+
     // Japanese: small letters change the one before.
     if c == 0x3063 or c == 0x30C3 {
       doubled = true
@@ -76,7 +86,7 @@ fn spelled_out(
         let low = chars.lower_char(c)
         let mine = spelled(low, not w.ends_in_word())
         if mine != "" {
-          w.text(low == c ? mine : writer.first_letter(mine, inflect.Upper))
+          w.text(low == c ? mine : writer.first_letter(mine, inflect.Upper, false))
           continue
         }
 

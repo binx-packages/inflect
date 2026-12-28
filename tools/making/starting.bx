@@ -191,12 +191,20 @@ let COUNTING = """
   # that has the singular after every number, 3 kitap in Turkish: singular
   after a number: plural
 
+  # The capital of i, and whether I is the capital of another letter: Turkish
+  # writes İ for i, and I for ı.
+  capital of i: I
+
   # Has it accents? 'names': only the name of a type has none (Proces for procès).
   # 'optional': people may leave them out in a text too. Take the line out if not.
   accents: names  # example
 
   # Do abbreviations take a plural? In Spanish they don't: las ONG.
   acronyms change: yes
+
+  # If they do, what follows them when it isn't what follows a word: PDFs in German,
+  # PDF's in Dutch, PDF-er in Norwegian.
+  acronyms take: s  # example
   """
 
 let COUNTS = """

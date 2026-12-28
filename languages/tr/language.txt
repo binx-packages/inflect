@@ -14,5 +14,8 @@ accents: names
 # After a number, a word is in the singular: 3 kitap.
 after a number: singular
 
+# istanbul is İstanbul in a title, and I is the capital of ı.
+capital of i: İ
+
 # Abbreviations take an apostrophe (SMS'ler), so they're left as they are.
 acronyms change: no

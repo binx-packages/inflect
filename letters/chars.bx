@@ -105,6 +105,12 @@ fn is_apostrophe(c: Int) -> Bool {
   c == 39 or c == 0x2019
 }
 
+// The dot of col·lecció, between two l, is a part of the word in Catalan. It's
+// the character c, at i.
+fn is_double_l(s: String, i: Int, c: Int) -> Bool {
+  c == 0xB7 and i > 0 and i + 2 < s.len() and s.byte(i - 1) | 32 == 108 and s.byte(i + 2) | 32 == 108
+}
+
 fn is_vowel(b: Int) -> Bool {
   b == 97 or b == 101 or b == 105 or b == 111 or b == 117
 }

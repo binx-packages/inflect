@@ -42,6 +42,11 @@ fn test_norwegian_words() {
     assert_eq(nb.singular(one), one)
   }
 
+  // A plural stays as it is, though lærer is one person.
+  for many in ["biler", "kunder", "jenter", "bestillinger", "bøker", "hoteller", "lærere", "brukere", "nasjoner", "kaker"] {
+    assert_eq(nb.plural(many), many)
+  }
+
   // A plural that is read, and not written.
   assert_eq(nb.singular("mødrer"), "mor")
 }
@@ -56,6 +61,7 @@ fn test_norwegian_phrases() {
     "BIL": "BILER",
     "Bok": "Bøker",
     "tv-spill": "tv-spill",
+    "PDF": "PDF-er",
   }
   for one in pairs.keys() {
     let many = pairs[one] ?? ""

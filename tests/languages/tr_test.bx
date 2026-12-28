@@ -89,3 +89,35 @@ fn test_turkish_texts() {
   assert_eq(inflect.turkish().apa("kahve ve çay"), "Kahve ve Çay")
   assert_eq(inflect.slugs().language(inflect.Tr).make("Kahve & çay"), "kahve-ve-cay")
 }
+
+// The capital of i is İ, and I is the capital of ı.
+fn test_turkish_capitals() {
+  let tr = inflect.turkish()
+  assert_eq(tr.title("istanbul ılıca"), "İstanbul Ilıca")
+  assert_eq(tr.title("DİYARBAKIR IŞIKLARI"), "Diyarbakır Işıkları")
+  assert_eq(tr.apa("ışık ile iz"), "Işık ile İz")
+  assert_eq(tr.headline("istanbul_ilceleri"), "İstanbul İlceleri")
+  assert_eq(tr.sentence("ışıklı istanbul"), "Işıklı istanbul")
+  assert_eq(tr.upper_first("istanbul"), "İstanbul")
+  assert_eq(tr.lower_first("Işık"), "ışık")
+  assert_eq(tr.upper_words("izmir ışığı"), "İzmir Işığı")
+  assert_eq(tr.initials("istanbul ılıca"), "İI")
+
+  // A plural keeps the capitals of its word.
+  assert_eq(tr.plural("KİTAP"), "KİTAPLAR")
+  assert_eq(tr.plural("IŞIK"), "IŞIKLAR")
+  assert_eq(tr.plural("Işık"), "Işıklar")
+  assert_eq(tr.plural("İL"), "İLLER")
+  assert_eq(tr.singular("İLLER"), "İL")
+  assert_eq(tr.word("iş yeri", "iş yerleri").plural("İŞ YERİ"), "İŞ YERLERİ")
+
+  // The names of a program are the same in every language.
+  assert_eq(tr.constant("kitapEvi"), "KITAP_EVI")
+  assert_eq(tr.snake("ItemId"), "item_id")
+  assert_eq(tr.pascal("item_id"), "ItemId")
+  assert_eq(tr.table("Iletisim"), "iletisimler")
+
+  // Without a language, i has the capital of English.
+  assert_eq(inflect.upper_first("istanbul"), "Istanbul")
+  assert_eq(inflect.french().upper_first("île"), "Île")
+}

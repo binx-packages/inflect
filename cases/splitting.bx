@@ -42,7 +42,7 @@ fn bounds(set: inflect.Inflector, s: String) -> List[Int] {
     let next = i + (x & 7)
     let k = kind(set, c)
     if k == 0 {
-      if start >= 0 and chars.is_apostrophe(c) and chars.is_contraction(s, next) {
+      if start >= 0 and (chars.is_apostrophe(c) and chars.is_contraction(s, next) or chars.is_double_l(s, i, c)) {
         i = next
         continue
       }
@@ -146,7 +146,7 @@ fn text_words(s: String) -> List[Int] {
       if start < 0 {
         start = i
       }
-    } else if start >= 0 and not (chars.is_apostrophe(c) and chars.is_contraction(s, next)) {
+    } else if start >= 0 and not (chars.is_apostrophe(c) and chars.is_contraction(s, next) or chars.is_double_l(s, i, c)) {
       out.push(start)
       out.push(i)
       start = -1
@@ -166,12 +166,20 @@ fn nth(text: String, b: List[Int], i: Int) -> String {
 }
 
 // How the lists write a phrase: small letters, a dash between its words.
-fn key_of(text: String, b: List[Int]) -> String {
+fn key_of(text: String, b: List[Int], dotted_i: Bool) -> String {
   var parts: List[String] = []
   for i in 0..b.len() / 2 {
-    parts.push(nth(text, b, i))
+    parts.push(writer.lower_in(text.slice(b[2 * i], b[2 * i + 1]), dotted_i))
   }
   parts.join("-")
+}
+
+// Does the language write the capital of i as İ? Turkish does.
+fn has_dotted_i(set: inflect.Inflector) -> Bool {
+  match set.language {
+    some(l) -> l.dotted_i
+    none -> false
+  }
 }
 
 fn all_of(n: Int) -> List[Int] {

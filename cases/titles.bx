@@ -10,7 +10,8 @@ import plurals.{forms}
 fn titled(set: inflect.Inflector, text: String, small_words: Bool) -> String {
   let b = splitting.text_words(text)
   let minor = small_words ? (set.minor ?: forms.language_of(set).minor) : ""
-  var w = writer.Writer()
+  let dotted_i = splitting.has_dotted_i(set)
+  var w = writer.Writer(dotted_i: dotted_i)
   var at = 0
   var i = 0
   while i < b.len() {
@@ -22,7 +23,7 @@ fn titled(set: inflect.Inflector, text: String, small_words: Bool) -> String {
     } else {
       var letters: inflect.Letters = inflect.Capital
       if small_words and i > 0 and i + 2 < b.len() and not starts_again(gap) {
-        if chars.in_list(minor, writer.lower(text.slice(b[i], b[i + 1]))) {
+        if chars.in_list(minor, writer.lower_in(text.slice(b[i], b[i + 1]), dotted_i)) {
           letters = inflect.Lower
         }
       }
@@ -46,9 +47,9 @@ fn starts_again(gap: String) -> Bool {
 }
 
 // The first letters of a name, in capitals: initials("Café de Montréal") is "CDM".
-fn initials(text: String) -> String {
+fn initials(text: String, dotted_i: Bool) -> String {
   let b = splitting.text_words(text)
-  var w = writer.Writer()
+  var w = writer.Writer(dotted_i: dotted_i)
   var i = 0
   while i < b.len() {
     w.part(text, b[i], b[i] + (chars.char_at(text, b[i]) & 7), inflect.Upper, true)
@@ -59,9 +60,9 @@ fn initials(text: String) -> String {
 
 // A capital on every word, the other letters as they are: upper_words("vieux
 // PORT") is "Vieux PORT". title() writes the others small.
-fn upper_words(text: String) -> String {
+fn upper_words(text: String, dotted_i: Bool) -> String {
   let b = splitting.text_words(text)
-  var w = writer.Writer()
+  var w = writer.Writer(dotted_i: dotted_i)
   var at = 0
   var i = 0
   while i < b.len() {

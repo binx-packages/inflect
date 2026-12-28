@@ -10,6 +10,11 @@ by hand, and the endings of languages/nb/ that say so, were chosen by a program 
 the nouns of Wikidata's lexemes (tools/lexemes.py), which are in the public domain:
 CC0 1.0, https://www.wikidata.org/wiki/Wikidata:Copyright.
 
+The words of languages/tr/ were checked with the dictionary of Zemberek-NLP
+(https://github.com/ahmetaa/zemberek-nlp), Copyright 2018 Ahmet A. Akın and Mehmet
+D. Akın, under the Apache License, Version 2.0: it says which loanwords take -ler
+where their last vowel asks for -lar. None of its files is in this product.
+
 tests/data/english.txt, used by the tests only, holds nouns taken from two word
 lists by Kevin Atkinson (http://wordlist.aspell.net): AGID 2016.01.19,
 Copyright 2000-2014 by Kevin Atkinson, and SCOWL 2020.12.07, Copyright

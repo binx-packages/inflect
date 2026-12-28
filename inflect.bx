@@ -38,7 +38,7 @@ export plurals.form.{Form, Forms}
 
 // One function for each language with words. `binx run tools/language.bx make`
 // writes this line, and only this one.
-export made.speaking.{english, esperanto, french, italian, norwegian_bokmal, portuguese, spanish, turkish}
+export made.speaking.{catalan, dutch, english, esperanto, french, galician, german, italian, norwegian_bokmal, portuguese, spanish, turkish}
 
 import letters.{writer}
 import cases.{rewriting, splitting, titles}
@@ -221,18 +221,18 @@ fn unique_slug(text: String, taken: fn(String) -> Bool!) -> String! {
 
 // The first letter as a capital, the rest as it is: upper_first("laval") is "Laval".
 fn upper_first(text: String) -> String {
-  writer.first_letter(text, Upper)
+  writer.first_letter(text, Upper, false)
 }
 
 // The first letter small, the rest as it is.
 fn lower_first(text: String) -> String {
-  writer.first_letter(text, Lower)
+  writer.first_letter(text, Lower, false)
 }
 
 // A capital on every word, the other letters as they are: upper_words("vieux
 // PORT") is "Vieux PORT". title() writes the others small.
 fn upper_words(text: String) -> String {
-  titles.upper_words(text)
+  titles.upper_words(text, false)
 }
 
 // ================================================================ settings
@@ -302,16 +302,21 @@ type Inflector {
     o.to_one[self.phrase_key(one)] = one
 
     // iphone is one word, iPhone two.
-    o.to_many[writer.lower(one)] = many
-    o.to_many[writer.lower(many)] = many
-    o.to_one[writer.lower(many)] = one
-    o.to_one[writer.lower(one)] = one
+    o.to_many[self.small(one)] = many
+    o.to_many[self.small(many)] = many
+    o.to_one[self.small(many)] = one
+    o.to_one[self.small(one)] = one
     o
   }
 
   // How the lists write a word or a phrase.
   private fn phrase_key(self, text: String) -> String {
-    splitting.key_of(text, splitting.bounds(self, text))
+    splitting.key_of(text, splitting.bounds(self, text), splitting.has_dotted_i(self))
+  }
+
+  // In the small letters of its language.
+  private fn small(self, text: String) -> String {
+    writer.lower_in(text, splitting.has_dotted_i(self))
   }
 
   // Many words and their plurals.
@@ -332,7 +337,7 @@ type Inflector {
   // ending wins, and the last one added when two are as long.
   fn ending(self, one: String, many: String) -> Inflector {
     var o = self
-    o.endings.push(Ending(writer.lower(one), writer.lower(many)))
+    o.endings.push(Ending(self.small(one), self.small(many)))
     o
   }
 
@@ -655,6 +660,24 @@ type Inflector {
   fn apa(self, text: String) -> String {
     titles.titled(self, text, true)
   }
+
+  // The functions of the same names, with the capitals of the language: in
+  // Turkish, the capital of i is İ.
+  fn upper_first(self, text: String) -> String {
+    writer.first_letter(text, Upper, splitting.has_dotted_i(self))
+  }
+
+  fn lower_first(self, text: String) -> String {
+    writer.first_letter(text, Lower, splitting.has_dotted_i(self))
+  }
+
+  fn upper_words(self, text: String) -> String {
+    titles.upper_words(text, splitting.has_dotted_i(self))
+  }
+
+  fn initials(self, text: String) -> String {
+    titles.initials(text, splitting.has_dotted_i(self))
+  }
 }
 
 /*
@@ -665,6 +688,14 @@ type Inflector {
 */
 fn language(l: Locale) -> Inflector {
   Inflector(language: locales.words_of(l))
+}
+
+/*
+  A language that only counts: counting(inflect.Ru).choose(5, cats). It has the
+  numbers of every language and the words of none, so the program stays small.
+*/
+fn counting(l: Locale) -> Inflector {
+  Inflector(language: Language(counts: locales.counts_of(l), places: locales.places_of(l)))
 }
 
 /*
@@ -708,7 +739,7 @@ fn module(name: String) -> String {
 
 // The first letters of a name, in capitals: initials("Café de Montréal") is "CDM".
 fn initials(text: String) -> String {
-  titles.initials(text)
+  titles.initials(text, false)
 }
 
 // How many words a text has.

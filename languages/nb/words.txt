@@ -160,32 +160,36 @@ lag
 råd
 skjell
 
+hotell hoteller
+motell moteller
+kartell karteller
+
 # ---------------- a plural that no ending gives
 
 abessinier abessiniere
 abrot abroter
-acre acres
 adam adamer
 adel adler
 adiaforon adiafora
 aerodrom aerodromer
 afar afarer
-afrodisiakum afrodisiaka
 airedaleterrier airedaleterriere
 akhaier akhaiere
 akkordstyrer akkordstyrere
 akne akner
 akrostikon akrostika
 aksjeandel aksjeandeler
-aksjeeier aksjeeiere
 akvarellmaler akvarellmalere
 albaner albanere
 algerier algeriere
 alikvottone alikvottoneer
 alle alleer
+allmennkringkaster allmennkringkastere
+alteter altetere
 alv alver
 alvnever alvnevre
 amanuensis amanuenser
+ambassaderåd ambassaderåder
 amenore amenoreer
 amor amorer
 anatolier anatoliere
@@ -198,6 +202,7 @@ antikvitetshandler antikvitetshandlere
 antikvitetssamler antikvitetssamlere
 aphelium aphelier
 apogé apogeer
+aragoner aragonere
 arak araker
 arbeidskar arbeidskarer
 arier ariere
@@ -207,8 +212,10 @@ arkivar arkivarer
 arkivstyrer arkivstyrere
 arme armeer
 armenier armeniere
+armod armoder
 arrestforvarer arrestforvarere
 artium artiumer
+arvelater arvelatere
 assembler assemblere
 assistentdommer assistentdommere
 assyrer assyrere
@@ -225,30 +232,37 @@ avkoder avkodere
 avler avlere
 avlsvær avlsværer
 avløyser avløysere
+avretter avrettere
 axel axeler
+babyloner babylonere
 babylonier babyloniere
 babyshower babyshowerer
 bachelor bachelorer
+backhand backhander
+bagatell bagateller
 bagler baglere
-bakhand bakhender
-balsam balsamer
 balutsjer balutsjere
+bananstikker bananstikkere
 banjer banjere
 bankier bankierer
+bantamer bantamere
 barber barberer
 barnehagelærer barnehagelærere
-barneskje barneskjeer
 basilikum basilikumer
+bayer bayere
 bayrer bayrere
 bedeskammel bedeskammler
 bedårer bedårere
 befrier befriere
+begersvinger begersvingere
 behandler behandlere
+beijinger beijingere
+beiler beilere
 bekkekvern bekkekverner
 belgier belgiere
-belterem belteremmer
 bendel bendler
 bengaler bengalere
+beretter berettere
 bergand bergender
 berghammar berghamrer
 berghammer berghammere
@@ -256,17 +270,20 @@ bergknatt bergknatter
 bergstad bergsteder
 bestyrer bestyrere
 betler betlere
+beundrer beundrere
 biedermeier biedermeierer
 bielv bielver
+bildestormer bildestormere
 bildevev bildevever
 bileier bileiere
+billedstormer billedstormere
 billedvev billedvever
-bisam bisamer
+biloppretter bilopprettere
+bisitter bisittere
 bismer bismere
+bitter bittere
 bjerkelegg bjerkelegger
-bjerkenever bjerkenevre
 bjørkelegg bjørkelegger
-bjørkenever bjørkenevre
 bleikmyrklegg bleikmyrklegger
 blekmyrklegg blekmyrklegger
 blikkenslager blikkenslagere
@@ -278,7 +295,6 @@ blodrand blodrender
 blårev blårever
 blåsel blåseler
 blåstål blåståler
-blåsymre blåsymrer
 blæretang blæretanger
 bobestyrer bobestyrere
 bokhandler bokhandlere
@@ -287,29 +303,37 @@ boktrykker boktrykkere
 boler bolere
 bolsjevik bolsjeviker
 bom bommer
+bombekaster bombekastere
 bomber bombere
+bonsaitre bonsaitrær
+booster boostere
 bopel bopeler
-bordkavaler bordkavalerer
+bornholmer bornholmere
+bosetter bosettere
 bosnier bosniere
 bostyrer bostyrere
 bot bøter
 bragdevev bragdevever
 brannkum brannkummer
+brannstifter brannstiftere
 bre breer
 breelv breelver
 brem bremmer
+bretoner bretonere
 bretonner bretonnere
 brikkevev brikkevever
 broiler broilere
 brok brøker
 bronsemedaljevinner bronsemedaljevinnere
-brudgom brudgommer
 brukthandler brukthandlere
 bruneier bruneiere
+brødrister brødristere
 brøler brølere
 bubestyrer bubestyrere
+budbringer budbringere
 bufar bufarer
 buffe buffeer
+buffer buffere
 buke bukeer
 bukketorn bukketorner
 buksbom buksbommer
@@ -318,6 +342,7 @@ bulldoser bulldosere
 bureiser bureisere
 burkne burkner
 burundier burundiere
+busetter busettere
 bushel bushels
 bustyrer bustyrere
 butler butlere
@@ -325,89 +350,98 @@ butterfly butterflyer
 bygdesladder bygdesladderer
 bygsler bygslere
 bykler byklere
+bypass bypasser
 bår bårer
 båtskyss båtskysser
-bærerem bæreremmer
+bøhmer bøhmere
 californier californiere
 cancer cancere
 centesimo centesimi
+ceyloner ceylonere
 chat chatter
 chausse chausseer
-chilipepper chilipeppere
+chilesalpeter chilesalpetere
 consomme consommeer
 country countryer
+crooner croonere
 croupier croupierer
 cubaner cubanere
 cupvinner cupvinnere
 curler curlere
 dagpendler dagpendlere
+dagsvermer dagsvermere
 dalmatier dalmatiere
 damphammar damphamrer
 damphammer damphammere
 danselærer danselærere
 datum data
+defroster defrostere
 degn degner
 dekanus dekaner
-dekksoffiser dekksoffiserer
 dekoder dekodere
 dekor dekorer
 del deler
 deleier deleiere
 departementsråd departementsråder
-dessertskje dessertskjeer
+destroyer destroyere
 detaljhandler detaljhandlere
+diameter diametere
 diare diareer
 diatome diatomeer
+dietyleter dietyletere
 dime dimes
 dimmer dimmere
 disko diskoer
 diskonto diskontoer
+diskoskaster diskoskastere
 dispasjør dispasjører
 dissenter dissentere
 djiboutier djiboutiere
 djupfryser djupfrysere
 djupsagn djupsagner
+dobbeltdekker dobbeltdekkere
 dobbeltsculler dobbeltscullere
 dobermann dobermanner
 dobermannpinsjer dobermannpinsjere
 dommer dommere
+dompap dompaper
 donkraft donkrafter
 doser dosere
-dragnot dragnøter
+dragster dragstere
 dram drammer
 drasje drasjeer
 dreier dreiere
 drep dreper
 dribler driblere
-drivrem drivremmer
-dronninggele dronninggeleer
-drosjeeier drosjeeiere
+drikker drikkere
 dråpeteller dråpetellere
 drømmer drømmere
 drøv drøver
 duble dubleer
+dummepeter dummepetere
 dupper duppere
 dveil dveiler
 dverggås dverggjess
 dvergpinsjer dvergpinsjere
 dyffel dyffeler
-dykkand dykkender
 dykker dykkere
 dypfryser dypfrysere
-dyreeier dyreeiere
 dyreplager dyreplagere
 dyretemmer dyretemmere
 dyrplager dyrplagere
 dysmenore dysmenoreer
 dårskap dårskaper
+düsseldorfer düsseldorfere
+edamer edamere
 egenandel egenandeler
 eggdeler eggdelere
 eggedeler eggedelere
+eggleder eggledere
 eibygg eibygger
+eiendomsbesitter eiendomsbesittere
 eierandel eierandeler
 eigenandel eigenandeler
 ekall ekaller
-ekspropriasjonsheimel ekspropriasjonsheimler
 eland elander
 elbilandel elbilandeler
 elbileier elbileiere
@@ -415,46 +449,53 @@ elv elver
 elvepadler elvepadlere
 emaljør emaljører
 embetsstand embetsstender
-eneeier eneeiere
 entre entreer
 envoye envoyeer
-eplegele eplegeleer
 erverver erververe
+ester estere
 eswatinier eswatiniere
 etiopier etiopere
 etterkommer etterkommere
 eurasier eurasiere
 fagdommer fagdommere
 fan fans
+farmer farmere
 feier feiere
 femmer femmere
+fester festere
+fetter fettere
 fiasko fiaskoer
-fiendehand fiendehender
 filantrop filantroper
+filmskaper filmskapere
 finer finerer
 finner finnere
+fisker fiskere
 fjellrev fjellrever
 fjordsel fjordseler
 flipp flipper
-flitter flitre
+flisespikker flisespikkere
 flygeide flygeideer
 flyveide flyveideer
+fløter fløtere
 fløyel fløyeler
+fløyter fløytere
 foaje foajeer
 fold folder
 fonn fonner
 foredragsturne foredragsturneer
 forfader forfedre
+former formere
 formidler formidlere
 fornøyelsespark fornøyelsesparker
 forretningside forretningsideer
-forstad forsteder
 forsvarer forsvarere
 forsvarsattache forsvarsattacheer
 forteller fortellere
 fossegrim fossegrimer
 fotballdommer fotballdommere
+fotballsupporter fotballsupportere
 framkaller framkallere
+frater fratere
 fredsdommer fredsdommere
 fredsprisvinner fredsprisvinnere
 frelser frelsere
@@ -464,6 +505,7 @@ fremmer fremmere
 frier friere
 frikasse frikasseer
 frimerkesamler frimerkesamlere
+frister fristere
 frokostbuffe frokostbuffeer
 frotte frotteer
 fryser frysere
@@ -473,17 +515,23 @@ føler følere
 følger følgere
 føner fønere
 førsteamanuensis førsteamanuenser
-galgenhumor galgenhumorer
+gaboner gabonere
+galater galatere
 galicier galiciere
 galisier galisiere
 gambier gambiere
 gambler gamblere
+gamer gamere
+gangster gangstere
 gatefeier gatefeiere
 gaum gaumer
 geil geiler
 gele geleer
+genfer genfere
 georgier georgiere
 gig gigger
+gips gipser
+gjeter gjetere
 gjær gjærer
 gjødselkjeller gjødselkjellere
 gjøgler gjøglere
@@ -491,6 +539,7 @@ glace glaceer
 gletsjer gletsjere
 glo glør
 gnier gniere
+golfer golfere
 gomler gomlere
 gonore gonoreer
 grim grimer
@@ -499,19 +548,18 @@ grop groper
 grubler grublere
 grunneier grunneiere
 gym gymmer
-gymnasium gymnasier
 gyser gysere
 haiku haikuer
 haitier haitiere
 hammar hamrer
 hammer hamre
 handelsattache handelsattacheer
-handelsgymnasium handelsgymnasier
 handler handlere
 harpuner harpunerer
 hassel hasler
 hawaier hawaiere
-heimel heimler
+headhunter headhuntere
+heimesitter heimesittere
 heimstad heimsteder
 hekle hekler
 heler helere
@@ -520,26 +568,26 @@ hersker herskere
 himmelrand himmelrender
 hinder hindre
 hippodrom hippodromer
+hipster hipstere
 hjell hjeller
+hjemmesitter hjemmesittere
+hjertestarter hjertestartere
+hjullaster hjullastere
 hovedelv hovedelver
 hovslager hovslagere
 hummer hummere
-humor humorer
+hundrer hundrere
 hunger hungrer
 huseier huseiere
 hykler hyklere
 hårføner hårfønerer
-hårgele hårgeleer
-høgrehand høgrehender
 høgtaler høgtalere
-høgtrykksspyler høgtrykksspylere
 hønsefrikasse hønsefrikasseer
-høyrehand høyrehender
 høytaler høytalere
-høytrykksspyler høytrykksspylere
 høyttaler høyttalere
 ide ideer
-imam imamer
+ideskaper ideskapere
+idéskaper idéskapere
 indonesier indonesiere
 ingress ingresser
 ingusjer ingusjere
@@ -551,7 +599,6 @@ iste isteer
 jakttrofe jakttrofeer
 jammer jamrer
 jord jorder
-jordbærgele jordbærgeleer
 jordeier jordeiere
 jotun jotner
 jury juryer
@@ -567,16 +614,19 @@ kanoner kanonerer
 kansler kanslere
 kareler karelere
 karibier karibiere
-kastenot kastenøter
+kassett kassetter
 kaukasier kaukasiere
-kavaler kavalerer
 kemner kemnere
 khmer khmerer
+kickstarter kickstartere
+kikker kikkere
 kilometerteller kilometertellere
 kiribatier kiribatiere
 kjeller kjellere
 kjemikalietanker kjemikalietankere
 kjørelærer kjørelærere
+kjøter kjøtere
+kjøtteter kjøttetere
 kjøttkvern kjøttkverner
 klager klagere
 klauv klauver
@@ -590,50 +640,52 @@ knatt knatter
 kneler knelere
 knowhow knowhower
 koder kodere
-komfyr komfyrer
 kongress kongresser
 kopter koptere
 kord korder
 kornett kornetter
 korsikansk korsikanskar
-kranium kranier
 kred kredder
 kremmer kremmere
+kreter kretere
+kringkaster kringkastere
 kristtorn kristtorner
-kronjuvel kronjuveler
 kryssfiner kryssfinerer
 krå krær
 kråketå kråketær
+krøll krøller
 kubaner kubanere
 kulepenn kulepenner
 kum kummer
 kunstmaler kunstmalere
 kurer kurerer
 kvakksalver kvakksalvere
-kvantum kvanta
 kve kveer
 kveil kveiler
 kveler kvelere
 kverk kverker
 kvern kverner
+kvissmaster kvissmastere
 kwashiorkor kwashiorkorer
+lakoner lakonere
 lakonier lakoniere
 langfinger langfingre
 latvier latviere
 lem lemmer
+leter letere
 liberier liberiere
+libyer libyere
 liktorn liktorner
 liktå liktær
 lilletå lilletær
 livmor livmorer
-livrem livremmer
 lom lommer
 lord lorder
 lorgnett lorgnetter
 lydier lydiere
 lyr lyrer
-lyster lystrer
 lønnsslipp lønnsslipper
+makedoner makedonere
 makedonier makedoniere
 malawier malawiere
 malayalam malayalamer
@@ -641,8 +693,10 @@ malaysier malaysiere
 malier maliere
 mandsjurier mandsjuriere
 maner manerer
+maratoner maratonere
 markedsandel markedsandeler
 marmor marmorer
+master mastere
 matchvinner matchvinnere
 matine matineer
 mauritanier mauritaniere
@@ -651,19 +705,21 @@ meddommer meddommere
 medeier medeiere
 megler meglere
 melanesier melanesiere
+menneskeeter menneskeetere
 meze mezeer
 midnatt midnatter
 mikronesier mikronesiere
 milepel milepeler
-miniatyr miniatyrer
 misere miserer
 misogyn misogyner
+mister mistere
+mjøll mjøller
 moare moareer
 mold molder
-monstrum monstre
 morgen morgener
+mormoner mormonere
+morter mortere
 moske moskeer
-moster mostre
 munndiare munndiareer
 munnvik munnviker
 mustang mustanger
@@ -675,6 +731,7 @@ møkkjeller møkkjellere
 møller møllere
 namibier namibiere
 narkotika narkotikaer
+nattsvermer nattsvermere
 nattverd nattverder
 neandertaler neandertalere
 negl negler
@@ -682,6 +739,8 @@ nepaler nepalere
 never nevre
 newzealender newzealendere
 nier niere
+nips nipser
+nordmakedoner nordmakedonere
 nordmakedonier nordmakedoniere
 nubier nubiere
 nudd nudder
@@ -689,11 +748,9 @@ nudel nudler
 nyzealender nyzealendere
 odel odler
 odysse odysseer
-offiser offiserer
 oktober oktoberer
 older oldre
 omegn omegner
-omgangsskolelærer omgangsskolelærere
 onomatopoetikon onomatopoetika
 oppfølger oppfølgere
 oppvigler oppviglere
@@ -702,20 +759,21 @@ orkide orkideer
 ortodonti ortodontier
 osseter ossetere
 outsider outsidere
+oversetter oversettere
 pacer pacere
 padler padlere
 papill papiller
 pappmasje pappmasjeer
+parameter parametere
 paraply paraplyer
 passasjer passasjerer
 patagonier patagoniere
 pate pateer
-pekepinn pekepinner
 pel peler
 pendler pendlere
 pennsylvanier pennsylvaniere
 pensum pensa
-pepper peppere
+permer permere
 petroleum petroleumer
 pilegrim pilegrimer
 pinn pinner
@@ -723,31 +781,44 @@ pinsjer pinsjere
 pint pints
 pioner pionerer
 plager plagere
+planteeter planteetere
+plateprater platepratere
 platinarev platinarever
 pleier pleiere
 plenum plena
+plyndrer plyndrere
 poddkast poddkaster
 podkast podkaster
+pointer pointere
 pokker pokkerer
+polyester polyestere
 polynesier polynesiere
+poster postere
 potetskreller potetskrellere
 potetåker potetåkere
 pram prammer
+prater pratere
+primer primere
+printer printere
 prærieulv prærieulver
 psykofarmakon psykofarmaka
-pupill pupiller
 pure pureer
 pyore pyoreer
 quart quarts
+quizmaster quizmastere
 racer racere
 radikaler radikalere
 raku rakuer
 reketråler reketrålere
+reporter reportere
 ridesadel ridesadler
 ringfinger ringfingre
+rips ripser
 robot roboter
+romer romere
 romjul romjuler
 rosemaler rosemalere
+rottweiler rottweilere
 røkekupe røkekupeer
 røkvarsler røkvarslere
 røykekupe røykekupeer
@@ -759,6 +830,7 @@ safe safer
 saksbehandler saksbehandlere
 samler samlere
 sammenheng sammenhenger
+sanktkitter sanktkittere
 sardinier sardiniere
 satrap satraper
 saudier saudiere
@@ -766,26 +838,30 @@ sauekve sauekveer
 saute sauteer
 schlesier schlesiere
 schmalkalder schmalkaldere
+schæfer schæfere
 sculler scullere
 segler seglere
 seier seire
+seiler seilere
+seiloner seilonere
 selvutløyser selvutløysere
 selvær selværer
-semitrailer semitrailere
 serievinner serievinnere
 server servere
+setter settere
 seycheller seychellere
 sherry sherryer
 shoveldoser shoveldosere
 sideelv sideelver
-siffer sifre
+sierraleoner sierraleonere
 sjarmør sjarmører
 sjete sjeteer
 sjåførlærer sjåførlærere
+sjæfer sjæfere
 sjølutløyser sjølutløysere
+skifer skifere
 skje skjeer
 skolebestyrer skolebestyrere
-skolelærer skolelærere
 skolestyrer skolestyrere
 skort skorter
 skreller skrellere
@@ -796,96 +872,113 @@ skysskar skysskarer
 skårer skårere
 slager slagere
 slavehandler slavehandlere
-slide slides
 slottsvin slottsviner
-slum slummer
 slåttonn slåttonner
+snap snaper
 snøbre snøbreer
 snøfonn snøfonner
 soare soareer
 sold solder
 somalier somaliere
+sovjeter sovjetere
 spanier spaniere
-spektrum spektra
 speller spellere
+spermasett spermasetter
 spinner spinnere
-spiseskje spiseskjeer
 spoiler spoilere
-spyler spylere
+springer springere
+srilanker srilankere
 stad steder
 stall staller
+starter startere
 steinrøys steinrøyser
 stepper steppere
-stimulus stimuli
-stokkand stokkender
+stifter stiftere
+stockholmer stockholmere
+storeter storetere
 stortå stortær
+streamer streamere
 streben strebener
+stuntreporter stuntreportere
 styrer styrere
 sudoku sudokuer
 sum summer
 supe supeer
+supporter supportere
+surfer surfere
+surinamer surinamere
 svastika svastikaer
 sve sveer
+svermer svermere
 svindler svindlere
 svømmer svømmere
 sykkelstall sykkelstaller
-symre symrer
 syrer syrere
-syssel sysler
 sølvrev sølvrever
-søndagsskolelærer søndagsskolelærere
 sørtyroler sørtyrolere
 tahitier tahitiere
 tannfe tannfeer
 tannverk tannverker
 tasmanier tasmaniere
 te teer
+tekster tekstere
 teller tellere
 temmer temmere
 teodice teodiceer
+teutoner teutonere
 thessalier thessaliere
 thriller thrillere
 tilskuer tilskuere
+tinger tingere
+tjuvfisker tjuvfiskere
+toastmaster toastmastere
 toller tollere
-tomannshand tomannshender
 tommelfinger tommelfingre
 toppskårer toppskårere
 torn torner
 torvmose torvmoseer
-trailer trailere
+toskeskap toskeskaper
+transporter transportere
 trekryper trekrypere
 trillebår trillebårer
 trofe trofeer
 trommeslager trommeslagere
 trykker trykkere
 tråler trålere
+trøster trøstere
 tsjuktsjer tsjuktsjere
 tsjuvasjer tsjuvasjere
 tunisier tunisiere
 tupe tupeer
 turne turneer
+turnips turnipser
 tusjpenn tusjpenner
 tuvaler tuvalere
 tviler tvilere
 tyr tyrer
 tyroler tyrolere
+tyster tystere
+tyvfisker tyvfiskere
 tåg tæger
 tømrer tømrere
 ulv ulver
 undertrykker undertrykkere
+urostifter urostiftere
 utfordrer utfordrere
 utleier utleiere
 utløyser utløysere
+utplyndrer utplyndrere
 utsider utsidere
 utvikler utviklere
 vaier vaiere
+valloner vallonere
 vanuatuer vanuatuere
 varsler varslere
 varulv varulver
-venstrehand venstrehender
 verdenstopp verdenstopper
 vevbom vevbommer
 vignett vignetter
+vindusvisker vindusviskere
 virak viraker
 vold volder
 vom vommer
@@ -901,15 +994,22 @@ zambier zambiere
 øreflipp øreflipper
 øreverk øreverker
 ørn ørner
+øskje øskjer
 øyr øyrer
 
 # ---------------- a plural that says little about its word
 
-# The plural is a usual one. The line is there for singular().
+# The plural is a usual one. The line is there for singular(), or so that
+# plural() leaves the plural as it is.
 
+advokat advokater
 age ager
+agent agenter
 akse akser
 aksent aksenter
+akt akter
+aktiv aktiver
+aktivitet aktiviteter
 akvarium akvarier
 al aler
 albue albuer
@@ -917,7 +1017,7 @@ alge alger
 alke alker
 allianse allianser
 almisse almisser
-ambulanse ambulanser
+alternativ alternativer
 amme ammer
 ampere
 ampulle ampuller
@@ -925,18 +1025,22 @@ amøbe amøber
 ane aner
 anekdote anekdoter
 ange anger
+ans anser
+ansikt ansikter
 ansjos ansjoser
-antenne antenner
+ape aper
 apokalypse apokalypser
 aprikos aprikoser
 apropos aproposer
 armagnac armagnacer
 arne arner
+arrest arrester
 arterie arterier
 asteroide asteroider
 atelier
 aubergine auberginer
 ave aver
+avis aviser
 avlukke avlukker
 avskjed avskjeder
 bakende bakender
@@ -945,8 +1049,9 @@ bakterie bakterier
 balkong balkonger
 ballade ballader
 bande bander
+banditt banditter
 bane baner
-barbie barbier
+bar barer
 barnepike barnepiker
 barnerumpe barnerumper
 baronesse baronesser
@@ -955,23 +1060,28 @@ beat beater
 belte belter
 berte berter
 beskjed beskjeder
+bestevenn bestevenner
+betjent betjenter
+bevis beviser
 bie bier
 bikube bikuber
 birdie birdier
 birolle biroller
-bjelle bjeller
+bit biter
+blad blader
 blande blander
 blemme blemmer
 blende blender
 blinde blinder
 blindgate blindgater
 blodtørst blodtørster
+blomst blomster
 blomsterhandel blomsterhandler
 blonde blonder
 blondine blondiner
 bluse bluser
-boble bobler
 bod boder
+bokstav bokstaver
 bolle boller
 boogie boogier
 borre borrer
@@ -980,6 +1090,7 @@ bowl bowler
 brake braker
 bratte bratter
 brekke brekker
+brems bremser
 brevdue brevduer
 bridge bridger
 brie brier
@@ -991,14 +1102,14 @@ bronse bronser
 brownie brownier
 brunette brunetter
 brygge brygger
+bryst bryster
 brystkreft brystkrefter
-brystvorte brystvorter
 bråte bråter
-buksesele bukseseler
+bust buster
 byste byster
 bytte bytter
-bæsj bæsjer
 bøk bøker
+bønn bønner
 bøtte bøtter
 caddie caddier
 calvados calvadoser
@@ -1006,6 +1117,7 @@ cape caper
 case caser
 celle celler
 champagne champagner
+charter
 cherokee cherokeer
 collage collager
 collier
@@ -1014,13 +1126,16 @@ coyote coyoter
 cupcake cupcaker
 curie curier
 cyste cyster
+dag dager
 dane daner
+datamaskin datamaskiner
 date dater
 deadline deadliner
 dekke dekker
 delikatesse delikatesser
 delirium delirier
 detalj detaljer
+diamant diamanter
 dike diker
 dokumentmappe dokumentmapper
 domene domener
@@ -1029,31 +1144,43 @@ drage drager
 drake draker
 drakme drakmer
 drill driller
+drink drinker
+drit driter
+drittsekk drittsekker
 drone droner
+dropp dropper
 drue druer
 due duer
-dundre dundrer
+dukke dukker
+dust duster
 dvale dvaler
 dverg dverger
 dybde dybder
 dyne dyner
 dysse dysser
+dyst dyster
+dytt dytter
 dåp dåper
 dåse dåser
+dør dører
 ebbe ebber
 eggerøre eggerører
 eksellense eksellenser
 ekskone ekskoner
 eksos eksoser
+eksperiment eksperimenter
 ekspertise ekspertiser
+eksplosiv eksplosiver
 ekstase ekstaser
 ektemake ektemaker
 elde elder
+elev elever
 elite eliter
-embete embeter
 eminense eminenser
 empire empirer
+enhet enheter
 enke enker
+episode episoder
 eple epler
 epoke epoker
 erme ermer
@@ -1061,6 +1188,7 @@ eske esker
 eskorte eskorter
 ettermæle ettermæler
 eve ever
+evighet evigheter
 evne evner
 fakte fakter
 fane faner
@@ -1072,6 +1200,7 @@ faste faster
 feide feider
 fele feler
 feminist feminister
+ferdighet ferdigheter
 ferie ferier
 finale finaler
 finesse finesser
@@ -1080,23 +1209,24 @@ firfisle firfisler
 fitte fitter
 fjolle fjoller
 flamme flammer
-flanke flanker
-flate flater
+fleip fleiper
+flekk flekker
 flenge flenger
 flette fletter
-flod floder
 floke floker
+flyt flyter
 flåte flåter
-fløte fløter
-fløyte fløyter
+fokus fokuser
 fole foler
 folie folier
+forakt forakter
 forlovede forloveder
-fotfeste fotfester
+frakt frakter
 fregne fregner
 frende frender
 frisbee frisbeer
 frue fruer
+frykt frykter
 fure furer
 fylke fylker
 fyrstikkeske fyrstikkesker
@@ -1104,28 +1234,37 @@ føde føder
 galakse galakser
 galle galler
 gamme gammer
-garderobe garderober
-gatehjørne gatehjørner
+gardin gardiner
 gaupe gauper
 gave gaver
+gene gener
+gjeld gjelder
+gjenstand gjenstander
 gjerde gjerder
+gjest gjester
 gjørme gjørmer
 glatte glatter
 glede gleder
 gourmet gourmeter
+grad grader
+granat granater
 grandtante grandtanter
 gravkammer
 greie greier
 grense grenser
-gresshoppe gresshopper
 greve grever
 grimase grimaser
+grind grinder
+gris griser
 grotte grotter
+grunn grunner
 gryte gryter
+grønnsak grønnsaker
 gubbe gubber
+gud guder
 guffe guffer
 gullbarre gullbarrer
-gummihanske gummihansker
+gutt gutter
 gynge gynger
 gåte gåter
 hake haker
@@ -1137,12 +1276,20 @@ hanske hansker
 hare harer
 harpe harper
 hasj hasjer
+hast haster
+hatt hatter
 havfrue havfruer
+havn havner
 havre havrer
 hede heder
+heks hekser
 hekte hekter
+helt helter
+hemmelighet hemmeligheter
 hengekøye hengekøyer
+hensikt hensikter
 herme hermer
+hest hester
 hestehale hestehaler
 hete heter
 hette hetter
@@ -1152,8 +1299,8 @@ hindi hindier
 hippie hippier
 hjerte hjerter
 hjørne hjørner
+hode hoder
 hodepine hodepiner
-hoffdame hoffdamer
 homse homser
 hoppe hopper
 horde horder
@@ -1163,77 +1310,102 @@ hoste hoster
 hovedrolle hovedroller
 hudkreft hudkrefter
 humle humler
-hundre hundrer
+hund hunder
 hurpe hurper
+husk husker
 hvite hviter
 hyene hyener
 hygge hygger
 hylse hylser
 hytte hytter
 håndveske håndvesker
-høyde høyder
+idiot idioter
 igle igler
 il iler
 imperium imperier
+individ individer
 ingefær ingefærer
+insekt insekter
+instinkt instinkter
+instruks instrukser
 intrige intriger
 isfiske isfisker
+isolat isolater
 jade jader
-jarl jarler
+jakt jakter
 jod joder
 jolle joller
+journalist journalister
 jukse jukser
 jul juler
-juleglede julegleder
 julenisse julenisser
 jøde jøder
 kaffe kaffer
 kaffebønne kaffebønner
 kakse kakser
+kamp kamper
+kandidat kandidater
+kanin kaniner
 kanne kanner
 kanonføde kanonføder
+kant kanter
 kantine kantiner
-kaos kaoser
+kappe kapper
+kar karer
 karaoke karaoker
 karate karater
 karpe karper
 karusell karuseller
 kaste kaster
+katt katter
 kikhoste kikhoster
 kirke kirker
 kiste kister
 kiwi kiwier
 kjempe kjemper
+kjendis kjendiser
 kjenne kjenner
 kjepp kjepper
 kjette kjetter
 kjeve kjever
+klapp klapper
 klare klarer
+klient klienter
 klinte klinter
 klokke klokker
+klovn klovner
+klubb klubber
 klynge klynger
 kløe kløer
+knapp knapper
 knippe knipper
+kniv kniver
 knupp knupper
 knyttneve knyttnever
 kokos kokoser
+kollaps kollapser
 komet kometer
-kompetanse kompetanser
+kommentar kommentarer
+kompis kompiser
 kondolanse kondolanser
 konge konger
-kongerike kongeriker
-kontaktlinse kontaktlinser
-konvoi konvoier
+konsekvens konsekvenser
+kontakt kontakter
+kontant kontanter
+kontrakt kontrakter
+koordinat koordinater
 korrespondanse korrespondanser
 kos koser
-kostyme kostymer
-krabbe krabber
+kost koster
 krage krager
 krans kranser
+krater
+krets kretser
 krigsfange krigsfanger
 kringle kringler
 krise kriser
 kriterium kriterier
+kropp kropper
 krumme krummer
 krybbe krybber
 kube kuber
@@ -1242,29 +1414,40 @@ kuse kuser
 kusine kusiner
 kutte kutter
 kveite kveiter
+kveld kvelder
+kverke kverker
 kvise kviser
 kvote kvoter
 kåk kåker
 kåte kåter
+kødd kødder
 køye køyer
 lade lader
 lagune laguner
 lake laker
 lange langer
 lanse lanser
-lanterne lanterner
+lapp lapper
 lasagne lasagner
 lase laser
+last laster
+ledetråd ledetråder
 lege leger
 leide leider
+leiesoldat leiesoldater
+leilighet leiligheter
 leite leiter
+leke leker
+lekk lekker
 lekse lekser
 lempe lemper
 lende lender
 lene lener
 lenge lenger
 lenke lenker
+leppe lepper
 lesbe lesber
+lest lester
 lette letter
 li lier
 like liker
@@ -1275,51 +1458,59 @@ lire lirer
 lise liser
 lisse lisser
 livsfare livsfarer
-livsglede livsgleder
+lokk lokker
 los loser
+lov lover
 lue luer
 luke luker
 lukke lukker
+lukt lukter
 lune luner
-lungekreft lungekrefter
 lunte lunter
 lupe luper
+lur lurer
+lyd lyder
 lynne lynner
 lysestake lysestaker
 lyte lyter
+lås låser
 låve låver
-lærepenge lærepenger
 løfte løfter
 løkke løkker
+lønn lønner
 løve løver
 løye løyer
 løyve løyver
 machete macheter
-madame madamer
 mage mager
+makt makter
 malle maller
 mappe mapper
 mare marer
 marine mariner
+maske masker
 maskerade maskerader
-massakre massakrer
+maskin maskiner
 masse masser
+match matcher
 materie materier
-matpakke matpakker
 matros matroser
 matte matter
 maure maurer
+medisin medisiner
 megge megger
 meisel meisler
 melde melder
-melodi melodier
+men mener
 mente menter
 merke merker
 merr merrer
 messe messer
+metode metoder
 mette metter
 migrene migrener
 mile miler
+milliard milliarder
 mime mimer
 mine miner
 mirakel mirakler
@@ -1328,76 +1519,102 @@ modul moduler
 morse morser
 mote moter
 muld mulder
+mulighet muligheter
 mumie mumier
 muse muser
+myndighet myndigheter
+mynt mynter
 mysterium mysterier
 myte myter
 måne måner
+måned måneder
 måte måter
 mæle mæler
-møte møter
+nabo naboer
 nakke nakker
-nedoverbakke nedoverbakker
+nazist nazister
+nekt nekter
 nepe neper
+nerd nerder
 nese neser
 neste nester
 niese nieser
 nisse nisser
 niste nister
+nivå nivåer
 nos noser
+not noter
+notat notater
 novelle noveller
 nyanse nyanser
+nyhet nyheter
 nytte nytter
 nåde nåder
 nøle nøler
 nøste nøster
+nøtt nøtter
 oase oaser
 oberst oberster
 ode oder
+offer
 okse okser
 ole oler
+omstendighet omstendigheter
+organ organer
 orgie orgier
 otte otter
-overflod overfloder
 padde padder
 palme palmer
 panne panner
-papegøye papegøyer
+papir papirer
 pappeske pappesker
 parade parader
 parfyme parfymer
-parodi parodier
+park parker
+pasient pasienter
 pastill pastiller
 pause pauser
 pave paver
 pels pelser
 penge penger
+pepp pepper
 peppermynte peppermynter
 perle perler
-personale personaler
 pi pier
+pilot piloter
 pine piner
 pipe piper
 pistasj pistasjer
+plan planer
+planet planeter
 plante planter
-plate plater
+plikt plikter
 plomme plommer
+plukk plukker
 pløye pløyer
 politikammer
+potet poteter
 potetmos potetmoser
+potte potter
 preke preker
+press presser
+prest prester
 pride prider
-privilegium privilegier
+prinsipp prinsipper
+pris priser
+produkt produkter
 promenade promenader
 prostatakreft prostatakrefter
 prøve prøver
 pumpe pumper
 pung punger
 pungrotte pungrotter
+punkt punkter
+purk purker
+pust puster
+putt putter
 pyramide pyramider
-pysj pysjer
 påle påler
-påske påsker
 pære pærer
 qi qier
 quiche quicher
@@ -1405,6 +1622,7 @@ raide raider
 rake raker
 rakke rakker
 ramme rammer
+rang ranger
 rase raser
 rate rater
 reddhare reddharer
@@ -1414,21 +1632,31 @@ reke reker
 relikvie relikvier
 renessanse renessanser
 renne renner
+rens renser
 rente renter
 reprimande reprimander
 reprise repriser
+ressurs ressurser
+rest rester
+restaurant restauranter
+resultat resultater
+rettighet rettigheter
 revne revner
 ri rier
 ribbe ribber
 rifle rifler
 rike riker
+rist rister
 rite riter
 rive river
+romvesen romvesener
 rotte rotter
 rove rover
+ruin ruiner
 rumpe rumper
 runde runder
 rune runer
+runk runker
 rute ruter
 rutine rutiner
 rye ryer
@@ -1438,31 +1666,37 @@ røde røder
 rømme rømmer
 rønne rønner
 røre rører
+sak saker
 salme salmer
 salve salver
-same samer
+samarbeid samarbeider
 satire satirer
+sats satser
+sau sauer
 score scorer
 seanse seanser
 selfie selfier
+seng senger
+sensor sensorer
 serie serier
 servise serviser
 sete seter
+siffer
+sigar sigarer
+sikte sikter
 sild silder
 silke silker
-sirene sirener
-sjanse sjanser
+sjekk sjekker
 sjekkliste sjekklister
 sjikane sjikaner
 sjimpanse sjimpanser
 sjokolade sjokolader
-skandale skandaler
 skanse skanser
 skare skarer
 skate skater
+skatt skatter
 skilsmisse skilsmisser
 skipslei skipsleier
-skisse skisser
 skive skiver
 skjebne skjebner
 skjære skjærer
@@ -1475,16 +1709,21 @@ skrape skraper
 skrulle skruller
 skrytepave skrytepaver
 skue skuer
-skydekke skydekker
+skurk skurker
 skygge skygger
+skyld skylder
 skylle skyller
 skytte skytter
+slange slanger
 slave slaver
 slede sleder
 slegge slegger
 slette sletter
+slutt slutter
 slynge slynger
 slåsskjempe slåsskjemper
+sløyd sløyder
+smak smaker
 smale smaler
 smelte smelter
 smerte smerter
@@ -1492,74 +1731,114 @@ smette smetter
 sminke sminker
 smitte smitter
 smoothie smoothier
+småbit småbiter
 småjente småjenter
+snakk snakker
 snare snarer
+snik sniker
 snøre snører
+sokk sokker
 solarium solarier
+soldat soldater
 solsikke solsikker
 sonde sonder
 sone soner
-spalte spalter
 spanjol spanjoler
+spark sparker
 spenne spenner
+spise spiser
+splitt splitter
 spole spoler
 spore sporer
 sprade sprader
+sprekk sprekker
+sprut spruter
+sprøyte sprøyter
+spøk spøker
 stake staker
 stank stanker
+stans stanser
+stat stater
+stav staver
+stein steiner
 stige stiger
 stikke stikker
 stim stimer
 straffange straffanger
-strange stranger
-strømpe strømper
+strid strider
+student studenter
+stund stunder
 suite suiter
+sult sulter
 sure surer
+svakhet svakheter
 svane svaner
 sverte sverter
 svette svetter
+svikt svikter
 svime svimer
 svøpe svøper
 syke syker
 særeie særeier
 søle søler
-søte søter
+sønn sønner
 tabbe tabber
+takk takker
+talent talenter
 tante tanter
 tele teler
 tentakel tentakler
-tenåringsjente tenåringsjenter
+teppe tepper
 terrasse terrasser
+terrorist terrorister
+test tester
 testikkelkreft testikkelkrefter
 tette tetter
 ti tier
+tid tider
 tidsramme tidsrammer
 tikke tikker
 tiltale tiltaler
 tine tiner
+tippe tipper
 tispe tisper
+tiss tisser
 tjære tjærer
 tofte tofter
+tolk tolker
+tomat tomater
 tone toner
 tonic tonicer
+topp topper
 tore torer
 tove tover
 tragedie tragedier
 trampoline trampoliner
 trans transer
+trapp trapper
 traume traumer
+trekk trekker
 trette tretter
 tribune tribuner
 trombone tromboner
 trone troner
+tropp tropper
+tross trosser
+tru truer
 truse truser
 tryne tryner
+tråd tråder
+tråkk tråkker
 tube tuber
 tupp tupper
+tur turer
 turban turbaner
+turist turister
 turteldue turtelduer
+tusen tusener
 tvinge tvinger
 tygge tygger
+tyv tyver
 tømmer
 tønne tønner
 uføre ufører
@@ -1569,34 +1848,46 @@ ulempe ulemper
 unge unger
 unse unser
 urne urner
-utseende utseender
+uro uroer
 uttale uttaler
 uvane uvaner
+uvenn uvenner
 vake vaker
+vakt vakter
 valle valler
+van vaner
 vanske vansker
+vanskelighet vanskeligheter
 vante vanter
 vanære vanærer
 varme varmer
 vase vaser
+vask vasker
+vegg vegger
 veide veider
 vekke vekker
 velde velder
 velvære velværer
 vende vender
 vene vener
-venteliste ventelister
+verden verdener
 verv verver
+vesen vesener
 veske vesker
 vette vetter
 vidde vidder
 vifte vifter
+vindu vinduer
 virke virker
 vise viser
 visse visser
+vits vitser
+vogn vogner
+voks vokser
 vorte vorter
 vrede vreder
 vugge vugger
+våg våger
 våk våker
 wire wirer
 yankee yankeer
@@ -1606,14 +1897,16 @@ yte yter
 zombie zombier
 zulu zuluer
 ål åler
+ånd ånder
 åre årer
-århundre århundrer
+årsak årsaker
 åte åter
+ærend ærender
 øde øder
 øgle øgler
 øl øler
 ønske ønsker
-ønskeliste ønskelister
+øre ører
 øse øser
 
 # ---------------- words that don't change
@@ -1633,25 +1926,20 @@ akk
 akkordbo
 akkordbu
 aks
-aksjefond
 alen
 allel
 allting
 alterkar
 alvor
 amalgam
-americium
 amylum
 andebryst
 andedun
-andeegg
 andlet
 anhang
 anilin
 annekssogn
-antiluftskyts
 antimon
-antrasittkøl
 aphel
 apoge
 aprikossyltetøy
@@ -1667,7 +1955,6 @@ armbåndsur
 armodskrek
 arr
 arsen
-artilleriskyts
 arveøl
 as
 askeavkok
@@ -1703,14 +1990,9 @@ bankran
 bann
 barbari
 barium
-barnepass
 barnerim
-barnerov
-barnestell
-barrel
 basttau
 baugspryd
-bayerøl
 becquerel
 bed
 befal
@@ -1744,7 +2026,6 @@ billeddikt
 bind
 bingefjøs
 bismerpund
-bispedømmeråd
 bistikk
 biteti
 bitt
@@ -1781,13 +2062,9 @@ bløtfor
 bo
 bohrium
 bokbål
-bokkøl
 bokskap
 bokstavrim
 boksøl
-bollesett
-bolster
-bombekrater
 bondevett
 boots
 bor
@@ -1795,11 +2072,8 @@ bordvers
 borkaks
 boucle
 brannmannsløft
-bransjeråd
-brattstup
 brek
 brekk
-brennoffer
 brim
 bringebærsyltetøy
 brislingsteng
@@ -1810,18 +2084,14 @@ brudeslør
 brukar
 brum
 brunfe
-brunkøl
 brus
 brygg
 brådjup
 brødnid
-brøl
 brønnlokk
 bud
-budsjettforlik
 bufe
 bukkekje
-bukspytt
 bunkers
 bur
 burloft
@@ -1830,7 +2100,6 @@ busskur
 bygdemuse
 bygdeslarv
 bygdetun
-byggesett
 byggrøpp
 byks
 bymuse
@@ -1854,15 +2123,11 @@ centavo
 centime
 cerium
 championat
-charter
-chiffer
-chips
 cicero
 clairobscur
 clou
 cm
 comeback
-copernicium
 coulomb
 credo
 crew
@@ -1872,9 +2137,7 @@ cyan
 cyanat
 cyklamat
 dalsøkk
-dansesteg
 dasslokk
-datasett
 dekaliter
 dekar
 dekk
@@ -1887,15 +2150,11 @@ dikt
 dilldall
 diplom
 diplomati
-diplomatpass
 dirham
-disposisjonsfond
 distanselangrenn
 distanserenn
 djup
-dokkestell
 dolkestikk
-dollar
 dollarglis
 dolokk
 domssogn
@@ -1903,7 +2162,6 @@ downlight
 dragsug
 drawback
 dreggetau
-dreiel
 dren
 driftefe
 drikkekar
@@ -1915,7 +2173,6 @@ drømmeslott
 drømmeslør
 drønn
 drøs
-dukkestell
 dun
 duralumin
 durragrøpp
@@ -1928,7 +2185,6 @@ dyrefett
 dyrefor
 dødsbo
 dødsbu
-dødsoffer
 dølafe
 dølefe
 dønn
@@ -1951,8 +2207,6 @@ eksportøl
 ekvilibrium
 el
 eldste
-eldsteråd
-elektronvolt
 elektrosjokk
 elevråd
 elgtråkk
@@ -1965,34 +2219,27 @@ elvestryk
 embonpoint
 epitel
 erbium
-eselføll
 establishment
 etterslep
 euro
-eurodollar
 europium
 fag
-fagforbund
 fang
 fangenskap
 fattiglus
 fe
 fedd
 fenghol
-fermium
 ferromangan
 fesjå
 fett
 fingerbøl
 fingerbør
-fiskelus
 fisketorg
 fjas
 fjoll
 fjols
-fjærfe
 fjærkre
-fjørfe
 fjørkre
 fjøs
 flaggermus
@@ -2009,39 +2256,26 @@ flyttelass
 flø
 fnatt
 fnis
-fnugg
 folioark
 for
-forbund
-forlik
 forlis
 fornorskingsarbeid
 fornorskningsarbeid
-foster
-fotballforbund
 framhald
-franc
-francium
-froskeegg
-fryseskap
 fugleberg
 fuglereir
-fugleskremsel
 funn
 fusk
 fylkesting
-føll
 gal
 gall
 game
-gap
 gardstun
 gaul
 geitekje
 geiteragg
 gelender
 gisp
-gitter
 gjall
 gjenferd
 gjø
@@ -2050,7 +2284,6 @@ glad
 glepp
 glip
 glis
-glitter
 gnag
 gnell
 gniss
@@ -2063,8 +2296,6 @@ granbar
 grann
 gravøl
 gress
-grillkøl
-grillspyd
 grin
 gross
 grums
@@ -2083,18 +2314,15 @@ gørr
 hakk
 hald
 halvlin
-halvsøsken
 hanegal
 hark
 hat
 hatprat
 hav
 havdjup
-havgap
 havmus
 hektar
 hell
-helseråd
 heng
 herk
 hi
@@ -2105,24 +2333,19 @@ hipp
 hjalt
 hjon
 hk
-hodelus
-hodesett
 hoff
 hogg
 hokuspokus
-holmium
 holt
 hopp
 hor
 horeri
 hospice
 host
-hovmod
 huff
 hugg
 hui
 humlebol
-hvalspekk
 hvin
 hvisk
 hvitløkfedd
@@ -2137,7 +2360,6 @@ innblikk
 innbu
 innhogg
 innhugg
-innpass
 insulin
 iridium
 irr
@@ -2155,9 +2377,6 @@ julebrus
 jur
 juv
 jål
-kadaver
-kadmium
-kakaomøll
 kaks
 karat
 karbonyl
@@ -2171,9 +2390,7 @@ kid
 kikk
 kilo
 kilojoule
-kilovolt
 kipp
-kirkeråd
 kitin
 kitt
 kjas
@@ -2181,15 +2398,12 @@ kje
 kjei
 kjerr
 kjød
-kjøleskap
 klaps
 klaver
 kli
 klin
-klips
 klirr
 kliss
-klister
 klorofyll
 klukk
 klynk
@@ -2205,7 +2419,6 @@ knep
 knepp
 kniks
 knip
-knips
 knirk
 knis
 knivstikk
@@ -2235,11 +2448,9 @@ kott
 kra
 krapyl
 krasj
-krater
 kre
 krek
 kremt
-krisefond
 kritt
 krutt
 krypton
@@ -2248,11 +2459,9 @@ kubikk
 kull
 kumlokk
 kupp
-kurr
 kutt
 kvad
 kvakk
-kvalspekk
 kvas
 kveg
 kvin
@@ -2263,13 +2472,11 @@ køl
 lad
 laft
 lager
-lakselus
 lam
 langrenn
 lantan
 lass
 laug
-lawrencium
 le
 ledd
 len
@@ -2278,7 +2485,6 @@ lignin
 lik
 lim
 lin
-linselus
 liter
 livermorium
 ljug
@@ -2301,11 +2507,9 @@ markmus
 marsipanegg
 marsipanlokk
 mas
-materiell
 maur
 med
 medlemskap
-megavolt
 mehe
 mein
 meitnerium
@@ -2317,19 +2521,16 @@ metyl
 mil
 militær
 millibar
-millivolt
 min
 mjau
 mjøl
 mm
-mobbeoffer
 mobildata
 molybden
 moscovium
 mot
 mukk
 mulm
-murr
 mus
 mygg
 myggestikk
@@ -2337,12 +2538,9 @@ myggstikk
 mylder
 mø
 møl
-møll
 naboskap
 nach
-nachspiel
 nag
-nansenpass
 natrium
 natriumhydrogenkarbonat
 natron
@@ -2381,18 +2579,14 @@ nødrim
 nøff
 odds
 odelsting
-offer
 oganesson
 ohm
-oljefond
 oljesøl
 omriss
 oppdrett
-oppsett
 oppsving
 ork
 ormebol
-osmium
 overbitt
 overblikk
 overtramp
@@ -2420,7 +2614,6 @@ placebo
 plaff
 plasebo
 plask
-plaster
 platina
 pling
 plopp
@@ -2432,7 +2625,6 @@ pollen
 polyandri
 pond
 potensial
-potetchips
 potetskrell
 prai
 prakk
@@ -2445,12 +2637,10 @@ prim
 prissjokk
 promethium
 proteinfor
-prov
 ps
 pugg
 pund
 purpur
-påskeegg
 ra
 race
 radium
@@ -2469,7 +2659,6 @@ regntøy
 reip
 reir
 rek
-reklamemateriell
 rektum
 rem
 renn
@@ -2519,24 +2708,19 @@ sipp
 siv
 sjal
 sjarmtroll
-sjarter
 sjikt
 sjokk
 sjøtroll
 skann
-skap
 skar
 skat
 skaut
 skav
 skeid
-skipsverft
 skjeggkre
 skjen
 skjenn
-skjerp
 skjød
-skolemateriell
 skrell
 skrepp
 skrin
@@ -2553,20 +2737,17 @@ skval
 skvip
 skvulp
 skyll
-skyts
 skyv
 skålpund
 slacks
 slakt
 slaktefe
-slaktoffer
 slaps
 slaveåk
 slektskap
 slepp
 slett
 slim
-slips
 slit
 slitt
 slott
@@ -2585,7 +2766,6 @@ snes
 snitt
 snop
 snyt
-snøfnugg
 snøfokk
 snøft
 snøslaps
@@ -2595,7 +2775,6 @@ solur
 sop
 spa
 spann
-spekk
 spekter
 spell
 spikk
@@ -2604,36 +2783,26 @@ spjeld
 sprell
 spryd
 spy
-spyd
-spytt
 stabbur
 stag
-stalltips
 statskupp
-steg
 steinbed
-stell
 stemplingsur
 stenk
 stentøy
 stikk
 stikkord
 sting
-storfe
 storting
 streif
 stunt
-stup
-styresett
 ståk
 stønn
 sug
 sukk
 sund
-surr
 sus
 sva
-sveitserfranc
 svin
 svinebeist
 svinebest
@@ -2646,19 +2815,15 @@ søk
 søkk
 søl
 sølvkre
-søsken
 t
 tangsprell
-tannsett
 tantal
-tap
 tavl
 tegneark
 tel
 tellur
 tenness
 terbium
-terp
 terreng
 tesla
 testosteron
@@ -2678,12 +2843,9 @@ troll
 ts
 tun
 tvil
-tålmod
 tøff
-tørkeskap
 ul
 underbitt
-understell
 uran
 uting
 utslepp
@@ -2700,10 +2862,8 @@ ve
 veggskap
 vel
 vell
-vemod
 vendelrot
 vennskap
-verft
 vers
 vett
 vidd
@@ -2713,10 +2873,8 @@ vis
 viskelær
 vitnesbyrd
 viv
-voldtektsoffer
 volt
 volum
-vorspiel
 vrikk
 vrinsk
 vrøvl

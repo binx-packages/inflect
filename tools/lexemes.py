@@ -10,6 +10,8 @@ by hand.
 
 A line is: singular, plural, gender, lexeme. In languages with cases it's the
 nominative; in Norwegian and Danish, the forms without the article (et hus, hus).
+Russian, Ukrainian, Polish and Czech have two columns more, what follows a number:
+the genitive singular (2 кота) and the genitive plural (5 котов).
 """
 
 import csv
@@ -27,7 +29,8 @@ LANGUAGES = {
 }
 
 # What a form says about itself.
-SINGULAR, PLURAL, NOMINATIVE = "Q110786", "Q146786", "Q131105"
+SINGULAR, PLURAL, NOMINATIVE, GENITIVE = "Q110786", "Q146786", "Q131105", "Q146233"
+AFTER_NUMBERS = {"ru", "uk", "pl", "cs"}
 DEFINITE = "Q53997851"
 GENDERS = {"Q499327": "m", "Q1775415": "f", "Q1775461": "n", "Q1305037": "c"}
 
@@ -77,11 +80,22 @@ def main(code):
 
     out = set()
     for lexeme, list_of in forms.items():
-        def of(number):
-            return {t for texts, features in list_of.values() if number in features and features <= FINE for t in texts}
+        def of(number, case=NOMINATIVE):
+            fine = FINE - {NOMINATIVE} | {case}
+            return {
+                t
+                for texts, features in list_of.values()
+                if number in features and features <= fine and (case != GENITIVE or case in features)
+                for t in texts
+            }
+
+        more = ()
+        if code in AFTER_NUMBERS:
+            more = ("/".join(sorted(of(number, GENITIVE))) for number in (SINGULAR, PLURAL))
+        more = tuple(more)
         for one in of(SINGULAR):
             for many in of(PLURAL):
-                out.add((one, many, "".join(sorted(genders.get(lexeme, ()))), lexeme))
+                out.add((one, many, "".join(sorted(genders.get(lexeme, ()))), lexeme, *more))
     for line in sorted(out):
         print("\t".join(line))
 

@@ -15,6 +15,7 @@
 
 import plurals.{WordList, lists}
 import slugs.{ascii}
+import tools.making.{values}
 import tools.making.reading.{Folder, Line}
 
 // One word to its plural, and a plural to its one word.
@@ -76,28 +77,29 @@ fn shortest_ending(t: Tables) -> Int {
 fn every_line(f: Folder) -> Tables {
   var t = both_ways(words_of(f.endings), words_of(f.words))
   let accents = f.setting("accents")
+  let letter = values.signs(f).letter
   if accents == "optional" {
     // These come last: they never win. The plural of one that looks like a
     // plural then (pais, ingles) is for names only.
     var words: List[List[String]] = []
     for l in words_of(f.words) {
       if not l[0].ends_with("s") {
-        words.push(all_plain(l))
+        words.push(all_plain(l, letter))
       }
     }
     var endings: List[List[String]] = []
     for l in words_of(f.endings) {
-      endings.push(all_plain(l))
+      endings.push(all_plain(l, letter))
     }
     let more = both_ways(endings, words)
     t = Tables(added(more.many, t.many), added(more.one, t.one))
     for l in words_of(f.words) {
-      if l[0].ends_with("s") and not t.one.has(plain(l[1])) {
-        t.one[plain(l[1])] = plain(l[0])
+      if l[0].ends_with("s") and not t.one.has(plain(l[1], letter)) {
+        t.one[plain(l[1], letter)] = plain(l[0], letter)
       }
     }
   }
-  accents == "" ? t : with_names(t, words_of(f.words))
+  accents == "" ? t : with_names(t, words_of(f.words), letter)
 }
 
 /*
@@ -105,23 +107,27 @@ fn every_line(f: Folder) -> Tables {
   Pais is a country, where pais in a text is parents. A word that has no accent
   anyway comes first: the type Email has emails, whatever émail says.
 */
-private fn with_names(t: Tables, words: List[List[String]]) -> Tables {
+private fn with_names(
+  t: Tables,
+  words: List[List[String]],
+  letter: (fn(Int, Bool) -> String)?,
+) -> Tables {
   var o = t
   for accented in [false, true] {
     for l in words {
-      let name = "=" + plain(l[0])
-      if (plain(l[0]) != l[0]) == accented and not o.many.has(name) {
-        o.many[name] = plain(l[1])
+      let name = "=" + plain(l[0], letter)
+      if (plain(l[0], letter) != l[0]) == accented and not o.many.has(name) {
+        o.many[name] = plain(l[1], letter)
       }
     }
   }
   for l in words {
-    let name = "=" + plain(l[1])
+    let name = "=" + plain(l[1], letter)
     if not o.many.has(name) {
-      o.many[name] = plain(l[1])
+      o.many[name] = plain(l[1], letter)
     }
     if not o.one.has(name) {
-      o.one[name] = plain(l[0])
+      o.one[name] = plain(l[0], letter)
     }
   }
   o
@@ -173,16 +179,16 @@ private fn words_of(lines: List[Line]) -> List[List[String]] {
   out
 }
 
-private fn all_plain(words: List[String]) -> List[String] {
+private fn all_plain(words: List[String], letter: (fn(Int, Bool) -> String)?) -> List[String] {
   var out: List[String] = []
   for w in words {
-    out.push(plain(w))
+    out.push(plain(w, letter))
   }
   out
 }
 
-fn plain(w: String) -> String {
-  ascii.plain(w)
+private fn plain(w: String, letter: (fn(Int, Bool) -> String)?) -> String {
+  ascii.plain_in(w, letter)
 }
 
 // The first table, with the second one over it.
@@ -221,13 +227,19 @@ private fn found(table: Map[String, String], w: String, shortest: Int) -> String
   none
 }
 
+// An ending is tried on two words that no language has: a rule may count the
+// vowels before it (deur, deuren; but directeur, directeurs).
+let STARTS = ["bcw", "balob"]
+
 // The entries that a shorter ending or the rule doesn't already give.
 private fn needed(table: Map[String, String], rule: fn(String) -> String, shortest: Int) -> Map[String, String] {
   var out: Map[String, String] = {}
   for w in endings_of(table) {
     let to = table[w] ?? w
-    if answer(out, "bcw" + w.slice(1, w.len()), rule, shortest) != "bcw" + to.slice(1, to.len()) {
-      out[w] = to
+    for start in STARTS {
+      if answer(out, start + w.slice(1, w.len()), rule, shortest) != start + to.slice(1, to.len()) {
+        out[w] = to
+      }
     }
   }
   for w in words_then_names(table) {
@@ -254,9 +266,11 @@ private fn regional(
   var out: Map[String, String] = {}
   for w in endings_of(table) {
     let to = table[w] ?? w
-    let word = "bcw" + w.slice(1, w.len())
-    if (found(out, word, shortest) ?? answer(language, word, rule, shortest)) != "bcw" + to.slice(1, to.len()) {
-      out[w] = to
+    for start in STARTS {
+      let word = start + w.slice(1, w.len())
+      if (found(out, word, shortest) ?? answer(language, word, rule, shortest)) != start + to.slice(1, to.len()) {
+        out[w] = to
+      }
     }
   }
   for w in words_then_names(table) {

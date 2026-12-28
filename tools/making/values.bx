@@ -69,17 +69,20 @@ private fn language(f: Folder, t: Tables, words: WordList, region: WordList) -> 
   var l = Language(words: words, region: region)
   l.shortest = words.many_slots == "" ? 0 : tables.shortest_ending(t)
   l.same_acronyms = f.setting("acronyms change") == "no"
+  l.acronym_end = f.setting("acronyms take")
   l.every_word = f.setting("every word") == "yes"
   l.links = f.setting("links")
   l.prefixes = f.setting("prefixes")
   l.counts = counter(f.counts)
   l.places = counter(f.places)
   l.one_after_number = f.setting("after a number") == "singular"
+  l.dotted_i = f.setting("capital of i") == "İ"
   l.ordinals = ordinals(f)
   l.reads_first = f.setting("read first")
   l.reads_second = f.setting("read second")
   l.reads = f.setting("read others")
   l.minor = f.setting("small")
+  l.letter = signs(f).letter
 
   // The functions of its rules.bx.
   match compiled(f) {

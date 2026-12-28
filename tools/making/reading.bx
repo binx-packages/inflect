@@ -36,8 +36,10 @@ fn topics() -> List[Topic] {
       "aliases",
       "codes",
       "after a number",
+      "capital of i",
       "accents",
       "acronyms change",
+      "acronyms take",
     ]),
     Topic("endings.txt", "how words end, and what the end becomes in the plural"),
     Topic("words.txt", "the words that don't follow the endings"),
@@ -469,9 +471,12 @@ private fn with_words(f: Folder, topic: Topic, line: Line) -> Folder {
   }
   var l = line
 
-  // Phrases are looked up with dashes only: hors-d-œuvre.
+  // Phrases are looked up with dashes only: hors-d-œuvre. But the 's of a Dutch
+  // plural is a part of the word: foto's.
   for i in 0..l.words.len() {
-    l.words[i] = l.words[i].replace("'", "-")
+    let word = l.words[i]
+    let end = word.ends_with("'s") ? "'s" : ""
+    l.words[i] = word.slice(0, word.len() - end.len()).replace("'", "-") + end
   }
   if l.words.len() == 1 {
     l.words.push(l.words[0])

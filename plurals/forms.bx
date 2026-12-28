@@ -27,6 +27,14 @@ fn phrase(set: inflect.Inflector, text: String, many: Bool, naming: Bool) -> Str
   if n == 0 {
     return text
   }
+  if n == 2 and not many and text.byte(b[1]) == 45 {
+    // PDF-er is two words, and a plural of one.
+    let end = acronym_end(set)
+    let start = text.slice(b[0], b[1])
+    if end.starts_with("-") and text.ends_with(end) and is_acronym(set, start) {
+      return start
+    }
+  }
   if n == 1 {
     return replaced(set, text, b, [0], many, naming)
   }
@@ -55,7 +63,8 @@ fn known_phrase(set: inflect.Inflector, text: String, b: List[Int], many: Bool, 
   if text.len() > lists.LONGEST_PHRASE and set.to_many.len() == 0 {
     return none
   }
-  let key = splitting.key_of(text, b)
+  let dotted_i = not naming and splitting.has_dotted_i(set)
+  let key = splitting.key_of(text, b, dotted_i)
   var to = ""
   let own = many ? set.to_many : set.to_one
   match own[key] {
@@ -79,7 +88,7 @@ fn known_phrase(set: inflect.Inflector, text: String, b: List[Int], many: Bool, 
   var i = 0
   while i < b.len() {
     parts.push(text.slice(at, b[i]))
-    parts.push(capitals.dressed(to.slice(t[i], t[i + 1]), text.slice(b[i], b[i + 1])))
+    parts.push(capitals.dressed(to.slice(t[i], t[i + 1]), text.slice(b[i], b[i + 1]), dotted_i))
     at = b[i + 1]
     i += 2
   }
@@ -139,17 +148,26 @@ fn phrase_heads(text: String, b: List[Int], links: String, prefixes: String) -> 
 
 // A word in its plural or singular, with the capitals it had.
 fn turned(set: inflect.Inflector, word: String, many: Bool, naming: Bool) -> String {
-  // IDs, POs: capitals and a small s.
-  if not many and word.ends_with("s") {
-    let start = word.slice(0, word.len() - 1)
+  // IDs, POs: capitals and a small s, or what its language has.
+  let end = acronym_end(set)
+  if not many and word.ends_with(end) {
+    let start = word.slice(0, word.len() - end.len())
     if capitals.is_all_capitals(start) and is_acronym(set, start) {
       return start
     }
   }
-  if many and same_acronyms(set) and capitals.is_all_capitals(word) and is_acronym(set, word) {
-    return word
+  if many and capitals.is_all_capitals(word) and is_acronym(set, word) {
+    match set.language {
+      some(l) -> {
+        if l.same_acronyms or l.acronym_end != "" {
+          return word + l.acronym_end
+        }
+      }
+      none -> {}
+    }
   }
-  let low = writer.lower(word)
+  let dotted_i = not naming and splitting.has_dotted_i(set)
+  let low = writer.lower_in(word, dotted_i)
   let to = one_word(set, low, many, naming)
   if to == low {
     return word
@@ -158,10 +176,10 @@ fn turned(set: inflect.Inflector, word: String, many: Bool, naming: Bool) -> Str
     if many and to == low + "s" and is_acronym(set, word) {
       return word + "s"
     }
-    return writer.relettered(to, inflect.Upper)
+    return writer.relettered(to, inflect.Upper, dotted_i)
   }
   // Your own words may have capitals of their own.
-  if writer.lower(to) != to {
+  if writer.lower_in(to, dotted_i) != to {
     return to
   }
   var same = 0
@@ -172,7 +190,7 @@ fn turned(set: inflect.Inflector, word: String, many: Bool, naming: Bool) -> Str
     return word.slice(0, same) + to.slice(same, to.len())
   }
   if chars.kind_of(chars.char_at(word, 0) >> 3) == chars.CAPITAL {
-    return writer.relettered(to, inflect.Capital)
+    return writer.relettered(to, inflect.Capital, dotted_i)
   }
   to
 }
@@ -264,10 +282,11 @@ private fn is_english(set: inflect.Inflector) -> Bool {
   }
 }
 
-private fn same_acronyms(set: inflect.Inflector) -> Bool {
+// What follows an abbreviation in the plural: an s in most languages.
+private fn acronym_end(set: inflect.Inflector) -> String {
   match set.language {
-    some(l) -> l.same_acronyms
-    none -> false
+    some(l) -> l.acronym_end ?: "s"
+    none -> "s"
   }
 }
 

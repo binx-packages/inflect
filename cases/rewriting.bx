@@ -83,18 +83,23 @@ fn ends_run(name: String, i: Int) -> Bool {
   c == 115 and after != chars.SMALL or c == 118 and after == chars.DIGIT
 }
 
-// The name written another way; `quotes` keeps the apostrophe of don't.
-fn rewrite(set: inflect.Inflector, name: String, to: inflect.Case, quotes: Bool) -> String {
+/*
+  The name written another way. `reads`: it's for people, so the apostrophe of
+  don't stays, and Turkish has its İ. A name for a program has neither: the
+  constant of kitap_evi is KITAP_EVI in every language.
+*/
+fn rewrite(set: inflect.Inflector, name: String, to: inflect.Case, reads: Bool) -> String {
+  let dotted_i = reads and splitting.has_dotted_i(set)
   let first = style_of(to.first)
   let rest = style_of(to.rest)
-  if first < 3 and rest < 3 and to.between.len() < 2 and is_usual(set) {
+  if first < 3 and rest < 3 and to.between.len() < 2 and is_usual(set) and not dotted_i {
     let fast = quick(name, to.between == "" ? 0 : to.between.byte(0), first, rest)
     if fast != "" {
       return fast
     }
   }
   let b = splitting.bounds(set, name)
-  var w = writer.Writer()
+  var w = writer.Writer(dotted_i: dotted_i)
   var i = 0
   while i < b.len() {
     if i > 0 {
@@ -105,7 +110,7 @@ fn rewrite(set: inflect.Inflector, name: String, to: inflect.Case, quotes: Bool)
     if own != "" {
       w.text(own)
     } else {
-      w.part(name, b[i], b[i + 1], letters, quotes)
+      w.part(name, b[i], b[i + 1], letters, reads)
     }
     i += 2
   }

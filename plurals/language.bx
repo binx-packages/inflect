@@ -27,6 +27,9 @@ type Language {
   // Abbreviations don't change: las ONG, not las ONGs.
   same_acronyms: Bool = false
 
+  // What follows them in the plural: 's in Dutch, PDF's. "" is as any word.
+  acronym_end: String = ""
+
   // ---------------------------------------------------------------- phrases
 
   // Every word takes the plural: cartes bancaires. If not, the last one does.
@@ -69,4 +72,11 @@ type Language {
 
   // The words apa() writes small.
   minor: String = ""
+
+  // The letters it spells its own way in the name of a table, as in a slug:
+  // haeuser for Häuser.
+  letter: (fn(Int, Bool) -> String)? = none
+
+  // The capital of i is İ, and I is the capital of ı, as in Turkish.
+  dotted_i: Bool = false
 }

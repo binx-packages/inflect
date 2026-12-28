@@ -10,10 +10,10 @@ let MANY_SLOTS = '03500003m00000002S00000000000000100000000000M01E01o00000004=00
 
 let MANY_POOL = 'hifen>hifenes;polen>polenes;liquen>liquenes;especimen>especimenes;abdomen>abdomenes;gluten>glutenes;eden>edenes;colon>colones;certamen>certamenes;hífen>hífenes;pólen>pólenes;líquen>líquenes;espécimen>espécimenes;glúten>glútenes;éden>édenes;cólon>cólones;certâmen>certâmenes;'
 
-// 8 words and endings: a plural to its one word.
-let ONE_SLOTS = '00000000000000000000000K00Z00000001]00000000000000000000000=00100000000000000000000n00000000000000000000000000000000000000000000001L00000000000000000000000000000000000000000001<000000000000000'
+// 52 words and endings: a plural to its one word.
+let ONE_SLOTS = '0000000000000000;>06800003K01Q04_09f0:X00000004000000007<00000000000000100000000D0000000000000000000000:H0:<00000000000007G0000000;b00000000000000003300000000000000000000000009E00O00000000000000000000000006i00000006V00000000001;00000000008>00000000000000000000000000000003B0000000000<500000000000000000000000000000000000000000000000000000000000000000000000000000002d00000000000Z00000000000004A0000000000000260000;O00000000001F00000000000000000000000000000000000000005G00000000e08O0000000000000000000000:j00000000009U00000000002Y00000000000000000000000000000000000000000007X00000000005i00000000000001002E00000000000005Z08^06I00000000001h01\\00000000000000000009700000000000000005207k0000<?00000000000004T00000000000000000000000000000000000000000000000900000000003\\000000'
 
-let ONE_POOL = 'edenes>eden;colones>colon;canones>canone;certamenes>certamen;édenes>éden;cólones>cólon;cânones>cânone;certâmenes>certâmen;'
+let ONE_POOL = '-res>-r;-bres>-bre;-cres>-cre;-dres>-dre;-fres>-fre;-gres>-gre;-pres>-pre;-tres>-tre;-vres>-vre;-rres>-rre;edenes>eden;colones>colon;canones>canone;certamenes>certamen;pures>pure;jacares>jacare;cabares>cabare;pres>pre;seniores>sênior;caracteres>caráter;juniores>júnior;luciferes>lúcifer;pores>pôr;folclores>folclore;belvederes>belvedere;hardcores>hardcore;amperes>ampere;arvores>arvore;marmores>marmore;scores>score;manicures>manicure;pedicures>pedicure;gares>gare;carceres>carcere;softwares>software;hardwares>hardware;hectares>hectare;segures>segure;couves-flores>couve-flor;édenes>éden;cólones>cólon;cânones>cânone;certâmenes>certâmen;pires>pires;alferes>alferes;víveres>víveres;arredores>arredores;árvores>árvore;mármores>mármore;cárceres>cárcere;tres>tres;viveres>viveres;'
 
 // The shortest ending, in bytes.
 let SHORTEST = 0

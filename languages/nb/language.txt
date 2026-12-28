@@ -11,3 +11,6 @@ codes: nob nor no nno nn
 
 # A type has no accents: Maned for måned.
 accents: names
+
+# An abbreviation takes a dash: PDF-er.
+acronyms take: -er

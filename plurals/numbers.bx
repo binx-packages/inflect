@@ -62,11 +62,16 @@ fn ordinal(set: inflect.Inflector, n: Int) -> String {
     some(l) -> l
     none -> return "{n}{rules.ordinal_end(n)}"
   }
+  let four = l.ordinals.split(" ")
   match l.ordinal_end {
-    some(end) -> return "{n}{end(n)}"
+    some(end) -> {
+      // 1r, 2n, 3r in Catalan, and 1a, 2a, 3a when it's feminine.
+      if not (set.is_feminine and four[3] != ".") {
+        return "{n}{end(n)}"
+      }
+    }
     none -> {}
   }
-  let four = l.ordinals.split(" ")
   "{n}{four[(n == 1 ? 0 : 2) + (set.is_feminine ? 1 : 0)]}"
 }
 
@@ -94,11 +99,11 @@ fn from_ordinal(set: inflect.Inflector, text: String) -> Int? {
 // May this follow the number n in an ordinal? What ordinal() writes, and what
 // else people write.
 fn may_follow(l: Language, n: Int, rest: String) -> Bool {
+  let four = l.ordinals.split(" ")
   match l.ordinal_end {
-    some(end) -> return rest == end(n)
+    some(end) -> return rest == end(n) or four[3] != "." and rest == four[3] or chars.in_list(l.reads, rest)
     none -> {}
   }
-  let four = l.ordinals.split(" ")
   let from = n == 1 ? 0 : 2
   if rest == four[from] or rest == four[from + 1] {
     return true

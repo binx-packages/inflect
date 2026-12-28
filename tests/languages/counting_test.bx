@@ -129,6 +129,15 @@ fn test_choose() -> ! {
   assert_eq([inflect.english().choose_place(22, ends), inflect.english().choose_place(13, ends)], ["nd", "th"])
 }
 
+// counting() knows the numbers of a language, and no word of it.
+fn test_counting_only() {
+  let cats = Forms(one: "кот", few: "кота", many: "котов")
+  assert_eq(inflect.counting(inflect.Ru).count_forms(3, cats), "3 кота")
+  assert_eq(inflect.counting(inflect.Cy).form(6), inflect.Many)
+  assert_eq(inflect.counting(inflect.It).place_form(8), inflect.Many)
+  assert_eq(inflect.counting(inflect.Fr).count("journal", 2), "2 journal")
+}
+
 // A form that nobody gave: the nearest one.
 fn test_forms_that_are_missing() {
   for f in [Forms(zero: "a"), Forms(one: "a"), Forms(two: "a"), Forms(few: "a"), Forms(many: "a"), Forms(other: "a")] {

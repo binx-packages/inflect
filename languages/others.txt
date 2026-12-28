@@ -49,7 +49,6 @@ fur: Friulian
 fy: Western Frisian
 ga: Irish
 gd: Scottish Gaelic
-gl: Galician
 gsw: Swiss German
 gu: Gujarati
 guw: Gun
