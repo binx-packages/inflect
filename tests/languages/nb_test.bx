@@ -1,0 +1,104 @@
+/*
+  nb_test.bx: Norwegian Bokmål.
+*/
+
+import inflect
+
+fn test_norwegian_words() {
+  let nb = inflect.norwegian_bokmal()
+  let pairs = {
+    "bil": "biler",
+    "kunde": "kunder",
+    "vare": "varer",
+    "jente": "jenter",
+    "bestilling": "bestillinger",
+    "øvelse": "øvelser",
+    "lærer": "lærere",
+    "bruker": "brukere",
+    "sykkel": "sykler",
+    "hotell": "hoteller",
+    "museum": "museer",
+    "akvarium": "akvarier",
+    "sykdom": "sykdommer",
+    "mann": "menn",
+    "brannmann": "brannmenn",
+    "bok": "bøker",
+    "kokebok": "kokebøker",
+    "hånd": "hender",
+    "tre": "trær",
+    "øye": "øyne",
+    "sommer": "somre",
+    "hus": "hus",
+    "sykehus": "sykehus",
+    "barn": "barn",
+    "år": "år",
+    "bord": "bord",
+    "sted": "steder",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(nb.plural(one), many)
+    assert_eq(nb.singular(many), one)
+    assert_eq(nb.singular(one), one)
+  }
+
+  // A plural that is read, and not written.
+  assert_eq(nb.singular("mødrer"), "mor")
+}
+
+// One word changes: the last one, or the one before a link.
+fn test_norwegian_phrases() {
+  let nb = inflect.norwegian_bokmal()
+  let pairs = {
+    "kopp med kaffe": "kopper med kaffe",
+    "billett til Montréal": "billetter til Montréal",
+    "BestillingFraKunde": "BestillingerFraKunde",
+    "BIL": "BILER",
+    "Bok": "Bøker",
+    "tv-spill": "tv-spill",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(nb.plural(one), many)
+    assert_eq(nb.singular(many), one)
+  }
+
+  // A link at the start is only a word, and every_word() turns them all.
+  assert_eq(nb.plural("med bil"), "med biler")
+  assert_eq(nb.every_word().plural("bil kunde"), "biler kunder")
+}
+
+fn test_norwegian_numbers() {
+  let nb = inflect.norwegian_bokmal().thousands(" ")
+  assert_eq(nb.count("bil", 0), "0 biler")
+  assert_eq(nb.count("bil", 1), "1 bil")
+  assert_eq(nb.count("bil", 12500), "12 500 biler")
+  assert_eq(nb.ordinal(3), "3.")
+  assert_eq(nb.from_ordinal("17.") ?? 0, 17)
+}
+
+// The name of a type has no accents: å is aa, as in slugs.
+fn test_norwegian_tables() {
+  let nb = inflect.norwegian_bokmal()
+  let pairs = {
+    "Kunde": "kunder",
+    "Bestilling": "bestillinger",
+    "OrdreLinje": "ordre_linjer",
+    "Vare": "varer",
+    "Bruker": "brukere",
+    "Kategori": "kategorier",
+    "Adresse": "adresser",
+    "Hus": "hus",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(nb.table(one), table)
+    assert_eq(nb.type_name(table), one)
+    assert_eq(nb.foreign_type(nb.foreign_key(one)), one)
+  }
+}
+
+fn test_norwegian_texts() {
+  assert_eq(inflect.norwegian_bokmal().apa("en kveld på den gamle havna"), "En Kveld på den Gamle Havna")
+  assert_eq(inflect.slugs().language(inflect.Nb).make("Rød & blå"), "roed-og-blaa")
+}

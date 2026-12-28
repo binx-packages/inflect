@@ -1,0 +1,2749 @@
+# Norwegian Bokmål: the words that don't follow endings.txt. A word, its plural,
+# then other plurals that people write; a word alone doesn't change.
+#
+# The first part was written by hand. The others are nouns of Wikidata, which are
+# in the public domain (see NOTICE).
+
+# ---------------------------------------------------------------- another vowel
+
+mann menn
+far fedre
+mor mødre mødrer
+bror brødre brødrer
+søster søstre søstrer
+datter døtre døtrer
+bok bøker
+fot føtter
+rot røtter
+hånd hender
+tann tenner
+tang tenger
+stang stenger
+natt netter
+kraft krefter
+and ender
+gås gjess
+ku kyr kuer
+tre trær
+kne knær
+kle klær
+tå tær
+klo klør
+øye øyne
+bonde bønder
+
+# ---------------------------------------------------------------- people, whose plural has -ere
+
+lærer lærere
+fører førere
+taper tapere
+løgn løgner
+taler talere
+eier eiere
+vinner vinnere
+leser lesere
+bruker brukere
+selger selgere
+kjøper kjøpere
+sykepleier sykepleiere
+arbeider arbeidere
+spiller spillere
+forsker forskere
+maler malere
+baker bakere
+leier leiere
+leder ledere
+
+# ---------------------------------------------------------------- a letter less, or one more
+
+sommer somre
+vinter vintre
+finger fingre fingrer
+nummer numre nummer
+kammer kamre
+teater teatre teatrer
+senter sentre sentrer
+filter filtre filtrer
+eksempel eksempler
+sykkel sykler
+artikkel artikler
+regel regler
+seddel sedler
+konto kontoer konti
+museum museer
+rom rom
+sentrum sentre sentrumer
+venn venner
+butikk butikker
+bygg bygg
+sted steder
+
+# ---------------------------------------------------------------- words in -e, where another could have the same plural
+
+vare varer
+side sider
+kone koner
+uke uker
+time timer
+krone kroner
+jente jenter
+pike piker
+kunde kunder
+skole skoler
+gate gater
+dame damer
+klasse klasser
+gruppe grupper
+adresse adresser
+kake kaker
+pakke pakker
+tjeneste tjenester
+rekke rekker
+liste lister
+kilde kilder
+hylle hyller
+lampe lamper
+jakke jakker
+bukse bukser
+kasse kasser
+reise reiser
+rolle roller
+flaske flasker
+hage hager
+barnehage barnehager
+nettside nettsider
+
+# ---------------------------------------------------------------- neuter words that don't change
+
+barn
+hus
+år
+land
+ord
+tall
+spill
+dyr
+kort
+bord
+kart
+brev
+navn
+bilde bilder
+egg
+glass
+tog
+fly
+skip
+lys
+liv
+folk
+sko
+ting
+mål
+svar
+spørsmål
+krav
+problem problemer
+fjell
+vann
+bad
+ben
+bein
+hjem
+verk
+tak
+bær
+par
+sett
+valg
+lag
+råd
+skjell
+
+# ---------------- a plural that no ending gives
+
+abessinier abessiniere
+abrot abroter
+acre acres
+adam adamer
+adel adler
+adiaforon adiafora
+aerodrom aerodromer
+afar afarer
+afrodisiakum afrodisiaka
+airedaleterrier airedaleterriere
+akhaier akhaiere
+akkordstyrer akkordstyrere
+akne akner
+akrostikon akrostika
+aksjeandel aksjeandeler
+aksjeeier aksjeeiere
+akvarellmaler akvarellmalere
+albaner albanere
+algerier algeriere
+alikvottone alikvottoneer
+alle alleer
+alv alver
+alvnever alvnevre
+amanuensis amanuenser
+amenore amenoreer
+amor amorer
+anatolier anatoliere
+andalusier andalusiere
+andelseier andelseiere
+angler anglere
+anklager anklagere
+annuum annua
+antikvitetshandler antikvitetshandlere
+antikvitetssamler antikvitetssamlere
+aphelium aphelier
+apogé apogeer
+arak araker
+arbeidskar arbeidskarer
+arier ariere
+arkadier arkadiere
+arketyp arketyper
+arkivar arkivarer
+arkivstyrer arkivstyrere
+arme armeer
+armenier armeniere
+arrestforvarer arrestforvarere
+artium artiumer
+assembler assemblere
+assistentdommer assistentdommere
+assyrer assyrere
+asturier asturiere
+ataraksikum ataraksika
+attache attacheer
+attrå attråer
+augiasstall augiasstaller
+auksjonshammar auksjonshamrer
+auksjonshammer auksjonshammere
+australier australiere
+avisand avisender
+avkoder avkodere
+avler avlere
+avlsvær avlsværer
+avløyser avløysere
+axel axeler
+babylonier babyloniere
+babyshower babyshowerer
+bachelor bachelorer
+bagler baglere
+bakhand bakhender
+balsam balsamer
+balutsjer balutsjere
+banjer banjere
+bankier bankierer
+barber barberer
+barnehagelærer barnehagelærere
+barneskje barneskjeer
+basilikum basilikumer
+bayrer bayrere
+bedeskammel bedeskammler
+bedårer bedårere
+befrier befriere
+behandler behandlere
+bekkekvern bekkekverner
+belgier belgiere
+belterem belteremmer
+bendel bendler
+bengaler bengalere
+bergand bergender
+berghammar berghamrer
+berghammer berghammere
+bergknatt bergknatter
+bergstad bergsteder
+bestyrer bestyrere
+betler betlere
+biedermeier biedermeierer
+bielv bielver
+bildevev bildevever
+bileier bileiere
+billedvev billedvever
+bisam bisamer
+bismer bismere
+bjerkelegg bjerkelegger
+bjerkenever bjerkenevre
+bjørkelegg bjørkelegger
+bjørkenever bjørkenevre
+bleikmyrklegg bleikmyrklegger
+blekmyrklegg blekmyrklegger
+blikkenslager blikkenslagere
+blikkslager blikkslagere
+blindpassasjer blindpassasjerer
+blodbok blodboker
+blodfan blodfans
+blodrand blodrender
+blårev blårever
+blåsel blåseler
+blåstål blåståler
+blåsymre blåsymrer
+blæretang blæretanger
+bobestyrer bobestyrere
+bokhandler bokhandlere
+boksamler boksamlere
+boktrykker boktrykkere
+boler bolere
+bolsjevik bolsjeviker
+bom bommer
+bomber bombere
+bopel bopeler
+bordkavaler bordkavalerer
+bosnier bosniere
+bostyrer bostyrere
+bot bøter
+bragdevev bragdevever
+brannkum brannkummer
+bre breer
+breelv breelver
+brem bremmer
+bretonner bretonnere
+brikkevev brikkevever
+broiler broilere
+brok brøker
+bronsemedaljevinner bronsemedaljevinnere
+brudgom brudgommer
+brukthandler brukthandlere
+bruneier bruneiere
+brøler brølere
+bubestyrer bubestyrere
+bufar bufarer
+buffe buffeer
+buke bukeer
+bukketorn bukketorner
+buksbom buksbommer
+buktaler buktalere
+bulldoser bulldosere
+bureiser bureisere
+burkne burkner
+burundier burundiere
+bushel bushels
+bustyrer bustyrere
+butler butlere
+butterfly butterflyer
+bygdesladder bygdesladderer
+bygsler bygslere
+bykler byklere
+bår bårer
+båtskyss båtskysser
+bærerem bæreremmer
+californier californiere
+cancer cancere
+centesimo centesimi
+chat chatter
+chausse chausseer
+chilipepper chilipeppere
+consomme consommeer
+country countryer
+croupier croupierer
+cubaner cubanere
+cupvinner cupvinnere
+curler curlere
+dagpendler dagpendlere
+dalmatier dalmatiere
+damphammar damphamrer
+damphammer damphammere
+danselærer danselærere
+datum data
+degn degner
+dekanus dekaner
+dekksoffiser dekksoffiserer
+dekoder dekodere
+dekor dekorer
+del deler
+deleier deleiere
+departementsråd departementsråder
+dessertskje dessertskjeer
+detaljhandler detaljhandlere
+diare diareer
+diatome diatomeer
+dime dimes
+dimmer dimmere
+disko diskoer
+diskonto diskontoer
+dispasjør dispasjører
+dissenter dissentere
+djiboutier djiboutiere
+djupfryser djupfrysere
+djupsagn djupsagner
+dobbeltsculler dobbeltscullere
+dobermann dobermanner
+dobermannpinsjer dobermannpinsjere
+dommer dommere
+donkraft donkrafter
+doser dosere
+dragnot dragnøter
+dram drammer
+drasje drasjeer
+dreier dreiere
+drep dreper
+dribler driblere
+drivrem drivremmer
+dronninggele dronninggeleer
+drosjeeier drosjeeiere
+dråpeteller dråpetellere
+drømmer drømmere
+drøv drøver
+duble dubleer
+dupper duppere
+dveil dveiler
+dverggås dverggjess
+dvergpinsjer dvergpinsjere
+dyffel dyffeler
+dykkand dykkender
+dykker dykkere
+dypfryser dypfrysere
+dyreeier dyreeiere
+dyreplager dyreplagere
+dyretemmer dyretemmere
+dyrplager dyrplagere
+dysmenore dysmenoreer
+dårskap dårskaper
+egenandel egenandeler
+eggdeler eggdelere
+eggedeler eggedelere
+eibygg eibygger
+eierandel eierandeler
+eigenandel eigenandeler
+ekall ekaller
+ekspropriasjonsheimel ekspropriasjonsheimler
+eland elander
+elbilandel elbilandeler
+elbileier elbileiere
+elv elver
+elvepadler elvepadlere
+emaljør emaljører
+embetsstand embetsstender
+eneeier eneeiere
+entre entreer
+envoye envoyeer
+eplegele eplegeleer
+erverver erververe
+eswatinier eswatiniere
+etiopier etiopere
+etterkommer etterkommere
+eurasier eurasiere
+fagdommer fagdommere
+fan fans
+feier feiere
+femmer femmere
+fiasko fiaskoer
+fiendehand fiendehender
+filantrop filantroper
+finer finerer
+finner finnere
+fjellrev fjellrever
+fjordsel fjordseler
+flipp flipper
+flitter flitre
+flygeide flygeideer
+flyveide flyveideer
+fløyel fløyeler
+foaje foajeer
+fold folder
+fonn fonner
+foredragsturne foredragsturneer
+forfader forfedre
+formidler formidlere
+fornøyelsespark fornøyelsesparker
+forretningside forretningsideer
+forstad forsteder
+forsvarer forsvarere
+forsvarsattache forsvarsattacheer
+forteller fortellere
+fossegrim fossegrimer
+fotballdommer fotballdommere
+framkaller framkallere
+fredsdommer fredsdommere
+fredsprisvinner fredsprisvinnere
+frelser frelsere
+frelsesarme frelsesarmeer
+fremkaller fremkallere
+fremmer fremmere
+frier friere
+frikasse frikasseer
+frimerkesamler frimerkesamlere
+frokostbuffe frokostbuffeer
+frotte frotteer
+fryser frysere
+fårefrikasse fårefrikasseer
+fødselsve fødselsveer
+føler følere
+følger følgere
+føner fønere
+førsteamanuensis førsteamanuenser
+galgenhumor galgenhumorer
+galicier galiciere
+galisier galisiere
+gambier gambiere
+gambler gamblere
+gatefeier gatefeiere
+gaum gaumer
+geil geiler
+gele geleer
+georgier georgiere
+gig gigger
+gjær gjærer
+gjødselkjeller gjødselkjellere
+gjøgler gjøglere
+glace glaceer
+gletsjer gletsjere
+glo glør
+gnier gniere
+gomler gomlere
+gonore gonoreer
+grim grimer
+grizzly grizzlyer
+grop groper
+grubler grublere
+grunneier grunneiere
+gym gymmer
+gymnasium gymnasier
+gyser gysere
+haiku haikuer
+haitier haitiere
+hammar hamrer
+hammer hamre
+handelsattache handelsattacheer
+handelsgymnasium handelsgymnasier
+handler handlere
+harpuner harpunerer
+hassel hasler
+hawaier hawaiere
+heimel heimler
+heimstad heimsteder
+hekle hekler
+heler helere
+heller hellere
+hersker herskere
+himmelrand himmelrender
+hinder hindre
+hippodrom hippodromer
+hjell hjeller
+hovedelv hovedelver
+hovslager hovslagere
+hummer hummere
+humor humorer
+hunger hungrer
+huseier huseiere
+hykler hyklere
+hårføner hårfønerer
+hårgele hårgeleer
+høgrehand høgrehender
+høgtaler høgtalere
+høgtrykksspyler høgtrykksspylere
+hønsefrikasse hønsefrikasseer
+høyrehand høyrehender
+høytaler høytalere
+høytrykksspyler høytrykksspylere
+høyttaler høyttalere
+ide ideer
+imam imamer
+indonesier indonesiere
+ingress ingresser
+ingusjer ingusjere
+innbytter innbyttere
+isand isender
+isbre isbreer
+israeler israelere
+iste isteer
+jakttrofe jakttrofeer
+jammer jamrer
+jord jorder
+jordbærgele jordbærgeleer
+jordeier jordeiere
+jotun jotner
+jury juryer
+juveler juvelerer
+kajakkpadler kajakkpadlere
+kaledonier kaledoniere
+kalifornier kaliforniere
+kame kameer
+kamel kameler
+kanape kanapeer
+kanarier kanariere
+kanoner kanonerer
+kansler kanslere
+kareler karelere
+karibier karibiere
+kastenot kastenøter
+kaukasier kaukasiere
+kavaler kavalerer
+kemner kemnere
+khmer khmerer
+kilometerteller kilometertellere
+kiribatier kiribatiere
+kjeller kjellere
+kjemikalietanker kjemikalietankere
+kjørelærer kjørelærere
+kjøttkvern kjøttkverner
+klager klagere
+klauv klauver
+klegg klegger
+klepper kleppere
+klikkagn klikkagner
+klisje klisjeer
+kloakkum kloakkummer
+kløv kløver
+knatt knatter
+kneler knelere
+knowhow knowhower
+koder kodere
+komfyr komfyrer
+kongress kongresser
+kopter koptere
+kord korder
+kornett kornetter
+korsikansk korsikanskar
+kranium kranier
+kred kredder
+kremmer kremmere
+kristtorn kristtorner
+kronjuvel kronjuveler
+kryssfiner kryssfinerer
+krå krær
+kråketå kråketær
+kubaner kubanere
+kulepenn kulepenner
+kum kummer
+kunstmaler kunstmalere
+kurer kurerer
+kvakksalver kvakksalvere
+kvantum kvanta
+kve kveer
+kveil kveiler
+kveler kvelere
+kverk kverker
+kvern kverner
+kwashiorkor kwashiorkorer
+lakonier lakoniere
+langfinger langfingre
+latvier latviere
+lem lemmer
+liberier liberiere
+liktorn liktorner
+liktå liktær
+lilletå lilletær
+livmor livmorer
+livrem livremmer
+lom lommer
+lord lorder
+lorgnett lorgnetter
+lydier lydiere
+lyr lyrer
+lyster lystrer
+lønnsslipp lønnsslipper
+makedonier makedoniere
+malawier malawiere
+malayalam malayalamer
+malaysier malaysiere
+malier maliere
+mandsjurier mandsjuriere
+maner manerer
+markedsandel markedsandeler
+marmor marmorer
+matchvinner matchvinnere
+matine matineer
+mauritanier mauritaniere
+mauritier mauritiere
+meddommer meddommere
+medeier medeiere
+megler meglere
+melanesier melanesiere
+meze mezeer
+midnatt midnatter
+mikronesier mikronesiere
+milepel milepeler
+miniatyr miniatyrer
+misere miserer
+misogyn misogyner
+moare moareer
+mold molder
+monstrum monstre
+morgen morgener
+moske moskeer
+moster mostre
+munndiare munndiareer
+munnvik munnviker
+mustang mustanger
+myr myrer
+måler målere
+målskårer målskårere
+mår mårer
+møkkjeller møkkjellere
+møller møllere
+namibier namibiere
+narkotika narkotikaer
+nattverd nattverder
+neandertaler neandertalere
+negl negler
+nepaler nepalere
+never nevre
+newzealender newzealendere
+nier niere
+nordmakedonier nordmakedoniere
+nubier nubiere
+nudd nudder
+nudel nudler
+nyzealender nyzealendere
+odel odler
+odysse odysseer
+offiser offiserer
+oktober oktoberer
+older oldre
+omegn omegner
+omgangsskolelærer omgangsskolelærere
+onomatopoetikon onomatopoetika
+oppfølger oppfølgere
+oppvigler oppviglere
+orangutang orangutanger
+orkide orkideer
+ortodonti ortodontier
+osseter ossetere
+outsider outsidere
+pacer pacere
+padler padlere
+papill papiller
+pappmasje pappmasjeer
+paraply paraplyer
+passasjer passasjerer
+patagonier patagoniere
+pate pateer
+pekepinn pekepinner
+pel peler
+pendler pendlere
+pennsylvanier pennsylvaniere
+pensum pensa
+pepper peppere
+petroleum petroleumer
+pilegrim pilegrimer
+pinn pinner
+pinsjer pinsjere
+pint pints
+pioner pionerer
+plager plagere
+platinarev platinarever
+pleier pleiere
+plenum plena
+poddkast poddkaster
+podkast podkaster
+pokker pokkerer
+polynesier polynesiere
+potetskreller potetskrellere
+potetåker potetåkere
+pram prammer
+prærieulv prærieulver
+psykofarmakon psykofarmaka
+pupill pupiller
+pure pureer
+pyore pyoreer
+quart quarts
+racer racere
+radikaler radikalere
+raku rakuer
+reketråler reketrålere
+ridesadel ridesadler
+ringfinger ringfingre
+robot roboter
+romjul romjuler
+rosemaler rosemalere
+røkekupe røkekupeer
+røkvarsler røkvarslere
+røykekupe røykekupeer
+røykvarsler røykvarslere
+røyr røyrer
+røys røyser
+sadel sadler
+safe safer
+saksbehandler saksbehandlere
+samler samlere
+sammenheng sammenhenger
+sardinier sardiniere
+satrap satraper
+saudier saudiere
+sauekve sauekveer
+saute sauteer
+schlesier schlesiere
+schmalkalder schmalkaldere
+sculler scullere
+segler seglere
+seier seire
+selvutløyser selvutløysere
+selvær selværer
+semitrailer semitrailere
+serievinner serievinnere
+server servere
+seycheller seychellere
+sherry sherryer
+shoveldoser shoveldosere
+sideelv sideelver
+siffer sifre
+sjarmør sjarmører
+sjete sjeteer
+sjåførlærer sjåførlærere
+sjølutløyser sjølutløysere
+skje skjeer
+skolebestyrer skolebestyrere
+skolelærer skolelærere
+skolestyrer skolestyrere
+skort skorter
+skreller skrellere
+skribler skriblere
+skrø skrøer
+skyss skysser
+skysskar skysskarer
+skårer skårere
+slager slagere
+slavehandler slavehandlere
+slide slides
+slottsvin slottsviner
+slum slummer
+slåttonn slåttonner
+snøbre snøbreer
+snøfonn snøfonner
+soare soareer
+sold solder
+somalier somaliere
+spanier spaniere
+spektrum spektra
+speller spellere
+spinner spinnere
+spiseskje spiseskjeer
+spoiler spoilere
+spyler spylere
+stad steder
+stall staller
+steinrøys steinrøyser
+stepper steppere
+stimulus stimuli
+stokkand stokkender
+stortå stortær
+streben strebener
+styrer styrere
+sudoku sudokuer
+sum summer
+supe supeer
+svastika svastikaer
+sve sveer
+svindler svindlere
+svømmer svømmere
+sykkelstall sykkelstaller
+symre symrer
+syrer syrere
+syssel sysler
+sølvrev sølvrever
+søndagsskolelærer søndagsskolelærere
+sørtyroler sørtyrolere
+tahitier tahitiere
+tannfe tannfeer
+tannverk tannverker
+tasmanier tasmaniere
+te teer
+teller tellere
+temmer temmere
+teodice teodiceer
+thessalier thessaliere
+thriller thrillere
+tilskuer tilskuere
+toller tollere
+tomannshand tomannshender
+tommelfinger tommelfingre
+toppskårer toppskårere
+torn torner
+torvmose torvmoseer
+trailer trailere
+trekryper trekrypere
+trillebår trillebårer
+trofe trofeer
+trommeslager trommeslagere
+trykker trykkere
+tråler trålere
+tsjuktsjer tsjuktsjere
+tsjuvasjer tsjuvasjere
+tunisier tunisiere
+tupe tupeer
+turne turneer
+tusjpenn tusjpenner
+tuvaler tuvalere
+tviler tvilere
+tyr tyrer
+tyroler tyrolere
+tåg tæger
+tømrer tømrere
+ulv ulver
+undertrykker undertrykkere
+utfordrer utfordrere
+utleier utleiere
+utløyser utløysere
+utsider utsidere
+utvikler utviklere
+vaier vaiere
+vanuatuer vanuatuere
+varsler varslere
+varulv varulver
+venstrehand venstrehender
+verdenstopp verdenstopper
+vevbom vevbommer
+vignett vignetter
+virak viraker
+vold volder
+vom vommer
+vår vårer
+western westerner
+wigwam wigwamer
+wrap wraper
+xenogami xenogamier
+ytre ytrer
+zambier zambiere
+årgangsvin årgangsviner
+ølvom ølvommer
+øreflipp øreflipper
+øreverk øreverker
+ørn ørner
+øyr øyrer
+
+# ---------------- a plural that says little about its word
+
+# The plural is a usual one. The line is there for singular().
+
+age ager
+akse akser
+aksent aksenter
+akvarium akvarier
+al aler
+albue albuer
+alge alger
+alke alker
+allianse allianser
+almisse almisser
+ambulanse ambulanser
+amme ammer
+ampere
+ampulle ampuller
+amøbe amøber
+ane aner
+anekdote anekdoter
+ange anger
+ansjos ansjoser
+antenne antenner
+apokalypse apokalypser
+aprikos aprikoser
+apropos aproposer
+armagnac armagnacer
+arne arner
+arterie arterier
+asteroide asteroider
+atelier
+aubergine auberginer
+ave aver
+avlukke avlukker
+avskjed avskjeder
+bakende bakender
+bakgate bakgater
+bakterie bakterier
+balkong balkonger
+ballade ballader
+bande bander
+bane baner
+barbie barbier
+barnepike barnepiker
+barnerumpe barnerumper
+baronesse baronesser
+basill basiller
+beat beater
+belte belter
+berte berter
+beskjed beskjeder
+bie bier
+bikube bikuber
+birdie birdier
+birolle biroller
+bjelle bjeller
+blande blander
+blemme blemmer
+blende blender
+blinde blinder
+blindgate blindgater
+blodtørst blodtørster
+blomsterhandel blomsterhandler
+blonde blonder
+blondine blondiner
+bluse bluser
+boble bobler
+bod boder
+bolle boller
+boogie boogier
+borre borrer
+boutique boutiquer
+bowl bowler
+brake braker
+bratte bratter
+brekke brekker
+brevdue brevduer
+bridge bridger
+brie brier
+brigade brigader
+brikke brikker
+bringe bringer
+brite briter
+bronse bronser
+brownie brownier
+brunette brunetter
+brygge brygger
+brystkreft brystkrefter
+brystvorte brystvorter
+bråte bråter
+buksesele bukseseler
+byste byster
+bytte bytter
+bæsj bæsjer
+bøk bøker
+bøtte bøtter
+caddie caddier
+calvados calvadoser
+cape caper
+case caser
+celle celler
+champagne champagner
+cherokee cherokeer
+collage collager
+collier
+cookie cookier
+coyote coyoter
+cupcake cupcaker
+curie curier
+cyste cyster
+dane daner
+date dater
+deadline deadliner
+dekke dekker
+delikatesse delikatesser
+delirium delirier
+detalj detaljer
+dike diker
+dokumentmappe dokumentmapper
+domene domener
+double doubler
+drage drager
+drake draker
+drakme drakmer
+drill driller
+drone droner
+drue druer
+due duer
+dundre dundrer
+dvale dvaler
+dverg dverger
+dybde dybder
+dyne dyner
+dysse dysser
+dåp dåper
+dåse dåser
+ebbe ebber
+eggerøre eggerører
+eksellense eksellenser
+ekskone ekskoner
+eksos eksoser
+ekspertise ekspertiser
+ekstase ekstaser
+ektemake ektemaker
+elde elder
+elite eliter
+embete embeter
+eminense eminenser
+empire empirer
+enke enker
+eple epler
+epoke epoker
+erme ermer
+eske esker
+eskorte eskorter
+ettermæle ettermæler
+eve ever
+evne evner
+fakte fakter
+fane faner
+fange fanger
+fare farer
+farge farger
+farse farser
+faste faster
+feide feider
+fele feler
+feminist feminister
+ferie ferier
+finale finaler
+finesse finesser
+finte finter
+firfisle firfisler
+fitte fitter
+fjolle fjoller
+flamme flammer
+flanke flanker
+flate flater
+flenge flenger
+flette fletter
+flod floder
+floke floker
+flåte flåter
+fløte fløter
+fløyte fløyter
+fole foler
+folie folier
+forlovede forloveder
+fotfeste fotfester
+fregne fregner
+frende frender
+frisbee frisbeer
+frue fruer
+fure furer
+fylke fylker
+fyrstikkeske fyrstikkesker
+føde føder
+galakse galakser
+galle galler
+gamme gammer
+garderobe garderober
+gatehjørne gatehjørner
+gaupe gauper
+gave gaver
+gjerde gjerder
+gjørme gjørmer
+glatte glatter
+glede gleder
+gourmet gourmeter
+grandtante grandtanter
+gravkammer
+greie greier
+grense grenser
+gresshoppe gresshopper
+greve grever
+grimase grimaser
+grotte grotter
+gryte gryter
+gubbe gubber
+guffe guffer
+gullbarre gullbarrer
+gummihanske gummihansker
+gynge gynger
+gåte gåter
+hake haker
+hakke hakker
+hale haler
+halve halver
+hane haner
+hanske hansker
+hare harer
+harpe harper
+hasj hasjer
+havfrue havfruer
+havre havrer
+hede heder
+hekte hekter
+hengekøye hengekøyer
+herme hermer
+hestehale hestehaler
+hete heter
+hette hetter
+hikke hikker
+himmelrike himmelriker
+hindi hindier
+hippie hippier
+hjerte hjerter
+hjørne hjørner
+hodepine hodepiner
+hoffdame hoffdamer
+homse homser
+hoppe hopper
+horde horder
+hore horer
+horekunde horekunder
+hoste hoster
+hovedrolle hovedroller
+hudkreft hudkrefter
+humle humler
+hundre hundrer
+hurpe hurper
+hvite hviter
+hyene hyener
+hygge hygger
+hylse hylser
+hytte hytter
+håndveske håndvesker
+høyde høyder
+igle igler
+il iler
+imperium imperier
+ingefær ingefærer
+intrige intriger
+isfiske isfisker
+jade jader
+jarl jarler
+jod joder
+jolle joller
+jukse jukser
+jul juler
+juleglede julegleder
+julenisse julenisser
+jøde jøder
+kaffe kaffer
+kaffebønne kaffebønner
+kakse kakser
+kanne kanner
+kanonføde kanonføder
+kantine kantiner
+kaos kaoser
+karaoke karaoker
+karate karater
+karpe karper
+karusell karuseller
+kaste kaster
+kikhoste kikhoster
+kirke kirker
+kiste kister
+kiwi kiwier
+kjempe kjemper
+kjenne kjenner
+kjepp kjepper
+kjette kjetter
+kjeve kjever
+klare klarer
+klinte klinter
+klokke klokker
+klynge klynger
+kløe kløer
+knippe knipper
+knupp knupper
+knyttneve knyttnever
+kokos kokoser
+komet kometer
+kompetanse kompetanser
+kondolanse kondolanser
+konge konger
+kongerike kongeriker
+kontaktlinse kontaktlinser
+konvoi konvoier
+korrespondanse korrespondanser
+kos koser
+kostyme kostymer
+krabbe krabber
+krage krager
+krans kranser
+krigsfange krigsfanger
+kringle kringler
+krise kriser
+kriterium kriterier
+krumme krummer
+krybbe krybber
+kube kuber
+kulde kulder
+kuse kuser
+kusine kusiner
+kutte kutter
+kveite kveiter
+kvise kviser
+kvote kvoter
+kåk kåker
+kåte kåter
+køye køyer
+lade lader
+lagune laguner
+lake laker
+lange langer
+lanse lanser
+lanterne lanterner
+lasagne lasagner
+lase laser
+lege leger
+leide leider
+leite leiter
+lekse lekser
+lempe lemper
+lende lender
+lene lener
+lenge lenger
+lenke lenker
+lesbe lesber
+lette letter
+li lier
+like liker
+lime limer
+line liner
+linse linser
+lire lirer
+lise liser
+lisse lisser
+livsfare livsfarer
+livsglede livsgleder
+los loser
+lue luer
+luke luker
+lukke lukker
+lune luner
+lungekreft lungekrefter
+lunte lunter
+lupe luper
+lynne lynner
+lysestake lysestaker
+lyte lyter
+låve låver
+lærepenge lærepenger
+løfte løfter
+løkke løkker
+løve løver
+løye løyer
+løyve løyver
+machete macheter
+madame madamer
+mage mager
+malle maller
+mappe mapper
+mare marer
+marine mariner
+maskerade maskerader
+massakre massakrer
+masse masser
+materie materier
+matpakke matpakker
+matros matroser
+matte matter
+maure maurer
+megge megger
+meisel meisler
+melde melder
+melodi melodier
+mente menter
+merke merker
+merr merrer
+messe messer
+mette metter
+migrene migrener
+mile miler
+mime mimer
+mine miner
+mirakel mirakler
+misnøye misnøyer
+modul moduler
+morse morser
+mote moter
+muld mulder
+mumie mumier
+muse muser
+mysterium mysterier
+myte myter
+måne måner
+måte måter
+mæle mæler
+møte møter
+nakke nakker
+nedoverbakke nedoverbakker
+nepe neper
+nese neser
+neste nester
+niese nieser
+nisse nisser
+niste nister
+nos noser
+novelle noveller
+nyanse nyanser
+nytte nytter
+nåde nåder
+nøle nøler
+nøste nøster
+oase oaser
+oberst oberster
+ode oder
+okse okser
+ole oler
+orgie orgier
+otte otter
+overflod overfloder
+padde padder
+palme palmer
+panne panner
+papegøye papegøyer
+pappeske pappesker
+parade parader
+parfyme parfymer
+parodi parodier
+pastill pastiller
+pause pauser
+pave paver
+pels pelser
+penge penger
+peppermynte peppermynter
+perle perler
+personale personaler
+pi pier
+pine piner
+pipe piper
+pistasj pistasjer
+plante planter
+plate plater
+plomme plommer
+pløye pløyer
+politikammer
+potetmos potetmoser
+preke preker
+pride prider
+privilegium privilegier
+promenade promenader
+prostatakreft prostatakrefter
+prøve prøver
+pumpe pumper
+pung punger
+pungrotte pungrotter
+pyramide pyramider
+pysj pysjer
+påle påler
+påske påsker
+pære pærer
+qi qier
+quiche quicher
+raide raider
+rake raker
+rakke rakker
+ramme rammer
+rase raser
+rate rater
+reddhare reddharer
+regime regimer
+regnbue regnbuer
+reke reker
+relikvie relikvier
+renessanse renessanser
+renne renner
+rente renter
+reprimande reprimander
+reprise repriser
+revne revner
+ri rier
+ribbe ribber
+rifle rifler
+rike riker
+rite riter
+rive river
+rotte rotter
+rove rover
+rumpe rumper
+runde runder
+rune runer
+rute ruter
+rutine rutiner
+rye ryer
+rykte rykter
+rynke rynker
+røde røder
+rømme rømmer
+rønne rønner
+røre rører
+salme salmer
+salve salver
+same samer
+satire satirer
+score scorer
+seanse seanser
+selfie selfier
+serie serier
+servise serviser
+sete seter
+sild silder
+silke silker
+sirene sirener
+sjanse sjanser
+sjekkliste sjekklister
+sjikane sjikaner
+sjimpanse sjimpanser
+sjokolade sjokolader
+skandale skandaler
+skanse skanser
+skare skarer
+skate skater
+skilsmisse skilsmisser
+skipslei skipsleier
+skisse skisser
+skive skiver
+skjebne skjebner
+skjære skjærer
+skjøge skjøger
+sklie sklier
+skodde skodder
+skolisse skolisser
+skramme skrammer
+skrape skraper
+skrulle skruller
+skrytepave skrytepaver
+skue skuer
+skydekke skydekker
+skygge skygger
+skylle skyller
+skytte skytter
+slave slaver
+slede sleder
+slegge slegger
+slette sletter
+slynge slynger
+slåsskjempe slåsskjemper
+smale smaler
+smelte smelter
+smerte smerter
+smette smetter
+sminke sminker
+smitte smitter
+smoothie smoothier
+småjente småjenter
+snare snarer
+snøre snører
+solarium solarier
+solsikke solsikker
+sonde sonder
+sone soner
+spalte spalter
+spanjol spanjoler
+spenne spenner
+spole spoler
+spore sporer
+sprade sprader
+stake staker
+stank stanker
+stige stiger
+stikke stikker
+stim stimer
+straffange straffanger
+strange stranger
+strømpe strømper
+suite suiter
+sure surer
+svane svaner
+sverte sverter
+svette svetter
+svime svimer
+svøpe svøper
+syke syker
+særeie særeier
+søle søler
+søte søter
+tabbe tabber
+tante tanter
+tele teler
+tentakel tentakler
+tenåringsjente tenåringsjenter
+terrasse terrasser
+testikkelkreft testikkelkrefter
+tette tetter
+ti tier
+tidsramme tidsrammer
+tikke tikker
+tiltale tiltaler
+tine tiner
+tispe tisper
+tjære tjærer
+tofte tofter
+tone toner
+tonic tonicer
+tore torer
+tove tover
+tragedie tragedier
+trampoline trampoliner
+trans transer
+traume traumer
+trette tretter
+tribune tribuner
+trombone tromboner
+trone troner
+truse truser
+tryne tryner
+tube tuber
+tupp tupper
+turban turbaner
+turteldue turtelduer
+tvinge tvinger
+tygge tygger
+tømmer
+tønne tønner
+uføre ufører
+ugle ugler
+ukulele ukuleler
+ulempe ulemper
+unge unger
+unse unser
+urne urner
+utseende utseender
+uttale uttaler
+uvane uvaner
+vake vaker
+valle valler
+vanske vansker
+vante vanter
+vanære vanærer
+varme varmer
+vase vaser
+veide veider
+vekke vekker
+velde velder
+velvære velværer
+vende vender
+vene vener
+venteliste ventelister
+verv verver
+veske vesker
+vette vetter
+vidde vidder
+vifte vifter
+virke virker
+vise viser
+visse visser
+vorte vorter
+vrede vreder
+vugge vugger
+våk våker
+wire wirer
+yankee yankeer
+ynde ynder
+yrke yrker
+yte yter
+zombie zombier
+zulu zuluer
+ål åler
+åre årer
+århundre århundrer
+åte åter
+øde øder
+øgle øgler
+øl øler
+ønske ønsker
+ønskeliste ønskelister
+øse øser
+
+# ---------------- words that don't change
+
+abdomen
+abrakadabra
+aceton
+acetyl
+acetylen
+adelskap
+admiralitet
+adrenalin
+adrenalinkick
+adrenalinkikk
+agg
+akk
+akkordbo
+akkordbu
+aks
+aksjefond
+alen
+allel
+allting
+alterkar
+alvor
+amalgam
+americium
+amylum
+andebryst
+andedun
+andeegg
+andlet
+anhang
+anilin
+annekssogn
+antiluftskyts
+antimon
+antrasittkøl
+aphel
+apoge
+aprikossyltetøy
+ar
+arbeidsmaur
+arbeidspress
+argon
+argusblikk
+arkipel
+arkivskap
+armbandsur
+armbåndsur
+armodskrek
+arr
+arsen
+artilleriskyts
+arveøl
+as
+askeavkok
+aspartam
+astat
+atomur
+attersting
+attpåsleng
+au
+ausekar
+autismespekter
+avbrekk
+avkok
+avkom
+avlsegg
+avriss
+avsavn
+avsig
+babl
+bacon
+baconfett
+badekar
+bagasjelokk
+bakgrunnsstoff
+bakkeplan
+bal
+balanseror
+band
+banehogg
+banehugg
+baneritt
+bankran
+bann
+barbari
+barium
+barnepass
+barnerim
+barnerov
+barnestell
+barrel
+basttau
+baugspryd
+bayerøl
+becquerel
+bed
+befal
+beger
+beinlim
+beist
+beiteslepp
+bek
+bekkefar
+bekkesig
+bel
+belj
+beltested
+bemanningskutt
+bend
+benkepress
+benkpress
+benlim
+benzen
+benzyl
+berg
+bergtroll
+best
+besyv
+bevernylon
+bial
+bide
+bildedikt
+billass
+billeddikt
+bind
+bingefjøs
+bismerpund
+bispedømmeråd
+bistikk
+biteti
+bitt
+bitumen
+bjerkeris
+bjørkeris
+bjørnehi
+bladan
+bladlus
+blankvers
+blautfor
+bleiknebb
+blekk
+bleknebb
+bles
+blikk
+blikkspann
+bling
+blod
+blodkar
+blodpiss
+blodplasma
+blodslit
+blodsøl
+blomsterbed
+blomsterskrud
+blot
+blues
+blunk
+blåbærris
+blåruss
+blærerot
+bløtfor
+bo
+bohrium
+bokbål
+bokkøl
+bokskap
+bokstavrim
+boksøl
+bollesett
+bolster
+bombekrater
+bondevett
+boots
+bor
+bordvers
+borkaks
+boucle
+brannmannsløft
+bransjeråd
+brattstup
+brek
+brekk
+brennoffer
+brim
+bringebærsyltetøy
+brislingsteng
+bristepunkt
+brokar
+brott
+brudeslør
+brukar
+brum
+brunfe
+brunkøl
+brus
+brygg
+brådjup
+brødnid
+brøl
+brønnlokk
+bud
+budsjettforlik
+bufe
+bukkekje
+bukspytt
+bunkers
+bur
+burloft
+burot
+busskur
+bygdemuse
+bygdeslarv
+bygdetun
+byggesett
+byggrøpp
+byks
+bymuse
+byvis
+bål
+bånd
+båsfjøs
+båtnaust
+båtsøm
+båtvett
+bæ
+bøffellær
+bølgeberg
+børskrakk
+bøss
+bøttekott
+candela
+celluloselim
+cent
+centavo
+centime
+cerium
+championat
+charter
+chiffer
+chips
+cicero
+clairobscur
+clou
+cm
+comeback
+copernicium
+coulomb
+credo
+crew
+cruise
+curium
+cyan
+cyanat
+cyklamat
+dalsøkk
+dansesteg
+dasslokk
+datasett
+dekaliter
+dekar
+dekk
+desibel
+deuterium
+diamantbor
+dias
+digg
+dikt
+dilldall
+diplom
+diplomati
+diplomatpass
+dirham
+disposisjonsfond
+distanselangrenn
+distanserenn
+djup
+dokkestell
+dolkestikk
+dollar
+dollarglis
+dolokk
+domssogn
+downlight
+dragsug
+drawback
+dreggetau
+dreiel
+dren
+driftefe
+drikkekar
+drikkepress
+drillbor
+drops
+drømmemil
+drømmeslott
+drømmeslør
+drønn
+drøs
+dukkestell
+dun
+duralumin
+durragrøpp
+dusin
+dvergmus
+dy
+dynn
+dyrefar
+dyrefett
+dyrefor
+dødsbo
+dødsbu
+dødsoffer
+dølafe
+dølefe
+dønn
+dørglip
+dørstokkmil
+ecu
+eddadikt
+eddakvad
+edder
+ederdun
+edruskapsarbeid
+ego
+eid
+einebar
+einerbar
+eir
+eiter
+eitermaur
+eksportøl
+ekvilibrium
+el
+eldste
+eldsteråd
+elektronvolt
+elektrosjokk
+elevråd
+elgtråkk
+elgvald
+ellok
+elskovsreir
+eltetrau
+elvefar
+elvestryk
+embonpoint
+epitel
+erbium
+eselføll
+establishment
+etterslep
+euro
+eurodollar
+europium
+fag
+fagforbund
+fang
+fangenskap
+fattiglus
+fe
+fedd
+fenghol
+fermium
+ferromangan
+fesjå
+fett
+fingerbøl
+fingerbør
+fiskelus
+fisketorg
+fjas
+fjoll
+fjols
+fjærfe
+fjærkre
+fjørfe
+fjørkre
+fjøs
+flaggermus
+flak
+flash
+flaskefor
+flaskeøl
+flass
+flatlus
+flerovium
+flesk
+flir
+flyttelass
+flø
+fnatt
+fnis
+fnugg
+folioark
+for
+forbund
+forlik
+forlis
+fornorskingsarbeid
+fornorskningsarbeid
+foster
+fotballforbund
+framhald
+franc
+francium
+froskeegg
+fryseskap
+fugleberg
+fuglereir
+fugleskremsel
+funn
+fusk
+fylkesting
+føll
+gal
+gall
+game
+gap
+gardstun
+gaul
+geitekje
+geiteragg
+gelender
+gisp
+gitter
+gjall
+gjenferd
+gjø
+gjøn
+glad
+glepp
+glip
+glis
+glitter
+gnag
+gnell
+gniss
+gny
+gnål
+gon
+gorr
+grafen
+granbar
+grann
+gravøl
+gress
+grillkøl
+grillspyd
+grin
+gross
+grums
+grunnplan
+gruppepress
+grynt
+grøpp
+grøss
+gull
+gummilim
+gylden
+gyv
+gårdstun
+gåsedun
+gørr
+hakk
+hald
+halvlin
+halvsøsken
+hanegal
+hark
+hat
+hatprat
+hav
+havdjup
+havgap
+havmus
+hektar
+hell
+helseråd
+heng
+herk
+hi
+hikk
+hikst
+hint
+hipp
+hjalt
+hjon
+hk
+hodelus
+hodesett
+hoff
+hogg
+hokuspokus
+holmium
+holt
+hopp
+hor
+horeri
+hospice
+host
+hovmod
+huff
+hugg
+hui
+humlebol
+hvalspekk
+hvin
+hvisk
+hvitløkfedd
+hy
+hyl
+hysj
+håp
+høy
+iletau
+indium
+innblikk
+innbu
+innhogg
+innhugg
+innpass
+insulin
+iridium
+irr
+isflak
+israce
+isres
+jabb
+jag
+jeans
+joule
+jubile
+jug
+juks
+julebrus
+jur
+juv
+jål
+kadaver
+kadmium
+kakaomøll
+kaks
+karat
+karbonyl
+kast
+kateter
+kaup
+kei
+kelvin
+kg
+kid
+kikk
+kilo
+kilojoule
+kilovolt
+kipp
+kirkeråd
+kitin
+kitt
+kjas
+kje
+kjei
+kjerr
+kjød
+kjøleskap
+klaps
+klaver
+kli
+klin
+klips
+klirr
+kliss
+klister
+klorofyll
+klukk
+klynk
+klyster
+klyv
+km
+knak
+knall
+knas
+knask
+knegg
+knep
+knepp
+kniks
+knip
+knips
+knirk
+knis
+knivstikk
+knot
+knubb
+knull
+kny
+knyst
+knøtt
+kobbernikkel
+kobberstikk
+kogger
+kokekar
+kolesterol
+kondom
+konkursbo
+konkursbu
+konsum
+koppernikkel
+kopperstikk
+kor
+kornaks
+korssting
+kortison
+kosmos
+kott
+kra
+krapyl
+krasj
+krater
+kre
+krek
+kremt
+krisefond
+kritt
+krutt
+krypton
+krøtterfor
+kubikk
+kull
+kumlokk
+kupp
+kurr
+kutt
+kvad
+kvakk
+kvalspekk
+kvas
+kveg
+kvin
+kvinnehat
+kvitløkfedd
+kyt
+køl
+lad
+laft
+lager
+lakselus
+lam
+langrenn
+lantan
+lass
+laug
+lawrencium
+le
+ledd
+len
+ligg
+lignin
+lik
+lim
+lin
+linselus
+liter
+livermorium
+ljug
+loft
+lok
+lunt
+lus
+lux
+ly
+læger
+lær
+løft
+mad
+maktfordelingsprinsipp
+malariamygg
+malt
+mangan
+mareritt
+markmus
+marsipanegg
+marsipanlokk
+mas
+materiell
+maur
+med
+medlemskap
+megavolt
+mehe
+mein
+meitnerium
+mel
+melamin
+mendelevium
+meter
+metyl
+mil
+militær
+millibar
+millivolt
+min
+mjau
+mjøl
+mm
+mobbeoffer
+mobildata
+molybden
+moscovium
+mot
+mukk
+mulm
+murr
+mus
+mygg
+myggestikk
+myggstikk
+mylder
+mø
+møl
+møll
+naboskap
+nach
+nachspiel
+nag
+nansenpass
+natrium
+natriumhydrogenkarbonat
+natron
+naust
+naut
+nav
+ne
+nebb
+neglebit
+neglebitt
+nei
+nek
+neodym
+neon
+nes
+nesebor
+nest
+nett
+nettvett
+neuron
+nevron
+newton
+nid
+nikk
+nikkel
+nikotinsug
+niob
+nonsens
+nor
+noss
+nuss
+nylon
+nynn
+nå
+nødrim
+nøff
+odds
+odelsting
+offer
+oganesson
+ohm
+oljefond
+oljesøl
+omriss
+oppdrett
+oppsett
+oppsving
+ork
+ormebol
+osmium
+overbitt
+overblikk
+overtramp
+ozon
+paff
+pakk
+pale
+palladium
+pang
+papillom
+pappkrus
+pek
+penicillin
+perlemor
+pes
+piff
+pik
+pilkogger
+pip
+pipp
+piss
+pjatt
+pjusk
+placebo
+plaff
+plasebo
+plask
+plaster
+platina
+pling
+plopp
+plot
+plott
+plump
+pm
+pollen
+polyandri
+pond
+potensial
+potetchips
+potetskrell
+prai
+prakk
+praseodym
+preg
+prek
+presens
+prestegjeld
+prim
+prissjokk
+promethium
+proteinfor
+prov
+ps
+pugg
+pund
+purpur
+påskeegg
+ra
+race
+radium
+radon
+ragg
+raid
+rakk
+ran
+rand
+ras
+rask
+ratt
+rav
+regnskyll
+regntøy
+reip
+reir
+rek
+reklamemateriell
+rektum
+rem
+renn
+res
+rhodium
+riff
+risp
+riss
+ritt
+rop
+rotterace
+rotteres
+rov
+rubidium
+rumpetroll
+rush
+rutherfordium
+ry
+rør
+s
+sakn
+salatbestikk
+salvarsan
+samarium
+sameting
+samferdselsdepartement
+samkvem
+samråd
+sarv
+saual
+saueal
+saup
+sav
+savn
+scandium
+seaborgium
+sel
+selen
+selluloselim
+septer
+shilling
+sig
+sikkel
+sikringsskap
+sip
+sipp
+siv
+sjal
+sjarmtroll
+sjarter
+sjikt
+sjokk
+sjøtroll
+skann
+skap
+skar
+skat
+skaut
+skav
+skeid
+skipsverft
+skjeggkre
+skjen
+skjenn
+skjerp
+skjød
+skolemateriell
+skrell
+skrepp
+skrin
+skrot
+skrud
+skrukketroll
+skryt
+skrål
+skrømt
+skrøn
+skubb
+skump
+skval
+skvip
+skvulp
+skyll
+skyts
+skyv
+skålpund
+slacks
+slakt
+slaktefe
+slaktoffer
+slaps
+slaveåk
+slektskap
+slepp
+slett
+slim
+slips
+slit
+slitt
+slott
+slyng
+slør
+smatt
+smau
+smil
+smug
+smult
+smuss
+småfe
+småting
+snar
+snes
+snitt
+snop
+snyt
+snøfnugg
+snøfokk
+snøft
+snøslaps
+sodd
+sogn
+solur
+sop
+spa
+spann
+spekk
+spekter
+spell
+spikk
+spionreir
+spjeld
+sprell
+spryd
+spy
+spyd
+spytt
+stabbur
+stag
+stalltips
+statskupp
+steg
+steinbed
+stell
+stemplingsur
+stenk
+stentøy
+stikk
+stikkord
+sting
+storfe
+storting
+streif
+stunt
+stup
+styresett
+ståk
+stønn
+sug
+sukk
+sund
+surr
+sus
+sva
+sveitserfranc
+svin
+svinebeist
+svinebest
+svovel
+sykkelritt
+syklamat
+syt
+særpreg
+søk
+søkk
+søl
+sølvkre
+søsken
+t
+tangsprell
+tannsett
+tantal
+tap
+tavl
+tegneark
+tel
+tellur
+tenness
+terbium
+terp
+terreng
+tesla
+testosteron
+thorium
+tidspress
+tinder
+tja
+tjor
+tjåk
+topplokk
+torg
+torp
+trau
+trav
+triks
+troll
+ts
+tun
+tvil
+tålmod
+tøff
+tørkeskap
+ul
+underbitt
+understell
+uran
+uting
+utslepp
+vakuum
+vald
+valgflesk
+valgfusk
+valpefett
+vanadium
+vant
+vanvidd
+varsku
+ve
+veggskap
+vel
+vell
+vemod
+vendelrot
+vennskap
+verft
+vers
+vett
+vidd
+vilt
+vindpust
+vis
+viskelær
+vitnesbyrd
+viv
+voldtektsoffer
+volt
+volum
+vorspiel
+vrikk
+vrinsk
+vrøvl
+vulkanisat
+vås
+watt
+wc
+won
+xantofyll
+xenon
+yard
+yen
+yl
+yr
+ytterbium
+yttrium
+yuan
+åk
+åndedrett
+ångstrøm
+åt
+ærdun
+øk
+øresus
+ørsted
+øs
+øsekar
+øyelokk
+øyemed
+øyenlokk

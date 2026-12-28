@@ -32,7 +32,7 @@ type Language {
   // Every word takes the plural: cartes bancaires. If not, the last one does.
   every_word: Bool = false
 
-  // With every_word, the words that end the plural: numéros DE commande.
+  // The words that end the plural: numéros DE commande.
   links: String = ""
 
   // With every_word, what stays before a dash: OUVRE-boîtes.

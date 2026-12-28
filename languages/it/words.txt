@@ -1,0 +1,2085 @@
+# Italian: the words that don't follow endings.txt. A word, its plural, then
+# other plurals that people write; a word alone doesn't change.
+#
+# The first part was written by hand. The others are nouns of Wikidata, which are
+# in the public domain (see NOTICE).
+
+# ---------------------------------------------------------------- the irregular ones
+
+uomo uomini
+dio dei
+bue buoi
+tempio templi
+moglie mogli
+mille mila
+superficie superfici superficie
+effigie effigi
+
+# Masculine, and feminine in the plural. The other plural has another sense.
+uovo uova
+paio paia
+dito dita diti
+braccio braccia bracci
+ginocchio ginocchia ginocchi
+orecchio orecchie orecchi
+osso ossa ossi
+labbro labbra labbri
+ciglio ciglia cigli
+sopracciglio sopracciglia sopraccigli
+lenzuolo lenzuola lenzuoli
+miglio miglia
+migliaio migliaia
+centinaio centinaia
+urlo urla urli
+grido grida gridi
+muro muri mura
+membro membri membra
+corno corna corni
+riso risa risi
+
+# Feminine: -a, -i.
+ala ali
+arma armi
+mano mani
+eco echi
+
+# -i is long.
+zio zii
+addio addii
+pendio pendii
+rinvio rinvii
+invio invii
+oblio oblii
+ronzio ronzii
+fruscio fruscii
+mormorio mormorii
+brusio brusii
+trio trii
+leggio leggii
+scintillio scintillii
+
+# -co and -go with an h, and without.
+amico amici
+nemico nemici
+greco greci
+porco porci
+antico antichi
+fico fichi
+carico carichi
+scarico scarichi
+incarico incarichi
+ombelico ombelichi
+ubriaco ubriachi
+ubbriaco ubbriachi
+opaco opachi
+baco bachi
+tabacco tabacchi
+cuoco cuochi
+dialogo dialoghi
+catalogo cataloghi
+monologo monologhi
+prologo prologhi
+epilogo epiloghi
+mago maghi
+asparago asparagi
+
+# -cia and -gia after a consonant or a vowel.
+camicia camicie
+valigia valigie
+ciliegia ciliegie ciliege
+pancia pance
+scia scie
+allergia allergie
+energia energie
+
+# Masculine: -a, -i.
+problema problemi
+sistema sistemi
+clima climi
+dramma drammi
+dilemma dilemmi
+stemma stemmi
+comma commi
+diaframma diaframmi
+pigiama pigiami
+poeta poeti
+pianeta pianeti
+atleta atleti
+profeta profeti
+pilota piloti
+patriota patrioti
+idiota idioti
+papa papi
+collega colleghi colleghe
+enigma enigmi
+
+# -e: one word each, with a plural that other words have too.
+legge leggi
+dolce dolci
+mente menti
+male mali
+parte parti
+arte arti
+notte notti
+giudice giudici
+principe principi
+marchio marchi
+marco marchi
+cerchio cerchi
+effetto effetti
+olio oli olii
+principio principi
+
+# Feminine words that end like artista and fagocita.
+vista viste
+lista liste
+pista piste
+rivista riviste
+intervista interviste
+provvista provviste
+conquista conquiste
+svista sviste
+imprevista impreviste
+uscita uscite
+nascita nascite
+crescita crescite
+salita salite
+rinascita rinascite
+marca marche
+barca barche
+
+# Masculine words that end in a.
+astronauta astronauti
+ipocrita ipocriti
+saudita sauditi
+vietnamita vietnamiti
+analfabeta analfabeti
+antisemita antisemiti
+autodidatta autodidatti
+copilota copiloti
+parassita parassiti
+eremita eremiti
+magma magmi
+dogma dogmi
+trauma traumi
+schema schemi
+panorama panorami
+programma programmi
+telegramma telegrammi
+pirata pirati
+acrobata acrobati
+stratega strateghi
+
+# Two words in one.
+gentiluomo gentiluomini
+galantuomo galantuomini
+primadonna primedonne
+capogruppo capigruppo
+caporeparto capireparto
+capostazione capistazione
+caposquadra capisquadra
+capofamiglia capifamiglia
+cassaforte casseforti
+mezzanotte mezzanotti
+mezzaluna mezzelune
+terraferma terreferme
+
+# The plural says -enni, -ori, -oni, -enti, -anti, -esi, -ari: these are the words that
+# don't end like the others.
+decennio decenni
+triennio trienni
+biennio bienni
+quadriennio quadrienni
+quinquennio quinquenni
+ventennio ventenni
+millennio millenni
+lavoro lavori
+tesoro tesori
+oro ori
+coro cori
+toro tori
+poro pori
+capolavoro capolavori
+sonoro sonori
+buono buoni
+suono suoni
+trono troni
+dono doni
+tono toni
+perdono perdoni
+nono noni
+patrono patroni
+abbandono abbandoni
+frastuono frastuoni
+attento attenti
+contento contenti
+lento lenti
+vento venti
+cento centi
+evento eventi
+accento accenti
+talento talenti
+argento argenti
+spento spenti
+convento conventi
+portento portenti
+santo santi
+tanto tanti
+quanto quanti
+canto canti
+pianto pianti
+guanto guanti
+vanto vanti
+impianto impianti
+rimpianto rimpianti
+peso pesi
+reso resi
+preso presi
+sospeso sospesi
+offeso offesi
+teso tesi
+acceso accesi
+obeso obesi
+compreso compresi
+sorpreso sorpresi
+caro cari
+raro rari
+chiaro chiari
+avaro avari
+denaro denari
+faro fari
+sigaro sigari
+ignaro ignari
+numero numeri
+mare mari
+militare militari
+familiare familiari
+immobiliare immobiliari
+volgare volgari
+parlamentare parlamentari
+satellitare satellitari
+altare altari
+affare affari
+scientifico scientifici
+specifico specifici
+magnifico magnifici
+pacifico pacifici
+prolifico prolifici
+benefico benefici
+onorifico onorifici
+occhio occhi
+vecchio vecchi
+specchio specchi
+secchio secchi
+mucchio mucchi
+rischio rischi
+fischio fischi
+apparecchio apparecchi
+ufficio uffici
+grande grandi
+forte forti
+verde verdi
+breve brevi
+triste tristi
+semplice semplici
+felice felici
+infelice infelici
+capace capaci
+incapace incapaci
+veloce veloci
+feroce feroci
+atroce atroci
+complice complici
+audace audaci
+nobile nobili
+debole deboli
+fedele fedeli
+celeste celesti
+terrestre terrestri
+folle folli
+molle molli
+mediocre mediocri
+sublime sublimi
+enorme enormi
+giovane giovani
+comune comuni
+cane cani
+pane pani
+pesce pesci
+padre padri
+madre madri
+piede piedi
+nome nomi
+cognome cognomi
+fiume fiumi
+seme semi
+voce voci
+luce luci
+pace paci
+croce croci
+noce noci
+radice radici
+codice codici
+indice indici
+pelle pelli
+valle valli
+rete reti
+siepe siepi
+chiave chiavi
+neve nevi
+nave navi
+classe classi
+frase frasi
+base basi
+fase fasi
+fonte fonti
+ponte ponti
+fronte fronti
+corte corti
+sorte sorti
+morte morti
+torre torri
+sede sedi
+fede fedi
+ottobre ottobri
+novembre novembri
+settembre settembri
+dicembre dicembri
+eroe eroi
+amore amori
+superiore superiori
+carnevale carnevali
+tale tali
+dieci
+
+# These don't change.
+extra
+single
+marine
+senzatetto
+delta
+bridge
+home
+game
+guastafeste
+sketch
+shuttle
+mega
+rompiscatole
+mitra
+mouse
+messia
+pallacanestro
+pallavolo
+kimono
+commando
+tele
+colera
+caposala
+service
+jingle
+sdraio
+mantra
+corpus
+dependance
+magnaccia
+équipe
+equipe
+micro
+panne
+pellerossa
+rompighiaccio
+ventiquattrore
+fuoriclasse
+spazzaneve
+promo
+yuppie
+maître
+golpe
+executive
+voltagabbana
+lustrascarpe
+balbuzie
+fuoribordo
+cantastorie
+perdigiorno
+coprifuoco
+frigo
+porno
+zoo
+barbecue
+zombie
+puzzle
+élite
+bici
+mini
+fuorilegge
+peluche
+trance
+avance
+rompicapo
+ficcanaso
+guardaroba
+serie
+specie
+auto
+moto
+foto
+radio
+video
+euro
+cinema
+re
+gru
+barbarie
+carie
+progenie
+intemperie
+sosia
+boia
+gorilla
+koala
+panda
+vaglia
+
+# The accent says that they don't change. A type has none, Citta, so it needs the
+# line: the table is citta.
+città
+società
+proprietà
+università
+età
+metà
+novità
+unità
+identità
+entità
+quantità
+varietà
+libertà
+verità
+priorità
+velocità
+pubblicità
+autorità
+comunità
+necessità
+opportunità
+difficoltà
+facoltà
+caffè
+bebè
+tè
+menù
+virtù
+tribù
+lunedì
+martedì
+mercoledì
+giovedì
+venerdì
+
+# ---------------- a plural that no ending gives
+
+abaco abachi
+acciottolio acciottolii
+acquaforte acqueforti
+aforisma aforismi
+agonoteta agonoteti
+aneurisma aneurismi
+antienzima antienzimi
+antipapa antipapi
+antiprisma antiprismi
+antropofago antropofaghi
+apologo apologhi
+asceta asceti
+auriga aurighi
+autopilota autopiloti
+avvio avvii
+babaco babachi
+baluginio baluginii
+beccafico beccafichi
+beco beci
+beota beoti
+biocida biocide
+bisarca bisarche
+biscroma biscrome
+borbottio borbottii
+bragia brage
+brio brii
+bromoindaco bromoindachi
+brontolio brontolii
+burocratese burocratesi
+caco cachi
+calpestio calpestii
+caposaldo capisaldi
+caposezione capisezione
+cappasanta cappesante
+caprese capresi
+caprimulgo caprimulgi
+carisma carismi
+casamatta casematte
+casatorre casetorri
+cataclisma cataclismi
+celiaco celiachi
+chioma chiome
+cigolio cigolii
+cinguettio cinguettii
+ciondolio ciondolii
+ciste cisti
+civettio civettii
+coenzima coenzimi
+conio conii
+contromarca contromarche
+crema creme
+crepitio crepitii
+crisma crismi
+croco crochi
+croma crome
+cronoprologo cronoprologhi
+desio desii
+despota despoti
+didramma didrammi
+disio disii
+doma dome
+duca duchi
+ectoparassita ectoparassiti
+elettrolita elettroliti
+emivita emivite
+endofita endofiti
+endoparassita endoparassiti
+enteroclisma enteroclismi
+entomostraco entomostrachi
+enzima enzimi
+eresiarca eresiarche
+esopianeta esopianeti
+fago fagi
+falange falangi
+fanerofita fanerofiti
+faringe faringi
+fischiettio fischiettii
+forgia forge
+formicolio formicolii
+fottio fottii
+frullio frullii
+galanga galange
+gargia garge
+garrese garresi
+geodeta geodeti
+giaco giachi
+glauco glauci
+gorgia gorge
+gracidio gracidii
+granduca granduchi
+gregge greggi
+ilota iloti
+indaco indachi
+laringe laringi
+lemma lemmi
+lince linci
+logorio logorii
+lombrico lombrichi
+macaco macachi
+maciste macisti
+malafede malefedi
+malasorte malesorti
+mallofago mallofaghi
+martirio martirii
+megaesofago megaesofaghi
+melisma melismi
+melodramma melodrammi
+meninge meningi
+merce merci
+metabolita metaboliti
+meteco meteci
+metropolita metropoliti
+mezzala mezzali
+miagolio miagolii
+microclima microclimi
+motobarca motobarche
+mugolio mugolii
+musco musci
+nomarca nomarche
+nuraghe nuraghi
+oplita opliti
+orgia orge
+ortostata ortostati
+palio palii
+pappafico pappafichi
+parafarmaco parafarmachi
+parca parche
+pederasta pederasti
+pencolio pencolii
+perieco perieci
+piagnucolio piagnucolii
+piazzaforte piazzeforti
+pigolio pigolii
+pizzico pizzichi
+plico plichi
+politarca politarche
+prescia prescie
+prisma prismi
+proclama proclami
+prodigo prodigi
+proenzima proenzimi
+prozio prozii
+psiche psichi
+psicodramma psicodrammi
+rammarico rammarichi
+riavvio riavvii
+ribozima ribozimi
+rio rii
+risalita risalite
+risico risichi
+rollio rollii
+sagoma sagome
+sbrego sbregi
+scalpitio scalpitii
+sciabordio sciabordii
+sciacquio sciacquii
+scialacquio scialacquii
+scisma scismi
+sciupio sciupii
+scoppiettio scoppiettii
+scriba scribi
+scricchiolio scricchiolii
+semicroma semicrome
+sfavillio sfavillii
+sfinge sfingi
+sfondagiaco sfondagiachi
+sfrigolio sfrigolii
+siluripedio siluripedii
+sintagma sintagmi
+sisma sismi
+smegma smegmi
+soccida soccide
+sofisma sofismi
+solletico solletichi
+soma some
+sottomarca sottomarche
+sperma spermi
+staio staia
+stomaco stomachi
+strage stragi
+strascico strascichi
+stratagemma stratagemmi
+strepitio strepitii
+stridio stridii
+strofinio strofinii
+tarassaco tarassachi
+telesisma telesismi
+tintinnio tintinnii
+tremolio tremolii
+turaco turachi
+valico valichi
+vocio vocii
+zampillio zampillii
+zufolio zufolii
+
+# ---------------- a plural that says little about its word
+
+# The plural is a usual one. The line is there for singular().
+
+abate abati
+abete abeti
+abominio abomini
+acaro acari
+accenno accenni
+accessorio accessori
+acido acidi
+acne acni
+acquavite acquaviti
+acquisto acquisti
+acume acumi
+addome addomi
+adulterio adulteri
+agrume agrumi
+alce alci
+alibi
+alice alici
+allarme allarmi
+alloro allori
+alluce alluci
+alluminio allumini
+alpe alpi
+alveare alveari
+amaro amari
+ambulatorio ambulatori
+amianto amianti
+amigdala amigdale
+anagrafe anagrafi
+anamnesi
+ancora ancore
+androide androidi
+anfibio anfibi
+angina angine
+anidride anidridi
+antenna antenne
+antiacido antiacidi
+antidolorifico antidolorifici
+antifona antifone
+antilope antilopi
+antincendio antincendi
+antrace antraci
+ape api
+apice apici
+apocalisse apocalissi
+appendice appendici
+appendicite appendiciti
+aquila aquile
+arachide arachidi
+arcade arcadi
+archivio archivi
+arcidiacono arcidiaconi
+ariete arieti
+ario ari
+armadio armadi
+artefice artefici
+artrite artriti
+ascesa ascese
+asciugacapelli
+asilo asili
+aspirapolvere aspirapolveri
+assaggino assaggini
+assedio assedi
+assenzio assenzi
+asteroide asteroidi
+astio asti
+astronave astronavi
+astronomo astronomi
+atomo atomi
+atrio atri
+attaccapanni
+augurio auguri
+aurora aurore
+auspicio auspici
+avorio avori
+avvento avventi
+avventuriero avventurieri
+bacio baci
+baguette
+barbaro barbari
+baritono baritoni
+barlume barlumi
+batterio batteri
+battona battone
+baule bauli
+belvedere belvederi
+bemolle bemolli
+bene beni
+beneficio benefici
+bestiame bestiami
+bicipite bicipiti
+bikini
+bisognoso bisognosi
+bisonte bisonti
+bisturi
+bolide bolidi
+bonifico bonifici
+bono boni
+bonsai
+brace braci
+brindisi
+brioche
+bronchite bronchiti
+bufalo bufali
+buffone buffoni
+bulgaro bulgari
+cabala cabale
+cacchio cacchi
+cacciatora cacciatore
+cacciavite cacciaviti
+cadavere cadaveri
+cafone cafoni
+cala cale
+calamaro calamari
+calcare calcari
+calesse calessi
+calice calici
+calo cali
+camaleonte camaleonti
+cambio cambi
+camice camici
+candeggina candeggine
+cappio cappi
+carattere caratteri
+carcere carceri
+cardine cardini
+carnefice carnefici
+carnivoro carnivori
+carotide carotidi
+caso casi
+castoro castori
+catastrofe catastrofi
+catetere cateteri
+catrame catrami
+cavatappi
+ceffone ceffoni
+cellulite celluliti
+cenere ceneri
+cenno cenni
+cervice cervici
+chance
+chiesa chiese
+chilo chili
+chilogrammo chilogrammi
+ciarpame ciarpami
+cicala cicale
+ciclope ciclopi
+cimelio cimeli
+cimice cimici
+cinesi
+cirrosi
+clistere clisteri
+clitoride clitoridi
+cloche
+cloro clori
+cloroformio cloroformi
+collirio colliri
+colloquio colloqui
+collutorio collutori
+colono coloni
+commodoro commodori
+como comi
+compare compari
+compianto compianti
+concilio concili
+concime concimi
+conclave conclavi
+condominio condomini
+congiuntivite congiuntiviti
+coniuge coniugi
+cono coni
+conservatorio conservatori
+consorte consorti
+consorzio consorzi
+contraddittorio contraddittori
+controparte controparti
+controvento controventi
+coperchio coperchi
+corinzio corinzi
+cornice cornici
+corona corone
+corridoio corridoi
+costume costumi
+cranio crani
+cratere crateri
+crematorio crematori
+crimine crimini
+crisalide crisalidi
+crisantemo crisantemi
+crisi
+criterio criteri
+cugina cugine
+cugino cugini
+cuoio cuoi
+cute cuti
+cyclette
+danaro danari
+decade decadi
+decoro decori
+dedalo dedali
+delirio deliri
+desiderio desideri
+destriero destrieri
+diabete diabeti
+diacono diaconi
+diluvio diluvi
+dimora dimore
+dinamite dinamiti
+diocesi
+discesa discese
+disordine disordini
+dispiacere dispiaceri
+disteso distesi
+diverbio diverbi
+divorzio divorzi
+dolciume dolciumi
+dollaro dollari
+domicilio domicili
+dongiovanni
+doppio doppi
+dormitorio dormitori
+dose dosi
+dote doti
+dovere doveri
+droide droidi
+dubbio dubbi
+duce duci
+duomo duomi
+ebete ebeti
+ecchimosi
+eclissi
+emorroide emorroidi
+empio empi
+emporio empori
+encefalite encefaliti
+encomio encomi
+ente enti
+entusiasmo entusiasmi
+epatite epatiti
+episodio episodi
+epitaffio epitaffi
+equilibrio equilibri
+erede eredi
+esame esami
+esempio esempi
+esilio esili
+esordio esordi
+essere esseri
+estate estati
+estremo estremi
+ettaro ettari
+evaso evasi
+falce falci
+falegname falegnami
+fame fami
+faraona faraone
+fastidio fastidi
+febbre febbri
+felce felci
+fenice fenici
+ferramenta ferramente
+fiala fiale
+fiche
+fifone fifoni
+filo fili
+fine fini
+finocchio finocchi
+flora flore
+fondamenta fondamente
+forbice forbici
+forcipe forcipi
+forestiero forestieri
+formaldeide formaldeidi
+fornace fornaci
+foro fori
+frantume frantumi
+frate frati
+frocio froci
+fulmine fulmini
+fune funi
+garo gari
+gasolio gasoli
+gendarme gendarmi
+genesi
+genio geni
+genocidio genocidi
+germe germi
+geroglifico geroglifici
+giaguaro giaguari
+giornaliero giornalieri
+giradischi
+girasole girasoli
+giubilo giubili
+giumenta giumente
+glutine glutini
+gnomo gnomi
+gora gore
+graffio graffi
+granchio granchi
+grandine grandini
+guerriero guerrieri
+icona icone
+idromele idromeli
+igiene igieni
+imbarco imbarchi
+imene imeni
+imprevisto imprevisti
+incanto incanti
+incendio incendi
+incrocio incroci
+incudine incudini
+infortunio infortuni
+inguine inguini
+insetticida insetticidi
+insieme insiemi
+intelligence
+intento intenti
+interesse interessi
+intermedio intermedi
+interprete interpreti
+interrogatorio interrogatori
+intervento interventi
+invaso invasi
+ioide ioidi
+ipnosi
+ippodromo ippodromi
+iride iridi
+kiwi
+laboratorio laboratori
+lapide lapidi
+latte latti
+lattice lattici
+lattosio lattosi
+lebbroso lebbrosi
+legame legami
+legname legnami
+lemure lemuri
+lente lenti
+lepre lepri
+letame letami
+libidine libidini
+limite limiti
+lite liti
+lucido lucidi
+lume lumi
+maggiordomo maggiordomi
+magnete magneti
+maiala maiale
+mainframe mainframi
+malcontento malcontenti
+malessere malesseri
+malinteso malintesi
+malocchio malocchi
+malora malore
+mangime mangimi
+manicomio manicomi
+maniero manieri
+manticora manticore
+mantide mantidi
+manto manti
+manubrio manubri
+maratona maratone
+marciume marciumi
+marina marine
+marmocchio marmocchi
+marsupio marsupi
+martini
+martire martiri
+marzapane marzapani
+maschio maschi
+matrimonio matrimoni
+mecenate mecenati
+medio medi
+meningite meningiti
+meteora meteore
+meteorite meteoriti
+micio mici
+miele mieli
+millepiedi
+milligrammo milligrammi
+minio mini
+miriade miriadi
+misogino misogini
+misto misti
+mononucleosi
+montacarichi
+montanaro montanari
+monte monti
+moquette
+mora more
+moro mori
+mortorio mortori
+muesli
+municipio municipi
+mura
+muschio muschi
+narice narici
+naso nasi
+necrologio necrologi
+negozio negozi
+nemesi
+nettare nettari
+nevrosi
+nipote nipoti
+nostromo nostromi
+nube nubi
+nucleare nucleari
+nume numi
+nuora nuore
+obitorio obitori
+oboe oboi
+odio odi
+oggi
+olimpiade olimpiadi
+omelette
+onere oneri
+oppio oppi
+ordine ordini
+orfanotrofio orfanotrofi
+orgasmo orgasmi
+origami
+orizzonte orizzonti
+orologio orologi
+oroscopo oroscopi
+ospite ospiti
+ossequio ossequi
+osservatorio osservatori
+oste osti
+ozio ozi
+ozono ozoni
+pagina pagine
+pala pale
+palo pali
+palude paludi
+pandemonio pandemoni
+panna panne
+paraocchi
+paraurti
+paravento paraventi
+parco parchi
+parere pareri
+parete pareti
+passeggino passeggini
+pastrami
+patrimonio patrimoni
+pece peci
+pecora pecore
+pedofilo pedofili
+pegaso pegasi
+pene peni
+penna penne
+pensiero pensieri
+pentagono pentagoni
+performance
+pericardio pericardi
+pernice pernici
+persona persone
+petalo petali
+petrolio petroli
+pettine pettini
+piacere piaceri
+pianoforte pianoforti
+pianta piante
+pidocchio pidocchi
+pieghevole pieghevoli
+pinocchio pinocchi
+piramide piramidi
+piromane piromani
+pistacchio pistacchi
+placenta placente
+podere poderi
+podio podi
+polenta polente
+poliestere poliesteri
+poligono poligoni
+poliomielite poliomieliti
+pollame pollami
+pollice pollici
+polline pollini
+polmonite polmoniti
+poltrona poltrone
+polvere polveri
+pomo pomi
+pomodoro pomodori
+popolo popoli
+porpora porpore
+portachiavi
+portaerei
+portaoggetti
+portasigarette
+posacenere posaceneri
+potere poteri
+prassi
+predecessora predecessore
+preliminare preliminari
+preludio preludi
+premio premi
+prepuzio prepuzi
+presepe presepi
+preside presidi
+prete preti
+prigioniero prigionieri
+proboscide proboscidi
+profilo profili
+prole proli
+promontorio promontori
+pronipote pronipoti
+prora prore
+provento proventi
+proverbio proverbi
+pterodattilo pterodattili
+pube pubi
+pulce pulci
+putiferio putiferi
+quiete quieti
+rabarbaro rabarbari
+radiofaro radiofari
+ranocchio ranocchi
+rapace rapaci
+raso rasi
+rasoio rasoi
+reame reami
+redine redini
+reduce reduci
+refettorio refettori
+regalo regali
+regime regimi
+regina regine
+remo remi
+rene reni
+renna renne
+repertorio repertori
+residence
+ribelle ribelli
+ricambio ricambi
+riesame riesami
+rimedio rimedi
+rimorchio rimorchi
+ringhio ringhi
+rinoceronte rinoceronti
+riparo ripari
+risparmio risparmi
+ristoro ristori
+roccaforte roccaforti
+rondine rondini
+rottame rottami
+roulette
+rovere roveri
+rudere ruderi
+rupe rupi
+sacerdozio sacerdozi
+safari
+sala sale
+salame salami
+salario salari
+salice salici
+salopette
+samurai
+sanatorio sanatori
+sandalo sandali
+sangue sangui
+sapere saperi
+sarcasmo sarcasmi
+sari
+sashimi
+satellite satelliti
+sbarco sbarchi
+sbruffone sbruffoni
+scala scale
+scalo scali
+scambio scambi
+scandalo scandali
+scarabocchio scarabocchi
+scemo scemi
+scempio scempi
+schiaccianoci
+schianto schianti
+sci
+scialle scialli
+sciame sciami
+sclerosi
+scolaro scolari
+scoliosi
+scontento scontenti
+scopo scopi
+scoppio scoppi
+screzio screzi
+scudiero scudieri
+sedere sederi
+segala segale
+seguace seguaci
+selvaggina selvaggine
+semestre semestri
+senape senapi
+senno senni
+sentiero sentieri
+sepsi
+serio seri
+serpe serpi
+sete seti
+sfintere sfinteri
+sgorbio sgorbi
+sibilo sibili
+siero sieri
+silenzio silenzi
+silo sili
+simbiosi
+simposio simposi
+sinapsi
+sindrome sindromi
+sintassi
+sintomo sintomi
+sinusite sinusiti
+soffio soffi
+somalo somali
+somaro somari
+sono soni
+soprannome soprannomi
+sopravvento sopravventi
+sospensorio sospensori
+sottospecie
+sottoveste sottovesti
+sovrappeso sovrappesi
+sparachiodi
+sparo spari
+spasmo spasmi
+spaventapasseri
+spavento spaventi
+spazio spazi
+spesa spese
+spiedo spiedi
+spinacio spinaci
+spora spore
+squalo squali
+squilibrio squilibri
+stadio stadi
+stento stenti
+sterminio stermini
+steroide steroidi
+stipendio stipendi
+stirpe stirpi
+straniero stranieri
+strazio strazi
+stremo stremi
+studio studi
+sturalavandini
+sudicio sudici
+sudiciume sudiciumi
+suora suore
+supereroe supereroi
+superpotere superpoteri
+superstite superstiti
+sussidio sussidi
+tagliacarte tagliacarti
+tartaro tartari
+taxi
+tela tele
+tendine tendini
+tenno tenni
+termine termini
+termite termiti
+termosifone termosifoni
+territorio territori
+tesa tese
+teschio teschi
+tesi
+tettona tettone
+ticchettio ticchetti
+tifone tifoni
+tigre tigri
+tirapiedi
+tirchio tirchi
+tirocinio tirocini
+tiroide tiroidi
+toilette
+tomo tomi
+torace toraci
+torchio torchi
+tormenta tormente
+tosse tossi
+tostapane tostapani
+touche
+tramite tramiti
+trapezio trapezi
+trapianto trapianti
+trave travi
+triade triadi
+trimestre trimestri
+tritacarne tritacarni
+tsunami
+tugurio tuguri
+tuono tuoni
+turbine turbini
+ukulele ukuleli
+ultrasuono ultrasuoni
+umanoide umanoidi
+unguento unguenti
+uniforme uniformi
+unisono unisoni
+vagina vagine
+vandalo vandali
+varco varchi
+vaso vasi
+vassoio vassoi
+vece veci
+venere veneri
+ventre ventri
+vergognoso vergognosi
+verme vermi
+vernice vernici
+vertice vertici
+veste vesti
+vicepreside vicepresidi
+violento violenti
+vischio vischi
+visto visti
+vite viti
+vocabolario vocabolari
+volpe volpi
+volume volumi
+vortice vortici
+yeti
+zigomo zigomi
+zingaro zingari
+zona zone
+
+# ---------------- words that don't change
+
+abbassalingua
+abracadabra
+acconciapadelle
+albedo
+alinea
+aloe
+alpaca
+alzabandiera
+ammainabandiera
+ampere
+anaconda
+anime
+anteguerra
+antiacne
+anticalcare
+apribottiglie
+apriscatole
+asado
+asciugabiancheria
+asiago
+autoradio
+autotune
+avantielenco
+avocado
+babele
+bacco
+baciamano
+backbone
+bagarre
+bagnasciuga
+bagnomaria
+bagnoschiuma
+bailamme
+banjo
+banlieue
+barrique
+batticarne
+battiscopa
+battistrada
+battitappeto
+bazooka
+beige
+benestare
+bengala
+biancomangiare
+bidonville
+bio
+birignao
+biro
+blindosbarra
+bloccasterzo
+boccascena
+bohème
+bollilatte
+bonobo
+boutade
+boutique
+brochure
+brownie
+brunoise
+budda
+byte
+cacao
+cacatua
+caffellatte
+calciobalilla
+calendimaggio
+calvizie
+calzascarpe
+cambiatensione
+canizie
+capannascondere
+capibara
+capocroce
+capofila
+caporetto
+cargo
+caricaballe
+caricabatteria
+caricabatterie
+caricabbasso
+caricafieno
+caricalcarro
+caricaletame
+carovita
+cartamusica
+cashmere
+cavaborra
+cavafango
+cavafondo
+cavalcavia
+cazzascotte
+centerbe
+centofoglie
+centogambe
+centonervia
+centonovelle
+centopelle
+centrodestra
+centropagina
+centrosinistra
+centrotavola
+cercafase
+cercamine
+cercapersone
+champagne
+charme
+chicane
+chiloampere
+chilojoule
+chilovoltampere
+chilowattora
+chiudilettera
+chiudiporta
+cinerama
+cobra
+cocotte
+coke
+colabrodo
+colapasta
+college
+consolle
+contacopie
+controchiama
+cookie
+coprigambe
+coprimozzo
+copriruota
+corrimano
+corvée
+cote
+coulisse
+coyote
+crocevia
+cruciverba
+cucaracha
+culotte
+database
+debacle
+deepfake
+demo
+detective
+dinamo
+docciaschiuma
+dodo
+domineddio
+dopa
+dopobarba
+dopodiscoteca
+dopoguerra
+dopolavoro
+dopolistino
+dopopartita
+dopopranzo
+doposcuola
+dopoteatro
+dormiveglia
+dosacaffe
+dragamine
+drittofilo
+duma
+duo
+débâcle
+ecatombe
+egira
+ego
+enalotto
+enduro
+entraineuse
+entraîneuse
+entrecôte
+entree
+entrofuoribordo
+entroterra
+entrovalle
+epilobio
+escludiregina
+ettowattora
+facsimile
+fellatio
+fermacarte
+fermoimmagine
+file
+finecorsa
+finesettimana
+flebo
+fondoschiena
+fondotinta
+fondovalle
+foramacchie
+foraneve
+forapaglie
+forapietre
+forasiepe
+foraterra
+frangibiade
+frangifiamma
+frangiluce
+frangimare
+frangionde
+frangipane
+frangisole
+frangivento
+frangizolle
+frenasterzo
+friendzone
+fuordopera
+fuoribusta
+fuorigioco
+fuorionda
+fuoripagina
+fuoriprogramma
+fuoriscalmo
+fuoristrada
+future
+gabbacompagno
+gaffe
+gaucho
+gauge
+gazebo
+gazpacho
+gelée
+gianduia
+gigawattora
+girovita
+goleada
+gorgonzola
+granuloplasma
+griffe
+grillotalpa
+gringo
+guardacaccia
+guardacanapo
+guardacatena
+guardacavo
+guardacenere
+guardacorda
+guardacorpo
+guardacoste
+guardagola
+guardamano
+guardapalma
+guardapinna
+guardaporto
+guardastanca
+guardatesta
+guardatrama
+guardavia
+guardavivande
+guardiacoste
+guepiere
+guidapopolo
+guidavalvola
+hobo
+igloo
+ikebana
+imago
+imbottavino
+impala
+indie
+infilaguaine
+infilaperle
+info
+infornapane
+ingrassabue
+interscuola
+intervideo
+intro
+iradiddio
+jacquerie
+jive
+jojoba
+joule
+jumbo
+kakemono
+kamikaze
+karaoke
+kazoo
+lanciabombe
+lanciafiamme
+lanciagranate
+lasciapassare
+laserfoto
+lavabiancheria
+lavasciuga
+lavastoviglie
+libido
+lime
+limousine
+lingerie
+lucidalabbra
+lungomare
+lungosenna
+lungotevere
+macao
+macarena
+machete
+macinapepe
+magazine
+magnitudo
+mambo
+manga
+mangiafuoco
+manicure
+manzanilla
+mapo
+marketplace
+mascotte
+maximoto
+megawattora
+metadinamo
+meteo
+microampere
+millecento
+miniserie
+monocalibro
+monoposto
+monoscocca
+monovolume
+montapanna
+mousse
+nanoampere
+nanocurie
+narco
+navajo
+ninja
+nirvana
+oltretomba
+ortofrutta
+osanna
+ouverture
+overdose
+palaghiaccio
+panama
+parabrezza
+paracadute
+paracielo
+parapendio
+parapiglia
+pareo
+paria
+passamontagna
+passaparola
+passaruota
+pedicure
+pentateuco
+pernizie
+photosite
+piglianculo
+pile
+pipeline
+pirla
+placebo
+politeama
+poncho
+porridge
+portaamalgama
+portabandiera
+portabiancheria
+portabombe
+portabottiglie
+portabrande
+portaburro
+portacanne
+portacarrucola
+portacarta
+portacellulare
+portacenere
+portachiatte
+portacipria
+portacravatte
+portafiaccole
+portafortuna
+portafotografie
+portafrusta
+portafrutta
+portaghiaccio
+portagioie
+portaimmondizie
+portaimpronta
+portainsegna
+portalampada
+portalampade
+portalandre
+portamalgama
+portamatita
+portamatite
+portamiccia
+portamine
+portamonete
+portampolle
+portamusica
+portaolio
+portapatente
+portapenne
+portapillole
+portapipe
+portaposate
+portapunta
+portapunte
+portareca
+portareliquie
+portarinfuse
+portasaponetta
+portascalmiera
+portaspugna
+portatelefonino
+portatessere
+portatutto
+portauova
+portavivande
+portavoce
+pressazolle
+pro
+promemoria
+pruderie
+puma
+pungitopo
+punkabbestia
+qualcosa
+quarantottore
+quattroruote
+quechua
+querelle
+radiocinema
+ragtime
+rancho
+rasta
+ratatouille
+rave
+reggae
+reggicalze
+reggilibro
+remake
+retrobottega
+retroscena
+rho
+riempibottiglie
+rimalmezzo
+risiko
+roulotte
+routine
+sabba
+saccapane
+saggiavino
+sake
+salgemma
+salpaancora
+salpancore
+saltamindosso
+saltarupe
+salvacatena
+salvamuro
+salvapunte
+salvaroba
+salvavita
+saudade
+sbucciapatate
+scaldaacqua
+scendiletto
+schiacciapatate
+scioglilingua
+segnalinee
+segnavento
+segnavia
+selfie
+setterosa
+sexgate
+sfasciacarrozze
+shampoo
+share
+similpelle
+sire
+skyline
+slide
+smorzacandela
+socialite
+solfatare
+sopraccoda
+sopraluce
+soprannolo
+soprassella
+sottobottiglia
+sottocipria
+sottocoda
+sottocute
+sottomuro
+sottopancia
+sottopelle
+sottopentola
+sottoscala
+sottoscarpa
+sottosella
+sottosopra
+sottotesta
+spa
+spaccalegna
+spaccaossa
+spalaneve
+spandicera
+spandiconcime
+spandifiamma
+spandifieno
+spandighiaia
+spandiletame
+spandiliquame
+sparatutto
+spargifiamma
+spargipepe
+spargisale
+spargitalco
+spartiacque
+sparticampo
+spartifiamma
+spartifiamme
+spartifuoco
+spartigrano
+spartineve
+spartiore
+spartitraffico
+spazzacampagna
+spazzaforno
+spazzamare
+spazzamine
+spegnifiamma
+spremifrutta
+spruzzabiancheria
+sputafuoco
+squarciasacco
+squarciavento
+squartavento
+stacciaburatta
+stendibiancheria
+steno
+stereo
+straccabraccia
+stracciasacco
+stringilama
+stringinaso
+strozzascotte
+struggicuore
+struggigrano
+sturabottiglie
+succiacapre
+suite
+superbike
+superenalotto
+supergallo
+superpiuma
+surplace
+suspense
+sutra
+tackle
+tagliaborse
+tagliacedole
+tagliacerchio
+tagliacque
+tagliacuce
+tagliaerba
+tagliaferro
+tagliafieno
+tagliafuoco
+tagliagole
+taglialegna
+tagliamare
+tagliapasta
+tagliapatate
+tagliapietre
+tagliapoggio
+tagliarete
+tagliascintille
+tagliasfoglia
+tagliasiepe
+tagliaunghie
+tagliauova
+tagliavento
+tagliazolle
+tambua
+tanga
+tao
+tascapane
+telecinema
+telefoto
+televideo
+temperamatita
+temperamatite
+temperamine
+tendicatena
+tendicinghia
+tendifilo
+tendipaterazzo
+tendiscarpe
+tequila
+terawattora
+tesabase
+tesabugna
+tesla
+testacoda
+testacroce
+the
+tientibene
+tirabrace
+tiracampanello
+tiracatena
+tirafilo
+tiraforme
+tiralatte
+tiralinee
+tiralingua
+tiramolle
+tiraolio
+tirapelle
+tirasuole
+tiremmolla
+toboga
+toccasana
+tornasole
+torpedo
+tosaerba
+totocalcio
+tournee
+tournée
+traccialinee
+treruote
+triccaballacca
+trinciafoglia
+trinciapaglia
+trinciapollo
+tritaghiaccio
+tritaossa
+tritaprezzemolo
+tritatutto
+troppopieno
+troupe
+trousse
+tulle
+turafalle
+turbo
+turbodinamo
+turbomoto
+tussilago
+tuttala
+tuttotondo
+ufo
+vaquero
+vectolite
+vergadoro
+verve
+viagra
+vice
+videogame
+videotape
+vihara
+virago
+voltafieno
+voltamaschio
+voltamperora
+voltapietre
+voltariso
+voodoo
+vorago
+votamele
+votazucchine
+vuotamele
+vuotazucchine
+walhalla
+waterloo
+wattora
+website
+webzine
+welfare
+yakuza
+yole
+zafra
+zenana
+zippo

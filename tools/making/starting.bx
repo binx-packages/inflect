@@ -259,8 +259,8 @@ let PHRASES = """
   # 'yes': every word does, cartes bancaires. 'no': the last one does, bank cards.
   every word: yes  # example
 
-  # With 'yes': the words that end the plural. What follows says which kind it is,
-  # and stays: numéros de commande. A longer list goes on in lines that start with
+  # The words that end the plural. What follows says which kind it is, and stays:
+  # numéros de commande, and glass med vann in Norwegian. A longer list goes on in lines that start with
   # a space.
   links: de du des à en pour sans avec et  # example
 

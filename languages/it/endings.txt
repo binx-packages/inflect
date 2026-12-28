@@ -1,0 +1,127 @@
+# Italian: how words end, and what the end becomes in the plural. It holds for
+# every word that has no line in words.txt; the longest ending wins.
+
+# What has no line here doesn't change: città, bar, crisi, virtù.
+- -
+
+# libro, casa, notte.
+-o -i
+-e -i
+-a -e
+
+# negozio, negozi: one i. The i that is said long (zio, zii) has lines in words.txt.
+-io -i
+
+# The sound of c and g stays: an h before the i or the e.
+-co -chi
+-go -ghi
+-ca -che
+-ga -ghe
+
+# But medico, medici, psicologo, psicologi, esofago, esofagi.
+-ico -ici
+-aco -aci
+-roco -roci
+-ologo -ologi
+-fago -fagi
+
+# The i of -cia and -gia stays after a vowel (camicia, camicie), and goes after a
+# consonant (arancia, arance; spiaggia, spiagge).
+-cia -cie
+-gia -gie
+-ccia -cce
+-ncia -nce
+-rcia -rce
+-scia -sce
+-ggia -gge
+-ngia -nge
+
+# Words from Greek: problema, sistema, sintoma, dramma, poeta. And people:
+# artista, omicida, monarca.
+-ema -emi
+-oma -omi
+-gramma -grammi
+-auma -aumi
+-asma -asmi
+-derma -dermi
+-orama -orami
+-igma -igmi
+-ogma -ogmi
+-ocita -ociti
+-nauta -nauti
+-peuta -peuti
+-iota -ioti
+-ista -isti -iste
+-iera -iere
+-cida -cidi
+-arca -archi
+
+# These have -i in the plural too, where -o is the usual one: poteri, potere.
+-one -oni
+-tore -tori
+-sore -sori
+-ore -ori
+-ante -anti
+-ente -enti
+-mento -menti
+-ale -ali
+-ile -ili
+-bile -bili
+-ese -esi
+-iere -ieri
+-gine -gini
+-tudine -tudini
+-lare -lari
+-trice -trici
+-ismo -ismi
+-ario -ari
+-torio -tori
+-foro -fori
+-fora -fore
+-fono -foni
+-resa -rese
+-fesa -fese
+-tesa -tese
+-iede -iedi
+-ificio -ifici
+-icidio -icidi
+-enne -enni
+-copio -copi
+-aio -ai
+-toio -toi
+-gio -gi
+-cio -ci
+-glio -gli
+-izio -izi
+
+# Foreign words that end in e don't change: garage, software. But etichetta,
+# etichette.
+-etta -ette
+-ette -ette
+-age -age
+-ware -ware
+-byte -byte
+
+# Words that end in i, from Greek: analisi, ipnosi, stasi.
+-oso -osi
+-osi -osi
+-fosi -fosi
+-crosi -crosi
+-brosi -brosi
+-mbosi -mbosi
+-icosi -icosi
+-opoli -opoli
+-asi -asi
+-lisi -lisi
+-tesi -tesi
+-gnosi -gnosi
+-genesi -genesi
+-cinesi -cinesi
+-feresi -feresi
+
+# Without its accent, as in the name of a type: Attivita, attivita.
+-alita -alita
+-ilita -ilita
+-osita -osita
+-ivita -ivita
+-icita -icita

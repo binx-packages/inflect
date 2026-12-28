@@ -254,8 +254,10 @@ enum Locale {
   // Icelandic: which form a number asks for, and no words
   Is = "is"
 
-  // Italian: letters, signs and which form a number asks for, no plurals yet
+  // Italian. it-IT, it-CH: the same
   It = "it"
+  ItIT = "it-IT"
+  ItCH = "it-CH"
 
   // Inuktitut: which form a number asks for, and no words
   Iu = "iu"
@@ -398,8 +400,9 @@ enum Locale {
   // Nama: which form a number asks for, and no words
   Naq = "naq"
 
-  // Norwegian Bokmål: letters, signs and which form a number asks for, no plurals yet
+  // Norwegian Bokmål. nb-NO: the same
   Nb = "nb"
+  NbNO = "nb-NO"
 
   // North Ndebele: which form a number asks for, and no words
   Nd = "nd"
@@ -686,7 +689,7 @@ enum Locale {
   // number asks for, and for some its letters and signs.
   fn has_words(self) -> Bool {
     match self {
-      En, EnUS, EnCA, EnGB, EnAU, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, Pt, PtBR, PtPT -> true
+      En, EnUS, EnCA, EnGB, EnAU, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, It, ItIT, ItCH, Nb, NbNO, Pt, PtBR, PtPT -> true
       _ -> false
     }
   }
@@ -802,6 +805,8 @@ fn by_code(code: String) -> Locale? {
     "io" -> Io
     "is" -> Is
     "it" -> It
+    "it-it" -> ItIT
+    "it-ch" -> ItCH
     "ita" -> It
     "iu" -> Iu
     "ja" -> Ja
@@ -856,7 +861,8 @@ fn by_code(code: String) -> Locale? {
     "nah" -> Nah
     "naq" -> Naq
     "nb" -> Nb
-    "nob", "nno", "nn", "no" -> Nb
+    "nb-no" -> NbNO
+    "nob", "nor", "no", "nno", "nn" -> Nb
     "nd" -> Nd
     "ne" -> Ne
     "nl" -> Nl

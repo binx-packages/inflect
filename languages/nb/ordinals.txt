@@ -1,0 +1,5 @@
+# Norwegian Bokmål: what follows a number to say its place.
+
+# 1., 2.
+first: .
+others: .

@@ -1,0 +1,120 @@
+/*
+  it_test.bx: Italian.
+*/
+
+import inflect
+
+fn test_italian_words() {
+  let it = inflect.italian()
+  let pairs = {
+    "libro": "libri",
+    "casa": "case",
+    "notte": "notti",
+    "ordine": "ordini",
+    "amica": "amiche",
+    "amico": "amici",
+    "medico": "medici",
+    "banco": "banchi",
+    "lago": "laghi",
+    "dialogo": "dialoghi",
+    "psicologo": "psicologi",
+    "negozio": "negozi",
+    "zio": "zii",
+    "arancia": "arance",
+    "camicia": "camicie",
+    "spiaggia": "spiagge",
+    "farmacia": "farmacie",
+    "stazione": "stazioni",
+    "laboratorio": "laboratori",
+    "attore": "attori",
+    "problema": "problemi",
+    "sistema": "sistemi",
+    "artista": "artisti",
+    "lista": "liste",
+    "uomo": "uomini",
+    "uovo": "uova",
+    "mano": "mani",
+    "città": "città",
+    "caffè": "caffè",
+    "crisi": "crisi",
+    "bar": "bar",
+    "computer": "computer",
+    "foto": "foto",
+    "serie": "serie",
+    "moglie": "mogli",
+    "bagel": "bagel",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(it.plural(one), many)
+    assert_eq(it.singular(many), one)
+    assert_eq(it.singular(one), one)
+  }
+
+  // Plurals that are read, and not written: two women who are artists.
+  assert_eq(it.singular("artiste"), "artista")
+  assert_eq(it.singular("bracci"), "braccio")
+}
+
+fn test_italian_phrases() {
+  let it = inflect.italian()
+  let pairs = {
+    "carta rossa": "carte rosse",
+    "carta di credito": "carte di credito",
+    "punto di vista": "punti di vista",
+    "numero d'ordine": "numeri d'ordine",
+    "stazione della metropolitana": "stazioni della metropolitana",
+    "ex-presidente": "ex-presidenti",
+    "LineaDiOrdine": "LineeDiOrdine",
+    "LIBRO": "LIBRI",
+    "Città": "Città",
+    "ONG": "ONG",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(it.plural(one), many)
+    assert_eq(it.singular(many), one)
+  }
+}
+
+fn test_italian_numbers() {
+  let it = inflect.italian().thousands(".")
+  assert_eq(it.count("caffè", 0), "0 caffè")
+  assert_eq(it.count("libro", 0), "0 libri")
+  assert_eq(it.count("libro", 1), "1 libro")
+  assert_eq(it.count("libro", 12500), "12.500 libri")
+  assert_eq(it.ordinal(1), "1º")
+  assert_eq(it.feminine().ordinal(3), "3ª")
+  assert_eq(it.from_ordinal("2°") ?? 0, 2)
+  assert_eq(it.from_ordinal("3rd") ?? 0, 0)
+  assert_eq(it.place_form(8), inflect.Many)
+}
+
+// The name of a type has no accents, and its table has none either.
+fn test_italian_tables() {
+  let it = inflect.italian()
+  let pairs = {
+    "Ordine": "ordini",
+    "LineaDiOrdine": "linee_di_ordine",
+    "Citta": "citta",
+    "Attivita": "attivita",
+    "Cliente": "clienti",
+    "Prodotto": "prodotti",
+    "Categoria": "categorie",
+    "Negozio": "negozi",
+    "Indirizzo": "indirizzi",
+    "Utente": "utenti",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(it.table(one), table)
+    assert_eq(it.type_name(table), one)
+    assert_eq(it.type_name(it.address(one)), one)
+    assert_eq(it.foreign_type(it.foreign_key(one)), one)
+  }
+}
+
+fn test_italian_texts() {
+  assert_eq(inflect.italian().apa("una notte nel porto vecchio"), "Una Notte nel Porto Vecchio")
+  assert_eq(inflect.slugs().language(inflect.It).make("Pane & caffè @ Montréal"), "pane-e-caffe-chiocciola-montreal")
+}

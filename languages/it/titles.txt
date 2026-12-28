@@ -1,0 +1,6 @@
+# Italian: the words a title writes small.
+
+small:
+  a ad al alla allo ai agli alle con col da dal dalla dallo dai dagli dalle di
+  del della dello dei degli delle e ed fra gli i il in la le lo nel nella nello
+  nei negli nelle o per su sul sulla sullo sui sugli sulle tra un una uno

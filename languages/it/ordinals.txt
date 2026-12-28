@@ -1,0 +1,11 @@
+# Italian: what follows a number to say its place.
+
+# 1º, 1ª, 2º, 2ª
+first: º
+first feminine: ª
+others: º
+others feminine: ª
+
+# What else people write. from_ordinal() reads it, and nothing writes it.
+read first: ° o a mo ma
+read others: ° o a do da mo ma

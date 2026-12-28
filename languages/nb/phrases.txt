@@ -1,0 +1,8 @@
+# Norwegian Bokmål: which words of a phrase take the plural.
+
+# The last one does: rød bil becomes rød biler. The adjective would change too
+# (røde biler), and inflect only knows nouns.
+
+# What follows one of these stays: glass med vann.
+links:
+  av med til for på i fra om uten mot under over ved etter mellom hos som

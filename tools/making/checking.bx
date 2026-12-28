@@ -157,8 +157,8 @@ private fn missing(f: Folder) -> List[Problem] {
   if f.setting("every word") == "yes" and f.setting("links") == "" {
     out.push(Problem("{f.path}/phrases.txt", 0, "every word of a phrase takes the plural, and no word stops it. Write the small words after 'links:', like of and with", true))
   }
-  if f.setting("every word") != "yes" and f.setting("links") + f.setting("prefixes") != "" {
-    out.push(Problem("{f.path}/phrases.txt", 0, "'links' and 'prefixes' do nothing without 'every word: yes'"))
+  if f.setting("every word") != "yes" and f.setting("prefixes") != "" {
+    out.push(Problem("{f.path}/phrases.txt", 0, "'prefixes' do nothing without 'every word: yes'"))
   }
   out
 }

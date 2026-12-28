@@ -1,0 +1,17 @@
+# Italian: which words of a phrase take the plural.
+
+# Every word does: carte bancarie.
+every word: yes
+
+# What follows one of these says which kind it is, and stays: punti di vista,
+# numeri d'ordine.
+links:
+  di d del dello della dell dei degli delle a ad al allo alla all ai agli alle
+  da dal dallo dalla dall dai dagli dalle in nel nello nella nell nei negli
+  nelle con col per su sul sullo sulla sull sui sugli sulle senza tra fra e ed
+  o che contro sotto sopra
+
+# Before a dash, these don't change: ex-presidenti.
+prefixes:
+  ex vice anti auto pre post pro sub super semi multi inter intra mini macro
+  micro non italo franco anglo ispano greco euro socio tecnico politico

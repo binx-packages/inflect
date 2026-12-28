@@ -424,7 +424,7 @@ fn test_mistakes() -> ! {
   portuguese(p)?
   put(p, "pt/words.txt", "pão pães\npão pãos\npão pães\n-ão -ões\nPão Pães\na>b\nhipopotomonstrosesquipedaliofobia\npães pãeses\n")?
   put(p, "pt/endings.txt", "-ão -ões\nmão mãos\n-desproporcionado -s\n")?
-  put(p, "pt/phrases.txt", "  de do\nlinks: de\nlinks: do\nevery one: yes\nnothing\n  more\n")?
+  put(p, "pt/phrases.txt", "  de do\nprefixes: ex\nprefixes: vice\nevery one: yes\nnothing\n  more\n")?
   put(p, "pt/letters.txt", "ç\nş s\n")?
   put(p, "pt/ordinals.txt", "")?
   put(p, "pt/verbs.txt", "")?
@@ -445,11 +445,11 @@ fn test_mistakes() -> ! {
     "pt/endings.txt:3\n    '-desproporcionado' is too long: 11 bytes",
     "pt/endings.txt\n    what does a word do when no ending fits?",
     "pt/phrases.txt:1\n    a line that starts with a space",
-    "pt/phrases.txt:3\n    'links' is there twice",
+    "pt/phrases.txt:3\n    'prefixes' is there twice",
     "pt/phrases.txt:4\n    'every one' has no meaning here: write 'every word: ...', 'links: ...', 'prefixes: ...'",
     "pt/phrases.txt:5\n    'nothing' has no meaning here",
     "pt/phrases.txt:6\n    a line that starts with a space",
-    "pt/phrases.txt\n    'links' and 'prefixes' do nothing without 'every word: yes'",
+    "pt/phrases.txt\n    'prefixes' do nothing without 'every word: yes'",
     "pt/letters.txt:1\n    a line here is a letter",
     "pt/ordinals.txt\n    how is 1st written?",
     "pt/verbs.txt\n    this file has no meaning here: a language has language.txt, ",

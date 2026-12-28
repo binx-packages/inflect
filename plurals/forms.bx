@@ -101,7 +101,17 @@ fn heads(set: inflect.Inflector, text: String, b: List[Int]) -> List[Int] {
     return phrase_heads(text, b, l.links, l.prefixes)
   }
   let n = b.len() / 2
-  set.all_words ? splitting.all_of(n) : [n - 1]
+  if set.all_words {
+    return splitting.all_of(n)
+  }
+
+  // The last word, or the one before the first link: glass MED vann.
+  for i in 1..n {
+    if l.links != "" and chars.in_list(l.links, splitting.nth(text, b, i)) {
+      return [i - 1]
+    }
+  }
+  [n - 1]
 }
 
 // Which words of a phrase take the plural in French, Spanish and Portuguese:

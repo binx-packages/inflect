@@ -1,0 +1,5 @@
+# Norwegian Bokmål: the words a title writes small.
+
+small:
+  av den det de eller en et fra for i med mot og om over på som til under uten
+  ved
