@@ -1,0 +1,206 @@
+# Turkish: the words that don't follow rules.bx. A word, its plural, then other
+# plurals that people write.
+
+# ---------------------------------------------------------------- -ler after a, ı, o or u
+
+# Words from Arabic and French whose last sound is soft.
+alkol alkoller
+amiral amiraller
+ampul ampuller
+atol atoller
+beraat beraatler
+cemaat cemaatler
+dijital dijitaller
+dikkat dikkatler
+ekol ekoller
+emlak emlakler
+emsal emsaller
+feragat feragatler
+festival festivaller
+final finaller
+formol formoller
+global globaller
+gol goller
+golf golfler
+hakikat hakikatler
+hal haller
+harf harfler
+harp harpler
+hayal hayaller
+hilal hilaller
+hâl hâller
+ideal idealler
+idol idoller
+idrak idrakler
+ihlal ihlaller
+ihmal ihmaller
+ihtilal ihtilaller
+ihtimal ihtimaller
+ikmal ikmaller
+illegal illegaller
+imal imaller
+integral integraller
+intikal intikaller
+iptal iptaller
+istikbal istikballer
+istiklal istiklaller
+istirahat istirahatler
+itaat itaatler
+ithal ithaller
+işgal işgaller
+iştirak iştirakler
+kabahat kabahatler
+kabul kabuller
+kalp kalpler
+kanaat kanaatler
+kardinal kardinaller
+katedral katedraller
+kolesterol kolesteroller
+kristal kristaller
+kıraat kıraatler
+lokal lokaller
+mahal mahaller
+mahsul mahsuller
+mareşal mareşaller
+menfaat menfaatler
+mesul mesuller
+metal metaller
+metropol metropoller
+meçhul meçhuller
+meşgul meşguller
+misal misaller
+müracaat müracaatler
+nasihat nasihatler
+normal normaller
+opal opaller
+orijinal orijinaller
+portal portaller
+protokol protokoller
+refakat refakatler
+rol roller
+saat saatler
+sadakat sadakatler
+santral santraller
+sembol semboller
+seyahat seyahatler
+sinyal sinyaller
+spiral spiraller
+suistimal suistimaller
+termal termaller
+terminal terminaller
+timsal timsaller
+usul usuller
+vaat vaatler
+vals valsler
+vokal vokaller
+şefkat şefkatler
+karakol karakollar
+
+# ---------------------------------------------------------------- the end looks like a plural
+
+dolar dolarlar
+yular yularlar
+kiler kilerler
+skaler skalerler
+
+# ---------------------------------------------------------------- two words, the second one's owner
+
+# The plural goes before the last vowel: kart, kredi kartı, kredi kartları. inflect
+# can't see that in a word it doesn't know: yeni kapı is yeni kapılar.
+buzdolabı buzdolapları
+kitabevi kitabevleri
+yayınevi yayınevleri
+havaalanı havaalanları
+ayçiçeği ayçiçekleri
+yılbaşı yılbaşları
+aşevi aşevleri
+polisevi polisevleri
+kredi-kartı kredi-kartları
+banka-kartı banka-kartları
+banka-hesabı banka-hesapları
+e-posta-adresi e-posta-adresleri
+web-sitesi web-siteleri
+doğum-günü doğum-günleri
+iş-günü iş-günleri
+ödeme-yöntemi ödeme-yöntemleri
+sipariş-kalemi sipariş-kalemleri
+stok-hareketi stok-hareketleri
+ürün-kategorisi ürün-kategorileri
+kargo-şirketi kargo-şirketleri
+
+# ---------------------------------------------------------------- words that types are named after
+
+# These follow the rule. They're here for the name of a type, which has no accents:
+# Urun and Kullanici would take the other ending.
+adım adımlar
+aktör aktörler
+alıcı alıcılar
+alış alışlar
+aracı aracılar
+arkadaş arkadaşlar
+asansör asansörler
+ay aylar
+ayakkabı ayakkabılar
+ayrıntı ayrıntılar
+ağırlık ağırlıklar
+bakım bakımlar
+balık balıklar
+bağlantı bağlantılar
+bölüm bölümler
+bülten bültenler
+dağıtıcı dağıtıcılar
+direktör direktörler
+doktor doktorlar
+dönüş dönüşler
+düğün düğünler
+editör editörler
+faktör faktörler
+fırın fırınlar
+giriş girişler
+göl göller
+görüntü görüntüler
+görüş görüşler
+göz gözler
+gün günler
+hafta haftalar
+kapı kapılar
+katılımcı katılımcılar
+kayıt kayıtlar
+konsolos konsoloslar
+kullanıcı kullanıcılar
+köy köyler
+kültür kültürler
+kız kızlar
+mutfak mutfaklar
+müşteri müşteriler
+ortalama ortalamalar
+sanatçı sanatçılar
+satıcı satıcılar
+satır satırlar
+satış satışlar
+sayı sayılar
+sektör sektörler
+söz sözler
+sürücü sürücüler
+sürüm sürümler
+sınıf sınıflar
+taşıyıcı taşıyıcılar
+toplantı toplantılar
+tür türler
+yanıt yanıtlar
+yarış yarışlar
+yarışmacı yarışmacılar
+yazı yazılar
+yönetici yöneticiler
+yüz yüzler
+yıl yıllar
+çalışan çalışanlar
+çocuk çocuklar
+çözüm çözümler
+çıkış çıkışlar
+ödül ödüller
+ölçü ölçüler
+özgürlük özgürlükler
+öğün öğünler
+ürün ürünler
+şoför şoförler

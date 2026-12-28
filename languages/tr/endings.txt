@@ -1,0 +1,9 @@
+# Turkish: the endings of words from French and Arabic, which take -ler although
+# their last vowel is a or o. Every other word follows rules.bx.
+
+# materyal, radikal, general, kontrol.
+-yal -yaller
+-ikal -ikaller
+-eral -eraller
+-oral -oraller
+-rol -roller

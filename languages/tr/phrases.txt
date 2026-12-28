@@ -1,0 +1,4 @@
+# Turkish: which words of a phrase take the plural.
+
+# The last one does: kırmızı araba, kırmızı arabalar.
+every word: no

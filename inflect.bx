@@ -38,7 +38,7 @@ export plurals.form.{Form, Forms}
 
 // One function for each language with words. `binx run tools/language.bx make`
 // writes this line, and only this one.
-export made.speaking.{english, french, italian, norwegian_bokmal, portuguese, spanish}
+export made.speaking.{english, french, italian, norwegian_bokmal, portuguese, spanish, turkish}
 
 import letters.{writer}
 import cases.{rewriting, splitting, titles}

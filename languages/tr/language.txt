@@ -2,5 +2,17 @@
 
 name: Turkish
 
-# How else programs write the language.
+# Other names of the same thing: a region that has nothing of its own yet.
+aliases: tr-TR
+
+# How else programs write the language: the three letters of ISO 639-2.
 codes: tur
+
+# A type has no accents: Urun for ürün.
+accents: names
+
+# After a number, a word is in the singular: 3 kitap.
+after a number: singular
+
+# Abbreviations take an apostrophe (SMS'ler), so they're left as they are.
+acronyms change: no

@@ -1,0 +1,38 @@
+/*
+  languages/tr/rules.bx: Turkish, where the last vowel of a word says how its
+  plural ends: -lar after a, ı, o and u, -ler after e, i, ö and ü. The text files
+  beside it have the words that do something else.
+*/
+
+fn plural(w: String) -> String {
+  // Already a plural: kitaplar.
+  singular(w) != w ? w : w + (is_front(w, w.len()) ? "ler" : "lar")
+}
+
+fn singular(w: String) -> String {
+  let n = w.len() - 3
+  if n < 2 or not (w.ends_with("lar") or w.ends_with("ler")) {
+    return w
+  }
+  w.slice(0, n)
+}
+
+// Is the last vowel before byte `end` one of e, i, ö and ü? A word without a
+// vowel is an abbreviation, whose letters are read with an e.
+private fn is_front(w: String, end: Int) -> Bool {
+  var i = end
+  while i > 0 {
+    i -= 1
+    match w.byte(i) {
+      // a, o, u
+      97, 111, 117 -> return false
+      // e, i
+      101, 105 -> return true
+      // The second byte of ı, â and û, then of ö, ü and î.
+      0xB1, 0xA2, 0xBB -> return false
+      0xB6, 0xBC, 0xAE -> return true
+      _ -> {}
+    }
+  }
+  true
+}

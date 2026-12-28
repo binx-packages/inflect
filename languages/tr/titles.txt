@@ -1,0 +1,3 @@
+# Turkish: the words a title writes small.
+
+small: ve veya ile ya da de ki mi mı mu mü için

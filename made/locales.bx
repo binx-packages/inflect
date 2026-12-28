@@ -18,6 +18,7 @@ fn with_words() -> List[Locale] {
     locale.Nb,
     locale.Pt,
     locale.PtPT,
+    locale.Tr,
   ]
 }
 
@@ -33,6 +34,7 @@ fn words_of(l: Locale) -> Language? {
     Nb, NbNO -> nb.language()
     Pt, PtBR -> pt.language()
     PtPT -> pt_pt.language()
+    Tr, TrTR -> tr.language()
     _ -> Language(counts: counts_of(l), places: places_of(l))
   }
 }
@@ -40,7 +42,7 @@ fn words_of(l: Locale) -> Language? {
 // Which form a number asks for.
 fn counts_of(l: Locale) -> fn(Amount) -> Form {
   match l {
-    Af, An, Asa, Az, Bal, Bem, Bez, Bg, Brx, Ce, Cgg, Chr, Ckb, Dv, Ee, El, Eo, Eu, Fo, Fur, Gsw, Ha, Haw, Hu, Jgo, Jmc, Ka, Kaj, Kcg, Kk, Kkj, Kl, Ks, Ksb, Ku, Ky, Lb, Lg, Mas, Mgo, Ml, Mn, Mr, Nah, Nb, NbNO, Nd, Ne, Nnh, Nr, Ny, Nyn, Om, Or, Os, Pap, Ps, Rm, Rof, Rwk, Saq, Sd, Sdh, Seh, Sn, So, Sq, Ss, Ssy, St, Syr, Ta, Te, Teo, Tig, Tk, Tn, Tr, Ts, Ug, Uz, Ve, Vo, Vun, Wae, Xh, Xog -> counting.counts_bg
+    Af, An, Asa, Az, Bal, Bem, Bez, Bg, Brx, Ce, Cgg, Chr, Ckb, Dv, Ee, El, Eo, Eu, Fo, Fur, Gsw, Ha, Haw, Hu, Jgo, Jmc, Ka, Kaj, Kcg, Kk, Kkj, Kl, Ks, Ksb, Ku, Ky, Lb, Lg, Mas, Mgo, Ml, Mn, Mr, Nah, Nb, NbNO, Nd, Ne, Nnh, Nr, Ny, Nyn, Om, Or, Os, Pap, Ps, Rm, Rof, Rwk, Saq, Sd, Sdh, Seh, Sn, So, Sq, Ss, Ssy, St, Syr, Ta, Te, Teo, Tig, Tk, Tn, Tr, TrTR, Ts, Ug, Uz, Ve, Vo, Vun, Wae, Xh, Xog -> counting.counts_bg
     Ak, Bho, Csw, Guw, Ln, Mg, Nso, Pa, Ti, Wa -> counting.counts_ak
     Am, As, Bn, Doi, Fa, Gu, Hi, Kn, Kok, Pcm, Tg, Vi, Zu -> counting.counts_vi
     Ar, Ars -> counting.counts_ar
@@ -86,7 +88,7 @@ fn counts_of(l: Locale) -> fn(Amount) -> Form {
 fn places_of(l: Locale) -> fn(Amount) -> Form {
   match l {
     Af -> counting.places_af
-    Ak, Am, An, Ar, Ars, Asa, Ast, Bem, Bez, Bho, Bm, Bo, Br, Brx, Bs, Ce, Ceb, Cgg, Chr, Ckb, Cs, Csw, Cv, Da, De, Doi, Dsb, Dv, Dz, Ee, El, Eo, Et, Eu, Fa, Ff, Fi, Fo, Fur, Fy, Gl, Gsw, Guw, Gv, Ha, Haw, He, Hnj, Hr, Hsb, Ia, Id, Ie, Ig, Ii, Io, Is, Iu, Ja, Jbo, Jgo, Jmc, Jv, Kab, Kaj, Kcg, Kde, Kea, Kkj, Kl, Km, Kn, Ko, Ks, Ksb, Ksh, Ku, Ky, Lag, Lb, Lg, Lkt, Ln, Lt, Lv, Mas, Mg, Mgo, Ml, Mn, Mt, My, Nah, Naq, Nb, NbNO, Nd, Nl, Nnh, Nqo, Nr, Nso, Ny, Nyn, Om, Os, Osa, Pa, Pap, Pcm, Pl, Prg, Ps, Pt, PtBR, PtPT, Rm, Rof, Ru, Rwk, Sah, Saq, Sat, Sd, Sdh, Se, Seh, Ses, Sg, Sgs, Shi, Si, Sk, Sl, Sma, Smi, Smj, Smn, Sms, Sn, So, Sr, Ss, Ssy, St, Su, Sw, Syr, Ta, Te, Teo, Tg, Th, Ti, Tig, Tn, To, Tpi, Tr, Ts, Tzm, Ug, Ur, Uz, Ve, Vo, Vun, Wa, Wae, Wo, Xh, Xog, Yi, Yo, Yue, Zh, Zu -> counting.places_cs
+    Ak, Am, An, Ar, Ars, Asa, Ast, Bem, Bez, Bho, Bm, Bo, Br, Brx, Bs, Ce, Ceb, Cgg, Chr, Ckb, Cs, Csw, Cv, Da, De, Doi, Dsb, Dv, Dz, Ee, El, Eo, Et, Eu, Fa, Ff, Fi, Fo, Fur, Fy, Gl, Gsw, Guw, Gv, Ha, Haw, He, Hnj, Hr, Hsb, Ia, Id, Ie, Ig, Ii, Io, Is, Iu, Ja, Jbo, Jgo, Jmc, Jv, Kab, Kaj, Kcg, Kde, Kea, Kkj, Kl, Km, Kn, Ko, Ks, Ksb, Ksh, Ku, Ky, Lag, Lb, Lg, Lkt, Ln, Lt, Lv, Mas, Mg, Mgo, Ml, Mn, Mt, My, Nah, Naq, Nb, NbNO, Nd, Nl, Nnh, Nqo, Nr, Nso, Ny, Nyn, Om, Os, Osa, Pa, Pap, Pcm, Pl, Prg, Ps, Pt, PtBR, PtPT, Rm, Rof, Ru, Rwk, Sah, Saq, Sat, Sd, Sdh, Se, Seh, Ses, Sg, Sgs, Shi, Si, Sk, Sl, Sma, Smi, Smj, Smn, Sms, Sn, So, Sr, Ss, Ssy, St, Su, Sw, Syr, Ta, Te, Teo, Tg, Th, Ti, Tig, Tn, To, Tpi, Tr, TrTR, Ts, Tzm, Ug, Ur, Uz, Ve, Vo, Vun, Wa, Wae, Wo, Xh, Xog, Yi, Yo, Yue, Zh, Zu -> counting.places_cs
     As, Bn -> counting.places_as
     Az -> counting.places_az
     Bal, Fil, Fr, FrFR, FrBE, FrCH, FrCA, Ga, Hy, Lo, Ms, Ro, Vi -> counting.places_fr
@@ -150,7 +152,7 @@ fn signs_of(l: Locale) -> Signs {
     Sl -> sl.signs()
     Sr -> sr.signs()
     Sv -> sv.signs()
-    Tr -> tr.signs()
+    Tr, TrTR -> tr.signs()
     Uk -> uk.signs()
     Vi -> vi.signs()
 

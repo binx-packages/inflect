@@ -1,0 +1,91 @@
+/*
+  tr_test.bx: Turkish.
+*/
+
+import inflect
+
+fn test_turkish_words() {
+  let tr = inflect.turkish()
+  let pairs = {
+    "kitap": "kitaplar",
+    "ev": "evler",
+    "kapı": "kapılar",
+    "çocuk": "çocuklar",
+    "okul": "okullar",
+    "müşteri": "müşteriler",
+    "ürün": "ürünler",
+    "göz": "gözler",
+    "rüzgâr": "rüzgârlar",
+    "mahkûm": "mahkûmlar",
+    "saat": "saatler",
+    "gol": "goller",
+    "kontrol": "kontroller",
+    "karakol": "karakollar",
+    "dolar": "dolarlar",
+    "buzdolabı": "buzdolapları",
+    "alarm": "alarmlar",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(tr.plural(one), many)
+    assert_eq(tr.plural(many), many)
+    assert_eq(tr.singular(many), one)
+    assert_eq(tr.singular(one), one)
+  }
+
+  // Without a vowel, and too short to be a plural.
+  assert_eq(tr.plural("pdf"), "pdfler")
+  assert_eq(tr.singular("lar"), "lar")
+}
+
+fn test_turkish_phrases() {
+  let tr = inflect.turkish()
+  let pairs = {
+    "kırmızı araba": "kırmızı arabalar",
+    "kredi kartı": "kredi kartları",
+    "Kitap": "Kitaplar",
+    "SMS": "SMS",
+  }
+  for one in pairs.keys() {
+    let many = pairs[one] ?? ""
+    assert_eq(tr.plural(one), many)
+    assert_eq(tr.singular(many), one)
+  }
+}
+
+// After a number, the word stays in the singular.
+fn test_turkish_numbers() {
+  let tr = inflect.turkish().thousands(".")
+  assert_eq(tr.count("kitap", 1), "1 kitap")
+  assert_eq(tr.count("kitap", 12500), "12.500 kitap")
+  assert_eq(tr.ordinal(3), "3.")
+  assert_eq(tr.from_ordinal("3.") ?? 0, 3)
+
+  // Your own rule still wins.
+  assert_eq(tr.singular_when(fn(n) => n == 1).count("kitap", 2), "2 kitaplar")
+}
+
+// The name of a type has no accents: the words of the list know their ending.
+fn test_turkish_tables() {
+  let tr = inflect.turkish()
+  let pairs = {
+    "Urun": "urunler",
+    "Kullanici": "kullanicilar",
+    "SiparisKalemi": "siparis_kalemleri",
+    "Musteri": "musteriler",
+    "Kategori": "kategoriler",
+    "Adres": "adresler",
+    "Saat": "saatler",
+  }
+  for one in pairs.keys() {
+    let table = pairs[one] ?? ""
+    assert_eq(tr.table(one), table)
+    assert_eq(tr.type_name(table), one)
+    assert_eq(tr.foreign_type(tr.foreign_key(one)), one)
+  }
+}
+
+fn test_turkish_texts() {
+  assert_eq(inflect.turkish().apa("kahve ve çay"), "Kahve ve Çay")
+  assert_eq(inflect.slugs().language(inflect.Tr).make("Kahve & çay"), "kahve-ve-cay")
+}

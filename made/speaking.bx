@@ -2,7 +2,7 @@
 // Change that, never this file.
 
 import inflect.{Inflector}
-import made.{es, fr, it, nb, pt}
+import made.{es, fr, it, nb, pt, tr}
 
 // English.
 fn english() -> Inflector {
@@ -32,4 +32,9 @@ fn norwegian_bokmal() -> Inflector {
 // Portuguese.
 fn portuguese() -> Inflector {
   Inflector(language: pt.language())
+}
+
+// Turkish.
+fn turkish() -> Inflector {
+  Inflector(language: tr.language())
 }

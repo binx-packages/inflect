@@ -612,8 +612,9 @@ enum Locale {
   // Tok Pisin: which form a number asks for, and no words
   Tpi = "tpi"
 
-  // Turkish: letters, signs and which form a number asks for, no plurals yet
+  // Turkish. tr-TR: the same
   Tr = "tr"
+  TrTR = "tr-TR"
 
   // Tsonga: which form a number asks for, and no words
   Ts = "ts"
@@ -689,7 +690,7 @@ enum Locale {
   // number asks for, and for some its letters and signs.
   fn has_words(self) -> Bool {
     match self {
-      En, EnUS, EnCA, EnGB, EnAU, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, It, ItIT, ItCH, Nb, NbNO, Pt, PtBR, PtPT -> true
+      En, EnUS, EnCA, EnGB, EnAU, Es, EsES, EsMX, EsAR, EsCO, Es419, Fr, FrFR, FrBE, FrCH, FrCA, It, ItIT, ItCH, Nb, NbNO, Pt, PtBR, PtPT, Tr, TrTR -> true
       _ -> false
     }
   }
@@ -943,6 +944,7 @@ fn by_code(code: String) -> Locale? {
     "to" -> To
     "tpi" -> Tpi
     "tr" -> Tr
+    "tr-tr" -> TrTR
     "tur" -> Tr
     "ts" -> Ts
     "tzm" -> Tzm
