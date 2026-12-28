@@ -194,6 +194,25 @@ fn every(root: String) -> List[Folder]! {
   out
 }
 
+// The folder of a code. An alias (pt-BR) has its language's, unless it has one of
+// its own; so has another code of the language (por). fr_ca is fr-CA.
+fn find(folders: List[Folder], code: String) -> Folder? {
+  let wanted = folder_of(code)
+  for f in folders {
+    if folder_of(f.code) == wanted {
+      return f
+    }
+  }
+  for f in folders {
+    for other in (f.setting("aliases") + " " + f.setting("codes")).split(" ") {
+      if other != "" and folder_of(other) == wanted {
+        return f
+      }
+    }
+  }
+  none
+}
+
 private fn folder(path: String, name: String, parent: String) -> Folder! {
   var f = Folder(path, code_of(name), parent)
   if name != folder_of(f.code) or not is_code(f.code) or parent != "" and not f.code.starts_with(parent + "-") {

@@ -5,27 +5,34 @@
 */
 
 import inflect
-import tools.making.{reading, values, writing}
+import tools.making.{reading, starting, values, writing}
 
 // The numbers it shows.
 let NUMBERS = [0, 1, 2, 5, 21]
 
 fn show(root: String, code: String, words: List[String]) -> String! {
   let folders = reading.every(root)?
+  let folder = match reading.find(folders, code) {
+    some(f) -> f
+    none -> return Invalid(starting.not_there(root, code))
+  }
+  var title = writing.name_of(folder, folders)
+  if reading.folder_of(code) != reading.folder_of(folder.code) {
+    title += " ({code} is another name for {folder.code})"
+  }
+  var out = [title]
   for s in values.every(folders) {
-    if s.folder.code != code {
+    if s.folder.code != folder.code {
       continue
     }
     let set = inflect.Inflector(language: s.language)
     let slugs = inflect.Slugs(signs: s.signs)
-    var out = [writing.name_of(s.folder, folders)]
     for w in words {
       out.push(word(set, slugs, w))
     }
     out.push(about(set, slugs))
-    return out.join("\n\n")
   }
-  Invalid("there's no {root}/{reading.folder_of(code)}/: `binx run tools/language.bx new {code} Name` makes it")
+  out.join("\n\n")
 }
 
 private fn word(set: inflect.Inflector, slugs: inflect.Slugs, w: String) -> String {

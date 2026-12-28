@@ -16,17 +16,10 @@ fn start(root: String, code: String, name: String, only: List[String]) -> String
   let parts = code.split("-")
   let folders = reading.every(root)?
   let path = parts.len() == 1 ? "{root}/{code}" : "{root}/{parts[0]}/{reading.folder_of(code)}"
-  if parts.len() == 1 {
-    if name == "" and not fs.exists("{path}/language.txt") {
-      return Invalid("say its name too, in English: new {code} Italian")
-    }
-  } else {
-    if not fs.exists("{root}/{parts[0]}") {
-      return Invalid("a region needs its language first: new {parts[0]} Name")
-    }
-    if only.len() == 0 {
-      return Invalid("a region only holds what differs from its language. Say what that is: new {code} {name ?: "Name"} --only words,signs\n\n{topics_text()}")
-    }
+  let alias = parts.len() > 1 and is_alias(code, folders)
+  let lacking = missing(root, code, name, only, folders)
+  if lacking != "" {
+    return Invalid(lacking)
   }
 
   var made: List[String] = []
@@ -48,7 +41,7 @@ fn start(root: String, code: String, name: String, only: List[String]) -> String
       continue
     }
     fs.make_dir(path)?
-    fs.write(whole, parts.len() == 1 ? of_language(file, name) : of_region(file, name ?: code, parts[0], folders))?
+    fs.write(whole, parts.len() == 1 ? of_language(file, name) : of_region(file, name, parts[0], folders))?
     made.push("  {whole}")
   }
   var out: List[String] = []
@@ -58,9 +51,65 @@ fn start(root: String, code: String, name: String, only: List[String]) -> String
   if there.len() > 0 {
     out.push("There already, and not touched:\n\n{there.join("\n")}")
   }
+  if alias {
+    out.push("{code} was another name for {parts[0]}. It has a folder now: a line in it wins over the one of {parts[0]}, and everything else is still {parts[0]}'s.")
+  }
   out.push("Next: replace the examples, then\n\n{next_steps(code)}")
   out.join("\n\n")
 }
+
+// ================================================================ what's missing
+
+let COMMAND = "binx run tools/language.bx new"
+
+// What `new` needs and didn't get, with the line to type; "" when it has it all.
+private fn missing(root: String, code: String, name: String, only: List[String], folders: List[Folder]) -> String {
+  let language = code.split("-")[0]
+  let region = code != language
+  if region and not fs.exists("{root}/{language}") {
+    return "a region needs its language first: new {language} Name"
+  }
+  let called = name ?: name_there(code, folders) ?: "\"{ITS_NAME}\""
+  if region and only.len() == 0 {
+    if is_alias(code, folders) {
+      return "{code} is another name for {language}, and follows all its rules. To give it a rule of its own, which wins over the one of {language}: {COMMAND} {code} {called} --only words"
+    }
+    let says = name == "" ? "The name is missing, and the files that differ from {language}." : "The files that differ from {language} are missing."
+    return "{says} Type: {COMMAND} {code} {called} --only words,signs"
+  }
+  if name == "" {
+    return "The name is missing. Type: {COMMAND} {code} {called}{region ? " --only {only.join(",")}" : ""}"
+  }
+  ""
+}
+
+// Is it a name of a language that has no folder of its own?
+private fn is_alias(code: String, folders: List[Folder]) -> Bool {
+  match reading.find(folders, code) {
+    some(f) -> f.code != code
+    none -> false
+  }
+}
+
+// For a command that got the code of a language that isn't there.
+fn not_there(root: String, code: String) -> String {
+  let only = code.contains("-") or code.contains("_") ? " --only words,signs" : ""
+  "there's no {root}/{reading.folder_of(code)}/. To make it: {COMMAND} {code} \"{ITS_NAME}\"{only}"
+}
+
+// The name of a language that has its folder already, or "".
+private fn name_there(code: String, folders: List[Folder]) -> String {
+  for f in folders {
+    if f.code == code {
+      return f.setting("name")
+    }
+  }
+  ""
+}
+
+let ITS_NAME = "Its name in English"
+
+// ================================================================ a language that's there
 
 // Is it there, without words, and without a word about how it counts?
 private fn wordless(code: String, folders: List[Folder]) -> Bool {

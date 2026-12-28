@@ -4,7 +4,7 @@
 */
 
 import inflect
-import tools.making.{writing}
+import tools.making.{starting, writing}
 import tools.making.reading.{Folder, Line, Problem}
 import tools.making.values.{Spoken}
 
@@ -14,16 +14,20 @@ import tools.making.values.{Spoken}
 // when there's more than notes.
 fn check(root: String, code: String) -> String! {
   let folders = reading.every(root)?
+  var asked = ""           // the language's own code: pt for pt-BR and for por
+  if code != "" {
+    match reading.find(folders, code) {
+      some(f) -> asked = f.code
+      none -> return Invalid(starting.not_there(root, code))
+    }
+  }
   var out: List[String] = []
-  var found = false
   var wrong = false
   var wordless: List[String] = []
   for s in values.every(folders) {
-    let mine = code == "" or s.folder.code == code or s.folder.parent == code
-    if not mine {
+    if asked != "" and s.folder.code != asked and s.folder.parent != asked {
       continue
     }
-    found = true
     // In a list of them all, those without words have one line together.
     let letters_only = code == "" and not s.folder.has_words()
     if letters_only {
@@ -37,11 +41,8 @@ fn check(root: String, code: String) -> String! {
       out.push("{writing.name_of(s.folder, folders)}\n\n{told(list)}")
     }
   }
-  if not found {
-    return Invalid("there's no {root}/{reading.folder_of(code)}/. To make one: binx run tools/language.bx new {code} Name")
-  }
   if out.len() == 0 {
-    out.push(code == "" ? "Every language is right." : "{code} is right: nothing is missing, and nothing contradicts itself.")
+    out.push(code == "" ? "Every language is right." : "{asked} is right: nothing is missing, and nothing contradicts itself.")
   }
   if wordless.len() > 0 {
     out.push("Letters and signs only, no words yet: {wordless.join(", ")}")
@@ -57,9 +58,7 @@ fn stops(folders: List[Folder]) -> String {
       out.push(p)
     }
     for p in clashes(f, folders) {
-      if not p.note {
-        out.push(p)
-      }
+      out.push(p)
     }
   }
   told(out)
@@ -102,8 +101,8 @@ private fn clashes(f: Folder, folders: List[Folder]) -> List[Problem] {
             if theirs {
               out.push(Problem(line.file, line.number, "'{code}' is also in {other.path}/language.txt"))
             }
-            if other.code == code {
-              out.push(Problem(line.file, line.number, "'{code}' has a folder of its own, {other.path}/, which is used: take it out of this line", true))
+            if other.code == code and other.parent != f.code {
+              out.push(Problem(line.file, line.number, "'{code}' is a language of its own, in {other.path}/: take it out of this line"))
             }
           }
         }

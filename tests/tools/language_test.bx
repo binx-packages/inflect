@@ -152,11 +152,68 @@ fn test_words_for_a_language_with_letters() -> ! {
   assert_eq(fs.read("{p.languages}/it/language.txt")?, text)
 }
 
+// `new` with something missing says what, in one line, with the line to type.
+fn test_new_says_what_is_missing() -> ! {
+  let p = places("missing")?
+  assert_eq(says(["new", "it"], p), "error: The name is missing. Type: binx run tools/language.bx new it \"Its name in English\"")
+
+  // A name that's there already is in the line to type, and no file is written.
+  put(p, "nb/language.txt", "name: Norwegian Bokmål\n")?
+  assert_eq(says(["new", "nb"], p), "error: The name is missing. Type: binx run tools/language.bx new nb Norwegian Bokmål")
+  assert_eq(fs.list("{p.languages}/nb")?, ["language.txt"])
+
+  portuguese(p)?
+  let line = "Type: binx run tools/language.bx new pt-AO"
+  assert_eq(says(["new", "pt-AO"], p), "error: The name is missing, and the files that differ from pt. {line} \"Its name in English\" --only words,signs")
+  assert_eq(says(["new", "pt-AO", "Angola"], p), "error: The files that differ from pt are missing. {line} Angola --only words,signs")
+  assert_eq(says(["new", "pt-AO", "--only", "words"], p), "error: The name is missing. {line} \"Its name in English\" --only words")
+  assert(not fs.exists("{p.languages}/pt/pt_ao"))
+}
+
+/*
+  An alias is the language, everywhere. When it gets one rule of its own, it's a
+  folder with that one file; its name in the enum stays, and so does the language.
+*/
+fn test_an_alias_gets_a_rule_of_its_own() -> ! {
+  let p = places("alias")?
+  portuguese(p)?
+  for code in ["pt-BR", "pt_br", "por"] {
+    let tried = says(["try", code, "pão"], p)
+    check_says(tried, "Portuguese ({code} is another name for pt)\n\n  pão\n    plural    pães")
+    assert_eq(says(["check", code], p), "pt is right: nothing is missing, and nothing contradicts itself.")
+  }
+  let _ = says(["make"], p)
+  check_says(fs.read("{p.made}/locale.bx")?, "  PtBR = \"pt-BR\"\n")
+
+  // It says what an alias is, and how to give it a rule.
+  let line = "binx run tools/language.bx new pt-BR \"Its name in English\" --only words"
+  assert_eq(says(["new", "pt-BR"], p), "error: pt-BR is another name for pt, and follows all its rules. To give it a rule of its own, which wins over the one of pt: {line}")
+  check_says(says(["new", "pt-BR", "Brazil"], p), "binx run tools/language.bx new pt-BR Brazil --only words")
+
+  let made = says(["new", "pt-BR", "Brazil", "--only", "words"], p)
+  check_says(made, "Made:\n\n  {p.languages}/pt/pt_br/words.txt\n")
+  check_says(made, "pt-BR was another name for pt. It has a folder now: a line in it wins over the one of pt, and everything else is still pt's.")
+  assert_eq(fs.list("{p.languages}/pt/pt_br")?, ["words.txt"])
+
+  put(p, "pt/pt_br/words.txt", "pão pãos\n")?
+  assert_eq(says(["check", "pt-BR"], p), "pt-BR is right: nothing is missing, and nothing contradicts itself.")
+  assert_eq(says(["check", "pt"], p), "pt is right: nothing is missing, and nothing contradicts itself.")
+  check_says(says(["try", "pt-BR", "pão", "mão"], p), "plural    pãos")
+  check_says(says(["try", "pt-BR", "pão", "mão"], p), "plural    mãos")
+  check_says(says(["try", "pt", "pão"], p), "plural    pães")
+
+  // The same case, once, with a file of its own.
+  check_says(says(["make"], p), "{p.made}/pt_br.bx")
+  let list = fs.read("{p.made}/locale.bx")?
+  assert_eq(list.split("  PtBR = \"pt-BR\"\n").len(), 2)
+  check_says(fs.read("{p.made}/locales.bx")?, "    PtBR -> pt_br.language()\n")
+  check_says(fs.read("{p.made}/pt_br.bx")?, "pão>pãos;")
+}
+
 fn test_a_new_region() -> ! {
   let p = places("region")?
   check_says(says(["new", "pt-AO", "Angola", "--only", "words"], p), "error: a region needs its language first: new pt Name")
   portuguese(p)?
-  check_says(says(["new", "pt-AO", "Angola"], p), "error: a region only holds what differs")
   check_says(says(["new", "pt-AO", "Angola", "--only", "word"], p), "error: there's no topic 'word'")
   check_says(says(["new", "pt-AO", "Angola", "--only", "words,endings,letters,signs,language"], p), "pt/pt_ao/signs.txt")
   assert(not fs.exists("{p.languages}/pt/pt_ao/titles.txt"))
@@ -192,7 +249,6 @@ fn test_a_new_region() -> ! {
   put(p, "pt/pt_br/words.txt", "mão mões\n")?
   put(p, "pt/pt_ao/words.txt", "pão pãos pães\nmão mãos\n")?
   check_says(says(["check", "pt-AO"], p), "words.txt:2 (a note)\n    'mão' is the same in pt")
-  check_says(says(["check", "pt"], p), "language.txt:2 (a note)\n    'pt-BR' has a folder of its own")
   check_says(says(["make"], p), "pt_br.bx")
   check_says(fs.read("{p.made}/locale.bx")?, "  // Portuguese\n  Pt = \"pt\"\n\n")
   fs.remove_all("{p.languages}/pt/pt_br")?
@@ -271,7 +327,6 @@ fn test_codes() -> ! {
   for code in ["i", "ital", "IT", "it_IT", "it-it", "it-", "it-1", "it-ITA", "1t", ""] {
     check_says(says(["new", code, "Name"], p), "error: '{code}' isn't the code of a language")
   }
-  check_says(says(["new", "it"], p), "error: say its name too")
   for code in ["it", "fil", "es-419", "sr-Latn", "sr-Latn-RS", "pt-BR"] {
     assert(reading.is_code(code), code)
     assert_eq(reading.code_of(reading.folder_of(code)), code)
@@ -333,9 +388,8 @@ fn test_two_languages_that_clash() -> ! {
   put(p, "pt/pt_br/signs.txt", "&: e\n")?
   put(p, "gl/language.txt", "codes: por\n")?
   let text = says(["check"], p)
-  check_says(text, "'pt-BR' has a folder of its own, {p.languages}/pt/pt_br/, which is used")
   check_says(says(["make"], p), "error: nothing was made. Repair this first:\n\n  {p.languages}/gl/language.txt:1\n    'por' is also in")
-  check_says(text, "'gl' has a folder of its own")
+  check_says(text, "'gl' is a language of its own, in {p.languages}/gl/: take it out of this line")
   check_says(text, "'pt_AO' isn't written like pt-BR")
   check_says(text, "'por' is also in {p.languages}/gl/language.txt")
   check_says(text, "gl/language.txt\n    it has no name")
