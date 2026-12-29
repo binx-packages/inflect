@@ -1,6 +1,6 @@
 # inflect
 
-Words, for [BinX](https://binx-lang.org): plurals and singulars, `snake_case` and its cousins, a type's table and address, slugs, plain ASCII. If you know Laravel's `Str`, you know this package.
+Words, for [BinX](https://binx-lang.org): plurals and singulars, `snake_case` and its cousins, a type's table and address, slugs, plain ASCII.
 
 ```binx
 import inflect
@@ -44,7 +44,7 @@ binx add github.com/binx-packages/inflect
 - [Slugs](#slugs)
 - [ASCII](#ascii)
 - [Titles and text](#titles-and-text)
-- [Compared with Go, Rust and Laravel](#compared-with-go-rust-and-laravel)
+- [Compared with other libraries](#compared-with-other-libraries)
 - [Choices](#choices)
 - [Speed](#speed)
 - [Limits](#limits)
@@ -682,7 +682,7 @@ inflect.wrap("A latte and a croissant", 10).replace("\n", " / ")    // A latte /
 
 `limit` counts characters and doesn't cut a word. `apa` follows the American Psychological Association: small words stay small, except first, last and after a colon.
 
-## Compared with Go, Rust and Laravel
+## Compared with other libraries
 
 | | inflect | Go | Rust | Laravel |
 |---|---|---|---|---|
