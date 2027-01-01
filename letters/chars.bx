@@ -219,3 +219,10 @@ fn in_list(list: String, word: String) -> Bool {
   }
   false
 }
+
+// A text as it is, and one that isn't UTF-8 with � for each byte that is no letter. What a
+// visitor sends (`req.body`) may hold such bytes, and reading or cutting a letter there
+// would stop the program.
+fn sound(s: String) -> String {
+  is_ascii(s) ? s : s.to_bytes().to_string_lossy()
+}

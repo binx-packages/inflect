@@ -3,6 +3,7 @@
   your own words, other languages, and the names a framework needs.
 */
 
+import http
 import fs
 import inflect
 import json
@@ -465,4 +466,28 @@ fn test_wrap_counts_the_spaces() {
   assert_eq(inflect.wrap("aa  bb cc", 6), "aa  bb\ncc")
   assert_eq(inflect.wrap("aa\u{3000}bb cc", 5), "aa\u{3000}bb\ncc")
   assert_eq(inflect.wrap("aa bb cc", 5), "aa bb\ncc")
+}
+
+// A visitor's text may hold bytes that aren't text: `inflect.slug(req.body)` stopped.
+fn test_bytes_that_are_not_text() -> ! {
+  for broken in [[195], [128], [255], [240, 159], [0xC3, 0x28], [0xED, 0xA0, 0x80]] {
+    let bad = http.bytes(Bytes.from_list(broken) ?? "".to_bytes(), "").body
+    for s in [bad, "abc " + bad, bad + " d", "é" + bad + "\"", "ABC-" + bad + "é"] {
+      for got in [
+        inflect.plural(s), inflect.singular(s), inflect.count(s, 3), inflect.snake(s), inflect.camel(s), inflect.headline(s),
+        inflect.sentence(s), inflect.title(s), inflect.apa(s), inflect.upper_first(s), inflect.lower_first(s),
+        inflect.upper_words(s), inflect.initials(s), inflect.table(s), inflect.type_name(s), inflect.foreign_key(s),
+        inflect.foreign_type(s + "_id"), inflect.pivot(s, "b"), inflect.slug(s), inflect.first_words(s, 1, "..."),
+        inflect.limit(s, 3, "..."), inflect.wrap(s, 3), inflect.ascii(s), inflect.base(s), inflect.module(s),
+        inflect.slugs().unicode().make(s), inflect.unique_slug("a" + s, fn(_x) -> Bool! { false })?
+      ] {
+        assert((got.to_bytes().to_string() ?? "not text") != "not text", "{broken.len()} bytes")
+      }
+      let _ = inflect.words(s)
+      let _ = inflect.is_slug(s)
+      let _ = inflect.is_plural(s)
+      let _ = inflect.from_ordinal(s)
+      let _ = inflect.word_count(s)
+    }
+  }
 }

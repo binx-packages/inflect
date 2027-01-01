@@ -41,6 +41,7 @@ export plurals.form.{Form, Forms}
 // writes this line, and only this one.
 export made.speaking.{brazilian_portuguese, canadian_french, catalan, czech, dutch, english, esperanto, european_portuguese, french, galician, german, italian, norwegian_bokmal, polish, portuguese, russian, spanish, turkish, ukrainian}
 
+import letters.chars
 import letters.{writer}
 import cases.{rewriting, splitting, titles}
 import made.{locales}
@@ -173,13 +174,13 @@ fn apa(text: String) -> String {
 
 // The table of a type: table("OrderLine") is "order_lines".
 fn table(type_name: String) -> String {
-  let name = snake(names.base(type_name))
+  let name = snake(names.base(chars.sound(type_name)))
   quick.quick_phrase(name, true) ?: Inflector().plural(name)
 }
 
 // The address of a type: address("OrderLine") is "order-lines".
 fn address(type_name: String) -> String {
-  let name = kebab(names.base(type_name))
+  let name = kebab(names.base(chars.sound(type_name)))
   quick.quick_phrase(name, true) ?: Inflector().plural(name)
 }
 
@@ -190,7 +191,7 @@ fn type_name(table: String) -> String {
 
 // The column that points to a type: foreign_key("OrderLine") is "order_line_id".
 fn foreign_key(type_name: String) -> String {
-  snake(names.base(type_name)) + "_id"
+  snake(names.base(chars.sound(type_name))) + "_id"
 }
 
 // The type a column points to: foreign_type("order_line_id") is "OrderLine".
@@ -222,18 +223,18 @@ fn unique_slug(text: String, taken: fn(String) -> Bool!) -> String! {
 
 // The first letter as a capital, the rest as it is: upper_first("laval") is "Laval".
 fn upper_first(text: String) -> String {
-  writer.first_letter(text, Upper, false)
+  writer.first_letter(chars.sound(text), Upper, false)
 }
 
 // The first letter small, the rest as it is.
 fn lower_first(text: String) -> String {
-  writer.first_letter(text, Lower, false)
+  writer.first_letter(chars.sound(text), Lower, false)
 }
 
 // A capital on every word, the other letters as they are: upper_words("vieux
 // PORT") is "Vieux PORT". title() writes the others small.
 fn upper_words(text: String) -> String {
-  titles.upper_words(text, false)
+  titles.upper_words(chars.sound(text), false)
 }
 
 // ================================================================ settings
@@ -465,11 +466,12 @@ type Inflector {
 
   // The words of a name, as they're written in it.
   fn words(self, name: String) -> List[String] {
-    let b = splitting.bounds(self, name)
+    let all = chars.sound(name)
+    let b = splitting.bounds(self, all)
     var out: List[String] = []
     var i = 0
     while i < b.len() {
-      out.push(name.slice(b[i], b[i + 1]))
+      out.push(all.slice(b[i], b[i + 1]))
       i += 2
     }
     out
@@ -480,55 +482,55 @@ type Inflector {
   // Any other way to write a name: convert(name, inflect.Case(" ", inflect.Upper,
   // inflect.Lower)).
   fn convert(self, name: String, to: Case) -> String {
-    rewriting.rewrite(self, name, to, false)
+    rewriting.rewrite(self, chars.sound(name), to, false)
   }
 
   fn snake(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case("_"), false)
+    rewriting.rewrite(self, chars.sound(name), Case("_"), false)
   }
 
   fn kebab(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case("-"), false)
+    rewriting.rewrite(self, chars.sound(name), Case("-"), false)
   }
 
   fn camel(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case("", Lower, Capital), false)
+    rewriting.rewrite(self, chars.sound(name), Case("", Lower, Capital), false)
   }
 
   fn pascal(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case("", Capital, Capital), false)
+    rewriting.rewrite(self, chars.sound(name), Case("", Capital, Capital), false)
   }
 
   fn constant(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case("_", Upper, Upper), false)
+    rewriting.rewrite(self, chars.sound(name), Case("_", Upper, Upper), false)
   }
 
   fn train(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case("-", Capital, Capital), false)
+    rewriting.rewrite(self, chars.sound(name), Case("-", Capital, Capital), false)
   }
 
   fn cobol(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case("-", Upper, Upper), false)
+    rewriting.rewrite(self, chars.sound(name), Case("-", Upper, Upper), false)
   }
 
   fn dot(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case("."), false)
+    rewriting.rewrite(self, chars.sound(name), Case("."), false)
   }
 
   fn path(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case("/"), false)
+    rewriting.rewrite(self, chars.sound(name), Case("/"), false)
   }
 
   fn flat(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case(""), false)
+    rewriting.rewrite(self, chars.sound(name), Case(""), false)
   }
 
   fn headline(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case(" ", Capital, Capital), true)
+    rewriting.rewrite(self, chars.sound(name), Case(" ", Capital, Capital), true)
   }
 
   fn sentence(self, name: String) -> String {
-    rewriting.rewrite(self, name, Case(" ", Capital, Lower), true)
+    rewriting.rewrite(self, chars.sound(name), Case(" ", Capital, Lower), true)
   }
 
   // ================================================================ one word
@@ -537,32 +539,32 @@ type Inflector {
 
   // Many of it. Only the word that counts changes: "points of sale".
   fn plural(self, word: String) -> String {
-    forms.phrase(self, word, true, false)
+    forms.phrase(self, chars.sound(word), true, false)
   }
 
   // One of it.
   fn singular(self, word: String) -> String {
-    forms.phrase(self, word, false, false)
+    forms.phrase(self, chars.sound(word), false, false)
   }
 
   fn is_plural(self, word: String) -> Bool {
-    self.plural(word) == word
+    self.plural(chars.sound(word)) == chars.sound(word)
   }
 
   fn is_singular(self, word: String) -> Bool {
-    self.singular(word) == word
+    self.singular(chars.sound(word)) == chars.sound(word)
   }
 
   // ================================================================ numbers
 
   // The word for that many of it.
   fn plural_for(self, word: String, n: Int) -> String {
-    numbers.word_for(self, word, n)
+    numbers.word_for(self, chars.sound(word), n)
   }
 
   // The number and the word for it.
   fn count(self, word: String, n: Int) -> String {
-    "{numbers.grouped(n, self.grouping)} {self.plural_for(word, n)}"
+    "{numbers.grouped(n, self.grouping)} {self.plural_for(chars.sound(word), n)}"
   }
 
   /*
@@ -615,7 +617,7 @@ type Inflector {
 
   // The number of an ordinal: 3 for "3rd", "3e" and "3ème".
   fn from_ordinal(self, text: String) -> Int? {
-    numbers.from_ordinal(self, text)
+    numbers.from_ordinal(self, chars.sound(text))
   }
 
   // ================================================================ names for a framework
@@ -623,38 +625,39 @@ type Inflector {
   // The table of a type: the last part of its name, in snake_case and in the
   // plural.
   fn table(self, type_name: String) -> String {
-    names.named(self, self.snake(names.base(type_name)), true)
+    names.named(self, self.snake(names.base(chars.sound(type_name))), true)
   }
 
   // The address of a type: the same with dashes.
   fn address(self, type_name: String) -> String {
-    names.named(self, self.kebab(names.base(type_name)), true)
+    names.named(self, self.kebab(names.base(chars.sound(type_name))), true)
   }
 
   // The type of a table or an address.
   fn type_name(self, table: String) -> String {
-    self.pascal(names.named(self, table, false))
+    self.pascal(names.named(self, chars.sound(table), false))
   }
 
   // The column that points to a type.
   fn foreign_key(self, type_name: String) -> String {
-    self.snake(names.base(type_name)) + "_" + self.key
+    self.snake(names.base(chars.sound(type_name))) + "_" + self.key
   }
 
   // The type a column points to.
   fn foreign_type(self, column: String) -> String {
     let end = "_" + self.key
-    if column.ends_with(end) {
-      return self.pascal(column.slice(0, column.len() - end.len()))
+    let name = chars.sound(column)
+    if name.ends_with(end) {
+      return self.pascal(name.slice(0, name.len() - end.len()))
     }
-    self.pascal(column)
+    self.pascal(name)
   }
 
   // The table between two types: both in the singular, in the order of the
   // alphabet.
   fn pivot(self, a: String, b: String) -> String {
-    let x = self.snake(names.base(a))
-    let y = self.snake(names.base(b))
+    let x = self.snake(names.base(chars.sound(a)))
+    let y = self.snake(names.base(chars.sound(b)))
     x < y ? "{x}_{y}" : "{y}_{x}"
   }
 
@@ -662,31 +665,31 @@ type Inflector {
 
   // A capital on every word of a text, the rest small; the punctuation stays.
   fn title(self, text: String) -> String {
-    titles.titled(self, text, false)
+    titles.titled(self, chars.sound(text), false)
   }
 
   // The same, with the small words of the language (a, of, the) left small,
   // except at the start, at the end and after a colon or a full stop.
   fn apa(self, text: String) -> String {
-    titles.titled(self, text, true)
+    titles.titled(self, chars.sound(text), true)
   }
 
   // The functions of the same names, with the capitals of the language: in
   // Turkish, the capital of i is İ.
   fn upper_first(self, text: String) -> String {
-    writer.first_letter(text, Upper, splitting.has_dotted_i(self))
+    writer.first_letter(chars.sound(text), Upper, splitting.has_dotted_i(self))
   }
 
   fn lower_first(self, text: String) -> String {
-    writer.first_letter(text, Lower, splitting.has_dotted_i(self))
+    writer.first_letter(chars.sound(text), Lower, splitting.has_dotted_i(self))
   }
 
   fn upper_words(self, text: String) -> String {
-    titles.upper_words(text, splitting.has_dotted_i(self))
+    titles.upper_words(chars.sound(text), splitting.has_dotted_i(self))
   }
 
   fn initials(self, text: String) -> String {
-    titles.initials(text, splitting.has_dotted_i(self))
+    titles.initials(chars.sound(text), splitting.has_dotted_i(self))
   }
 }
 
@@ -736,42 +739,42 @@ fn own_language() -> Inflector {
 // The type of a full name: base("shop.orders.OrderLine") is "OrderLine". Also
 // after ::, / and \.
 fn base(name: String) -> String {
-  names.base(name)
+  names.base(chars.sound(name))
 }
 
 // What comes before it: module("shop.orders.OrderLine") is "shop.orders".
 fn module(name: String) -> String {
-  names.module(name)
+  names.module(chars.sound(name))
 }
 
 // ================================================================ text
 
 // The first letters of a name, in capitals: initials("Café de Montréal") is "CDM".
 fn initials(text: String) -> String {
-  titles.initials(text, false)
+  titles.initials(chars.sound(text), false)
 }
 
 // How many words a text has.
 fn word_count(text: String) -> Int {
-  excerpts.word_count(text)
+  excerpts.word_count(chars.sound(text))
 }
 
 // The first n words, then `end` when some are missing:
 // first_words("A latte and a croissant", 2, "...") is "A latte...".
 fn first_words(text: String, n: Int, end: String) -> String {
-  excerpts.first_words(text, n, end)
+  excerpts.first_words(chars.sound(text), n, end)
 }
 
 // At most `max` characters, then `end` when something is missing. A word is
 // only cut when it's the first and too long by itself.
 fn limit(text: String, max: Int, end: String) -> String {
-  excerpts.limit(text, max, end)
+  excerpts.limit(chars.sound(text), max, end)
 }
 
 // The text over several lines of at most `width` characters, cut at spaces. A
 // longer word has a line of its own.
 fn wrap(text: String, width: Int) -> String {
-  excerpts.wrap(text, width)
+  excerpts.wrap(chars.sound(text), width)
 }
 
 // ================================================================ ASCII
@@ -779,13 +782,13 @@ fn wrap(text: String, width: Int) -> String {
 // The text with letters from a to z only: ascii("Montréal") is "Montreal",
 // ascii("Київ") is "Kiyiv". What has no spelling (an emoji) is left out.
 fn ascii(text: String) -> String {
-  ascii.plain(text)
+  ascii.plain(chars.sound(text))
 }
 
 // The same as one language writes it: ascii_with("Müller",
 // "de", "") is "Mueller". `unknown` takes the place of what has no spelling.
 fn ascii_with(text: String, l: Locale, unknown: String) -> String {
-  ascii.ascii_with(text, locales.signs_of(l), unknown)
+  ascii.ascii_with(chars.sound(text), locales.signs_of(l), unknown)
 }
 
 // ================================================================ slugs
@@ -909,12 +912,12 @@ type Slugs {
 
   // The slug of a text.
   fn make(self, text: String) -> String {
-    making.make(self, text)
+    making.make(self, chars.sound(text))
   }
 
   // Is it a slug already, by these settings?
   fn is_slug(self, text: String) -> Bool {
-    text != "" and self.make(text) == text
+    chars.sound(text) != "" and self.make(chars.sound(text)) == chars.sound(text)
   }
 
   // A slug nobody has: the slug, or the slug with -2, -3... `taken` says
@@ -922,7 +925,7 @@ type Slugs {
   // bigger steps, then comes back to a number whose neighbour is taken, so a
   // name used a million times costs about 45 questions.
   fn unique(self, text: String, taken: fn(String) -> Bool!) -> String! {
-    making.unique(self, text, taken)
+    making.unique(self, chars.sound(text), taken)
   }
 
   // The same with the list of those that exist: always the first free number.

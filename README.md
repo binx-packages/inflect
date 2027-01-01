@@ -828,6 +828,7 @@ How it was measured: `binx bench`, `go test -bench .` in `bench/go`, `cargo run 
 
 ## Limits
 
+- **Bytes that aren't text**: a visitor's text (`req.body`) may hold some. Each becomes `�`, or is left out of a slug.
 - **`locale(code)` brings the words of every language** into the program, because the code can be any of them. When you know the language, write it: `language("fr")`.
 - **24 of the 4,699 nouns don't come back from their table.** Some share a plural with another word, or are hardly nouns: `ax`, `basis`, `by`, `dis`, `his`, `sis`, `us`, `taxis`, `aery`, `blintz`, `pickax`, `doggy`, `hanky`, `hippy`. The plural of the others is a word of its own, and keeps its `s`: `acoustic`, `crossroad`, `good`, `mean`, `phonetic`, `saving`, `short`, `shucks`, `datum`, `medium`. For a type with one of these names, add `.word("Saving", "savings")`.
 - **A rare word may be wrong.** No list has them all. Unknown words follow the rules of the language; `word` corrects one.
