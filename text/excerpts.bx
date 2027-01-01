@@ -75,7 +75,9 @@ fn wrap(text: String, width: Int) -> String {
     var used = 0
     while i < b.len() {
       let n = chars.length(line.slice(b[i], b[i + 1]))
-      if used > 0 and used + 1 + n > width {
+      // What's between the words goes along: two spaces are two letters.
+      let between = used > 0 ? chars.length(line.slice(b[i - 1], b[i])) : 0
+      if used > 0 and used + between + n > width {
         lines.push(line.slice(from, b[i - 1]))
         used = 0
       }
@@ -83,7 +85,7 @@ fn wrap(text: String, width: Int) -> String {
         from = b[i]
         used = n
       } else {
-        used += n + (b[i] - b[i - 1])
+        used += n + between
       }
       i += 2
     }

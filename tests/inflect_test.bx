@@ -458,3 +458,11 @@ fn test_wrap() {
   assert_eq(inflect.wrap("Saint-Jean-sur-Richelieu et Laval", 5), "Saint-Jean-sur-Richelieu\net\nLaval")
   assert_eq(inflect.wrap("", 5), "")
 }
+
+// What's between two words counts as it is: two spaces, or a wide one.
+fn test_wrap_counts_the_spaces() {
+  assert_eq(inflect.wrap("aa  bb cc", 5), "aa\nbb cc")
+  assert_eq(inflect.wrap("aa  bb cc", 6), "aa  bb\ncc")
+  assert_eq(inflect.wrap("aa\u{3000}bb cc", 5), "aa\u{3000}bb\ncc")
+  assert_eq(inflect.wrap("aa bb cc", 5), "aa bb\ncc")
+}
